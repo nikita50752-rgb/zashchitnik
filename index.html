@@ -245,7 +245,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .tbl td:first-child,.tbl th:first-child{text-align:left;padding-left:0}
   .tbl td:last-child,.tbl th:last-child{padding-right:0}
   .tbl td:not(:first-child){white-space:nowrap}
-  .fcRow{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}
+  .fcRow{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}.fcRow b{white-space:nowrap}
   ol,ul{padding-left:22px;margin:6px 0} li{margin:10px 0;line-height:1.55}
   .trl{padding-left:20px}.trl li{margin:9px 0}
   ol>li::marker{font-weight:600}
@@ -880,7 +880,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <p class="hint">Отзыв видит только автор приложения. Данные вашего дела (ФИО, суммы, компания) в отзыв не попадают.</p>
     </div>
 
-    <p class="note" data-t="note">Защитник не заменяет адвоката. Проверено по Трудовому кодексу РК (ст. 113, 159, 160), нормативному постановлению Конституционного Суда № 81-НП от 08.06.2026, Налоговому кодексу РК 2025 г. (ст. 668 ч. 1 подп. 1 — госпошлина), ГК РК (ст. 50 п. 3), ТК РК (ст. 62, 113 п. 2) и КоАП РК (ст. 87) на декабрь 2026 г. Праздники учтены постоянные (переносы выходных и Курбан айт — нет). Законы меняются: перед судом сверьте с <a href="https://adilet.zan.kz" target="_blank" rel="noopener">adilet.zan.kz</a> или спросите бесплатного юриста (юридические клиники вузов, ЦОН — консультации).</p>
+    <p class="note" data-t="note">Защитник не заменяет адвоката. Проверено по Трудовому кодексу РК (ст. 113, 159, 160), нормативному постановлению Конституционного Суда № 81-НП от 08.06.2026, Налоговому кодексу РК 2025 г. (ст. 668 ч. 1 подп. 1 — госпошлина), ГК РК (ст. 50 п. 3), ТК РК (ст. 62, 113 п. 2) и КоАП РК (ст. 87) на декабрь 2026 г. Праздники, Курбан-айт и переносы выходных учтены по 2026 год включительно, календарь на 2027 год предварительный. Законы меняются: перед судом сверьте с <a href="https://adilet.zan.kz" target="_blank" rel="noopener">adilet.zan.kz</a> или спросите бесплатного юриста (юридические клиники вузов, ЦОН — консультации).</p>
     <div class="row"><button type="button" class="sec" id="edit">Изменить ответы</button><button type="button" class="sec" id="again">Начать заново</button></div>
   </div>
   </div>
@@ -2157,7 +2157,8 @@ function trCalcRender(){const k=trKind(),c=TR[k]&&TR[k].calc;$('trCalcBox').clas
 $('trMomT').addEventListener('change',()=>{trSave();trRender()});$('trReg').addEventListener('change',()=>{$('trNorm').value='';trSave();trRender()});$('trPer').addEventListener('change',()=>{$('trNorm').value='';trSave();trRender()});
 ['trSal','trA','trB','trEarn','trWd','trNorm'].forEach(id=>$(id).addEventListener('input',e=>{
   if(id==='trNorm'||(id==='trA'||id==='trB')&&isHours(trKind())){const p=e.target.value.replace(/[^\d.,]/g,'').replace('.',',').split(',');e.target.value=p[0].slice(0,4)+(p.length>1?','+p.slice(1).join('').slice(0,2):'');trCalcUpd();return}
-  const n=n0(id),money=id==='trSal'||id==='trEarn'||((id==='trA'||id==='trB')&&['fine','mom','change','env'].includes(trKind()));e.target.value=n?(money?n.toLocaleString('ru-RU'):String(n)):'';trCalcUpd()}));
+  // дней отпуска не больше 999: если вписать сюда сумму, счёт по дням повесил бы страницу
+  const n=id==='trA'&&trKind()==='vac'?Math.min(n0(id),999):n0(id),money=id==='trSal'||id==='trEarn'||((id==='trA'||id==='trB')&&['fine','mom','change','env'].includes(trKind()));e.target.value=n?(money?n.toLocaleString('ru-RU'):String(n)):'';trCalcUpd()}));
 trOmFill();pFill();
 function trOmLoad(){const v=$('trOm').value;if(v){const [y,m]=v.split('-').map(Number);$('trOmY').value=y;$('trOmM').value=m-1;if($('trOmY').value!==String(y))trOmFill()}trOmSync()}
 
