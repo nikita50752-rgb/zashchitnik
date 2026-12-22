@@ -83,6 +83,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .head select{padding-right:26px}
   #langBtn{margin-right:-10px}
   @media (max-width:560px){.brand small{display:none}}
+  @media (max-width:359px){.head{gap:0}.brand h1{font-size:18px}.head button,.head select{font-size:13px;padding-inline:6px}.head select{padding-right:20px;background-position:right 6px center}#langBtn{margin-right:-6px}}
   .head button:hover,.head select:hover{background-color:var(--sunk)}
 
   /* первый экран: вопрос и ответы на него */
@@ -2593,7 +2594,7 @@ function trNextStep(){const k=tcK(),c=TC(),ev=c.ev||{},n=(TEV[k]||[]).filter(e=>
   const fr=isFire(k),dec=back2(k)&&!c.komEx&&c.decDate?' '+L`Иск о восстановлении — до ${dstr(addMon(pd(c.decDate),2))}.`:'';
   if(!c.docDate&&!noKom(c)){const demo=$('trDemoBtn').classList.contains('hide')?[]:[[L('Посмотреть на примере'),'demo']];
     // пока ничего не вписано, говорим, с чего начать
-    if(TR[k].calc&&$('trBigBox').classList.contains('hide')&&!['trSal','trA','trB'].some(i=>$(i).value.trim()))return {t:L('Начните с расчёта'),x:L('Впишите свои данные ниже. Сайт посчитает сумму и поставит её в документ. Регистрация не нужна.'),b:[[L('Начать'),'calc'],...demo]};
+    if(TR[k].calc&&$('trBigBox').classList.contains('hide')&&!['trSal','trA','trB','trP1'].some(i=>$(i).value.trim()))return {t:L('Начните с расчёта'),x:L('Впишите свои данные ниже. Сайт посчитает сумму и поставит её в документ. Регистрация не нужна.'),b:[[L('Начать'),'calc'],...demo]};
     if(!$('trMe').value.trim()||!$('trEmp').value.trim())return {t:L('Заполните документ'),x:L`Впишите своё имя и работодателя. Получится «${L(TRDOC[k][0])}», его можно скачать и распечатать.`,b:[[L('Заполнить'),'doc:main'],...demo]};
     let x=L('Документ ниже уже заполнен. Распечатайте 2 экземпляра: один отдайте, на втором пусть распишутся «принято».');
     if(fr&&$('trD').value&&!c.komNone)x+=' '+L`Срок для комиссии — до ${dstr(addMon(pd($('trD').value),1))}.`;
