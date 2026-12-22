@@ -3388,7 +3388,7 @@ navInit();
     toc._on=-1;toc.scrollLeft=0;spy()}
   function mark(i){const bs=toc.querySelectorAll('button'),b=bs[i];
     if(toc._on!==i){bs.forEach((x,j)=>{x.classList.toggle('on',j===i);if(j===i)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')});toc._on=i;
-      if(b&&toc.scrollWidth>toc.clientWidth)toc.scrollTo({left:i?b.offsetLeft-24:0,behavior:SM()})}
+      if(b&&toc.scrollWidth>toc.clientWidth)toc.scrollTo({left:b.offsetLeft-bs[0].offsetLeft,behavior:SM()})}
     if(b){const m=toc.querySelector('.mark');m.style.transform=`translateY(${b.offsetTop}px)`;m.style.height=b.offsetHeight+'px'}}
   function spy(){if(!items.length)return;
     if(toc.classList.contains('steps'))return mark(s-1);
