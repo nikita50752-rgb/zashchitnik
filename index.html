@@ -2380,7 +2380,7 @@ const TCL={
 };
 TCL.press={subj:'о признании увольнения незаконным и восстановлении на работе',ask:(o,v)=>'1. Признать незаконным расторжение трудового договора по моей инициативе: заявление об увольнении подано под давлением работодателя'+(o.trD?' '+dstr(pd(o.trD)):'')+' и отозвано в срок уведомления (пункт 4 статьи 56 ТК РК).\n2. Восстановить меня на прежней работе (должность — '+ln(o.trPos,14)+').\n3. Взыскать с ответчика заработную плату за время вынужденного прогула (пункт 1 статьи 161 ТК РК).'};TEV.press=TEV.press||TEV.fire;
 const TRU={fire:'незаконное увольнение',press:'принуждение к увольнению «по собственному желанию»',final:'невыплата окончательного расчёта и невыдача документов при увольнении',nocon:'допуск к работе без трудового договора',over:'неоплата сверхурочной работы и работы в выходные и праздничные дни',vac:'непредоставление (неоплата) ежегодного оплачиваемого отпуска',sick:'неоплата пособия по временной нетрудоспособности',fine:'незаконные «штрафы» и удержания из заработной платы',injury:'не проведено расследование несчастного случая на производстве и не возмещён вред, причинённый здоровью',mom:'нарушение прав в связи с беременностью и рождением ребёнка',book:'невнесение сведений о трудовом договоре в ЕСУТД',change:'изменение условий трудового договора без моего согласия',night:'неоплата работы в ночное время',env:'выплата части заработной платы неофициально («в конверте»)'};
-function trLaws(k,court){const raw=TR[k].rights().map(r=>r[1]).filter(Boolean),tk=[],ko=[];
+function trLaws(k,court){const raw=TR[k].rights().filter(r=>r[2]!==0).map(r=>r[1]).filter(Boolean),tk=[],ko=[]; // 0 — норма для сведения, в документы не идёт
   raw.forEach(x=>{if(x.startsWith('ТК'))x.replace(/^ТК ст\. /,'').split(', ').forEach(y=>{if(!tk.includes(y))tk.push(y)});else if(x.startsWith('КоАП'))ko.push(x.replace('КоАП ст. ',''))});
   const tk2=tk.filter(y=>!tk.some(z=>z!==y&&z.startsWith(y+' п.'))),x=TR[k].lawX; // lawX — нормы других законов, полным названием
   if(court&&!isFire(k)&&!TR[k].noKom&&!tk2.includes('159'))tk2.push('159');
@@ -3071,7 +3071,7 @@ document.querySelectorAll('input[name=trSex]').forEach(e=>e.addEventListener('ch
 
 // тексты новых случаев и тем — отдельный файл: грузится после открытия страницы или сразу, если нужен
 function addTemy(o){Object.keys(o).forEach(k=>{const t=o[k];
-  if(Array.isArray(t.rights)){const a=t.rights;t.rights=()=>a.map(([x,l])=>[L(x),l])}if(Array.isArray(t.steps)){const a=t.steps;t.steps=()=>a.map(x=>L(x))}
+  if(Array.isArray(t.rights)){const a=t.rights;t.rights=()=>a.map(([x,l,s])=>[L(x),l,s])}if(Array.isArray(t.steps)){const a=t.steps;t.steps=()=>a.map(x=>L(x))}
   t.dl=t.dl||(()=>'');TR[k]=t;TRDOC[k]=t.doc;TEV[k]=t.ev;TCL[k]=t.claim;TRU[k]=t.viol;KOMASK[k]=t.kom;TFAQ[k]=t.faq;TQ[k]=t.ask;if(t.ai)TRKINDS[k]=t.ai})}
 function temyWait(){const w=$('trWait'),t0=()=>{if(!TR[trKind()])return;trRender();trDemoRender()};$('trFlow').classList.add('hide');w.classList.remove('hide');w.textContent=L('Открываем раздел…');
   pack('temy').then(t0,()=>{w.innerHTML=L('Раздел не загрузился. Проверьте интернет.')+' <a href="#">'+L('Попробовать ещё раз')+'</a>';w.querySelector('a').onclick=e=>{e.preventDefault();temyWait()}})}
