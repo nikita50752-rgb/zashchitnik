@@ -35,13 +35,13 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
   {const [c,g]=await open({serviceWorkers:'allow'});await g.goto(U);await ready(g);await g.evaluate(()=>navigator.serviceWorker.ready);
     await g.waitForFunction(async()=>(await (await caches.open((await caches.keys())[0])).keys()).length>=10);
     await c.setOffline(true);await g.goto(U+'?p=over');await ready(g);await g.click('#langBtn');await g.waitForFunction(()=>LANG==='kk');
-    await g.evaluate(()=>trDemo());const [d]=await Promise.all([g.waitForEvent('download'),g.click('#trWord')]);
+    await g.evaluate(()=>trDemo());await g.click('#toc [data-w0=doc]');const [d]=await Promise.all([g.waitForEvent('download'),g.click('#dockB')]);
     const z=fs.readFileSync(await d.path());ok('без интернета: раздел, законы, казахский и Word',z.readUInt32LE(0)===0x04034b50&&z.includes('word/document.xml')&&!g.bad.length,g.bad.join(' | '));
     await c.setOffline(false);silent=true;const t=Date.now(),g2=await c.newPage();await g2.goto(U,{waitUntil:'domcontentloaded',timeout:15000}).catch(()=>{});
     ok('сеть молчит: открывается из копии',Date.now()-t<5000,(Date.now()-t)+' мс');silent=false;await c.close()}
 
   // удаление данных
-  {const [c,g]=await open();await g.goto(U+'?p=over');await ready(g);await g.fill('#trMe','Иванов Иван');await g.click('#wipeBtn');
+  {const [c,g]=await open();await g.goto(U+'?p=over');await ready(g);await g.click('#toc [data-w0=doc]');await g.fill('#trMe','Иванов Иван');await g.click('#wipeBtn');
     await Promise.all([g.waitForEvent('load'),g.click('#wipeBtn')]);await ready(g);
     ok('«Удалить мои данные» стирает всё',await g.evaluate(()=>!/Иванов/.test(JSON.stringify(localStorage))&&!document.getElementById('trMe').value));await c.close()}
 

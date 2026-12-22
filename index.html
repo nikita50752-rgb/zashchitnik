@@ -33,8 +33,8 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
 <meta property="og:image" content="https://nikita50752-rgb.github.io/zashchitnik/thumb.png">
 <meta property="og:url" content="https://nikita50752-rgb.github.io/zashchitnik/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#17191a" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#f1f3f2" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#121415" media="(prefers-color-scheme:dark)">
 <style>
   /* Защитник. Три спокойных матовых тона держат три группы проблем: деньги, увольнение и договор, здоровье и семья.
      Тон группы переходит в заголовок раздела. Синий, как паста ручки, только там, где отвечает или нажимает человек.
@@ -224,7 +224,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .bar i{border-radius:6px}
   .bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .5s var(--ease)}
   .step h2{font-size:26px}
-  #payFlow,#f:not(.hide){display:flex;flex-direction:column}#f{flex:1}#f>.row{margin-top:auto}#f.hide{flex:none}#payFlow>button{align-self:start}
+  #payFlow,#f:not(.hide){display:flex;flex-direction:column}#f{flex:1}#f>.row{margin-top:auto}#f.hide{flex:none}#payFlow>button{align-self:start;flex:none}
   #back[style*=hidden]{display:none}
 
   /* поля */
@@ -618,7 +618,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <p class="hint" id="trDocHint"></p>
       <pre id="trDoc"></pre>
       <button type="button" class="full">Показать весь текст</button>
-      <div class="row"><button type="button" id="trWord">Скачать в Word</button><button type="button" class="sec" id="trCopy">Скопировать</button><button type="button" class="sec" id="trShare">Поделиться</button></div>
+      <div class="row"><button type="button" class="sec" id="trWord">Скачать в Word</button><button type="button" class="sec" id="trCopy">Скопировать</button><button type="button" class="sec" id="trShare">Поделиться</button></div>
       <div class="share hide" id="trShareBox"></div>
       <div class="msg" id="trE" style="color:var(--muted)"></div>
       <details id="trHowEo" style="margin-top:10px"></details>
@@ -781,7 +781,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <p class="hint" id="docHint"></p>
       <pre id="doc"></pre>
       <button type="button" class="full">Показать весь текст</button>
-      <div class="row"><button type="button" id="word">Скачать в Word</button><button type="button" class="sec" id="copy">Скопировать</button><button type="button" class="sec" id="share">Поделиться</button></div>
+      <div class="row"><button type="button" class="sec" id="word">Скачать в Word</button><button type="button" class="sec" id="copy">Скопировать</button><button type="button" class="sec" id="share">Поделиться</button></div>
       <div class="share hide" id="shareBox"></div>
       <div class="msg" id="mw" style="color:var(--muted)"></div>
       <p class="hint" style="margin-top:8px">Скопированный текст можно вставить в Word, в Telegram «Избранное» или в форму на eotinish.kz.</p>
@@ -3149,7 +3149,7 @@ navInit();
   function size(){const st=innerWidth<980,a=st?document.querySelector('.apptop').offsetHeight:0,h=a+(st?toc.offsetHeight:0),l=document.querySelector('.flow').getBoundingClientRect().top+scrollY;
     [['--ah',a],['--hh',h],['--lt',st&&scrollY<2?Math.round(l):null]].forEach(([n,v])=>{if(v!==null&&R.style.getPropertyValue(n)!==v+'px')R.style.setProperty(n,v+'px')})}
   const later=()=>{raf=raf||requestAnimationFrame(build)};
-  new MutationObserver(later).observe($('app'),{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+  new MutationObserver(later).observe($('app'),{subtree:true,childList:true,attributes:true,attributeFilter:['class','data-pane']});
   // оглавление само меняет #app: подпись sig не даёт перестраивать его по кругу
   addEventListener('resize',later);if(document.fonts)document.fonts.ready.then(later);
   build();
@@ -3164,7 +3164,7 @@ navInit();
   if(LANG==='ru')document.querySelectorAll('#hProb .grp b,#hProb h3,#hProb h2').forEach(e=>{e.firstChild.nodeValue=nb(e.firstChild.nodeValue)});
   // тема: как на устройстве, светлая или тёмная
   const sel=$('themeSel'),own=R.dataset.theme||'',KEYT='zashchitnik_theme';let saved='';try{saved=localStorage.getItem(KEYT)||''}catch(e){}
-  const bar=v=>document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>{m.content=v==='light'||v==='auto'&&!i?'#ffffff':'#17191a'});
+  const bar=v=>document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>{m.content=v==='light'||v==='auto'&&!i?'#f1f3f2':'#121415'});
   const paint=v=>{if(v==='auto'){if(own&&own!==saved)R.dataset.theme=own;else delete R.dataset.theme}else R.dataset.theme=v;bar(v)};
   sel.value=saved||'auto';bar(sel.value);
   sel.onchange=()=>{const v=sel.value;try{v==='auto'?localStorage.removeItem(KEYT):localStorage.setItem(KEYT,v)}catch(e){}go(()=>paint(v))};
