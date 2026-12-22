@@ -129,10 +129,11 @@
   .flag{flex:none;width:46px;height:33px;border-radius:5px;display:grid;place-items:center;background:var(--sunk);color:var(--muted);font-size:14px;font-weight:600;overflow:hidden}
   .flag svg{width:46px;height:33px;display:block}
   .soon{font-size:13.5px;font-weight:400;color:var(--muted);margin-left:6px}
+  .col{display:flex;flex-direction:column;gap:14px}
   .how{padding:22px 18px;background:var(--sunk);border-radius:18px}
   .how b{font-family:var(--display);font-weight:600;font-size:22px;line-height:1.2}
   .how .hint{margin:14px 0 0}
-  @media (min-width:900px){.groups{grid-template-columns:repeat(3,minmax(0,1fr))}.jump{display:none}.col{display:flex;flex-direction:column;gap:14px}.col .how{flex:1}}
+  @media (min-width:900px){.groups{grid-template-columns:repeat(3,minmax(0,1fr))}.jump{display:none}.col .how{flex:1}}
   @media (min-width:600px) and (max-width:899px){.groups{grid-template-columns:repeat(2,minmax(0,1fr))}.groups>.g1{grid-row:span 2}}
 
   /* раздел: заголовок, оглавление, содержание */
@@ -220,7 +221,9 @@
   input.err{border-color:var(--bad);animation:shake .4s}
   .msg{color:var(--bad);font-size:14.5px;margin-top:8px;min-height:1em}
   .opts{display:grid;gap:8px}
-  .two,.trq{grid-template-columns:1fr 1fr}
+  .two,.trq{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opt{min-width:0;overflow-wrap:anywhere}
+  @media (max-width:340px){.two{grid-template-columns:minmax(0,1fr)}}
   .opt{display:flex;gap:11px;align-items:center;padding:13px 14px;border-radius:9px;cursor:pointer;font-weight:500;line-height:1.35;margin:0;background:var(--sunk);box-shadow:inset 0 0 0 0 var(--acc);transition:box-shadow .22s var(--ease),background-color .22s}
   .opt:hover{background:color-mix(in srgb,var(--acc-soft) 60%,var(--sunk))}
   .opt:has(input:checked){background:var(--acc-soft);box-shadow:inset 0 0 0 2px var(--acc)}
