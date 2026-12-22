@@ -68,7 +68,8 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   h1,h2,h3,.tile b,.hero p{text-wrap:balance}p,li,.tile small,.hint{text-wrap:pretty}
   h2{font-size:25px;letter-spacing:-.012em;margin-bottom:12px}
   h3{font-size:17px}
-  a{color:var(--acc);text-underline-offset:3px;text-decoration-thickness:1px}
+  a{color:var(--acc);text-decoration:none;text-underline-offset:3px;text-decoration-thickness:1px}
+  a:hover,a:focus-visible,.where:hover u{text-decoration:underline}
   :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   .hide{display:none!important}
   .hint{color:var(--muted);font-size:14.5px;font-weight:400}
@@ -78,7 +79,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .brand{flex:1;min-width:0}
   .brand h1{font-size:20px;line-height:1.2;letter-spacing:-.01em}
   .brand small{display:block;font-size:13px;line-height:1.3;color:var(--muted)}
-  .head button,.head select{flex:none;width:auto;font:500 14px/1.3 var(--body);padding:9px 10px;border:0;background-color:transparent;color:var(--ink);box-shadow:none;border-radius:4px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
+  .head button,.head select{flex:none;width:auto;font:500 14px/1.3 var(--body);padding:9px 10px;border:0;background-color:transparent;color:var(--ink);box-shadow:none;border-radius:4px;cursor:pointer}
   .head select{padding-right:26px}
   #langBtn{margin-right:-10px}
   @media (max-width:560px){.brand small{display:none}}
@@ -90,27 +91,33 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .hero p{margin:10px 0 0;font-size:17px;line-height:1.5;max-width:70ch}
   .where,.back{background:none;border:0;color:var(--muted);padding:8px 0;font-weight:400;font-size:15px;flex:none;text-align:left}
   .hero .where{margin-top:4px;color:var(--muted)}
-  .where u{margin-left:6px;text-underline-offset:3px;color:var(--acc)}
+  .where u{text-decoration:none;margin-left:6px;text-underline-offset:3px;color:var(--acc)}
   .where:hover,.back:hover{background:none;color:var(--ink)}
   .back{color:var(--acc);margin-bottom:6px}
   @media (min-width:900px){.hero{display:grid;grid-template-columns:1fr auto;gap:0 40px;align-items:end;padding-block:22px 28px}.hero h2{grid-column:1/-1}.hero p{font-size:18px}.hero .where{margin:0;padding:3px 0}}
 
   /* проблемы: три тона вплотную, на компьютере все 14 строк видны сразу */
   #hProb{container-type:inline-size}
-  .grp{--tint:var(--t1);background:var(--tint);--line:color-mix(in srgb,var(--ink) 17%,transparent);padding:20px var(--g) 14px}
+  .grp{--tint:var(--t1);background:var(--tint);--line:color-mix(in srgb,var(--ink) 13%,transparent);padding:26px var(--g) 18px}
   .g2{--tint:var(--t2)}.g3{--tint:var(--t3)}
-  .tgrp{font-size:22px;letter-spacing:-.015em;margin:0 0 8px}
+  .tgrp{font-size:25px;letter-spacing:-.02em;margin:0 0 6px}
   .tiles{display:grid}
-  button.tile{display:block;width:100%;text-align:left;padding:13px 0;background:none;color:var(--ink);border:0;border-top:1px solid var(--line);border-radius:0;font-weight:400;font-size:17px;line-height:1.3;transition:background-color .15s,box-shadow .15s}
-  .tile b{font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--ink) 38%,transparent)}
-  .tile small{display:block;font-size:15px;line-height:1.45;margin-top:5px;color:var(--muted)}
+  button.tile{display:block;position:relative;width:100%;text-align:left;padding:15px 30px 15px 0;background:none;color:var(--ink);border:0;border-top:1px solid var(--line);border-radius:0;font-weight:400;font-size:17px;line-height:1.3;transition:background-color .15s,box-shadow .15s}
+  .tile:first-child{border-top-color:transparent}
+  .tile b{font-weight:500}
+  .tile::after{content:"";position:absolute;right:0;top:17px;width:16px;height:16px;background:var(--ink);opacity:.45;-webkit-mask:var(--chev) center/contain no-repeat;mask:var(--chev) center/contain no-repeat;transform:rotate(-90deg);transition:transform .2s var(--ease),opacity .2s}
+  button.tile:hover::after{opacity:1;transform:translateX(4px) rotate(-90deg)}
+  .tile small{display:block;font-size:14.5px;line-height:1.4;margin-top:3px;color:var(--muted)}
+  .grp .tile small{display:none;color:color-mix(in srgb,var(--ink) 74%,var(--tint))}
   button.tile:hover{background:none}
-  @media (hover:hover){.grp button.tile:hover{background:color-mix(in srgb,var(--ink) 7%,transparent);box-shadow:-12px 0 0 color-mix(in srgb,var(--ink) 7%,transparent),12px 0 0 color-mix(in srgb,var(--ink) 7%,transparent)}button.tile:hover b{text-decoration-color:currentColor}}
+  @media (hover:hover){.grp button.tile:hover{background:color-mix(in srgb,var(--ink) 7%,transparent);box-shadow:-12px 0 0 color-mix(in srgb,var(--ink) 7%,transparent),12px 0 0 color-mix(in srgb,var(--ink) 7%,transparent)}}
   @media (min-width:900px){
     .cols{--e:max(16px,calc((100cqw - 1120px)/2));--w:calc((100cqw - 2*var(--e))/3);display:grid;grid-template-columns:calc(var(--e) + var(--w)) var(--w) calc(var(--e) + var(--w))}
     .grp{padding:24px 26px 22px}.g1{padding-left:var(--e)}.g3{padding-right:var(--e)}
-    .tgrp{font-size:24px}
+    .tgrp{font-size:26px}
+    .grp button.tile{padding-block:12px}.grp .tile::after{top:14px}
   }
+  @media (min-width:900px) and (min-height:700px){.grp .tile small{display:block}}
   .after{max-width:none;padding:22px var(--g) 0;margin:0;font-size:15px;color:var(--muted)}
   .after span{display:inline}
   /* выбор страны и темы */
@@ -121,9 +128,9 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   /* раздел: заголовок, оглавление, содержание */
   .apptop{background:var(--tint);padding:6px var(--g) 22px;overflow:clip}
   #crumbs{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center;font-size:15px;margin-bottom:4px}
-  #crumbs a{color:inherit;padding:9px 0;text-decoration-color:color-mix(in srgb,var(--ink) 38%,transparent)}#crumbs a:hover{text-decoration-color:currentColor}
+  #crumbs a{color:inherit;padding:9px 0}
   #appT{font-size:clamp(27px,7.4vw,42px);line-height:1.1;letter-spacing:-.025em;margin:0;max-width:21em;width:fit-content}
-  #trDemoBtn,#payDemoBtn{width:auto!important;padding:4px 0;margin:0 0 16px!important;border:0;color:var(--acc);font-weight:400;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  #trDemoBtn,#payDemoBtn{width:auto!important;padding:4px 0;margin:0 0 16px!important;border:0;color:var(--acc);font-weight:500}
   .apptop .sub{margin:0;padding:14px 0 0;max-width:62ch}
   .lay{padding-inline:var(--g);display:grid;grid-template-columns:minmax(0,1fr)}
   .flow{min-width:0;padding-top:22px}
@@ -162,7 +169,10 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .next button.sec{background:none;border-color:color-mix(in srgb,var(--ink) 45%,transparent)}
   .next button.sec:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
   .big{font-size:clamp(42px,12vw,68px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.035em;line-height:1.1;margin:0 0 10px}
-  #trBody>h3{padding-top:16px}#trBody>h3:first-child{padding-top:4px}
+  #trCard h3{font-size:21px;letter-spacing:-.01em}
+  #trFlow:has([data-tna=demo])>#trDemoBtn{display:none!important}
+  .more{border-top:1px solid var(--line)}.dl+.more{margin-top:22px}.more summary{font-weight:600;font-size:18px;padding-block:14px}.more>.trl{margin:0 0 16px}.more+.row{border-top:1px solid var(--line);margin-top:0;padding-top:18px}
+  .trl .law{display:block;margin-top:2px}
   .sub.gone{display:none}
   .tip,.dl,.ans,.share{background:var(--sunk);padding:14px 16px;margin-top:12px}
   .tip{font-size:15px}
@@ -180,7 +190,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .step h2{font-size:28px}
 
   /* поля */
-  label{display:block;font-weight:600;margin:20px 0 7px}
+  label{display:block;font-weight:500;margin:20px 0 7px}
   input,textarea,select{width:100%;padding:12px 13px;border:1px solid var(--edge);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;transition:border-color .15s,box-shadow .15s}
   input:hover,textarea:hover,select:hover{border-color:var(--ink)}
   input:focus,textarea:focus,select:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 45%,transparent)}
@@ -247,7 +257,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .tbl td:not(:first-child){white-space:nowrap}
   .fcRow{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}
   ol,ul{padding-left:22px;margin:6px 0} li{margin:10px 0;line-height:1.55}
-  .trl{padding-left:20px}.trl li{margin:9px 0}
+  .trl{padding-left:20px}.trl li{margin:14px 0}
   ol>li::marker{font-weight:600}
   .law{font-size:14px;color:var(--muted)}
   span.law{font-size:13.5px}
@@ -298,15 +308,14 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .foot>*{max-width:76ch}
   .foot summary{font-weight:600;color:var(--ink);width:fit-content;padding:6px 34px 6px 0}
   .foot .row{gap:4px 22px;margin:8px 0 2px}
-  .foot button{flex:none;padding:7px 0;border:0;border-radius:0;font-weight:400;text-align:left;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--edge)}
-  .foot button:hover{text-decoration-color:currentColor}.foot button[data-sure="1"]{color:var(--bad)}
+  .foot button{flex:none;padding:7px 0;border:0;border-radius:0;font-weight:400;text-align:left;color:var(--acc)}
+  .foot button:hover{text-decoration:underline;text-underline-offset:3px}.foot button[data-sure="1"]{color:var(--bad)}
   .foot ul{padding-left:18px;margin:8px 0}.foot li{margin:4px 0}
 
   /* законы: нажимаемые упоминания и окошко с описанием (на телефоне выезжает снизу) */
-  a.lawa{color:inherit;text-decoration:underline dotted;text-decoration-color:var(--acc);text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:pointer}
+  a.lawa{color:var(--acc);cursor:pointer}
   a.lawa:hover{background:var(--acc-soft)}
-  .law a.lawa,.note a.lawa,.foot a.lawa{color:var(--acc)}
-  pre a.lawa{text-decoration-color:#2c4f8f}pre a.lawa:hover{background:#e7edf7}
+  pre a.lawa{color:#2c4f8f}pre a.lawa:hover{background:#e7edf7}
   #lawDlg{width:min(560px,calc(100vw - 32px));max-width:none;max-height:min(88vh,720px);overflow:auto;overscroll-behavior:contain;border:0;border-radius:6px;padding:26px 24px 20px;background:var(--surface);color:var(--ink);box-shadow:0 8px 40px rgba(15,20,22,.3);opacity:0;transform:translateY(24px);transition:opacity .28s,transform .38s var(--ease),display .38s allow-discrete,overlay .38s allow-discrete}
   #lawDlg[open]{opacity:1;transform:none}
   @starting-style{#lawDlg[open]{opacity:0;transform:translateY(24px)}}
@@ -409,24 +418,24 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
         </div>
 <div class="cols">
         <section class="grp g1" id="g1"><h3 class="tgrp">Деньги</h3><div class="tiles">
-          <button type="button" class="tile" data-p="pay"><b>Не платят зарплату</b></button>
-          <button type="button" class="tile" data-p="over"><b>Не оплачивают переработки, выходные и праздники</b></button>
-          <button type="button" class="tile" data-p="night"><b>Ночные смены и вахта: не доплачивают</b></button>
-          <button type="button" class="tile" data-p="vac"><b>Не дают отпуск или не платят отпускные</b></button>
-          <button type="button" class="tile" data-p="fine"><b>Штрафуют или удерживают из зарплаты</b></button>
-          <button type="button" class="tile" data-p="env"><b>Зарплата «в конверте»</b></button>
+          <button type="button" class="tile" data-p="pay"><b>Не платят зарплату</b><small>Долг с пеней, претензия и иск</small></button>
+          <button type="button" class="tile" data-p="over"><b>Не оплачивают переработки, выходные и праздники</b><small>Доплата не меньше чем в 1,5 раза</small></button>
+          <button type="button" class="tile" data-p="night"><b>Ночные смены и вахта: не доплачивают</b><small>Доплата за ночные часы</small></button>
+          <button type="button" class="tile" data-p="vac"><b>Не дают отпуск или не платят отпускные</b><small>Сколько должны и заявление на отпуск</small></button>
+          <button type="button" class="tile" data-p="fine"><b>Штрафуют или удерживают из зарплаты</b><small>Как вернуть удержанные деньги</small></button>
+          <button type="button" class="tile" data-p="env"><b>Зарплата «в конверте»</b><small>Чем грозит и что требовать</small></button>
         </div></section>
         <section class="grp g2" id="g2"><h3 class="tgrp">Увольнение и договор</h3><div class="tiles">
-          <button type="button" class="tile" data-p="fire"><b>Уволили или заставляют уволиться</b></button>
-          <button type="button" class="tile" data-p="final"><b>При увольнении не дали расчёт или документы</b></button>
-          <button type="button" class="tile" data-p="nocon"><b>Работаю без трудового договора</b></button>
-          <button type="button" class="tile" data-p="book"><b>Не вносят договор в ЕСУТД или не отдают трудовую</b></button>
-          <button type="button" class="tile" data-p="change"><b>Перевели или урезали зарплату без согласия</b></button>
+          <button type="button" class="tile" data-p="fire"><b>Уволили или заставляют уволиться</b><small>Ваши права, сроки, восстановление</small></button>
+          <button type="button" class="tile" data-p="final"><b>При увольнении не дали расчёт или документы</b><small>До какого дня должны заплатить</small></button>
+          <button type="button" class="tile" data-p="nocon"><b>Работаю без трудового договора</b><small>Как доказать, что вы работали</small></button>
+          <button type="button" class="tile" data-p="book"><b>Не вносят договор в ЕСУТД или не отдают трудовую</b><small>Где проверить и что потребовать</small></button>
+          <button type="button" class="tile" data-p="change"><b>Перевели или урезали зарплату без согласия</b><small>Как отказаться и вернуть недоплату</small></button>
         </div></section>
         <section class="grp g3" id="g3"><h3 class="tgrp">Здоровье и семья</h3><div class="tiles">
-          <button type="button" class="tile" data-p="sick"><b>Не оплачивают больничный</b></button>
-          <button type="button" class="tile" data-p="injury"><b>Травма на работе</b></button>
-          <button type="button" class="tile" data-p="mom"><b>Беременность и декрет</b></button>
+          <button type="button" class="tile" data-p="sick"><b>Не оплачивают больничный</b><small>Сколько положено и как потребовать</small></button>
+          <button type="button" class="tile" data-p="injury"><b>Травма на работе</b><small>Первые дни, расследование, выплаты</small></button>
+          <button type="button" class="tile" data-p="mom"><b>Беременность и декрет</b><small>Выплаты и защита от увольнения</small></button>
         </div></section>
         </div>
         <p class="after"><span>Это бесплатно. Защитник не заменяет адвоката: перед судом покажите документы юристу.</span> <span class="web">Всё, что вы вводите, хранится только на вашем устройстве.</span><span class="cl">Данные хранятся только на вашем устройстве и в вашем аккаунте Claude.</span></p>
@@ -484,13 +493,12 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <div class="big" id="trBig"></div>
     </div>
     <div class="card" id="trCard">
-      <h2><span class="ico"><svg><use href="#i-scale"/></svg></span><span id="trTitle" class="hide"></span><span>Разбор ситуации</span></h2>
+      <h2><span class="ico"><svg><use href="#i-scale"/></svg></span><span id="trTitle" class="hide"></span><span id="trCardT"></span></h2>
       <div class="opts two hide" id="trSub">
         <label class="opt"><input type="radio" name="trSub" value="fired" checked> Уже уволили</label>
         <label class="opt"><input type="radio" name="trSub" value="press"> Давят: «пишите по собственному»</label>
       </div>
       <div id="trCalcBox" class="hide">
-        <h3 style="margin:12px 0 0">Посчитаем</h3>
         <div class="opts two hide" id="trVmBox" style="margin-top:10px">
           <label class="opt"><input type="radio" name="trVm" value="leave" checked> Иду в отпуск</label>
           <label class="opt"><input type="radio" name="trVm" value="comp"> Компенсация при увольнении</label>
@@ -541,21 +549,8 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <div id="trExtra"></div>
       <div id="trBody"></div>
     </div>
-    <div class="card" id="trEvCard">
-      <h2><span class="ico"><svg><use href="#i-clip"/></svg></span>Доказательства</h2>
-      <p class="hint" id="trEvCnt" style="margin-top:0"></p>
-      <div class="opts" id="trEvList"></div>
-    </div>
-    <div class="card" id="trCaseCard">
-      <h2><span class="ico"><svg><use href="#i-flag"/></svg></span>Моё дело</h2>
-      <p class="hint" style="margin-top:0">Отмечайте, что уже сделали. Здесь появятся следующий шаг и даты.</p>
-      <div id="trSteps"></div>
-      <div class="row"><button type="button" class="sec" id="trIcs">Напоминания в календарь телефона</button></div>
-      <div class="msg" id="trMi" style="color:var(--muted)"></div>
-      <div class="row" style="margin-top:6px"><button type="button" class="sec" id="trDone">Вопрос решён</button><button type="button" class="sec" id="trReset">Сбросить дело</button></div>
-    </div>
     <div class="card" id="trDocCard">
-      <h2><span class="ico"><svg><use href="#i-doc"/></svg></span>Ваш документ</h2>
+      <h2><span class="ico"><svg><use href="#i-doc"/></svg></span>2. Ваш документ</h2>
       <p class="hint" style="margin-top:0">Заполните поля, и они попадут в документ ниже. На пустых местах останутся линии, их можно дописать от руки.</p>
       <p class="hint kkOnly hide">Құжат орыс тілінде жасалады. Лауазымды және жұмыс берушінің атауын орысша жазыңыз.</p>
       <div class="pair"><div><label>Ваши ФИО</label><input id="trMe" placeholder="Иванов Иван Иванович"></div><div><label>Должность</label><input id="trPos" placeholder="продавец"></div></div>
@@ -589,6 +584,19 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <div class="share hide" id="trShareBox"></div>
       <div class="msg" id="trE" style="color:var(--muted)"></div>
       <details id="trHowEo" style="margin-top:10px"></details>
+    </div>
+    <div class="card" id="trCaseCard">
+      <h2><span class="ico"><svg><use href="#i-flag"/></svg></span>3. Что уже сделано</h2>
+      <p class="hint" style="margin-top:0">Отмечайте, что уже сделали. Здесь появятся следующий шаг и даты.</p>
+      <div id="trSteps"></div>
+      <div class="row"><button type="button" class="sec" id="trIcs">Напоминания в календарь телефона</button></div>
+      <div class="msg" id="trMi" style="color:var(--muted)"></div>
+      <div class="row" style="margin-top:6px"><button type="button" class="sec" id="trDone">Вопрос решён</button><button type="button" class="sec" id="trReset">Сбросить дело</button></div>
+    </div>
+    <div class="card" id="trEvCard">
+      <h2><span class="ico"><svg><use href="#i-clip"/></svg></span>Доказательства</h2>
+      <p class="hint" id="trEvCnt" style="margin-top:0"></p>
+      <div class="opts" id="trEvList"></div>
     </div>
     <div class="card" id="trSumCard">
       <h2><span class="ico"><svg><use href="#i-send"/></svg></span>Отправить юристу</h2>
@@ -805,7 +813,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
     </div>
 
     <div class="card" id="caseCard">
-      <h2><span class="ico"><svg><use href="#i-flag"/></svg></span>Моё дело</h2>
+      <h2><span class="ico"><svg><use href="#i-flag"/></svg></span>Что уже сделано</h2>
       <p class="hint" id="caseSync">Отмечайте, что уже сделали. Здесь появятся следующий шаг и даты.</p>
       <div id="caseMoney" class="tip"></div>
       <div id="caseSteps"></div>
@@ -841,7 +849,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
           <li data-t="eo3">Получатель: <b>Комитет государственной инспекции труда</b> (Министерство труда и социальной защиты населения) → <b>департамент вашего региона</b>. Регион — где находится <b>работодатель</b>, а не где вы живёте.</li>
           <li>В тексте обращения нажмите «Скопировать» на вкладке «Жалоба в инспекцию» (или «Коллективная жалоба») и вставьте.</li>
           <li>Приложите файлы (фото или PDF): претензию с отметкой о вручении, договор, расчётные листы, скриншоты переписки, выписку ЕНПФ.</li>
-          <li data-t="eo6">Отправьте и <b>запишите номер обращения</b>. Впишите его в «Моё дело» выше.</li>
+          <li data-t="eo6">Отправьте и <b>запишите номер обращения</b>. Впишите его в блоке «Что уже сделано».</li>
           <li data-t="eo7">Ответ — в течение <b>15 рабочих дней</b> (АППК ст. 76), срок могут продлить. Статус смотрите в личном кабинете eotinish и на почте.</li>
         </ol>
         <p class="hint">Названия кнопок на сайте иногда меняются — ищите похожие. Если сайт не работает, жалобу можно отнести лично в департамент или ЦОН.</p>
@@ -1720,7 +1728,7 @@ function nextStep(){
     return {t:L('Вручите претензию работодателю'),x:L`Распечатайте 2 экземпляра: один отдайте, на втором пусть распишутся «принято». Это 10 минут, и с этого начинается отсчёт.${n<2?L(' Заодно соберите доказательства, хватит 2–3 пунктов.'):''}`,b:[toDoc('claim'),mark].concat(n<2?[[L('Доказательства'),'open:evList']]:[])}}
   if(!CASE.paid){const left=daysTo(cd);
     if(left>=0)return {t:L`Ждём оплату до ${dstr(cd)}`,x:L`${left===0?L('Сегодня последний день.'):L`Осталось ${left} дн.`} Пока ждёте — соберите доказательства и проверьте работодателя по БИН (2 минуты).`,b:[[L('Доказательства'),'open:evList'],[L('Проверить работодателя'),'open:chkCard'],[L('Уже заплатили'),'case']]};
-    return {t:L('Срок по претензии вышел. Заплатили?'),x:L('Отметьте в «Моём деле», что ответил работодатель. После этого появится следующий шаг.'),b:[[L('Отметить ответ'),'case']]}}
+    return {t:L('Срок по претензии вышел. Заплатили?'),x:L('Отметьте в блоке «Что уже сделано», что ответил работодатель. После этого появится следующий шаг.'),b:[[L('Отметить ответ'),'case']]}}
   if(CASE.paid!=='none'&&CASE.paid!=='part')return null;
   if(!CASE.inspDate)return {t:L('Подайте жалобу в инспекцию труда'),x:L('Онлайн на eotinish.kz, бесплатно. Текст готов, дата претензии вписана. Инструкция есть ниже.'),b:[toDoc('insp'),[L('Как подать'),'open:howEo'],mark]};
   if(!CASE.komNone&&!CASE.komDate)return {t:L('Согласительная комиссия'),x:L`Пока инспекция проверяет (ответ примерно к ${dstr(addWork(pd(CASE.inspDate),15))}), подайте заявление в комиссию — это обязательно перед судом. Если комиссии в компании нет — так и отметьте.`,b:[toDoc('kom'),mark]};
@@ -2133,7 +2141,7 @@ function trOmSync(){$('trOm').value=$('trOmY').value+'-'+String(+$('trOmM').valu
 FS.p1=[-1,0,1,2].map(i=>NOW.getFullYear()-i).sort((a,b)=>b-a);FS.p2=FS.p1;
 function pFill(){fillSel('p1',FS.p1);fillSel('p2',FS.p2)}
 function pSync(){[['p1','trP1'],['p2','trP2']].forEach(([p,h])=>{if(!$(h).value)return;const d=pd($(h).value);$(p+'D').value=d.getDate();$(p+'M').value=d.getMonth();$(p+'Y').value=d.getFullYear()})}
-function trCalcUpd(){trSave();trCalcRender();if(isHours(tcK()))shiftsOut();trBig();trDocShow()}
+function trCalcUpd(){trSave();trCalcRender();if(isHours(tcK()))shiftsOut();trBig();trDocShow();trNextRender()}
 [['p1','trP1'],['p2','trP2']].forEach(([p,h])=>['D','M','Y'].forEach(x=>$(p+x).addEventListener('change',()=>{
   if($(p+'D').value===''||$(p+'M').value===''||$(p+'Y').value===''){$(h).value='';trCalcUpd();return}
   const y=+$(p+'Y').value,m=+$(p+'M').value,max=new Date(y,m+1,0).getDate();if(+$(p+'D').value>max)$(p+'D').value=max;
@@ -2428,8 +2436,8 @@ function komCard(st,k,c,open){const T=L('Согласительная комис
   if(c.courtDate)return;
   const date=dsel('tkx');
   st('now','',T,c.komNone
-    ?L`<div>Работодатель обязан создать комиссию, а пока её нет, срок обращения не идёт (ТК ст. 159, 160). Вкладка «В комиссию» ниже теперь содержит требование её создать. Отдайте 2 экземпляра и отметьте дату:</div>${date}<div class="row"><button type="button" data-ta="kom">Требование отдали</button><button type="button" class="sec" data-ta="komUndo">Комиссия всё-таки есть</button></div>`
-    :L`<div>Обязательный шаг перед судом: без него судья может вернуть иск. Вкладка «В комиссию» ниже, текст готов. Отдайте 2 экземпляра и отметьте дату:</div>${date}<div class="row"><button type="button" data-ta="kom">Заявление подали</button><button type="button" class="sec" data-ta="komNone">Комиссии нет</button></div>`+
+    ?L`<div>Работодатель обязан создать комиссию, а пока её нет, срок обращения не идёт (ТК ст. 159, 160). Вкладка «В комиссию» в шаге 2 теперь содержит требование её создать. Отдайте 2 экземпляра и отметьте дату:</div>${date}<div class="row"><button type="button" data-ta="kom">Требование отдали</button><button type="button" class="sec" data-ta="komUndo">Комиссия всё-таки есть</button></div>`
+    :L`<div>Обязательный шаг перед судом: без него судья может вернуть иск. Вкладка «В комиссию» в шаге 2, текст готов. Отдайте 2 экземпляра и отметьте дату:</div>${date}<div class="row"><button type="button" data-ta="kom">Заявление подали</button><button type="button" class="sec" data-ta="komNone">Комиссии нет</button></div>`+
       (k==='press'?'<div class="hint">'+L('Если уже уволили, на это 1 месяц со дня вручения приказа.')+'</div>':'')+
       komExBox(k))}
 function komExBox(k){return '<details style="margin-top:10px"><summary>'+L('Кому комиссия не нужна')+'</summary><select id="tKomEx" style="margin-top:8px"><option value="">'+L('Выберите, что подходит')+'</option>'+komEx(k).map(x=>`<option value="${x}">${esc(L(KOMEX[x][0]))}</option>`).join('')+'</select><div class="msg" id="tKomE"></div><div class="row"><button type="button" class="sec" data-ta="komEx">'+L('Комиссия не нужна')+'</button></div></details>'}
@@ -2467,9 +2475,9 @@ function trCaseRender(){const c=TC(),S=[],due=tDue(c);
   const fr=tcK()==='fire';
   if(fr&&c.komEx)st('done','',L('Согласительная комиссия'),L`Не нужна: ${esc(L((KOMEX[c.komEx]||[''])[0]))}.`+'<div class="row"><button type="button" class="sec" data-ta="komUndo">'+L('Изменить')+'</button></div>');
   else if(fr&&!c.docDate)st('now','',c.komNone?L('Потребовать создать комиссию'):L('Подать заявление в комиссию'),c.komNone
-    ?L`<div>Работодатель обязан создать комиссию, а пока её нет, срок обращения не идёт (ТК ст. 159, 160). Документ ниже — требование её создать и рассмотреть спор. Отдайте 2 экземпляра и отметьте дату:</div>${dsel('tdx')}<div class="row"><button type="button" data-ta="doc">Требование отдали</button><button type="button" class="sec" data-ta="komUndo">Комиссия всё-таки есть</button></div>`
-    :L`<div>Документ ниже уже заполнен. Распечатайте 2 экземпляра, отдайте и отметьте дату:</div>${dsel('tdx')}<div class="row"><button type="button" data-ta="doc">Заявление подали</button><button type="button" class="sec" data-ta="komNone">Комиссии нет</button></div>`+komExBox('fire'));
-  else if(!c.docDate)st('now','',L('Отдать документ работодателю'),L`<div>Документ ниже уже заполнен. Распечатайте 2 экземпляра, отдайте и отметьте дату:</div>${dsel('tdx')}<div class="row"><button type="button" data-ta="doc">Документ отдан</button></div>`);
+    ?L`<div>Работодатель обязан создать комиссию, а пока её нет, срок обращения не идёт (ТК ст. 159, 160). Документ в шаге 2 — требование её создать и рассмотреть спор. Отдайте 2 экземпляра и отметьте дату:</div>${dsel('tdx')}<div class="row"><button type="button" data-ta="doc">Требование отдали</button><button type="button" class="sec" data-ta="komUndo">Комиссия всё-таки есть</button></div>`
+    :L`<div>Документ готов в шаге 2. Распечатайте 2 экземпляра, отдайте и отметьте дату:</div>${dsel('tdx')}<div class="row"><button type="button" data-ta="doc">Заявление подали</button><button type="button" class="sec" data-ta="komNone">Комиссии нет</button></div>`+komExBox('fire'));
+  else if(!c.docDate)st('now','',L('Отдать документ работодателю'),L`<div>Документ готов в шаге 2. Распечатайте 2 экземпляра, отдайте и отметьте дату:</div>${dsel('tdx')}<div class="row"><button type="button" data-ta="doc">Документ отдан</button></div>`);
   else st('done','',fr?(c.komNone?L('Требование отдано'):L('Заявление подано')):L('Документ отдан'),fr?L`${esc(dstr(pd(c.docDate)))}. Ждём решение до <b>${dstr(due)}</b> (15 рабочих дней).`:L`${esc(dstr(pd(c.docDate)))}. Ждём ответ до <b>${dstr(due)}</b> (5 рабочих дней).`);
   if(fr){if(c.komEx);
     else if(!c.docDate)st('lock','',L('Решение комиссии'),L('Откроется, когда подадите заявление.'));
@@ -2481,12 +2489,12 @@ function trCaseRender(){const c=TC(),S=[],due=tDue(c);
   const o3=c.resp==='no'||noKom(c),k=tcK(),skipT=k==='fire'?L('Сразу в суд'):L('Пропустить инспекцию');
   if(!o3)st('lock','',L('Жалоба в инспекцию труда'),L('Откроется, если работодатель не решит вопрос.'));
   else if(c.inspSkip)st('done','',L('Жалоба в инспекцию труда'),k==='fire'?L('Пропустили — сразу в суд.'):L('Пропустили, идём дальше.'));
-  else if(!c.inspDate)st('now','',L('Жалоба в инспекцию труда'),L`<div>Вкладка «Жалоба в инспекцию» ниже — текст готов. Подайте на <a href="https://eotinish.kz" target="_blank" rel="noopener">eotinish.kz</a> и отметьте:</div>${dsel('tix')}<input id="tInspNum" placeholder="номер обращения (если дали)"><div class="row"><button type="button" data-ta="insp">Жалобу подали</button></div><div class="row"><button type="button" class="sec" data-ta="skip">${skipT}</button></div>`);
+  else if(!c.inspDate)st('now','',L('Жалоба в инспекцию труда'),L`<div>Вкладка «Жалоба в инспекцию» в шаге 2 — текст готов. Подайте на <a href="https://eotinish.kz" target="_blank" rel="noopener">eotinish.kz</a> и отметьте:</div>${dsel('tix')}<input id="tInspNum" placeholder="номер обращения (если дали)"><div class="row"><button type="button" data-ta="insp">Жалобу подали</button></div><div class="row"><button type="button" class="sec" data-ta="skip">${skipT}</button></div>`);
   else st(c.inspRes?'done':'now',c.inspRes==='fail'?'':'',L('Жалоба в инспекцию труда'),L`Подана ${esc(dstr(pd(c.inspDate)))}${c.inspNum?', № '+esc(c.inspNum):''}.`+(c.inspRes==='fail'?(k==='fire'?L(' Не помогло — в суд.'):L(' Не помогло, идём дальше.')):L` Ответ примерно к <b>${dstr(addWork(pd(c.inspDate),15))}</b> (15 рабочих дней).<div class="row"><button type="button" data-ta="inspOk">Помогло</button><button type="button" class="sec" data-ta="inspFail">Не помогло</button></div>`));
   if(k!=='fire')komCard(st,k,c,o3);
   const inspOut=c.inspSkip||c.inspRes==='fail',o4=o3&&(k==='fire'?inspOut:c.courtDate||c.komRes==='fail'||c.komEx&&inspOut);
   if(!o4)st('lock','',L('Суд'),k==='fire'?L('Откроется после инспекции (или если решите сразу в суд).'):L('Откроется после инспекции и согласительной комиссии.'));
-  else if(!c.courtDate)st('now','',L('Суд'),L`<div>Вкладка «Иск в суд» ниже — даты уже вписаны. Подайте через <a href="https://office.sud.kz" target="_blank" rel="noopener">office.sud.kz</a> и отметьте:</div>${dsel('tsx')}<div class="row"><button type="button" data-ta="court">Иск подали</button></div>`+(k==='press'&&!c.komEx?'<div class="hint">'+L('Срок для иска о восстановлении — 2 месяца со дня, когда вам вручили решение комиссии (ТК ст. 160).')+'</div>':''));
+  else if(!c.courtDate)st('now','',L('Суд'),L`<div>Вкладка «Иск в суд» в шаге 2 — даты уже вписаны. Подайте через <a href="https://office.sud.kz" target="_blank" rel="noopener">office.sud.kz</a> и отметьте:</div>${dsel('tsx')}<div class="row"><button type="button" data-ta="court">Иск подали</button></div>`+(k==='press'&&!c.komEx?'<div class="hint">'+L('Срок для иска о восстановлении — 2 месяца со дня, когда вам вручили решение комиссии (ТК ст. 160).')+'</div>':''));
   else st('done','',L('Суд'),L`Иск подан ${esc(dstr(pd(c.courtDate)))}. Дату заседания пришлют в «Судебный кабинет».`);
   $('trSteps').innerHTML=S.join('')}
 $('trSteps').addEventListener('click',e=>{const b=e.target.closest('button[data-ta]');if(!b)return;const a=b.dataset.ta,c=TC();
@@ -2514,14 +2522,18 @@ function trNextStep(){const k=tcK(),c=TC(),ev=c.ev||{},n=(TEV[k]||[]).filter(e=>
   const toDoc=t=>[L('Открыть документ'),'doc:'+t],mark=[L('Отметить, что сделано'),'case'],evB=[L('Доказательства'),'ev'];
   if(c.done)return {t:L('Вопрос решён'),x:L('Коллегам с той же бедой можно дать ссылку на Защитник.'),b:[[L('Сводка для юриста'),'sum']]};
   const fr=k==='fire',dec=back2(k)&&!c.komEx&&c.decDate?' '+L`Иск о восстановлении — до ${dstr(addMon(pd(c.decDate),2))}.`:'';
-  if(!c.docDate&&!noKom(c)){let x=L('Документ ниже уже заполнен. Распечатайте 2 экземпляра: один отдайте, на втором пусть распишутся «принято».');
+  if(!c.docDate&&!noKom(c)){const demo=$('trDemoBtn').classList.contains('hide')?[]:[[L('Посмотреть на примере'),'demo']];
+    // пока ничего не вписано, говорим, с чего начать
+    if(TR[k].calc&&$('trBigBox').classList.contains('hide')&&!['trSal','trA','trB'].some(i=>$(i).value.trim()))return {t:L('Начните с расчёта'),x:L('Впишите свои данные ниже. Сайт посчитает сумму и поставит её в документ. Регистрация не нужна.'),b:[[L('Начать'),'calc'],...demo]};
+    if(!$('trMe').value.trim()||!$('trEmp').value.trim())return {t:L('Заполните документ'),x:L`Осталось вписать ваше имя и работодателя. Получится «${L(TRDOC[k][0])}», его можно скачать и распечатать.`,b:[[L('Заполнить'),'doc:main'],...demo]};
+    let x=L('Документ ниже уже заполнен. Распечатайте 2 экземпляра: один отдайте, на втором пусть распишутся «принято».');
     if(fr&&$('trD').value&&!c.komNone)x+=' '+L`Срок для комиссии — до ${dstr(addMon(pd($('trD').value),1))}.`;
     if(n<2)x+=' '+L('Заодно соберите доказательства, хватит 2–3 пунктов.');
     return {t:fr?(c.komNone?L('Потребуйте создать комиссию'):L('Подайте заявление в комиссию')):L`Отдайте работодателю: «${L(TRDOC[k][0])}»`,x,b:[toDoc('main'),mark].concat(n<2?[evB]:[])}}
-  if(!c.resp&&!noKom(c)){const left=daysTo(due);if(fr)return left>=0?{t:L`Ждём решение комиссии до ${dstr(due)}`,x:L`Осталось ${left} дн. Пока ждёте — соберите доказательства.`,b:[evB,[L('Отметить результат'),'case']]}:{t:L('Срок решения вышел. Что ответили?'),x:L('Отметьте в «Моём деле», что решила комиссия, и мы покажем следующий шаг.'),b:[[L('Отметить результат'),'case']]};return left>=0?{t:L`Ждём ответ до ${dstr(due)}`,x:L`Осталось ${left} дн. Пока ждёте — соберите доказательства.`,b:[evB,[L('Отметить ответ'),'case']]}:{t:L('Срок ответа вышел. Вопрос решили?'),x:L('Отметьте в «Моём деле», что ответил работодатель. После этого появится следующий шаг.'),b:[[L('Отметить ответ'),'case']]}}
+  if(!c.resp&&!noKom(c)){const left=daysTo(due);if(fr)return left>=0?{t:L`Ждём решение комиссии до ${dstr(due)}`,x:L`Осталось ${left} дн. Пока ждёте — соберите доказательства.`,b:[evB,[L('Отметить результат'),'case']]}:{t:L('Срок решения вышел. Что ответили?'),x:L('Отметьте в блоке «Что уже сделано», что решила комиссия, и мы покажем следующий шаг.'),b:[[L('Отметить результат'),'case']]};return left>=0?{t:L`Ждём ответ до ${dstr(due)}`,x:L`Осталось ${left} дн. Пока ждёте — соберите доказательства.`,b:[evB,[L('Отметить ответ'),'case']]}:{t:L('Срок ответа вышел. Вопрос решили?'),x:L('Отметьте в блоке «Что уже сделано», что ответил работодатель. После этого появится следующий шаг.'),b:[[L('Отметить ответ'),'case']]}}
   if(!c.inspDate&&!c.inspSkip)return {t:L('Подайте жалобу в инспекцию труда'),x:L('Онлайн на eotinish.kz, бесплатно. Текст готов. Инструкция есть ниже.')+dec,b:[toDoc('insp'),[L('Как подать'),'eo'],mark]};
   if(k!=='fire'&&!c.komEx&&!c.courtDate){
-    if(!c.komDate)return {t:L('Подайте заявление в согласительную комиссию'),x:L('Это обязательный шаг перед судом: без него судья может вернуть иск. Текст готов. Если комиссии нет или она вам не нужна, отметьте это в «Моём деле».'),b:[toDoc('kom'),mark]};
+    if(!c.komDate)return {t:L('Подайте заявление в согласительную комиссию'),x:L('Это обязательный шаг перед судом: без него судья может вернуть иск. Текст готов. Если комиссии нет или она вам не нужна, отметьте это в блоке «Что уже сделано».'),b:[toDoc('kom'),mark]};
     if(!c.komRes)return {t:L('Ждём решение комиссии'),x:L`Подождите до ${dstr(addWork(pd(c.komDate),15))} (15 рабочих дней) и отметьте результат. Не помогло — следующий шаг суд.`,b:[[L('Отметить результат'),'case']]}}
   if(c.inspDate&&!c.inspRes&&(k==='fire'||c.komEx))return {t:L('Ждём ответ инспекции'),x:L`Ответ примерно к ${dstr(addWork(pd(c.inspDate),15))} (15 рабочих дней). Пришлют в кабинет eotinish и на почту.`+dec,b:[[L('Отметить результат'),'case']]};
   if(!c.courtDate)return {t:L('Иск в суд'),x:L('Иск готов, даты вписаны. Проверьте пустые места и подайте через office.sud.kz. Лучше показать юристу.')+dec,b:[toDoc('court'),[L('Сводка для юриста'),'sum'],mark]};
@@ -2529,7 +2541,9 @@ function trNextStep(){const k=tcK(),c=TC(),ev=c.ev||{},n=(TEV[k]||[]).filter(e=>
 function trNextRender(){const n=trNextStep();$('trNextT').textContent=n.t;$('trNextX').textContent=n.x;
   $('trNextBtns').innerHTML=n.b.map(([l,a],i)=>`<button type="button" class="${i?'sec':''}" data-tna="${a}">${l}</button>`).join('')}
 $('trNextBtns').onclick=e=>{const b=e.target.closest('[data-tna]');if(!b)return;const a=b.dataset.tna,go=id=>{const c=$(id);if(c.classList.contains('fold')){foldSet(c,true);foldSave()}bring(c)};
-  if(a.startsWith('doc:')){trTab=a.slice(4);trDocShow();go('trDocCard')}else if(a==='case')go('trCaseCard');else if(a==='ev')go('trEvCard');else if(a==='sum')go('trSumCard');
+  if(a==='calc'){go('trCard');const f=[...document.querySelectorAll('#trCalcBox input:not([type=hidden]):not([type=radio])')].find(e=>e.offsetParent);if(f)f.focus({preventScroll:true})}
+  else if(a==='demo')trDemo();
+  else if(a.startsWith('doc:')){trTab=a.slice(4);trDocShow();go('trDocCard')}else if(a==='case')go('trCaseCard');else if(a==='ev')go('trEvCard');else if(a==='sum')go('trSumCard');
   else if(a==='eo'){$('trHowEo').open=true;$('trHowEo').scrollIntoView({behavior:SM()})}};
 // большая сумма
 function trBig(){const k=tcK(),c=TR[k].calc,v=c?trCalcVals():{},s=k==='night'?v.extra:k==='fine'?v.a:k==='mom'?v.pay:v.sum;
@@ -2901,7 +2915,7 @@ const TFAQ={
  night:[['Вахта — ночные тоже доплачивают?','Да, оплата ночи не зависит от режима и графика сменности (разъяснение Минтруда).'],['В графике «сутки через трое» — как считать переработку?','Смена в 24 часа сама по себе не переработка. Сложите часы за учётный период, вычтите праздники и норму часов: остаток — сверхурочные (ТК ст. 75 п. 10). Дневник выше сделает это сам: выберите «По графику» и впишите первую смену.']],
  env:[['Мне тоже грозит ответственность?','Отвечает работодатель за неуплату налогов и взносов. Но вы теряете пенсию и пособия — поэтому выгодно требовать «белую» зарплату.'],['Как доказать реальную сумму?','Переводы на карту от работодателя или директора, переписка, ведомости, свидетели.']]};
 const KOMFAQ=[['Можно ли сразу в суд, без комиссии?','Обычно нет: сначала спор рассматривает согласительная комиссия работодателя, на это у неё 15 рабочих дней. Сразу в суд могут идти работники микробизнеса, некоммерческих организаций и филиалов иностранных компаний до 15 человек, домашние работники и руководители.'],
- ['Что делать, если комиссии в компании нет?','Письменно потребуйте её создать и рассмотреть спор: текст готов на вкладке «В комиссию», в «Моём деле» нажмите «Комиссии нет». Пока комиссии нет, срок обращения не идёт (ТК ст. 160). Сохраните экземпляр с отметкой о приёме: он понадобится суду.']];
+ ['Что делать, если комиссии в компании нет?','Письменно потребуйте её создать и рассмотреть спор: текст готов на вкладке «В комиссию», в блоке «Что уже сделано» нажмите «Комиссии нет». Пока комиссии нет, срок обращения не идёт (ТК ст. 160). Сохраните экземпляр с отметкой о приёме: он понадобится суду.']];
 function trFaqRender(){const k=tcK(),F=(TFAQ[k]||[]).concat(k==='fire'?[]:KOMFAQ);$('trFaqCard').classList.toggle('hide',!F.length);
   $('trFaq').innerHTML=F.map(([q,a])=>`<details><summary>${esc(L(q))}</summary><p class="hint" style="margin:6px 0 10px">${esc(L(a))}</p></details>`).join('')}
 // дополнения внутри блока расчёта
@@ -3025,13 +3039,15 @@ function trRender(){const t=val('trouble')||'pay',k=trKind();
   $('trFlow').classList.toggle('hide',t==='pay');$('payFlow').classList.toggle('hide',t!=='pay');
   document.querySelector('.sub').classList.toggle('hide',t!=='pay');
   if(t==='pay')return;
-  const c=TR[k];$('trTitle').textContent=L(c.title);$('trSub').classList.toggle('hide',t!=='fire');
+  const c=TR[k];$('trTitle').textContent=L(c.title);$('trCardT').textContent=L(c.calc?'1. Расчёт':'1. Ваши права');$('trSub').classList.toggle('hide',t!=='fire');
   const rl=c.rights().map(([x,l])=>'<li>'+x+(l?LAWS(L(l)):'')+'</li>').join('');
   const st=c.steps().concat(k==='fire'?[]:[komStep(k)]).map(x=>'<li>'+x+'</li>').join('');
   const dl=c.dl($('trD').value);
-  $('trBody').innerHTML='<h3 style="margin:12px 0 0">'+L('Ваши права')+'</h3><ul class="trl">'+rl+'</ul>'+
-    (dl?'<div class="dl" id="trDl">'+dl+'</div>':'')+(back2(k)?'':'<div class="dl" id="trLim"></div>')+
-    '<h3 style="margin:14px 0 0">'+L('Что делать')+'</h3><ol class="trl">'+st+'</ol>'+
+  // раскрытое человеком не закрывается при пересчёте
+  const was={};$('trBody').querySelectorAll('details').forEach(d=>was[d.dataset.k]=d.open);
+  const det=(n,t,b,open)=>`<details class="more" data-k="${k+n}"${(was[k+n]??open)?' open':''}><summary>${t}</summary>${b}</details>`;
+  $('trBody').innerHTML=(dl?'<div class="dl" id="trDl">'+dl+'</div>':'')+(back2(k)?'':'<div class="dl" id="trLim"></div>')+
+    det('r',L(c.calc?'Ваши права по закону':'Что говорит закон'),'<ul class="trl">'+rl+'</ul>',!c.calc)+det('s',L('Что делать по порядку'),'<ol class="trl">'+st+'</ol>')+
     (k==='final'||k==='fire'?'<div class="row"><button type="button" class="sec" id="trCalc">'+L('Посчитать долг с пеней')+'</button></div>':'');
   if($('trCalc'))$('trCalc').onclick=trToPay;
   limRender();$('trDateBox').classList.toggle('hide',!c.date);$('trDL').textContent=c.date?L(c.date):'';trCalcRender();
