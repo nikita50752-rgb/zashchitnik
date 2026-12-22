@@ -2546,6 +2546,7 @@ function trNextStep(){const k=tcK(),c=TC(),ev=c.ev||{},n=(TEV[k]||[]).filter(e=>
   return {t:L('Иск подан, ждём заседание'),x:L('Дату суд пришлёт в «Судебный кабинет» и на почту. Соберите оригиналы документов.'),b:[]}}
 function trNextRender(){const n=trNextStep();$('trNextT').textContent=n.t;$('trNextX').textContent=n.x;
   $('trNextBtns').innerHTML=n.b.map(([l,a],i)=>`<button type="button" class="${i?'sec':''}" data-tna="${a}">${l}</button>`).join('')}
+$('trDocCard').addEventListener('change',()=>{trDemoRender();trNextRender()});
 $('trNextBtns').onclick=e=>{const b=e.target.closest('[data-tna]');if(!b)return;const a=b.dataset.tna,go=id=>{const c=$(id);if(c.classList.contains('fold')){foldSet(c,true);foldSave()}bring(c)};
   if(a==='calc'){go('trCard');const f=[...document.querySelectorAll('#trCalcBox input:not([type=hidden]):not([type=radio])')].find(e=>e.offsetParent);if(f)f.focus({preventScroll:true})}
   else if(a==='demo')trDemo();
