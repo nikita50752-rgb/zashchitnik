@@ -2069,7 +2069,7 @@ function trOmFill(){const keep=[$('trOmM').value,$('trOmY').value];
   $('trOmY').innerHTML=[0,1,2,3].map(i=>`<option>${NOW.getFullYear()-i}</option>`).join('');
   if(keep[0]!==''){$('trOmM').value=keep[0];$('trOmY').value=keep[1]}else{$('trOmM').value=NOW.getMonth();$('trOmY').value=NOW.getFullYear()}}
 function trOmSync(){$('trOm').value=$('trOmY').value+'-'+String(+$('trOmM').value+1).padStart(2,'0')}
-FS.p1=[-1,0,1,2,3,4].map(i=>NOW.getFullYear()-i).sort((a,b)=>b-a);FS.p2=FS.p1;
+FS.p1=[-1,0,1,2,3,4].map(i=>NOW.getFullYear()-i).sort((a,b)=>b-a);FS.p2=[-4,-3,-2,-1,0,1,2,3,4].map(i=>NOW.getFullYear()-i); // отпуск по уходу кончается через три года
 function pFill(){fillSel('p1',FS.p1);fillSel('p2',FS.p2)}
 function pSync(){[['p1','trP1'],['p2','trP2']].forEach(([p,h])=>{if(!$(h).value)return;const d=pd($(h).value);$(p+'D').value=d.getDate();$(p+'M').value=d.getMonth();$(p+'Y').value=d.getFullYear()})}
 function trCalcUpd(){trSave();trCalcRender();if(isHours(tcK()))shiftsOut();trBig();trDocShow();trNextRender()}
