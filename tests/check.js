@@ -19,6 +19,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
 
   const kb=Math.round(zlib.gzipSync(fs.readFileSync(ROOT+'/index.html')).length/1024);
   ok(`index.html сжатый — ${kb} КБ, предел ${MAX_KB}`,kb<=MAX_KB,'вынесите большие тексты в отдельный файл');
+  ok('нет ничего, что работает только через Claude',!['index.html','kz/kk.js','kz/laws.js','sw.js'].some(f=>/claude/i.test(fs.readFileSync(path.join(ROOT,f),'utf8'))),'решение владельца 22.12.2026: такие части из приложения убраны');
 
   // все разделы на двух языках: без ошибок, без прокрутки вбок, всё переведено
   await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open();const fail=[];
