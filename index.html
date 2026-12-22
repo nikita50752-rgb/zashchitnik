@@ -241,6 +241,10 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .tab:hover{background:none;border-color:var(--ink)}
   .tab.on{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
 
+  .oth{flex:none;padding:9px 10px;background:none;border:0;color:var(--acc);font-weight:500;font-size:15px}.oth:hover{background:none;text-decoration:underline;text-underline-offset:3px}
+  .tabs:has(>.oth):not(.all)>.tab:not(.need):not(.on),.tabs.all>.oth{display:none}
+  .opt2{margin-top:14px}.opt2>summary{color:var(--acc);font-weight:500;width:fit-content}.opt2>summary::after{background:var(--acc)}
+
   /* месяцы */
   .mph{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
   .nav{flex:0 0 48px;padding:9px 0;font-size:20px}
@@ -285,7 +289,10 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .tl b.d{flex:0 0 92px;color:var(--acc);font-variant-numeric:tabular-nums}.tl.past b.d{color:var(--muted)}
 
   /* документ — лист бумаги */
-  pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15.5px/1.6 "Times New Roman",Times,serif;background:#fff;color:#141414;padding:30px 26px;margin:14px 0 0;max-height:560px;overflow:auto;border:1px solid var(--edge);color-scheme:light}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15.5px/1.6 "Times New Roman",Times,serif;background:#fff;color:#141414;padding:26px 26px;margin:14px 0 0;max-height:300px;overflow:auto;border:1px solid var(--edge);color-scheme:light}
+  pre.all{max-height:none}
+  .full{display:block;background:none;border:0;padding:9px 0;color:var(--acc);font-weight:500;font-size:15px}.full:hover{background:none;text-decoration:underline;text-underline-offset:3px}.full+.row{margin-top:8px}
+  @media (max-width:479px){.full+.row>button:first-child{flex:1 0 100%}}
   .share .sv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
   .share .sv a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;background:var(--bg);text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
   .share .sv i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:15px}
@@ -432,7 +439,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
           <button type="button" class="tile" data-p="fire"><b>Уволили или заставляют уволиться</b><small>Ваши права, сроки, восстановление</small></button>
           <button type="button" class="tile" data-p="final"><b>При увольнении не дали расчёт или документы</b><small>До какого дня должны заплатить</small></button>
           <button type="button" class="tile" data-p="nocon"><b>Работаю без трудового договора</b><small>Как доказать, что вы работали</small></button>
-          <button type="button" class="tile" data-p="book"><b>Не вносят договор в ЕСУТД или не отдают трудовую</b><small>Где проверить и что потребовать</small></button>
+          <button type="button" class="tile" data-p="book"><b>Не вносят договор в ЕСУТД или не отдают трудовую</b><small>ЕСУТД: государственный учёт договоров</small></button>
           <button type="button" class="tile" data-p="change"><b>Перевели или урезали зарплату без согласия</b><small>Как отказаться и вернуть недоплату</small></button>
         </div></section>
         <section class="grp g3" id="g3"><h3 class="tgrp">Здоровье и семья</h3><div class="tiles">
@@ -520,8 +527,11 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
             <p class="hint">За этот срок работодатель считает ваши часы. Он записан в графике, приказе или коллективном договоре. Не знаете — спросите в отделе кадров, а пока оставьте 1 месяц. На вахте период не меньше квартала (ТК ст. 135).</p></div>
           <label id="trOmL">Месяц, за который считаем</label>
           <input id="trOm" type="hidden"><div class="grid2"><select id="trOmM"></select><select id="trOmY"></select></div>
+          <details id="trNormBox" class="opt2"><summary>Проверить норму часов</summary>
+            <p class="hint">Можно пропустить: норма уже посчитана по календарю.</p>
           <label id="trNormL">Норма часов в этом месяце</label><input id="trNorm" inputmode="decimal">
           <p class="hint" id="trNormH"></p>
+          </details>
         </div>
         <details id="trShiftBox" class="hide" style="margin-top:12px"><summary><b>Посчитать часы по дневнику смен</b></summary>
           <p class="hint" id="trShiftH"></p>
@@ -545,12 +555,13 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
           <select id="trMomT"><option value="126">Обычные роды, 126 дней</option><option value="140">Осложнённые роды или двойня, 140 дней</option><option value="170">Зона ядерных испытаний, обычные роды, 170 дней</option><option value="184">Зона ядерных испытаний, осложнённые роды или двойня, 184 дня</option></select>
           <p class="hint">Доход впишите тот, с которого платили соцотчисления: он виден в eGov или у бухгалтера. Работали не весь год — всё равно впишите сумму за 12 и 24 месяца, так считает и фонд.</p></div>
         <div class="grid2"><div id="trAW"><label id="trAL"></label><input id="trA" inputmode="numeric"></div><div id="trBW"><label id="trBL"></label><input id="trB" inputmode="numeric"></div></div>
-        <div id="trAvgBox" class="hide">
+        <details id="trAvgBox" class="hide opt2"><summary>Уточнить расчёт</summary>
+          <p class="hint">Можно пропустить. Эти цифры есть в расчётных листах или у бухгалтера, с ними сумма точнее.</p>
           <label>Начислено за 12 месяцев до этого (до вычета налогов), ₸</label><input id="trEarn" inputmode="numeric">
           <p class="hint" style="margin-top:4px">Сумма из расчётных листов (зарплата, постоянные надбавки и премии). Если не знаете, оставьте пустым, тогда посчитаем как зарплата × 12.</p>
           <label>Отработано рабочих дней за эти 12 месяцев</label><input id="trWd" inputmode="numeric">
           <p class="hint" id="trWdH" style="margin-top:4px"></p>
-        </div>
+        </details>
         <div class="dl" id="trRes"></div>
       </div>
       <div id="trExtra"></div>
@@ -578,12 +589,13 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
         <button type="button" class="tab" data-k="insp">Жалоба в инспекцию</button>
         <button type="button" class="tab" data-k="kom">В комиссию</button>
         <button type="button" class="tab" data-k="court">Иск в суд</button>
+        <button type="button" class="oth">Другие документы</button>
       </div>
       <h3 id="trDocT" style="margin:12px 0 6px"></h3>
       <p class="hint" id="trDocHint"></p>
       <pre id="trDoc"></pre>
-      <div class="row"><button type="button" id="trWord">Скачать в Word</button><button type="button" class="sec" id="trCopy">Скопировать</button></div>
-      <div class="row" style="margin-top:10px"><button type="button" class="sec" id="trShare">Поделиться</button></div>
+      <button type="button" class="full">Показать весь текст</button>
+      <div class="row"><button type="button" id="trWord">Скачать в Word</button><button type="button" class="sec" id="trCopy">Скопировать</button><button type="button" class="sec" id="trShare">Поделиться</button></div>
       <div class="share hide" id="trShareBox"></div>
       <div class="msg" id="trE" style="color:var(--muted)"></div>
       <details id="trHowEo" style="margin-top:10px"></details>
@@ -769,12 +781,13 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
         <button type="button" class="tab" data-d="req">Запрос документов</button>
         <button type="button" class="tab hide" data-d="team" id="teamTab">Коллективная жалоба</button>
         <button type="button" class="tab hide" data-d="cred" id="credTab">Требование кредитора</button>
+        <button type="button" class="oth">Другие документы</button>
       </div>
       <p class="hint kkOnly hide">Құжаттар орыс тілінде жасалады — Қазақстанда мемлекеттік органдар мен соттар оларды қабылдайды. Лауазымды, мекенжайды және басшының аты-жөнін орысша жазсаңыз, құжат таза шығады.</p>
       <p class="hint" id="docHint"></p>
       <pre id="doc"></pre>
-      <div class="row"><button type="button" id="word">Скачать в Word</button><button type="button" class="sec" id="copy">Скопировать</button></div>
-      <div class="row" style="margin-top:10px"><button type="button" class="sec" id="share">Поделиться</button></div>
+      <button type="button" class="full">Показать весь текст</button>
+      <div class="row"><button type="button" id="word">Скачать в Word</button><button type="button" class="sec" id="copy">Скопировать</button><button type="button" class="sec" id="share">Поделиться</button></div>
       <div class="share hide" id="shareBox"></div>
       <div class="msg" id="mw" style="color:var(--muted)"></div>
       <p class="hint" style="margin-top:8px">Скопированный текст можно вставить в Word, в Telegram «Избранное» или в форму на eotinish.kz.</p>
@@ -817,7 +830,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <h2><span class="ico"><svg><use href="#i-clip"/></svg></span>Доказательства</h2>
       <p class="hint" style="margin-top:0" id="evCnt"></p>
       <div id="evList"></div>
-      <div class="tip" data-t="evTip">Нет договора или расчётных листов на руках? Вкладка <b>«Запрос документов»</b> в шаге 2 — письменная просьба выдать копии и справку о долге. Отказ или молчание тоже пригодятся: укажите их в жалобе.</div>
+      <div class="tip" data-t="evTip">Нет договора или расчётных листов на руках? Вкладка <b>«Запрос документов»</b> в шаге 2, под «Другие документы» — письменная просьба выдать копии и справку о долге. Отказ или молчание тоже пригодятся: укажите их в жалобе.</div>
     </div>
 
     <div class="card" id="chkCard">
@@ -1153,7 +1166,7 @@ function result(quiet){setTimeout(()=>{if(typeof payDemoRender==='function')payD
   all.forEach(r=>{r.days=Math.max(0,Math.floor((today-r.due)/864e5));r.p=r.amt*kf*1.25*rate/100/365*r.days;pen+=r.p});
 
   $('total').textContent=fmt(debt+pen);
-  $('calc').innerHTML=(paidS?L`Было ${fmt(debt0)}, заплатили ${fmt(paidS)}. `:'')+L`Долг ${fmt(debt)} + пеня ≈ ${fmt(pen)} на ${dstr(today)}.<br>`+
+  $('calc').innerHTML=L('Пеня: доплата за каждый день задержки.')+'<br>'+(paidS?L`Было ${fmt(debt0)}, заплатили ${fmt(paidS)}. `:'')+L`Долг ${fmt(debt)} + пеня ≈ ${fmt(pen)} на ${dstr(today)}.<br>`+
     (rate?L`Пеня = долг × 1,25 × ${String(rate).replace('.',',')}% ÷ 365 × дни просрочки (ТК РК ст. 113 п. 3). Расчёт примерный: суд считает по ставке на день выплаты.`:L`Пеню не посчитал: впишите базовую ставку Нацбанка в шаге 5.`)+
     (exact>0&&cnt>1?L` Сумма разделена поровну на ${cnt} мес.`:'')+
     (vac?L` Включая ${fmt(vac)} при увольнении (компенсация за отпуск и др.).`:'')+
@@ -1588,10 +1601,10 @@ function renderCase(){
       L` Проверьте ответ примерно к <b>${dstr(chk)}</b> (15 рабочих дней по АППК ст. 76; срок могут продлить — придёт уведомление).<div class="row"><button type="button" data-a="inspPaid">После проверки заплатили</button><button type="button" class="sec" data-a="inspFail">Не помогло</button></div>`));
   }
   // 4. комиссия
-  if(!open3) st('lock','',L('Согласительная комиссия'),L('Откроется, если по претензии не заплатят.'));
+  if(!open3) st('lock','',L('Согласительная комиссия'),komWhat()+L('Откроется, если по претензии не заплатят.'));
   else if(CASE.komNone) st('done','',L('Согласительная комиссия'),L('В компании её нет. Сразу в суд могут идти работники микробизнеса, некоммерческих организаций и филиалов иностранных компаний до 15 человек, домашние работники и руководители. Остальным суд может вернуть иск: сначала письменно потребуйте создать комиссию и сохраните копию (ТК ст. 159). Пока её нет, срок обращения не идёт (ТК ст. 160).'));
   else if(!CASE.komDate) st('now','',L('Согласительная комиссия'),
-    L`<div>Обязательный шаг перед судом, если комиссия в компании есть. Вкладка «В комиссию» в шаге 2. Когда подадите, отметьте дату:</div>${dsel('kdx')}<div class="row"><button type="button" data-a="kom">Заявление подали</button></div><div class="row"><button type="button" class="sec" data-a="komNone">В компании нет комиссии</button></div>`);
+    komWhat()+L`<div>Обязательный шаг перед судом, если комиссия в компании есть. Вкладка «В комиссию» в шаге 2. Когда подадите, отметьте дату:</div>${dsel('kdx')}<div class="row"><button type="button" data-a="kom">Заявление подали</button></div><div class="row"><button type="button" class="sec" data-a="komNone">В компании нет комиссии</button></div>`);
   else st(CASE.komRes?'done':'now',CASE.komRes==='fail'?'':CASE.komRes?'':'',L('Согласительная комиссия'),
     L`Заявление подано ${esc(dstr(pd(CASE.komDate)))}.`+(CASE.komRes==='fail'?L(' Не помогло или решение не исполнили — в суд.'):
     L`<div class="row"><button type="button" data-a="komPaid">Решили в мою пользу, заплатили</button><button type="button" class="sec" data-a="komFail">Отказали / не исполнили</button></div>`));
@@ -1730,7 +1743,7 @@ function nextStep(){
   if(CASE.done)return {t:L('Деньги получены, дело закрыто'),x:L('Если пеню не доплатили, её можно потребовать отдельно. Коллегам с той же бедой можно дать ссылку на Защитник.'),b:[[L('Сводка для юриста'),'open:sumCopy']]};
   if(CASE.empSt==='bank'||CASE.empSt==='liq')if(!CASE.credSent)return {t:L('Срочно: заявите требование кредитора'),x:CASE.empSt==='bank'?L('Компания банкротится: на это есть только 1 месяц со дня объявления. Претензия подождёт.'):L('Компания закрывается: заявите долг в ликвидационную комиссию в срок из объявления.'),b:[toDoc('cred'),[L('Требование подали'),'credSent']]};
   if(!CASE.claimDate){const ev=CASE.ev||{},n=EV.filter(e=>ev[e[0]]).length;
-    return {t:L('Вручите претензию работодателю'),x:L`Распечатайте 2 экземпляра: один отдайте, на втором пусть распишутся «принято». Это 10 минут, и с этого начинается отсчёт.${n<2?L(' Заодно соберите доказательства, хватит 2–3 пунктов.'):''}`,b:[toDoc('claim'),mark].concat(n<2?[[L('Доказательства'),'open:evList']]:[])}}
+    return {t:L('Вручите претензию работодателю'),x:L('Претензия: ваше письменное требование вернуть долг.')+' '+L`Распечатайте 2 экземпляра: один отдайте, на втором пусть распишутся «принято». Это 10 минут, и с этого начинается отсчёт.${n<2?L(' Заодно соберите доказательства, хватит 2–3 пунктов.'):''}`,b:[toDoc('claim'),mark].concat(n<2?[[L('Доказательства'),'open:evList']]:[])}}
   if(!CASE.paid){const left=daysTo(cd);
     if(left>=0)return {t:L`Ждём оплату до ${dstr(cd)}`,x:L`${left===0?L('Сегодня последний день.'):L`Осталось ${left} дн.`} Пока ждёте — соберите доказательства и проверьте работодателя по БИН (2 минуты).`,b:[[L('Доказательства'),'open:evList'],[L('Проверить работодателя'),'open:chkCard'],[L('Уже заплатили'),'case']]};
     return {t:L('Срок по претензии вышел. Заплатили?'),x:L('Отметьте в блоке «Что уже сделано», что ответил работодатель. После этого появится следующий шаг.'),b:[[L('Отметить ответ'),'case']]}}
@@ -1741,7 +1754,7 @@ function nextStep(){
   if(!CASE.courtDate)return {t:L('Иск в суд'),x:L`Госпошлина не нужна. Надёжнее подать до ${dstr(CTX.year1)}. Иск готов, даты вписаны. Проверьте и подайте через office.sud.kz.`,b:[toDoc('court'),[L('Сводка для юриста'),'open:sumCopy'],mark]};
   return {t:L('Иск подан, ждём заседание'),x:L('Дату суд пришлёт в «Судебный кабинет» и на почту. Перед заседанием соберите оригиналы документов.'),b:[[L('Частые вопросы'),'open:faq']]};
 }
-function renderNext(){const n=nextStep();$('nextCard').classList.toggle('hide',!n);if(!n)return;
+function renderNext(){const n=nextStep();tabsFit($('tabs'),n?n.b:[]);$('nextCard').classList.toggle('hide',!n);if(!n)return;
   $('nextT').textContent=n.t;$('nextX').textContent=n.x;
   $('nextBtns').innerHTML=n.b.map(([l,a],i)=>`<button type="button" class="${i?'sec':''}" data-na="${a}">${l}</button>`).join('')}
 $('nextBtns').onclick=e=>{const b=e.target.closest('[data-na]');if(!b)return;const a=b.dataset.na;
@@ -2163,6 +2176,7 @@ function trCalcRender(){const k=trKind(),c=TR[k]&&TR[k].calc;$('trCalcBox').clas
   if(sh.ov){const S=v.sumReg;$('trRegH').innerHTML=S?L('Длинная смена сама по себе не переработка. Сверхурочные — это часы сверх нормы за весь учётный период, без праздников и ваших выходных (ТК ст. 75 п. 10).'):L('Переработка — всё, что больше 8 часов в рабочий день.');
     $('trPerW').classList.toggle('hide',!S);$('trOmL').textContent=v.n>1?L('Первый месяц учётного периода'):L('Месяц, за который считаем');$('trNormL').textContent=v.n>1?L('Норма часов за учётный период'):L('Норма часов в этом месяце');
     $('trNorm').placeholder=String(v.normAuto);$('trNormH').textContent=(v.n>1?L`По календарю за ${v.n} мес.: ${v.days} раб. дн. × 8 ч = ${v.normAuto} ч. В табеле другая норма (например, при 36-часовой неделе). Впишите её.`:L`По календарю: ${v.days} раб. дн. × 8 ч = ${v.normAuto} ч (40-часовая неделя). Если график другой, впишите норму из табеля.`)+(v.e.getFullYear()>CALY?' '+L`Календарь на ${v.e.getFullYear()} год предварительный: выходные ещё могут перенести.`:'')}
+  [['trAvgBox',['trEarn','trWd']],['trNormBox',['trNorm']]].forEach(([d,f])=>{if(f.some(i=>$(i).value))$(d).open=true});
   if(sh.avg){const ev=tcK()==='fire'?($('trD').value?pd($('trD').value):null):$('trP1').value?pd($('trP1').value):null;
     if(ev){const a=avgOf(ev);$('trWd').placeholder=String(a.wdAuto);$('trWdH').textContent=L`Расчётный период: ${dstr(a.from)} – ${dstr(a.to)}, по календарю ${a.wdAuto} раб. дн. Если болели, были в отпуске или работали не весь год, впишите, сколько дней отработали на самом деле.`}
     else{$('trWd').placeholder='';$('trWdH').textContent=L('Сначала укажите дату, и мы посчитаем рабочие дни за 12 месяцев до неё.')}}
@@ -2432,8 +2446,9 @@ function komCourt(k,c){if(c.komEx&&KOMEX[c.komEx])return '— обращение
   return c.komDate?'— '+dstr(pd(c.komDate))+' подано заявление в согласительную комиссию ответчика; '+(c.komRes==='fail'?'спор не урегулирован (решение не принято в срок, в требованиях отказано или решение не исполнено);':'результат: '+'_'.repeat(16)+';')
    :'— заявление в согласительную комиссию: '+'_'.repeat(20)+' (дата и результат; если комиссия не обязательна — указать почему);'}
 // шаг в «Моём деле»
+const komWhat=()=>'<div class="hint">'+L('Это комиссия внутри компании, в ней поровну людей от работодателя и от работников. Она разбирает спор до суда.')+'</div>';
 function komCard(st,k,c,open){const T=L('Согласительная комиссия'),undo='<div class="row"><button type="button" class="sec" data-ta="komUndo">'+L('Изменить')+'</button></div>';
-  if(!open)return st('lock','',T,L('Откроется, если работодатель не решит вопрос.'));
+  if(!open)return st('lock','',T,komWhat()+L('Откроется, если работодатель не решит вопрос.'));
   if(c.komEx)return st('done','',T,L`Не нужна: ${esc(L((KOMEX[c.komEx]||[''])[0]))}.`+undo);
   if(c.komRes==='fail')return st('done','',T,L`${esc(dstr(pd(c.komDate)))}.`+L(' Не помогло или решение не исполнили — в суд.')+decBox(k,c));
   if(c.komDate){const due=dstr(addWork(pd(c.komDate),15));return st('now','',T,c.komNone
@@ -2441,11 +2456,11 @@ function komCard(st,k,c,open){const T=L('Согласительная комис
     :L`Заявление подано ${esc(dstr(pd(c.komDate)))}. Комиссия решает спор до <b>${due}</b> (15 рабочих дней), копию решения выдаёт ещё за 3 рабочих дня.<div class="row"><button type="button" data-ta="komOk">Решили в мою пользу, выполнили</button><button type="button" class="sec" data-ta="komFail">Отказали, молчат или не исполнили</button></div>`)}
   if(c.courtDate)return;
   const date=dsel('tkx');
-  st('now','',T,c.komNone
+  st('now','',T,komWhat()+(c.komNone
     ?L`<div>Работодатель обязан создать комиссию, а пока её нет, срок обращения не идёт (ТК ст. 159, 160). Вкладка «В комиссию» в шаге 2 теперь содержит требование её создать. Отдайте 2 экземпляра и отметьте дату:</div>${date}<div class="row"><button type="button" data-ta="kom">Требование отдали</button><button type="button" class="sec" data-ta="komUndo">Комиссия всё-таки есть</button></div>`
     :L`<div>Обязательный шаг перед судом: без него судья может вернуть иск. Вкладка «В комиссию» в шаге 2, текст готов. Отдайте 2 экземпляра и отметьте дату:</div>${date}<div class="row"><button type="button" data-ta="kom">Заявление подали</button><button type="button" class="sec" data-ta="komNone">Комиссии нет</button></div>`+
       (k==='press'?'<div class="hint">'+L('Если уже уволили, на это 1 месяц со дня вручения приказа.')+'</div>':'')+
-      komExBox(k))}
+      komExBox(k)))}
 function komExBox(k){return '<details style="margin-top:10px"><summary>'+L('Кому комиссия не нужна')+'</summary><select id="tKomEx" style="margin-top:8px"><option value="">'+L('Выберите, что подходит')+'</option>'+komEx(k).map(x=>`<option value="${x}">${esc(L(KOMEX[x][0]))}</option>`).join('')+'</select><div class="msg" id="tKomE"></div><div class="row"><button type="button" class="sec" data-ta="komEx">'+L('Комиссия не нужна')+'</button></div></details>'}
 let trTab='main';
 // «Уволили», комиссии нет: вместо заявления в комиссию — требование её создать и рассмотреть спор
@@ -2480,9 +2495,9 @@ function trCaseRender(){const c=TC(),S=[],due=tDue(c);
   $('trDone').classList.remove('hide');
   const fr=tcK()==='fire';
   if(fr&&c.komEx)st('done','',L('Согласительная комиссия'),L`Не нужна: ${esc(L((KOMEX[c.komEx]||[''])[0]))}.`+'<div class="row"><button type="button" class="sec" data-ta="komUndo">'+L('Изменить')+'</button></div>');
-  else if(fr&&!c.docDate)st('now','',c.komNone?L('Потребовать создать комиссию'):L('Подать заявление в комиссию'),c.komNone
+  else if(fr&&!c.docDate)st('now','',c.komNone?L('Потребовать создать комиссию'):L('Подать заявление в комиссию'),komWhat()+(c.komNone
     ?L`<div>Работодатель обязан создать комиссию, а пока её нет, срок обращения не идёт (ТК ст. 159, 160). Документ в шаге 2 — требование её создать и рассмотреть спор. Отдайте 2 экземпляра и отметьте дату:</div>${dsel('tdx')}<div class="row"><button type="button" data-ta="doc">Требование отдали</button><button type="button" class="sec" data-ta="komUndo">Комиссия всё-таки есть</button></div>`
-    :L`<div>Документ готов в шаге 2. Распечатайте 2 экземпляра, отдайте и отметьте дату:</div>${dsel('tdx')}<div class="row"><button type="button" data-ta="doc">Заявление подали</button><button type="button" class="sec" data-ta="komNone">Комиссии нет</button></div>`+komExBox('fire'));
+    :L`<div>Документ готов в шаге 2. Распечатайте 2 экземпляра, отдайте и отметьте дату:</div>${dsel('tdx')}<div class="row"><button type="button" data-ta="doc">Заявление подали</button><button type="button" class="sec" data-ta="komNone">Комиссии нет</button></div>`+komExBox('fire')));
   else if(!c.docDate)st('now','',L('Отдать документ работодателю'),L`<div>Документ готов в шаге 2. Распечатайте 2 экземпляра, отдайте и отметьте дату:</div>${dsel('tdx')}<div class="row"><button type="button" data-ta="doc">Документ отдан</button></div>`);
   else st('done','',fr?(c.komNone?L('Требование отдано'):L('Заявление подано')):L('Документ отдан'),fr?L`${esc(dstr(pd(c.docDate)))}. Ждём решение до <b>${dstr(due)}</b> (15 рабочих дней).`:L`${esc(dstr(pd(c.docDate)))}. Ждём ответ до <b>${dstr(due)}</b> (5 рабочих дней).`);
   if(fr){if(c.komEx);
@@ -2544,7 +2559,13 @@ function trNextStep(){const k=tcK(),c=TC(),ev=c.ev||{},n=(TEV[k]||[]).filter(e=>
   if(c.inspDate&&!c.inspRes&&(k==='fire'||c.komEx))return {t:L('Ждём ответ инспекции'),x:L`Ответ примерно к ${dstr(addWork(pd(c.inspDate),15))} (15 рабочих дней). Пришлют в кабинет eotinish и на почту.`+dec,b:[[L('Отметить результат'),'case']]};
   if(!c.courtDate)return {t:L('Иск в суд'),x:L('Иск готов, даты вписаны. Проверьте пустые места и подайте через office.sud.kz. Лучше показать юристу.')+dec,b:[toDoc('court'),[L('Сводка для юриста'),'sum'],mark]};
   return {t:L('Иск подан, ждём заседание'),x:L('Дату суд пришлёт в «Судебный кабинет» и на почту. Соберите оригиналы документов.'),b:[]}}
-function trNextRender(){const n=trNextStep();$('trNextT').textContent=n.t;$('trNextX').textContent=n.x;
+document.querySelectorAll('.full').forEach(b=>b.onclick=()=>{const p=b.previousElementSibling,on=p.classList.toggle('all');b.textContent=L(on?'Свернуть текст':'Показать весь текст');if(!on){p.scrollTop=0;p.scrollIntoView({block:'nearest'})}});
+// на виду документ для текущего шага, остальные под кнопкой «Другие документы»
+function tabsFit(box,b){const d=(b.find(x=>x[1].startsWith('doc:'))||['',''])[1].slice(4),T=[...box.querySelectorAll('.tab:not(.hide)')];
+  T.forEach((t,i)=>t.classList.toggle('need',(t.dataset.k||t.dataset.d)===d||!d&&!i||['team','cred'].includes(t.dataset.d)));
+  box.querySelector('.oth').classList.toggle('hide',!T.some(t=>!t.matches('.need,.on')))}
+document.querySelectorAll('.oth').forEach(b=>b.onclick=e=>{e.stopPropagation();b.parentNode.classList.add('all');b.parentNode.querySelector('.tab:not(.hide):not(.need):not(.on)').focus()});
+function trNextRender(){const n=trNextStep();tabsFit($('trTabs'),n.b);$('trNextT').textContent=n.t;$('trNextX').textContent=n.x;
   $('trNextBtns').innerHTML=n.b.map(([l,a],i)=>`<button type="button" class="${i?'sec':''}" data-tna="${a}">${l}</button>`).join('')}
 $('trDocCard').addEventListener('change',()=>{trDemoRender();trNextRender()});
 $('trNextBtns').onclick=e=>{const b=e.target.closest('[data-tna]');if(!b)return;const a=b.dataset.tna,go=id=>{const c=$(id);if(c.classList.contains('fold')){foldSet(c,true);foldSave()}bring(c)};
@@ -2555,7 +2576,7 @@ $('trNextBtns').onclick=e=>{const b=e.target.closest('[data-tna]');if(!b)return;
 // большая сумма
 function trBig(){const k=tcK(),c=TR[k].calc,v=c?trCalcVals():{},s=k==='night'?v.extra:k==='fine'?v.a:k==='mom'?v.pay:v.sum;
   const q=k!=='mom'&&c?trPenRu(k,v):null;
-  $('trBigBox').classList.toggle('hide',!s);if(s){$('trBig').textContent=fmt(q?q.total:s);$('trBigL').textContent=k==='mom'?L('Выплата ГФСС за декрет (примерно)'):q?L`Вам должны с пеней: ${fmt(s)} + пеня ${fmt(q.pen)}`:L('Вам должны (по расчёту ниже)')}}
+  $('trBigBox').classList.toggle('hide',!s);if(s){$('trBig').textContent=fmt(q?q.total:s);$('trBigL').textContent=k==='mom'?L('Выплата ГФСС за декрет (примерно)'):q?L`Вам должны с пеней: ${fmt(s)} + пеня ${fmt(q.pen)}`+'. '+L('Пеня: доплата за каждый день задержки.'):L('Вам должны (по расчёту ниже)')}}
 // сводка юристу
 function trSummary(){const k=tcK(),o=trF(),c=TC(),ev=c.ev||{},v=trCalcVals();
   const evs=(TEV[k]||[]).filter(e=>ev[e[0]]).map(e=>'— '+e[1]);
@@ -3086,7 +3107,7 @@ FS.td=[0,1,2,3].map(i=>NOW.getFullYear()-i);fillSel('td',FS.td);
   const t=new Date(y,m,+$('tdD').value);
   if(t>NOW){$('trD').value='';$('trM').textContent=L('Эта дата ещё не наступила.')}else $('trD').value=iso(t);
   trSave();trRender()}));
-document.querySelectorAll('input[name="trouble"],input[name="trSub"]').forEach(e=>e.addEventListener('change',()=>{demoLeave();trSwap();trTab='main';trPrefill();trSave();trRender();
+document.querySelectorAll('input[name="trouble"],input[name="trSub"]').forEach(e=>e.addEventListener('change',()=>{demoLeave();trSwap();trTab='main';$('trTabs').classList.remove('all');trPrefill();trSave();trRender();
   if(val('trouble')!=='pay')$('trCard').scrollIntoView({block:'start'})}));
 ['trMe','trPos','trEmp','trBin','trBoss'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='trBin')$(id).value=$(id).value.replace(/\D/g,'');trSave();trDocShow();trDemoRender()}));
 trLoad();trSyncD();trOmLoad();pSync();trRender();
