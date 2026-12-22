@@ -150,6 +150,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
     #toc:empty{display:block}
     #toc button{white-space:normal;text-align:left;line-height:1.35;padding:7px 0}
     #toc button.on{box-shadow:none;font-weight:600}
+    #toc button.n{color:var(--ink)}#toc button.n+button:not(.n){margin-top:12px;padding-top:17px;border-top:1px solid var(--line)}
     #toc .all{order:1;position:static;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
     #toc.steps button{display:flex;gap:10px}
     #toc.steps button::before{content:attr(data-n);flex:none;width:1.2em;font-variant-numeric:tabular-nums}
@@ -180,6 +181,8 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .dl b.when{font-size:18px}
   .ans{white-space:pre-wrap;line-height:1.6}
   .note{font-size:14px;color:var(--muted);max-width:70ch;line-height:1.55;margin:24px 0}
+  .src{font-size:14px;color:var(--muted);max-width:70ch;margin:-12px 0 24px}.src summary{width:fit-content;color:var(--acc)}.src summary::after{background:var(--acc)}.src p{margin:4px 0 0;line-height:1.6}
+  @media (max-width:479px){#trSub{grid-template-columns:minmax(0,1fr)}}
   .ok{color:var(--ok);font-weight:600}
 
   /* ход анкеты */
@@ -498,6 +501,10 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
         <label class="opt"><input type="radio" name="trSub" value="fired" checked> Уже уволили</label>
         <label class="opt"><input type="radio" name="trSub" value="press"> Давят: «пишите по собственному»</label>
       </div>
+      <div id="trDateBox"><label id="trDL"></label>
+      <input id="trD" type="hidden">
+      <div class="dsel"><select id="tdD"></select><select id="tdM"></select><select id="tdY"></select></div>
+      <div class="msg" id="trM"></div></div>
       <div id="trCalcBox" class="hide">
         <div class="opts two hide" id="trVmBox" style="margin-top:10px">
           <label class="opt"><input type="radio" name="trVm" value="leave" checked> Иду в отпуск</label>
@@ -566,10 +573,6 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
         <div class="opts two"><label class="opt"><input type="radio" name="trSex" value="m"> Мужской</label><label class="opt"><input type="radio" name="trSex" value="f"> Женский</label></div>
         <label>Кратко, что произошло</label><textarea id="trStory" rows="3" maxlength="1500" placeholder="Своими словами: когда, кто, что сказал или сделал. Попадёт в жалобу и иск."></textarea>
       </details>
-      <div id="trDateBox"><label id="trDL"></label>
-      <input id="trD" type="hidden">
-      <div class="dsel"><select id="tdD"></select><select id="tdM"></select><select id="tdY"></select></div>
-      <div class="msg" id="trM"></div></div>
       <div class="tabs" id="trTabs" style="margin-top:16px">
         <button type="button" class="tab on" data-k="main">Основной документ</button>
         <button type="button" class="tab" data-k="insp">Жалоба в инспекцию</button>
@@ -626,7 +629,8 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <div class="msg" id="trFbE" style="color:var(--muted)"></div>
       <p class="hint">Отзыв видит только автор приложения. Данные вашего дела (ФИО, суммы, компания) в отзыв не попадают.</p>
     </div>
-    <p class="note">Защитник не заменяет адвоката. Раздел сверен с Трудовым кодексом РК (ст. 23, 33, 35, 38, 49, 53, 54, 56, 62, 64, 65, 76, 79, 88, 92, 94, 96, 99, 108–110, 113, 115, 131, 133, 159–161, 186–189), нормативным постановлением Конституционного Суда № 88-НП от 12.06.2026 и КоАП РК (ст. 86, 98) на декабрь 2026 г. В спорах об увольнении сроки короткие — по возможности покажите документ бесплатному юристу (юридические клиники вузов, ЦОН — консультации).</p>
+    <p class="note">Защитник не заменяет адвоката. В спорах об увольнении сроки короткие — по возможности покажите документ бесплатному юристу (юридические клиники вузов, ЦОН — консультации).</p>
+    <details class="src"><summary>По каким законам проверено</summary><p>Раздел сверен с Трудовым кодексом РК (ст. 23, 33, 35, 38, 49, 53, 54, 56, 62, 64, 65, 76, 79, 88, 92, 94, 96, 99, 108–110, 113, 115, 131, 133, 159–161, 186–189), нормативным постановлением Конституционного Суда № 88-НП от 12.06.2026 и КоАП РК (ст. 86, 98) на декабрь 2026 г.</p></details>
   </div>
 
   <div id="payFlow">
@@ -745,86 +749,18 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <h2 id="nextT" style="font-size:21px"></h2>
       <div id="nextX"></div>
       <div class="row" id="nextBtns"></div>
-      <div class="hint" style="margin-top:10px">Остальное ниже свёрнуто. Нажмите на заголовок, чтобы открыть. <a href="#" id="unfoldAll">Открыть все</a></div>
+      <div class="hint" style="margin-top:10px">Права, доказательства и ответы на вопросы свёрнуты внизу. <a href="#" id="unfoldAll">Открыть все</a></div>
     </div>
 
     <div class="card">
-      <h2><span class="ico"><svg><use href="#i-wallet"/></svg></span>Вам должны</h2>
+      <h2><span class="ico"><svg><use href="#i-wallet"/></svg></span>1. Вам должны</h2>
       <div class="big" id="total"></div>
       <div id="calc" class="law"></div>
       <div style="overflow-x:auto"><table class="tbl" id="tbl"></table></div>
     </div>
 
-    <div class="card" id="fcCard">
-      <h2><span class="ico"><svg><use href="#i-cal"/></svg></span>Сколько будет, если тянуть</h2>
-      <p class="hint" style="margin-top:0" id="fcDay"></p>
-      <div class="tabs" id="fcBtns">
-        <button type="button" class="tab" data-m="1">через месяц</button>
-        <button type="button" class="tab" data-m="3">через 3 мес.</button>
-        <button type="button" class="tab" data-m="6">через полгода</button>
-        <button type="button" class="tab" data-m="12">через год</button>
-      </div>
-      <label style="margin-top:4px">Или на свою дату</label>
-      <div class="dsel"><select id="fcD"></select><select id="fcM"></select><select id="fcY"></select></div>
-      <div id="fcOut" class="tip"></div>
-      <p class="hint">Можно показать начальнику: каждый день задержки стоит ему денег. Расчёт по текущей ставке Нацбанка.</p>
-    </div>
-
     <div class="card">
-      <h2><span class="ico"><svg><use href="#i-scale"/></svg></span>Ваши права</h2>
-      <ul id="rights"></ul>
-    </div>
-
-    <div class="card">
-      <h2><span class="ico"><svg><use href="#i-steps"/></svg></span>Что делать по шагам</h2>
-      <ol id="plan"></ol>
-    </div>
-
-    <div class="card">
-      <h2><span class="ico"><svg><use href="#i-clip"/></svg></span>Доказательства</h2>
-      <p class="hint" style="margin-top:0" id="evCnt"></p>
-      <div id="evList"></div>
-      <div class="tip" data-t="evTip">Нет договора или расчётных листов на руках? Вкладка <b>«Запрос документов»</b> ниже — письменная просьба выдать копии и справку о долге. Отказ или молчание тоже пригодятся: укажите их в жалобе.</div>
-    </div>
-
-    <div class="card">
-      <h2><span class="ico"><svg><use href="#i-users"/></svg></span>Не платят и коллегам?</h2>
-      <p class="hint" style="margin-top:0" data-t="teamP">Добавьте коллег — получится одна <b>коллективная жалоба</b> от всех. На неё инспекция реагирует быстрее, а когда не платят многим, можно подключить и прокуратуру.</p>
-      <div id="team"></div>
-      <div class="row"><button type="button" class="sec" id="teamAdd">Добавить коллегу</button></div>
-      <div class="msg" id="teamE"></div>
-    </div>
-
-    <div class="card" id="chkCard">
-      <h2><span class="ico"><svg><use href="#i-bank"/></svg></span>Проверьте работодателя</h2>
-      <p class="hint" style="margin-top:0">Если компания закрывается или банкротится, действовать надо по-другому и быстро. Проверить можно за 2 минуты.</p>
-      <ol>
-        <li data-t="chk1">Откройте <a href="https://kgd.gov.kz/ru/all/services" target="_blank" rel="noopener">электронные сервисы КГД</a> (kgd.gov.kz) → «Поиск налогоплательщиков».<span id="chkBin"></span></li>
-        <li>Посмотрите статус компании. Там же есть списки ликвидируемых, банкротов и бездействующих компаний. Проверьте, нет ли её там.</li>
-      </ol>
-      <label>Что показала проверка?</label>
-      <div class="opts" id="chkOpts">
-        <label class="opt"><input type="radio" name="empSt" value="ok"> Работает, ничего плохого</label>
-        <label class="opt"><input type="radio" name="empSt" value="liq"> Ликвидируется (закрывается)</label>
-        <label class="opt"><input type="radio" name="empSt" value="bank"> Банкротство</label>
-        <label class="opt"><input type="radio" name="empSt" value="idle"> Бездействующая / не нашли</label>
-      </div>
-      <div id="chkOut" class="tip hide"></div>
-    </div>
-
-    <div class="card" id="caseCard">
-      <h2><span class="ico"><svg><use href="#i-flag"/></svg></span>Что уже сделано</h2>
-      <p class="hint" id="caseSync">Отмечайте, что уже сделали. Здесь появятся следующий шаг и даты.</p>
-      <div id="caseMoney" class="tip"></div>
-      <div id="caseSteps"></div>
-      <div class="row"><button type="button" class="sec" id="ics">Напоминания в календарь телефона</button></div>
-      <div class="msg" id="mi" style="color:var(--muted)"></div>
-      <div class="row" style="margin-top:6px"><button type="button" class="sec" id="paidAll">Мне всё заплатили</button><button type="button" class="sec" id="caseReset">Сбросить дело</button></div>
-      <div id="tl" class="hide"></div>
-    </div>
-
-    <div class="card">
-      <h2><span class="ico"><svg><use href="#i-doc"/></svg></span>Готовые документы</h2>
+      <h2><span class="ico"><svg><use href="#i-doc"/></svg></span>2. Ваш документ</h2>
       <div class="tabs" id="tabs">
         <button type="button" class="tab on" data-d="claim">Претензия</button>
         <button type="button" class="tab" data-d="insp">Жалоба в инспекцию</button>
@@ -856,13 +792,72 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       </details>
     </div>
 
-    <div class="card ai hide" id="askCard">
-      <h2><span class="ico"><svg><use href="#i-ask"/></svg></span>Спросите о своём деле</h2>
-      <p class="hint" style="margin-top:0">ИИ видит ваш расчёт и шаги. Например: «Что делать, если отказываются подписать претензию?», «Можно ли уволиться и всё равно получить долг?»</p>
-      <textarea id="askQ" rows="3" placeholder="Ваш вопрос"></textarea>
-      <div class="row"><button type="button" id="askGo">Спросить</button></div>
-      <div id="askA" class="ans hide"></div>
-      <div class="msg" id="askE"></div>
+    <div class="card" id="caseCard">
+      <h2><span class="ico"><svg><use href="#i-flag"/></svg></span>3. Что уже сделано</h2>
+      <p class="hint" id="caseSync">Отмечайте, что уже сделали. Здесь появятся следующий шаг и даты.</p>
+      <div id="caseMoney" class="tip"></div>
+      <div id="caseSteps"></div>
+      <div class="row"><button type="button" class="sec" id="ics">Напоминания в календарь телефона</button></div>
+      <div class="msg" id="mi" style="color:var(--muted)"></div>
+      <div class="row" style="margin-top:6px"><button type="button" class="sec" id="paidAll">Мне всё заплатили</button><button type="button" class="sec" id="caseReset">Сбросить дело</button></div>
+      <div id="tl" class="hide"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="ico"><svg><use href="#i-scale"/></svg></span>Ваши права</h2>
+      <ul id="rights"></ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="ico"><svg><use href="#i-steps"/></svg></span>Что делать по шагам</h2>
+      <ol id="plan"></ol>
+    </div>
+
+    <div class="card">
+      <h2><span class="ico"><svg><use href="#i-clip"/></svg></span>Доказательства</h2>
+      <p class="hint" style="margin-top:0" id="evCnt"></p>
+      <div id="evList"></div>
+      <div class="tip" data-t="evTip">Нет договора или расчётных листов на руках? Вкладка <b>«Запрос документов»</b> в шаге 2 — письменная просьба выдать копии и справку о долге. Отказ или молчание тоже пригодятся: укажите их в жалобе.</div>
+    </div>
+
+    <div class="card" id="chkCard">
+      <h2><span class="ico"><svg><use href="#i-bank"/></svg></span>Проверьте работодателя</h2>
+      <p class="hint" style="margin-top:0">Если компания закрывается или банкротится, действовать надо по-другому и быстро. Проверить можно за 2 минуты.</p>
+      <ol>
+        <li data-t="chk1">Откройте <a href="https://kgd.gov.kz/ru/all/services" target="_blank" rel="noopener">электронные сервисы КГД</a> (kgd.gov.kz) → «Поиск налогоплательщиков».<span id="chkBin"></span></li>
+        <li>Посмотрите статус компании. Там же есть списки ликвидируемых, банкротов и бездействующих компаний. Проверьте, нет ли её там.</li>
+      </ol>
+      <label>Что показала проверка?</label>
+      <div class="opts" id="chkOpts">
+        <label class="opt"><input type="radio" name="empSt" value="ok"> Работает, ничего плохого</label>
+        <label class="opt"><input type="radio" name="empSt" value="liq"> Ликвидируется (закрывается)</label>
+        <label class="opt"><input type="radio" name="empSt" value="bank"> Банкротство</label>
+        <label class="opt"><input type="radio" name="empSt" value="idle"> Бездействующая / не нашли</label>
+      </div>
+      <div id="chkOut" class="tip hide"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="ico"><svg><use href="#i-users"/></svg></span>Не платят и коллегам?</h2>
+      <p class="hint" style="margin-top:0" data-t="teamP">Добавьте коллег — получится одна <b>коллективная жалоба</b> от всех. На неё инспекция реагирует быстрее, а когда не платят многим, можно подключить и прокуратуру.</p>
+      <div id="team"></div>
+      <div class="row"><button type="button" class="sec" id="teamAdd">Добавить коллегу</button></div>
+      <div class="msg" id="teamE"></div>
+    </div>
+
+    <div class="card" id="fcCard">
+      <h2><span class="ico"><svg><use href="#i-cal"/></svg></span>Сколько будет, если тянуть</h2>
+      <p class="hint" style="margin-top:0" id="fcDay"></p>
+      <div class="tabs" id="fcBtns">
+        <button type="button" class="tab" data-m="1">через месяц</button>
+        <button type="button" class="tab" data-m="3">через 3 мес.</button>
+        <button type="button" class="tab" data-m="6">через полгода</button>
+        <button type="button" class="tab" data-m="12">через год</button>
+      </div>
+      <label style="margin-top:4px">Или на свою дату</label>
+      <div class="dsel"><select id="fcD"></select><select id="fcM"></select><select id="fcY"></select></div>
+      <div id="fcOut" class="tip"></div>
+      <p class="hint">Можно показать начальнику: каждый день задержки стоит ему денег. Расчёт по текущей ставке Нацбанка.</p>
     </div>
 
     <div class="card">
@@ -879,6 +874,15 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <div id="faq"></div>
     </div>
 
+    <div class="card ai hide" id="askCard">
+      <h2><span class="ico"><svg><use href="#i-ask"/></svg></span>Спросите о своём деле</h2>
+      <p class="hint" style="margin-top:0">ИИ видит ваш расчёт и шаги. Например: «Что делать, если отказываются подписать претензию?», «Можно ли уволиться и всё равно получить долг?»</p>
+      <textarea id="askQ" rows="3" placeholder="Ваш вопрос"></textarea>
+      <div class="row"><button type="button" id="askGo">Спросить</button></div>
+      <div id="askA" class="ans hide"></div>
+      <div class="msg" id="askE"></div>
+    </div>
+
     <div class="card hide" id="fbCard">
       <h2><span class="ico"><svg><use href="#i-heart"/></svg></span>Защитник помог?</h2>
       <div class="row" style="margin-top:0"><button type="button" class="sec" data-fb="up">Да</button><button type="button" class="sec" data-fb="down">Не очень</button></div>
@@ -888,7 +892,8 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <p class="hint">Отзыв видит только автор приложения. Данные вашего дела (ФИО, суммы, компания) в отзыв не попадают.</p>
     </div>
 
-    <p class="note" data-t="note">Защитник не заменяет адвоката. Проверено по Трудовому кодексу РК (ст. 113, 159, 160), нормативному постановлению Конституционного Суда № 81-НП от 08.06.2026, Налоговому кодексу РК 2025 г. (ст. 668 ч. 1 подп. 1 — госпошлина), ГК РК (ст. 50 п. 3), ТК РК (ст. 62, 113 п. 2) и КоАП РК (ст. 87) на декабрь 2026 г. Праздники, Курбан-айт и переносы выходных учтены по 2026 год включительно, календарь на 2027 год предварительный. Законы меняются: перед судом сверьте с <a href="https://adilet.zan.kz" target="_blank" rel="noopener">adilet.zan.kz</a> или спросите бесплатного юриста (юридические клиники вузов, ЦОН — консультации).</p>
+    <p class="note" data-t="note">Защитник не заменяет адвоката. Законы меняются: перед судом сверьте с <a href="https://adilet.zan.kz" target="_blank" rel="noopener">adilet.zan.kz</a> или спросите бесплатного юриста (юридические клиники вузов, ЦОН — консультации).</p>
+    <details class="src"><summary>По каким законам проверено</summary><p>Проверено по Трудовому кодексу РК (ст. 113, 159, 160), нормативному постановлению Конституционного Суда № 81-НП от 08.06.2026, Налоговому кодексу РК 2025 г. (ст. 668 ч. 1 подп. 1 — госпошлина), ГК РК (ст. 50 п. 3), ТК РК (ст. 62, 113 п. 2) и КоАП РК (ст. 87) на декабрь 2026 г. Праздники, Курбан-айт и переносы выходных учтены по 2026 год включительно, календарь на 2027 год предварительный.</p></details>
     <div class="row"><button type="button" class="sec" id="edit">Изменить ответы</button><button type="button" class="sec" id="again">Начать заново</button></div>
   </div>
   </div>
@@ -1171,12 +1176,12 @@ function result(quiet){setTimeout(()=>{if(typeof payDemoRender==='function')payD
 
   const P=[];
   if(!$('proof').checked||!$('enpf').checked)P.push(L`<b>Соберите доказательства</b> (сегодня же): ${!$('proof').checked?L('договор, расчётные листы, скриншоты переписки про зарплату, переводы на карту; '):''}${!$('enpf').checked?L('выписку ЕНПФ в приложении ENPF или на egov.kz — по ней видно, числились ли вы и с какой зарплаты платились взносы.'):''} Чего нет на руках — попросите письменно (вкладка «Запрос документов»).`);
-  P.push(L`<b>Вручите претензию</b> (текст ниже) руководителю под подпись «принято» или отправьте заказным письмом с уведомлением. Дайте 5 рабочих дней.`);
+  P.push(L`<b>Вручите претензию</b> (текст в шаге 2) руководителю под подпись «принято» или отправьте заказным письмом с уведомлением. Дайте 5 рабочих дней.`);
   P.push(L`<b>Жалоба в инспекцию труда</b> — бесплатно и онлайн: <a href="https://eotinish.kz" target="_blank" rel="noopener">eotinish.kz</a> (вход через eGov: ЭЦП или SMS). Приложите претензию и доказательства. Инспекция может проверить компанию, выписать предписание и штраф.`);
   P.push($('komis').checked
     ?L`<b>Согласительная комиссия</b> в компании: подайте туда письменное заявление. Это обязательный шаг перед судом. <span class="law">ст. 159</span>`
     :L`<b>Согласительная комиссия.</b> Письменно спросите у работодателя или отдела кадров, есть ли она. Если есть, сначала подайте заявление туда (обязательный шаг перед судом, ст. 159). Комиссия не нужна, если работодатель — микропредприятие или некоммерческая организация до 15 человек, а также для домашних работников: тогда сразу в суд. Если комиссии нет, сохраните письменный ответ об этом.`);
-  P.push(L`<b>Суд</b>, если не помогло: иск о взыскании зарплаты и пени (готовый текст — вкладка «Иск в суд» ниже). Подать можно онлайн через «Судебный кабинет» <a href="https://office.sud.kz" target="_blank" rel="noopener">office.sud.kz</a> или в районный суд по адресу работодателя. Госпошлину платить не нужно (Налоговый кодекс РК, ст. 668).`);
+  P.push(L`<b>Суд</b>, если не помогло: иск о взыскании зарплаты и пени (готовый текст — вкладка «Иск в суд» в шаге 2). Подать можно онлайн через «Судебный кабинет» <a href="https://office.sud.kz" target="_blank" rel="noopener">office.sud.kz</a> или в районный суд по адресу работодателя. Госпошлину платить не нужно (Налоговый кодекс РК, ст. 668).`);
   P.push(L`<b>Бесплатная помощь юриста</b>: юридические клиники вузов, профсоюз (если он есть в компании). Если не платят сразу многим работникам, жалобу можно подать и в прокуратуру — тоже через <a href="https://eotinish.kz" target="_blank" rel="noopener">eotinish.kz</a>.`);
   $('plan').innerHTML=P.map(x=>`<li>${x}</li>`).join('');
 
@@ -1392,7 +1397,7 @@ ${dstr(today)}                    ____________ / ${me}`;
   // календарь действий
   const T=[[today,'Сегодня','Собрать доказательства и вручить претензию (2 экземпляра, на втором — подпись о приёме).'],
     [claimDue,'Срок ответа','Последний день для выплаты по претензии (5 рабочих дней).'],
-    [addWork(claimDue,1),'Если не заплатили','Жалоба в инспекцию труда через eotinish.kz и заявление в согласительную комиссию (вкладки ниже).'],
+    [addWork(claimDue,1),'Если не заплатили','Жалоба в инспекцию труда через eotinish.kz и заявление в согласительную комиссию (вкладки в шаге 2).'],
     [YEAR1,'Надёжный срок для суда','Год с самого старого долга (ст. 160 ТК). Подайте иск до этой даты — так спорить проще всего.'],
     [limit,'Крайний срок','3 года с самого старого долга: дальше взыскать его почти невозможно.']].sort((a,b)=>a[0]-b[0]);
   $('tl').innerHTML=T.map(([d,t,x])=>`<div class="tl"><b class="d">${dstr(d)}</b><div><b>${L(t)}.</b> ${L(x)}</div></div>`).join('');
@@ -1557,7 +1562,7 @@ function renderCase(){
   const st=(state,icon,title,body)=>S.push(`<div class="st ${state}"><h3>${icon} ${title}</h3>${body}</div>`);
   // 1. претензия
   if(!CASE.claimDate) st('now','',L('Вручить претензию'),
-    L`<div>Скачайте претензию (ниже, вкладка «Претензия»), распечатайте 2 экземпляра и вручите руководителю. Когда вручите, отметьте дату:</div>${dsel('cdx')}<div class="row"><button type="button" data-a="claim">Претензию вручили</button></div>`);
+    L`<div>Скачайте претензию (шаг 2, вкладка «Претензия»), распечатайте 2 экземпляра и вручите руководителю. Когда вручите, отметьте дату:</div>${dsel('cdx')}<div class="row"><button type="button" data-a="claim">Претензию вручили</button></div>`);
   else st('done','',L('Претензия вручена'),L`${esc(dstr(pd(CASE.claimDate)))}. Срок оплаты — до <b>${dstr(cd)}</b> (5 рабочих дней).`);
   // 2. оплата
   const waitLeft=cd?daysTo(cd):null;
@@ -1574,7 +1579,7 @@ function renderCase(){
   // 3. инспекция
   if(!open3) st('lock','',L('Жалоба в инспекцию труда'),L('Откроется, если по претензии не заплатят.'));
   else if(!CASE.inspDate) st('now','',L('Жалоба в инспекцию труда'),
-    L`<div>Откройте вкладку «Жалоба в инспекцию» ниже — дата претензии уже вписана. Подайте на <a href="https://eotinish.kz" target="_blank" rel="noopener">eotinish.kz</a>. Когда подадите, отметьте:</div>${dsel('idx')}<input id="inspNum" placeholder="номер обращения (если дали)"><div class="row"><button type="button" data-a="insp">Жалобу подали</button></div>`);
+    L`<div>Откройте вкладку «Жалоба в инспекцию» в шаге 2 — дата претензии уже вписана. Подайте на <a href="https://eotinish.kz" target="_blank" rel="noopener">eotinish.kz</a>. Когда подадите, отметьте:</div>${dsel('idx')}<input id="inspNum" placeholder="номер обращения (если дали)"><div class="row"><button type="button" data-a="insp">Жалобу подали</button></div>`);
   else{
     const chk=addWork(pd(CASE.inspDate),15);
     st(CASE.inspRes?'done':'now',CASE.inspRes==='fail'?'':CASE.inspRes?'':'',L('Жалоба в инспекцию труда'),
@@ -1586,7 +1591,7 @@ function renderCase(){
   if(!open3) st('lock','',L('Согласительная комиссия'),L('Откроется, если по претензии не заплатят.'));
   else if(CASE.komNone) st('done','',L('Согласительная комиссия'),L('В компании её нет. Сразу в суд могут идти работники микробизнеса, некоммерческих организаций и филиалов иностранных компаний до 15 человек, домашние работники и руководители. Остальным суд может вернуть иск: сначала письменно потребуйте создать комиссию и сохраните копию (ТК ст. 159). Пока её нет, срок обращения не идёт (ТК ст. 160).'));
   else if(!CASE.komDate) st('now','',L('Согласительная комиссия'),
-    L`<div>Обязательный шаг перед судом, если комиссия в компании есть. Вкладка «В комиссию» ниже. Когда подадите, отметьте дату:</div>${dsel('kdx')}<div class="row"><button type="button" data-a="kom">Заявление подали</button></div><div class="row"><button type="button" class="sec" data-a="komNone">В компании нет комиссии</button></div>`);
+    L`<div>Обязательный шаг перед судом, если комиссия в компании есть. Вкладка «В комиссию» в шаге 2. Когда подадите, отметьте дату:</div>${dsel('kdx')}<div class="row"><button type="button" data-a="kom">Заявление подали</button></div><div class="row"><button type="button" class="sec" data-a="komNone">В компании нет комиссии</button></div>`);
   else st(CASE.komRes?'done':'now',CASE.komRes==='fail'?'':CASE.komRes?'':'',L('Согласительная комиссия'),
     L`Заявление подано ${esc(dstr(pd(CASE.komDate)))}.`+(CASE.komRes==='fail'?L(' Не помогло или решение не исполнили — в суд.'):
     L`<div class="row"><button type="button" data-a="komPaid">Решили в мою пользу, заплатили</button><button type="button" class="sec" data-a="komFail">Отказали / не исполнили</button></div>`));
@@ -1594,7 +1599,7 @@ function renderCase(){
   const open5=open3&&(CASE.komNone||CASE.komRes==='fail');
   if(!open5) st('lock','',L('Суд'),L('Откроется после согласительной комиссии (или если её нет).'));
   else if(!CASE.courtDate) st('now','',L('Суд'),
-    L`Готовый иск — вкладка «Иск в суд» ниже (даты претензии, жалобы и комиссии уже вписаны). Подайте онлайн через «Судебный кабинет» <a href="https://office.sud.kz" target="_blank" rel="noopener">office.sud.kz</a>, госпошлина не нужна. Приложите претензию, ответ инспекции, решение комиссии (или ответ, что её нет), доказательства. ${CTX.year1>=T0()?L`Надёжнее подать до <b>${dstr(CTX.year1)}</b> (год с самого старого долга), `:''}крайний срок по самому старому долгу — <b>${dstr(CTX.limit)}</b>. Когда подадите, отметьте:${dsel('sdx')}<div class="row"><button type="button" data-a="court">Иск подали</button></div>`);
+    L`Готовый иск — вкладка «Иск в суд» в шаге 2 (даты претензии, жалобы и комиссии уже вписаны). Подайте онлайн через «Судебный кабинет» <a href="https://office.sud.kz" target="_blank" rel="noopener">office.sud.kz</a>, госпошлина не нужна. Приложите претензию, ответ инспекции, решение комиссии (или ответ, что её нет), доказательства. ${CTX.year1>=T0()?L`Надёжнее подать до <b>${dstr(CTX.year1)}</b> (год с самого старого долга), `:''}крайний срок по самому старому долгу — <b>${dstr(CTX.limit)}</b>. Когда подадите, отметьте:${dsel('sdx')}<div class="row"><button type="button" data-a="court">Иск подали</button></div>`);
   else st('done','',L('Суд'),L`Иск подан ${esc(dstr(pd(CASE.courtDate)))}. Дату заседания суд пришлёт в «Судебный кабинет» — проверяйте его и почту.`);
   $('caseSteps').innerHTML=CASE.done?'':S.join('');
   $('paidAll').classList.toggle('hide',!!CASE.done);
@@ -1883,7 +1888,7 @@ const trKind=()=>{const t=val('trouble')||'pay';return t==='fire'&&val('trSub')=
 const LAWS=t=>` <span class="law">${t}</span>`;
 const TR={
  fire:{title:'Уволили или заставляют уволиться',date:'Дата, когда вам вручили копию приказа об увольнении',
-  calc:{show:()=>({avg:true}),res:v=>!v.d?L('Укажите дату вручения приказа ниже, в «Ваш документ», и мы посчитаем, сколько заплатят за вынужденный прогул.'):!v.av||!v.av.avg?L('Впишите зарплату или начисления за 12 месяцев, и мы посчитаем оплату вынужденного прогула.'):
+  calc:{show:()=>({avg:true}),res:v=>!v.d?L('Укажите выше дату, когда вручили приказ, и мы посчитаем, сколько заплатят за вынужденный прогул.'):!v.av||!v.av.avg?L('Впишите зарплату или начисления за 12 месяцев, и мы посчитаем оплату вынужденного прогула.'):
     avgLine(v.av)+'<br>'+L`Если восстановят: за ${v.days} раб. дн. ${v.capped?L('(6 месяцев — больше закон не даёт)'):L('с увольнения по сегодня')} — <b class="when">${fmt(v.sum)}</b> (ТК ст. 161).`},
   rights:()=>[
    [L('Срок спора считается со дня, когда вам вручили копию приказа об увольнении (или прислали заказным письмом). Сохраните приказ и конверт.'),'ТК ст. 160'],
@@ -1897,7 +1902,7 @@ const TR={
    L('Комиссия отказала, не собралась или работодатель не исполняет решение — иск в суд в течение 2 месяцев. Иск о восстановлении лучше составить с юристом (бесплатно — юридические клиники вузов).'),
    L('Не заплатили расчёт — посчитайте долг с пеней в разделе «Не платят зарплату».'),
    L('Параллельно можно пожаловаться в инспекцию труда через eotinish.kz — она проверит законность увольнения.')],
-  dl:d=>{if(!d)return L('Укажите дату ниже, и мы посчитаем, до какого дня подать заявление.');
+  dl:d=>{if(!d)return L('Укажите дату выше, и мы посчитаем, до какого дня подать заявление.');
    if(TC().komEx){const y=addMon(pd(d),12);return (daysTo(y)>=0?L`Вам можно сразу в суд, без комиссии. Подайте иск до <b class="when">${dstr(y)}</b> (1 год), а лучше в ближайшие недели.`:L`Год с ${dstr(pd(d))} прошёл. Подавайте иск сразу, попросите восстановить срок и покажите дело юристу.`)+'<br><span class="hint">'+L('Трёхмесячный срок для этого случая Конституционный Суд признал неконституционным (№ 88-НП от 12.06.2026); пока закон не исправили, применяется 1 год.')+'</span>'+LAWS(L('ТК ст. 159, 160'))}
    if(TC().komNone)return L('Комиссия должна быть, но её не создали: пока её нет, месячный срок не идёт. Всё равно отдайте требование поскорее и сохраните отметку о приёме.')+LAWS(L('ТК ст. 159, 160'));
    const m=monTerm(pd(d));
@@ -2215,7 +2220,7 @@ Object.assign(TR,{
  change:{title:'Перевели или урезали зарплату без согласия',date:'С какого дня изменили условия',
   calc:{show:()=>({a:'Зарплата по договору (было), ₸',b:'Платят сейчас, ₸',noSal:true}),
    res:v=>!v.a||!v.b?L('Впишите, сколько было и сколько платят, и мы посчитаем недоплату.'):v.b>=v.a?L('Сейчас платят не меньше, чем по договору.'):
-    L`Разница — ${fmt(v.a-v.b)} в месяц.`+(v.mon?' '+L`За ${v.mon} полн. мес. недоплата <b class="when">${fmt(v.sum)}</b> — это долг по зарплате, за него положена пеня.`:' '+L('Укажите дату ниже, и мы посчитаем недоплату за все месяцы.'))},
+    L`Разница — ${fmt(v.a-v.b)} в месяц.`+(v.mon?' '+L`За ${v.mon} полн. мес. недоплата <b class="when">${fmt(v.sum)}</b> — это долг по зарплате, за него положена пеня.`:' '+L('Укажите дату выше, и мы посчитаем недоплату за все месяцы.'))},
   rights:()=>[
    [L('Должность, зарплата и режим работы — условия трудового договора. Их меняют по соглашению сторон, письменно.'),'ТК ст. 33'],
    [L('Об изменении условий одна сторона уведомляет другую; на ответ — 5 рабочих дней. Вы вправе не согласиться.'),''],
@@ -2526,7 +2531,7 @@ function trNextStep(){const k=tcK(),c=TC(),ev=c.ev||{},n=(TEV[k]||[]).filter(e=>
   if(!c.docDate&&!noKom(c)){const demo=$('trDemoBtn').classList.contains('hide')?[]:[[L('Посмотреть на примере'),'demo']];
     // пока ничего не вписано, говорим, с чего начать
     if(TR[k].calc&&$('trBigBox').classList.contains('hide')&&!['trSal','trA','trB'].some(i=>$(i).value.trim()))return {t:L('Начните с расчёта'),x:L('Впишите свои данные ниже. Сайт посчитает сумму и поставит её в документ. Регистрация не нужна.'),b:[[L('Начать'),'calc'],...demo]};
-    if(!$('trMe').value.trim()||!$('trEmp').value.trim())return {t:L('Заполните документ'),x:L`Осталось вписать ваше имя и работодателя. Получится «${L(TRDOC[k][0])}», его можно скачать и распечатать.`,b:[[L('Заполнить'),'doc:main'],...demo]};
+    if(!$('trMe').value.trim()||!$('trEmp').value.trim())return {t:L('Заполните документ'),x:L`Впишите своё имя и работодателя. Получится «${L(TRDOC[k][0])}», его можно скачать и распечатать.`,b:[[L('Заполнить'),'doc:main'],...demo]};
     let x=L('Документ ниже уже заполнен. Распечатайте 2 экземпляра: один отдайте, на втором пусть распишутся «принято».');
     if(fr&&$('trD').value&&!c.komNone)x+=' '+L`Срок для комиссии — до ${dstr(addMon(pd($('trD').value),1))}.`;
     if(n<2)x+=' '+L('Заодно соберите доказательства, хватит 2–3 пунктов.');
@@ -3353,7 +3358,7 @@ navInit();
     if(k===sig)return spy();
     sig=k;toc.className=steps?'steps':'';toc.textContent='';
     const m=document.createElement('span');m.className='mark';toc.append(m);
-    items.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=label(c.querySelector('h2'));
+    items.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=label(c.querySelector('h2'));if(!steps&&/^\d/.test(b.textContent))b.className='n';
       if(steps){b.dataset.n=i+1;b.disabled=i+1>s;b.classList.toggle('past',i+1<s);b.onclick=()=>{if(i+1<s){R.dataset.dir='back';s=i+1;show();scrollTo(0,0)}}}
       else b.onclick=()=>{hold=performance.now()+1300;mark(i);if(c.classList.contains('fold')){foldSet(c,true);foldSave()}bring(c)};
       toc.append(b)});
