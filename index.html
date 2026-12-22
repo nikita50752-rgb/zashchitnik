@@ -3386,6 +3386,7 @@ navInit();
   document.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){const c=t.closest('.card');pop(c.querySelector('pre')||$('fcOut'),12)}});
   // новый «следующий шаг» заметен
   ['nextT','trNextT'].forEach(id=>{let was=$(id).textContent;new MutationObserver(()=>{const n=$(id).textContent;if(n===was)return;was=n;pop($(id),10)}).observe($(id),{childList:true,characterData:true,subtree:true})});
+  if(LANG==='ru')document.querySelectorAll('#hProb b,#hProb h3,#hProb h2').forEach(e=>{e.firstChild.nodeValue=nb(e.firstChild.nodeValue)});
   // тема: как на устройстве, светлая или тёмная
   const sel=$('themeSel'),own=R.dataset.theme||'',KEYT='zashchitnik_theme';let saved='';try{saved=localStorage.getItem(KEYT)||''}catch(e){}
   const bar=v=>document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>{m.content=v==='light'||v==='auto'&&!i?'#ffffff':'#17191a'});
