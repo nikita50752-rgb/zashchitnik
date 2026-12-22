@@ -2465,8 +2465,8 @@ function trNextStep(){const k=tcK(),c=TC(),ev=c.ev||{},n=(TEV[k]||[]).filter(e=>
   if(c.done)return {t:L('Вопрос решён'),x:L('Коллегам с той же бедой можно дать ссылку на Защитник.'),b:[[L('Сводка для юриста'),'sum']]};
   const fr=k==='fire',dec=back2(k)&&!c.komEx&&c.decDate?' '+L`Иск о восстановлении — до ${dstr(addMon(pd(c.decDate),2))}.`:'';
   if(!c.docDate&&!noKom(c)){const demo=$('trDemoBtn').classList.contains('hide')?[]:[[L('Посмотреть на примере'),'demo']];
-    // пока ничего не вписано, говорим, с чего начать
-    if(TR[k].calc&&$('trBigBox').classList.contains('hide')&&!['trSal','trA','trB'].some(i=>$(i).value.trim()))return {t:L('Начните с расчёта'),x:L('Впишите свои данные. Сайт посчитает сумму и поставит её в документ. Регистрация не нужна.'),b:[[L('Начать'),'calc'],...demo]};
+    // пока ничего не вписано и документ не скачан, говорим, с чего начать
+    if(TR[k].calc&&!DLD[docKey()]&&$('trBigBox').classList.contains('hide')&&!['trSal','trA','trB'].some(i=>$(i).value.trim()))return {t:L('Начните с расчёта'),x:L('Впишите свои данные. Сайт посчитает сумму и поставит её в документ. Регистрация не нужна.'),b:[[L('Начать'),'calc'],...demo]};
     if(!$('trMe').value.trim()||!$('trEmp').value.trim())return {t:L('Заполните документ'),x:L`Впишите своё имя и работодателя. Получится «${L(TRDOC[k][0])}», его можно скачать и распечатать.`,b:[[L('Заполнить'),'doc:main'],...demo]};
     let x=L('Документ уже заполнен. Распечатайте 2 экземпляра: один отдайте, на втором пусть распишутся «принято».');
     if(fr&&$('trD').value&&!c.komNone)x+=' '+L`Срок для комиссии — до ${dstr(addMon(pd($('trD').value),1))}.`;
@@ -3014,7 +3014,7 @@ $('dockB').onclick=()=>{const a=$('dockB').dataset.a;
   if(a==='word'){DLD[docKey()]=1;$(inPay()?'word':'trWord').click();setTimeout(dockRender,700)}
   else if(PANES.includes(a))setPane(a);
   else{$(a).focus({preventScroll:true});$(a).scrollIntoView({block:'center',behavior:SM()})}};
-['copy','share','trCopy','trShare','word','trWord'].forEach(i=>$(i).addEventListener('click',()=>{DLD[docKey()]=1;dockRender()}));
+['copy','share','trCopy','trShare','word','trWord'].forEach(i=>$(i).addEventListener('click',()=>{DLD[docKey()]=1;if(inPay())dockRender();else trNextRender()}));
 
 
 /* ---------- частые вопросы ---------- */
