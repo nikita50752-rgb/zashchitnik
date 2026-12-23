@@ -123,6 +123,9 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
       for(let i=0;i<n;i++){await g.click('#trNextAct .dq [data-ago="0"]');const now=await head();is(k+': шаг '+(i+1)+' не сменился',now!==was);was=now}
       is(k+': после последнего шага ещё спрашивают день',!await g.locator('#trNextAct .dq').count());
       for(let i=0;i<n;i++)await g.click('#trUndo');is(k+': отметки не отменились',await head()===first&&!await g.isVisible('#trUndo'))}
+    // на жалобу не ответили за 5 рабочих дней: месяц на иск считается с конца этого срока; сумма: фонд берёт доход без 10% пенсионных взносов
+    const m=await g.evaluate(()=>{const t=T0();t.setDate(t.getDate()-20);setTC({p:{comp:iso(t)}});const due=addWork(t,5);$('trNextAct').querySelector('[data-d]').click();return [TC().p.ans===iso(due),$('trNextX').innerText.includes(dstr(addMon(due,1)))]});
+    is('нет ответа на жалобу: срок иска посчитан неверно',m[0]&&m[1]);is('выплата посчитана с дохода до вычетов',await g.evaluate(()=>{openProblem('jobless','jobless');trDemo();return trCalcVals().pay===103883}));
     ok('выплата при потере работы: свой путь и отмена',!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}
 
   // документ: пустые места посчитаны и заполняются, на печать уходит только он

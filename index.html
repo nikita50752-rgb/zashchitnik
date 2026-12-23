@@ -739,7 +739,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
         </div>
         <div id="trMomBox" class="hide"><label>Какой у вас случай</label>
           <select id="trMomT"><option value="126">Обычные роды, 126 дней</option><option value="140">Осложнённые роды или двойня, 140 дней</option><option value="170">Зона ядерных испытаний, обычные роды, 170 дней</option><option value="184">Зона ядерных испытаний, осложнённые роды или двойня, 184 дня</option></select>
-          <p class="hint">Доход впишите тот, с которого платили соцотчисления: он виден в eGov или у бухгалтера. Работали не весь год — всё равно впишите сумму за 12 и 24 месяца, так считает и фонд.</p></div>
+          <p class="hint">Доход впишите тот, с которого платили соцотчисления. Это зарплата минус 10% пенсионных взносов, она видна в eGov или у бухгалтера. Работали не весь год? Всё равно впишите сумму за 12 и 24 месяца, так считает и фонд.</p></div>
         <div class="grid2"><div id="trAW"><label id="trAL"></label><input id="trA" inputmode="numeric"></div><div id="trBW"><label id="trBL"></label><input id="trB" inputmode="numeric"></div></div>
         <details id="trAvgBox" class="hide opt2"><summary>Уточнить расчёт</summary>
           <p class="hint">Можно пропустить. Эти цифры есть в расчётных листах или у бухгалтера, с ними сумма точнее.</p>
@@ -2208,7 +2208,9 @@ const SICKCAP=25*MRP26;
 const MZPY={2023:70000,2024:85000,2025:85000,2026:85000,2027:110000};
 const gfssCap=y=>7*(MZPY[y]||MZPY[2027]);
 // средний доход за n месяцев до события, где каждый месяц урезан до предела своего года
-function gfssAvg(x,d,n){let t=0;for(let i=1;i<=n;i++)t+=Math.min(x,gfssCap(new Date(d.getFullYear(),d.getMonth()-i,1).getFullYear()));return t/n}
+// зарплата до вычетов → доход, с которого платят соцотчисления: минус 10% пенсионных взносов, не меньше МЗП и не больше 7 МЗП (СК ст. 245)
+const gfssBase=(x,y)=>Math.min(Math.max(x*.9,Math.min(x,MZPY[y]||MZPY[2027])),gfssCap(y));
+function gfssAvg(x,d,n,f=(x,y)=>Math.min(x,gfssCap(y))){let t=0;for(let i=1;i<=n;i++)t+=f(x,new Date(d.getFullYear(),d.getMonth()-i,1).getFullYear());return t/n}
 function momCalc(a,b){const D=trMomDates(),st=D?D.s:T0(),br=D?D.pdr:T0(),A=gfssAvg(a/12,st,12),B=Math.min(gfssAvg(b/24,br,24),gfssCap(br.getFullYear()));
   // уход: не меньше государственного пособия (5,76 МРП на первого ребёнка) и не больше 40% от 7 МЗП (Социальный кодекс, ст. 82, 85)
   const T=momT(),mrp=mrpOf(br.getFullYear()),care0=Math.round(B*0.4*0.9),low=b>0&&care0<Math.round(8.9*mrp);
@@ -2681,9 +2683,9 @@ function decBox(k,c){if(!back2(k)||c.komEx||c.courtDate)return '';
   const t=monTerm(pd(c.decDate),2);return '<div class="dl" style="margin-top:8px">'+(t.over?L`Два месяца после решения комиссии истекли ${dstr(t.last)}. Подавайте иск сразу, попросите восстановить срок и покажите дело юристу.`:L`Решение вручили ${dstr(pd(c.decDate))}. Подайте иск до <b class="when">${dstr(t.left>=0?t.e:t.last)}</b> — осталось ${daysTo(t.left>=0?t.e:t.last)} дн. Жалоба в инспекцию этот срок не останавливает.`)+'</div><div class="row"><button type="button" class="sec" data-ta="decUndo">'+L('Изменить')+'</button></div>'}
 // спор не с работодателем (выплата из фонда): свои шаги вместо «работодатель, инспекция, комиссия, суд»
 // path: [ключ, название, пояснение, вопрос о дне, кнопка, что сказать после отметки, кнопки карточки шага]
-function soloCase(k,c,st){let now=true;TR[k].path.forEach(([id,t,,ask,btn,end])=>{const d=(c.p||{})[id];
+function soloCase(k,c,st){let now=true;TR[k].path.forEach(([id,t,,ask,btn,end,,skip])=>{const d=(c.p||{})[id];let z;
   if(d)st('done','',L(t),esc(dstr(pd(d)))+'.'+(end?' '+end(pd(d)):''));
-  else if(now){now=false;st('now','p:'+id,L(t),askDay(L(ask))+dsel('tpx')+'<div class="row"><button type="button" data-ta="path" data-id="'+id+'">'+L(btn)+'</button></div>')}
+  else if(now){now=false;st('now','p:'+id,L(t),askDay(L(ask))+dsel('tpx')+'<div class="row"><button type="button" data-ta="path" data-id="'+id+'">'+L(btn)+'</button>'+(skip&&(z=skip())?'<button type="button" class="sec" data-ta="path" data-id="'+id+'" data-d="'+z[1]+'">'+z[0]+'</button>':'')+'</div>')}
   else st('lock','',L(t),L('Откроется после предыдущего шага.'))})}
 function trCaseRender(){const c=TC(),S=[],due=tDue(c),st=stepsTo(S,'trNextAct',trNextStep());
   $('trUndo').classList.toggle('hide',!(c.u||[]).length);
@@ -2716,7 +2718,7 @@ function trCaseRender(){const c=TC(),S=[],due=tDue(c),st=stepsTo(S,'trNextAct',t
   $('trSteps').innerHTML=S.join('')}
 ['trSteps','trNextAct'].forEach(i=>$(i).addEventListener('click',e=>{const b=e.target.closest('button[data-ta]');if(!b)return;const a=b.dataset.ta,c=TC();go(()=>{
   if(a==='doc'){const d=readD('tdx');if(d)setTC({docDate:d})}
-  else if(a==='path'){const d=readD('tpx');if(d)setTC({p:Object.assign({},c.p,{[b.dataset.id]:d})})}
+  else if(a==='path'){const d=b.dataset.d||readD('tpx');if(d)setTC({p:Object.assign({},c.p,{[b.dataset.id]:d})})}
   else if(a==='ok')setTC({resp:'ok',done:true,doneDate:iso(T0())});
   else if(a==='no')setTC({resp:'no'});
   else if(a==='insp'){const d=readD('tix');if(d&&d<c.docDate){$('tixE').textContent=L('Жалоба не может быть раньше обращения к работодателю.');return}if(d)setTC({inspDate:d,inspNum:$('tInspNum').value.trim().slice(0,40)})}
@@ -2944,7 +2946,7 @@ function trVacDays(){const m=Math.min(12,n0('trVacM'));return m?Math.round(24*m/
 // «Декрет»: даты по предполагаемой дате родов (70 дней до, 126 всего)
 function trMomDates(){const pdr=$('trP1').value?pd($('trP1').value):null;if(!pdr)return null;const T=momT(),pre=T>=170?91:70,s=new Date(pdr);s.setDate(s.getDate()-pre);const e=new Date(s);e.setDate(e.getDate()+T-1);return {pdr,s,e,T,pre}}
 // «Конверт»: сколько теряете
-function trEnvLoss(){const real=n0('trA'),off=n0('trB');if(!real||!off||real<=off)return null;const d=real-off,c=gfssCap(T0().getFullYear()),g=Math.min(real,c)-Math.min(off,c);return {d,pens:Math.round(d*0.1*12),mat:Math.round(g*4.2*0.9),care:Math.round(g*0.4*0.9)}}
+function trEnvLoss(){const real=n0('trA'),off=n0('trB');if(!real||!off||real<=off)return null;const d=real-off,y=T0().getFullYear(),g=gfssBase(real,y)-gfssBase(off,y);return {d,pens:Math.round(d*0.1*12),mat:Math.round(g*4.2*0.9),care:Math.round(g*0.4*0.9)}}
 // дневник смен (переработки и ночь). Время храним как UTC-мс, чтобы перевод часов на устройстве не сдвигал смены
 const HR=36e5,DAY=864e5;
 function shD(ds){const m=/^(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})$/.exec((ds||'').trim());if(!m)return null;
@@ -3486,7 +3488,7 @@ const INFO={
   [L('Как удалить'),L('Нажмите внизу страницы «Удалить мои данные». Сделайте это на чужом или общем телефоне. Восстановить удалённое нельзя.')],
   OWNER.mail&&[L('Вопросы'),OWNER.mail]].filter(Boolean)],
  src:()=>[L('Источники и методика'),[
-  [L('Законы и правила'),['Трудовой кодекс РК от 23.11.2015 № 414-V (редакция на 07.09.2026).','Нормативные постановления Конституционного Суда № 81-НП от 08.06.2026 и № 88-НП от 12.06.2026.','КоАП РК (ст. 86, 87, 93, 94, 98, 230), ГПК РК (ст. 148), АППК РК (ст. 63, 76, 91, 92, 99, 136), Налоговый кодекс РК 2025 г. (ст. 668).','Гражданский кодекс РК (ст. 187, 935, 937, 938, 940, 941, 946, 951), Закон РК «Об обязательном страховании работника от несчастных случаев» (ст. 19, 20): вред здоровью и гибель на работе.','Социальный кодекс РК (ст. 78, 82, 85, 99, 109, 113, 115, 116, 118, 245, 262): выплата при потере работы, декрет.','Нормативное постановление Верховного Суда РК № 1 от 28 ноября 2024 года: трудовые споры.','Приказ № 1053 от 28.12.2015: список вредных производств. Приказ № ҚР ДСМ-15 от 16.02.2022: нормы температуры на рабочем месте.','Единые правила исчисления средней заработной платы (приказ МЗСР РК № 908 от 30.11.2015) — отпускные, больничный, прогул.','Правила ЕСУТД (приказ № 353 от 03.09.2020), Закон «О реабилитации и банкротстве», Закон «Об адвокатской деятельности и квалифицированной юридической помощи», Договор о ЕАЭС.'].map(x=>L(x))],
+  [L('Законы и правила'),['Трудовой кодекс РК от 23.11.2015 № 414-V (редакция на 07.09.2026).','Нормативные постановления Конституционного Суда № 81-НП от 08.06.2026 и № 88-НП от 12.06.2026.','КоАП РК (ст. 86, 87, 93, 94, 98, 230), ГПК РК (ст. 148), АППК РК (ст. 63, 76, 91, 92, 99, 100, 136), Налоговый кодекс РК 2025 г. (ст. 668).','Гражданский кодекс РК (ст. 187, 935, 937, 938, 940, 941, 946, 951), Закон РК «Об обязательном страховании работника от несчастных случаев» (ст. 19, 20): вред здоровью и гибель на работе.','Социальный кодекс РК (ст. 78, 82, 85, 99, 109, 113, 115, 116, 118, 245, 262): выплата при потере работы, декрет.','Закон РК «О государственных и социально ответственных услугах» (ст. 25), Правила № 237 от 22.06.2023 (п. 33, 35, 58) и № 214 от 09.06.2023 (п. 53): выплата при потере работы, жалобы.','Нормативное постановление Верховного Суда РК № 1 от 28 ноября 2024 года: трудовые споры.','Приказ № 1053 от 28.12.2015: список вредных производств. Приказ № ҚР ДСМ-15 от 16.02.2022: нормы температуры на рабочем месте.','Единые правила исчисления средней заработной платы (приказ МЗСР РК № 908 от 30.11.2015) — отпускные, больничный, прогул.','Правила ЕСУТД (приказ № 353 от 03.09.2020), Закон «О реабилитации и банкротстве», Закон «Об адвокатской деятельности и квалифицированной юридической помощи», Договор о ЕАЭС.'].map(x=>L(x))],
   [L('Суммы и ставки'),['МРП: 2026 год — 4 325 ₸, 2027 год — 4 693 ₸; базовая ставка Национального Банка — 15,75% (решение от 04.12.2026).','Выплаты ГФСС (декрет, уход за ребёнком) — по формулам с gov.kz; точную сумму назначает фонд.'].map(x=>L(x))],
   [L('Как считаем'),L('Расчёты примерные: точные суммы зависят от ваших документов. Если норму не удалось подтвердить, номер статьи не указан.')]]]};
 function infoOpen(k){const d=$('lawDlg'),b=$('lawBody'),[t,P]=INFO[k](),add=(n,x)=>{const e=document.createElement(n);e.textContent=x;b.append(e)};
