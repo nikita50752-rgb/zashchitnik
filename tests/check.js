@@ -2,7 +2,7 @@
 const http=require('http'),fs=require('fs'),path=require('path'),zlib=require('zlib');
 const {chromium}=require('playwright');
 const ROOT=path.resolve(__dirname,'..'),MAX_KB=170; // столько сжатых килобайт можно загрузить до первого нажатия (сама страница)
-const TYPE={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.webmanifest':'application/manifest+json','.png':'image/png','.woff2':'font/woff2'};
+const TYPE={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webmanifest':'application/manifest+json','.png':'image/png','.woff2':'font/woff2'};
 const P=['pay','fire','final','nocon','over','vac','sick','fine','injury','mom','book','change','night','env'];
 let silent=false,bad=0;
 const srv=http.createServer((q,r)=>{if(silent)return; // сеть есть, но не отвечает
@@ -154,6 +154,42 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
         const lum=s=>{const v=s.match(/[\d.]+/g).map(Number);if(v.length>3&&v[3]<.5)return null;const k=/^color/.test(s)?1:255,[a,b,d]=v.map(x=>x/k).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*a+.7152*b+.0722*d};
         const out=[];document.querySelectorAll('body *').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||!e.checkVisibility())return;const s=getComputedStyle(e),l=lum(s.backgroundColor);if(l>.25&&r.width*r.height>1500)out.push(at+': яркое пятно '+(e.id||e.className||e.tagName))});return [...new Set(out)]},p+' '+w))}}
     ok('темы на телефоне: светлая и тёплая не темнеют, тёмная не слепит',!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}
+
+  // страницы для поиска: свежие, открываются без ошибок, ссылки живые, шаги, окошки, язык и тема работают как в приложении
+  {const O=require('../tools/otvety/sobrat.js'),out=await O.build(chromium),old=O.stale(out);
+    ok('страницы для поиска не отстали от приложения',!old.length,old.slice(0,5).join('\n   ')+'\n   запустите node tools/otvety/sobrat.js и положите изменения в коммит');
+    const SITE=(fs.readFileSync(ROOT+'/index.html','utf8').match(/rel="canonical" href="([^"]+)"/)||[])[1],isFile=u=>{const f=path.join(ROOT,new URL(u).pathname.replace(/\/$/,'/index.html'));return fs.existsSync(f)};
+    const list=O.DIR.map(d=>Object.keys(out).filter(f=>f.startsWith(d+'/')&&/index\.html$/.test(f)).map(f=>f.replace('index.html',''))),apps=new Set;
+    await Promise.all(list.map(async(L,i)=>{const [c,g]=await open({viewport:{width:320,height:640},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),fail=[],seen={};
+      for(const u of L){await g.goto(U+u);const r=await g.evaluate(async()=>{await document.fonts.ready;const q=s=>[...document.querySelectorAll(s)],A=(s,a)=>q(s).map(e=>e.getAttribute(a)),S=q('#toc .s'),wide=[],small=[],look=n=>{const w=document.documentElement.scrollWidth-innerWidth;if(w>0)wide.push(n+': '+w);q('a,button,summary').forEach(e=>{const r=e.getBoundingClientRect();if(r.height&&!e.matches('.card a,.st a,p a,.head *')&&r.height<40)small.push(e.textContent.trim().slice(0,30)+' '+Math.round(r.height))})};
+          look(1);S.forEach((a,n)=>{if(n){a.click();q('details').forEach(d=>d.open=true);look(n+1)}});
+          return {title:document.title,desc:A('meta[name=description]','content')[0],h1:q('h1').length,can:A('link[rel=canonical]','href')[0],alt:Object.fromEntries(q('link[hreflang]').map(e=>[e.hreflang,e.href])),lang:document.documentElement.lang,links:q('a[href]').map(e=>e.href),wide,small,steps:S.length,text:document.querySelector('main').textContent.length}});
+        const bad=t=>fail.push(u+': '+t);
+        if(r.h1!==1)bad('заголовков h1 '+r.h1);if(r.title.length>75||r.desc.length>160)bad(`заголовок ${r.title.length}, описание ${r.desc.length}`);if(r.can!==SITE+u)bad('canonical '+r.can);if(r.lang!==O.LANG[i])bad('язык '+r.lang);
+        for(const k of ['title','desc'])if(seen[r[k]])bad('повторяется '+k+' с '+seen[r[k]]);else seen[r[k]]=u;
+        const pair=r.alt[O.LANG[1-i]].replace(SITE,'');if(r.alt[O.LANG[i]]!==SITE+u||!(out[pair+'index.html']||'').includes(`hreflang="${O.LANG[i]}" href="${SITE+u}"`))bad('языки не ссылаются друг на друга');
+        if(r.wide.length)bad('прокрутка вбок '+r.wide);if(r.small.length)bad('мелкая кнопка '+[...new Set(r.small)].slice(0,3));if(r.steps&&(r.steps!==4||r.text<2500))bad('мало текста или шагов');
+        r.links.filter(x=>x.startsWith(U)).forEach(x=>{if(!isFile(x))bad('ссылка в никуда '+x);const p=new URL(x).searchParams.get('p');if(p)apps.add(p)})}
+      ok(`${L.length} страниц для поиска, ${i?'казахский':'русский'}`,L.length>1&&!fail.length&&!g.bad.length,[...fail,...g.bad].slice(0,8).join('\n   '));await c.close()}));
+    const map=out['sitemap.xml'],lost=list.flat().filter(u=>!map.includes(`<loc>${SITE+u}</loc>`));ok('карта сайта называет все страницы',!lost.length,lost.join());
+
+    const [c,g]=await open({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),fail=[],is=(n,v)=>v||fail.push(n),pane=w=>g.waitForFunction(w=>document.getElementById('trFlow').dataset.pane===w&&!document.documentElement.dataset.mv,w,{timeout:4000}).then(()=>1,()=>0);
+    for(const p of apps){await g.goto(`${U}?p=${p}&lang=ru`);await ready(g);is(`кнопка ?p=${p} не открывает раздел`,await g.evaluate(p=>navView().startsWith('p:'+p),p))}
+    const [ru,kk]=[0,1].map(i=>list[i].find(u=>(out[u+'index.html'].match(/\?p=pay/)||[]).length)); // первая страница про зарплату
+    await g.goto(U+ru);await g.tap('.row[data-w=calc] a');is('кнопка под ответом не открыла шаги',await pane('doc'));await g.tap('#toc .s:nth-child(3)');is('не открылся закон',await pane('case'));is('шаг открылся не сверху',await g.evaluate(()=>scrollY<2));
+    await g.goBack();is('«Назад» не вернул на шаг',await pane('doc'));await g.goBack();is('«Назад» не вернул к ответу',await pane('calc'));
+    await g.tap('.lawa');is('окошко закона пустое',await g.evaluate(()=>document.getElementById('lawDlg').open&&document.querySelectorAll('#lawBody h3,#lawBody .lawgo').length>1));await g.tap('#lawClose');
+    for(const k of ['terms','data','src']){await g.click(`[data-info=${k}]`);is('окошко пустое: '+k,await g.evaluate(()=>document.getElementById('lawDlg').open&&document.getElementById('lawBody').textContent.length>200));await g.click('#lawClose')}
+    await theme(g,'dark');is('тема не сменилась',await g.evaluate(()=>document.documentElement.dataset.theme==='dark'));
+    await g.click('#toc .s:nth-child(4)');await pane('more');await g.click('#langBtn');await g.waitForURL(U+'zhauaptar/**');is('другой язык открылся не на том же шаге',await pane('more'));is('тема не перешла на другую страницу',await g.evaluate(()=>document.documentElement.dataset.theme==='dark'));
+    await g.click('#dock a');await ready(g);is('приложение открылось не на языке страницы',await g.evaluate(()=>LANG==='kk'&&navView().startsWith('p:')));is('тема не перешла в приложение',await g.evaluate(()=>document.documentElement.dataset.theme==='dark'));
+    is('из приложения нет ссылки на ответы',await g.evaluate(()=>document.getElementById('fOtv').getAttribute('href')==='zhauaptar/'));
+    ok('страница для поиска: шаги, окошки, язык, тема, приложение',!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close();
+
+    // без скриптов весь текст виден сразу; без сети незнакомая страница ведёт на главную, а знакомая открывается
+    {const [c,g]=await open({javaScriptEnabled:false});await g.goto(U+ru);const n=await g.locator('.card').count();let v=0;for(let i=0;i<n;i++)v+=await g.locator('.card').nth(i).isVisible();ok('страница для поиска без скриптов',n>3&&v===n,`видно ${v} из ${n}`);await c.close()}
+    {const [c,g]=await open({serviceWorkers:'allow'});await g.goto(U);await ready(g);await g.evaluate(()=>navigator.serviceWorker.ready);await g.waitForFunction(()=>navigator.serviceWorker.controller);await g.goto(U+ru);await g.waitForFunction(async u=>!!await caches.match(u),U+ru);
+      await c.setOffline(true);await g.goto(U+ru);const seen=await g.isVisible('#appT');await g.goto(U+kk);ok('страницы для поиска без интернета',seen&&g.url()===U&&await g.evaluate(()=>typeof LANG==='string'));await c.close()}}
 
   await b.close();srv.close();srv.closeAllConnections();console.log(bad?`\nНе прошло: ${bad}`:'\nВсё в порядке');process.exit(bad?1:0)
 })().catch(e=>{console.error('✗',e.message);process.exit(1)});

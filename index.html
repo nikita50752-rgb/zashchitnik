@@ -1034,6 +1034,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
 <footer class="foot">
   <nav class="flinks" aria-label="О сайте">
     <button type="button" class="hide" id="instBtn">Установить на телефон</button>
+    <a id="fOtv" href="otvety/">Ответы на вопросы</a>
     <button type="button" data-info="terms">Условия использования</button>
     <button type="button" data-info="data">О ваших данных</button>
     <button type="button" data-info="src">Источники и методика</button>
@@ -1168,6 +1169,7 @@ function setLang(l){LANG=l;try{localStorage.setItem('zashchitnik_lang',l)}catch(
 // 2026-12-23 словами на языке страницы
 const dayT=s=>{const d=pd(s);return LANG==='kk'?d.getFullYear()+' жылғы '+d.getDate()+' '+MONKK[d.getMonth()]:d.getDate()+' '+MG[d.getMonth()]+' '+d.getFullYear()+' года'};
 function footRender(){$('fVer').textContent=L`Версия 1.0, обновлено ${dayT(DATES.site)}. Законы сверены ${dayT(DATES.laws)}. Сайт сделан с помощью искусственного интеллекта.`;
+  $('fOtv').href=LANG==='kk'?'zhauaptar/':'otvety/';
   $('fOwn').textContent='© 2026 '+(OWNER.name||L('Защитник'))+'. '+L('Все права защищены.');
   $('fMail').classList.toggle('hide',!OWNER.mail);if(OWNER.mail)$('fMail').href='mailto:'+OWNER.mail}
 

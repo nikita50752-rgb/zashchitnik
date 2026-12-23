@@ -16,6 +16,7 @@ self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
   e.waitUntil(net.then(res=>{if(res.ok&&!res.redirected){const cp=res.clone();return caches.open(C).then(c=>c.put(key,cp))}}).catch(()=>{}));
   const file=/\.(png|woff2)$/.test(u.pathname); // картинки и шрифты почти не меняются: сразу из копии
   e.respondWith(old.then(o=>{
-    if(!o)return net.catch(x=>r.mode==='navigate'?caches.match(HOME).then(h=>h||Promise.reject(x)):Promise.reject(x));
+    // страницы нет ни в сети, ни в копии: открываем главную по её адресу, иначе на чужом адресе не найдутся её файлы
+    if(!o)return net.catch(x=>r.mode==='navigate'&&key!==HOME?caches.match(HOME).then(h=>h?Response.redirect(HOME):Promise.reject(x)):Promise.reject(x));
     if(file)return o;
     return Promise.race([net.then(x=>x.ok?x:o,()=>o),new Promise(ok=>setTimeout(()=>{if(!done)slow=Date.now()+3e4;ok(o)},Date.now()<slow?0:WAIT))])}))});
