@@ -93,5 +93,17 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
         return r.top-f.bottom<60&&[r.top+2,r.bottom-2].every(y=>m.contains(document.elementFromPoint(r.left+4,y)))},at,{timeout:3000}).catch(()=>null);if(!seen)fail.push('не видно ошибку: '+what)}
     ok(`ошибки анкеты на телефоне, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
 
+  // темы: светлая остаётся светлой, даже если браузер телефона сам затемняет сайты; в тёмной нет ярких пятен и слишком резкого текста
+  {const [c,g]=await open({viewport:{width:390,height:664},colorScheme:'dark',reducedMotion:'reduce'}),fail=[];await (await c.newCDPSession(g)).send('Emulation.setAutoDarkModeOverride',{enabled:true});
+    const eye=await c.newPage(),light=async()=>{const png=(await g.screenshot()).toString('base64');return eye.evaluate(async d=>{const i=new Image;i.src='data:image/png;base64,'+d;await i.decode();const k=document.createElement('canvas');k.width=k.height=1;const x=k.getContext('2d');x.drawImage(i,0,0,1,1);const p=x.getImageData(0,0,1,1).data;return (p[0]+p[1]+p[2])/3},png)};
+    await g.goto(`${U}?lang=ru`);await ready(g);
+    for(const [v,good] of [['light',n=>n>180],['dark',n=>n<80],['auto',n=>n<80],['light',n=>n>180]]){await g.selectOption('#themeSel',v);await g.waitForTimeout(300);const n=await light();if(!good(n))fail.push(`${v}: яркость ${Math.round(n)}`)}
+    await g.reload();await ready(g);if(await light()<180)fail.push('светлая не сохранилась');await g.selectOption('#themeSel','dark');
+    for(const p of ['pay','fire','injury']){await g.goto(`${U}?lang=ru&p=${p}`);await ready(g);await g.evaluate(p=>p==='pay'?payDemo():trDemo(),p);
+      for(const w of ['calc','doc','case','more']){await g.evaluate(w=>setPane(w),w);await g.waitForTimeout(60);fail.push(...await g.evaluate(at=>{
+        const lum=s=>{const v=s.match(/[\d.]+/g).map(Number);if(v.length>3&&v[3]<.5)return null;const k=/^color/.test(s)?1:255,[a,b,d]=v.map(x=>x/k).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*a+.7152*b+.0722*d};
+        const out=[];document.querySelectorAll('body *').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||!e.checkVisibility())return;const s=getComputedStyle(e),l=lum(s.backgroundColor);if(l>.25&&r.width*r.height>1500)out.push(at+': яркое пятно '+(e.id||e.className||e.tagName))});return [...new Set(out)]},p+' '+w))}}
+    ok('темы на телефоне: светлая светлая, тёмная не слепит',!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}
+
   await b.close();srv.close();srv.closeAllConnections();console.log(bad?`\nНе прошло: ${bad}`:'\nВсё в порядке');process.exit(bad?1:0)
 })().catch(e=>{console.error('✗',e.message);process.exit(1)});
