@@ -113,7 +113,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   #hProb{container-type:inline-size}
   .cols{display:grid;gap:12px;padding-inline:var(--g)}
   .grp{--tint:var(--t1);background:var(--tint);--line:color-mix(in srgb,var(--ink) 13%,transparent);padding:20px 18px 8px;border-radius:var(--R)}
-  .g2{--tint:var(--t2)}.g3{--tint:var(--t3)}
+  .g1{--tint:var(--t1)}.g2{--tint:var(--t2)}.g3{--tint:var(--t3)}
   .tgrp{font-size:23px;letter-spacing:-.02em;margin:0 0 4px}
   .tiles{display:grid}
   button.tile{display:block;position:relative;width:100%;text-align:left;padding:15px 30px 15px 0;background:none;color:var(--ink);border:0;border-top:1px solid var(--line);border-radius:0;font-weight:400;font-size:17px;min-height:54px;line-height:1.3;transition:background-color .15s,box-shadow .15s}
@@ -237,7 +237,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   textarea{resize:vertical}
   select{appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(-45deg,transparent 50%,var(--muted) 50%);background-size:6px 6px;background-position:right 17px center,right 12px center;background-repeat:no-repeat}
   input.err{border-color:var(--bad)}
-  .msg{color:var(--bad);font-size:14.5px;margin-top:8px;min-height:1em}#trBinE:empty,#trIinE:empty{display:none}
+  .msg{color:var(--bad);font-size:14.5px;margin-top:8px;min-height:1em}#f .msg:empty{min-height:0;margin:0}#trBinE:empty,#trIinE:empty{display:none}
   .opts{display:grid;gap:8px}
   .two,.trq{grid-template-columns:repeat(2,minmax(0,1fr))}
   .opt{position:relative;min-width:0;overflow-wrap:break-word}
@@ -1210,19 +1210,23 @@ function navInit(){const t=navSt(),w=((t&&t.nav||'').split(':'))[3];if(w&&navVie
   else navPut({nav:v})}
 // необязательные поля анкеты свёрнуты, пока в них ничего не вписано; на компьютере места хватает, там они открыты
 function laterOpen(){document.querySelectorAll('#f .later').forEach(d=>{if(innerWidth>=980||[...d.querySelectorAll('input,select')].some(e=>e.value!==(e.defaultValue||'')))d.open=true})}
-function bad(id,msgId,text){$(id).classList.add('err');$(msgId).textContent=text;const d=$(id).closest('details');d&&!d.open?goField(id):$(id).focus();return false}
+// текст ошибки встаёт сразу под полем: внизу карточки его закрывала нижняя полоса с кнопкой
+function badAt(e,msgId,text){e.after($(msgId));$(msgId).textContent=text}
+function bad(id,msgId,text){$(id).classList.add('err');$(id).setAttribute('aria-describedby',msgId);badAt($(id),msgId,text);goField(id);return false}
+function errOff(){document.querySelectorAll('.err').forEach(e=>e.classList.remove('err'));document.querySelectorAll('.msg').forEach(e=>e.textContent='')}
+$('f').addEventListener('input',e=>{if(e.target.matches('.err,.dsel select'))errOff()});
 function check(){
-  document.querySelectorAll('.err').forEach(e=>e.classList.remove('err'));document.querySelectorAll('.msg').forEach(e=>e.textContent='');
+  errOff();
   if(s===2){
     const onlyVac=vacOn()&&!selM().length&&!(num('exact')>0);
     if(!onlyVac){
       if(!(num('per')>0)&&!(num('exact')>0))return bad('per','m2',L('Впишите зарплату в месяц или точную сумму долга.'));
-      if(!selM().length){$('m2').textContent=val('status')==='fired'?L('Отметьте хотя бы один месяц, за который не заплатили (или впишите только сумму при увольнении).'):L('Отметьте хотя бы один месяц, за который не заплатили.');return false}
+      if(!selM().length){badAt(document.querySelector('#f .mp'),'m2',val('status')==='fired'?L('Отметьте хотя бы один месяц, за который не заплатили (или впишите только сумму при увольнении).'):L('Отметьте хотя бы один месяц, за который не заплатили.'));$('m2').scrollIntoView({block:'center',behavior:SM()});return false}
     }
   }
   if(s===3&&!$('emp').value.trim())return bad('emp','m3',L('Без названия работодателя претензия недействительна.'));
   if(s===3&&$('bin').value&&!/^\d{12}$/.test($('bin').value))return bad('bin','m3',L('БИН — ровно 12 цифр (или оставьте пустым).'));
-  if(s===1&&val('status')==='fired'&&!$('firedD').value){$('m1').textContent=L('Выберите день, месяц и год увольнения.');$('fdD').focus();return false}
+  if(s===1&&val('status')==='fired'&&!$('firedD').value){$('m1').textContent=L('Выберите день, месяц и год увольнения.');goField('fdD');return false}
   if(s===5){
     if(!$('me').value.trim())return bad('me','m5',L('Впишите ФИО: претензия без подписи не принимается.'));
     if($('iin').value&&!/^\d{12}$/.test($('iin').value))return bad('iin','m5',L('ИИН — ровно 12 цифр (или оставьте пустым).'));
@@ -1641,7 +1645,7 @@ function drawM(){
   const l=selM();
   $('mSel').textContent=l.length?L`Отмечено: ${l.map(k=>{const [y,m]=k.split('-');return msUI(m-1)+' '+y}).join(', ')} (${l.length} мес.)`:L('Пока ничего не отмечено');
 }
-$('mGrid').onclick=e=>{const b=e.target.closest('.mb');if(!b||b.disabled)return;
+$('mGrid').onclick=e=>{const b=e.target.closest('.mb');if(!b||b.disabled)return;$('m2').textContent='';
   const s2=new Set(selM());s2.has(b.dataset.k)?s2.delete(b.dataset.k):s2.add(b.dataset.k);
   $('months').value=[...s2].join(',');save();drawM();$('m2').textContent=''};
 $('yPrev').onclick=()=>{yView--;drawM()}; $('yNext').onclick=()=>{yView++;drawM()};
