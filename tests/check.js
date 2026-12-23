@@ -15,6 +15,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
   const open=async(o={})=>{const c=await b.newContext({viewport:{width:320,height:640},acceptDownloads:true,serviceWorkers:'block',...o}),g=await c.newPage();
     g.bad=[];g.on('pageerror',e=>g.bad.push(e.message));g.on('console',m=>{if(m.type()==='error')g.bad.push(m.text())});
     g.on('request',r=>{if(/^http/.test(r.url())&&!r.url().startsWith(U))g.bad.push('чужой сервер: '+r.url())});return [c,g]};
+  const theme=async(g,v)=>{await g.click('#themeBtn');await g.click(`#lawDlg .th[data-v=${v}]`);await g.click('#lawClose');await g.waitForTimeout(500)};
   const ready=async g=>{await g.waitForFunction(()=>typeof navOn!=='undefined'&&navOn);await g.waitForFunction(()=>document.querySelector('.lawa'))};
 
   const kb=Math.round(zlib.gzipSync(fs.readFileSync(ROOT+'/index.html')).length/1024);
@@ -68,7 +69,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
   await Promise.all(['ru','kk'].map(async lang=>{const W=360,[c,g]=await open({viewport:{width:W,height:740},isMobile:true,hasTouch:true}),fail=[];
     const grow=()=>g.evaluate(()=>[...document.body.querySelectorAll('*')].map(e=>[e,parseFloat(getComputedStyle(e).fontSize)]).forEach(([e,s])=>e.style.fontSize=s*1.35+'px'));
     for(const p of ['','pay','fire']){await g.goto(`${U}?${p&&`p=${p}&`}lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);if(p)await g.evaluate(p=>p==='pay'?payDemo():trDemo(),p);await grow();
-      const r=await g.evaluate(()=>{const R=e=>e.getBoundingClientRect(),q=document.createRange();q.selectNodeContents(document.querySelector('#brand h1'));const a=R(q),b=R(document.getElementById('themeSel')),t=document.querySelector('#tbl td:nth-child(3)');
+      const r=await g.evaluate(()=>{const R=e=>e.getBoundingClientRect(),q=document.createRange();q.selectNodeContents(document.querySelector('#brand h1'));const a=R(q),b=R(document.getElementById('themeBtn')),t=document.querySelector('#tbl td:nth-child(3)');
         return {wide:document.documentElement.scrollWidth,hit:a.right>b.left&&a.bottom>b.top&&b.bottom>a.top,lbl:t&&getComputedStyle(t,'::before').content}});
       if(r.wide>W)fail.push(`${p||'главная'}: шире экрана, ${r.wide}`);if(r.hit)fail.push(`${p||'главная'}: «Тема» поверх названия`);if(p==='pay'&&!/:/.test(r.lbl||''))fail.push('у срока в списке нет подписи')}
     ok(`крупный шрифт на телефоне, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
@@ -92,6 +93,20 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
       const seen=await g.waitForFunction(i=>{const m=[...document.querySelectorAll('#f .msg')].find(e=>e.textContent&&e.offsetParent);if(!m)return false;const r=m.getBoundingClientRect(),f=document.getElementById(i).getBoundingClientRect();
         return r.top-f.bottom<60&&[r.top+2,r.bottom-2].every(y=>m.contains(document.elementFromPoint(r.left+4,y)))},at,{timeout:3000}).catch(()=>null);if(!seen)fail.push('не видно ошибку: '+what)}
     ok(`ошибки анкеты на телефоне, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
+
+  // темы: светлая остаётся светлой, даже если браузер телефона сам затемняет сайты; в тёмной нет ярких пятен и слишком резкого текста
+  {const [c,g]=await open({viewport:{width:390,height:664},colorScheme:'dark',reducedMotion:'reduce'}),fail=[];await (await c.newCDPSession(g)).send('Emulation.setAutoDarkModeOverride',{enabled:true});
+    const eye=await c.newPage(),light=async()=>{const png=(await g.screenshot()).toString('base64');return eye.evaluate(async d=>{const i=new Image;i.src='data:image/png;base64,'+d;await i.decode();const k=document.createElement('canvas');k.width=k.height=1;const x=k.getContext('2d');x.drawImage(i,0,0,1,1);const p=x.getImageData(0,0,1,1).data;return (p[0]+p[1]+p[2])/3},png)};
+    const vars=()=>g.evaluate(()=>{const s=getComputedStyle(document.documentElement);return ['color-scheme','--ink','--tone','--tilemix','--sheet'].map(k=>s.getPropertyValue(k)).join()});
+    await g.goto(`${U}?lang=ru`);await ready(g);
+    for(const [v,good] of [['light',n=>n>180],['warm',n=>n>170&&n<232],['dark',n=>n<80],['auto',n=>n<80],['light',n=>n>180]]){await theme(g,v);const n=await light();if(!good(n))fail.push(`${v}: яркость ${Math.round(n)}`);
+      const mix=await vars();if(/light|warm/.test(v)){await g.emulateMedia({colorScheme:'light'});const day=await vars();await g.emulateMedia({colorScheme:'dark'});if(mix!==day)fail.push(`${v}: в неё попали цвета тёмной`)}}
+    await g.reload();await ready(g);if(await light()<180)fail.push('светлая не сохранилась');await theme(g,'dark');
+    for(const p of ['pay','fire','injury']){await g.goto(`${U}?lang=ru&p=${p}`);await ready(g);await g.evaluate(p=>p==='pay'?payDemo():trDemo(),p);
+      for(const w of ['calc','doc','case','more']){await g.evaluate(w=>setPane(w),w);await g.waitForTimeout(60);fail.push(...await g.evaluate(at=>{
+        const lum=s=>{const v=s.match(/[\d.]+/g).map(Number);if(v.length>3&&v[3]<.5)return null;const k=/^color/.test(s)?1:255,[a,b,d]=v.map(x=>x/k).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*a+.7152*b+.0722*d};
+        const out=[];document.querySelectorAll('body *').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||!e.checkVisibility())return;const s=getComputedStyle(e),l=lum(s.backgroundColor);if(l>.25&&r.width*r.height>1500)out.push(at+': яркое пятно '+(e.id||e.className||e.tagName))});return [...new Set(out)]},p+' '+w))}}
+    ok('темы на телефоне: светлая и тёплая не темнеют, тёмная не слепит',!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}
 
   await b.close();srv.close();srv.closeAllConnections();console.log(bad?`\nНе прошло: ${bad}`:'\nВсё в порядке');process.exit(bad?1:0)
 })().catch(e=>{console.error('✗',e.message);process.exit(1)});

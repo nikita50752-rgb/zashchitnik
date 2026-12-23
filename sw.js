@@ -1,7 +1,7 @@
 // Работа без интернета. Сначала пробуем сеть, чтобы законы и суммы были свежими. Если сеть молчит WAIT мс или её нет,
 // показываем копию с телефона, а новую докачиваем: она откроется в следующий раз. Номер версии при правках менять не нужно.
 const C='zashchitnik-v2',WAIT=2000;
-const CORE=['./','manifest.webmanifest','kz/kk.js','kz/laws.js','fonts/golos-text.woff2','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
+const CORE=['./','manifest.webmanifest','kz/kk.js','kz/laws.js','fonts/nunito.woff2','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
 const HOME=new URL('./',self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 // на этом адресе могут жить и другие сайты автора: удаляем только свои старые копии

@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <!-- страница ни к кому не обращается, кроме своего сайта: чужие скрипты, шрифты и отправка данных запрещены -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <style id="fonts">
-  @font-face{font-family:"Golos Text";src:url(fonts/golos-text.woff2) format("woff2");font-weight:400 700;font-display:swap}
+  @font-face{font-family:"Nunito";src:url(fonts/nunito.woff2) format("woff2");font-weight:400 700;font-display:swap;size-adjust:106%;ascent-override:91%;descent-override:23%;line-gap-override:0%}
 </style>
 <!-- пока страница грузится: сразу показать нужный экран и запомнить нажатие, чтобы на медленном интернете оно не пропало -->
 <style id="boot">.boot-home #app{display:none}.boot-home #home{display:block!important}.boot-app #app,.boot-kk .wrap{visibility:hidden}[aria-busy=true]{opacity:.55}</style>
@@ -17,7 +18,7 @@ var tap=function(e){var b=e.target.closest&&e.target.closest('#home button,#lang
 d.addEventListener('click',tap);
 d.addEventListener('DOMContentLoaded',function(){c.remove('boot-app','boot-home');d.removeEventListener('click',tap);if(window.TAP){TAP.removeAttribute('aria-busy');TAP.click()}});
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP=e;if(window.instShow)instShow()})})(document)</script>
-<script>try{const t=localStorage.getItem('zashchitnik_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('zashchitnik_theme');if(t==='light'||t==='warm'||t==='dark'){document.documentElement.dataset.theme=t;document.querySelector('meta[name=color-scheme]').content=t==='dark'?'dark':'only light'}}catch(e){}</script>
 <title>Защитник: помощь работникам</title>
 <meta name="description" content="Трудовые споры в Казахстане: посчитать, сколько должен работодатель, и составить претензию, жалобу или иск. Бесплатно, на русском и казахском.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -34,7 +35,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
 <meta property="og:url" content="https://nikita50752-rgb.github.io/zashchitnik/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e5eae8" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#0b0d0e" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#181b1c" media="(prefers-color-scheme:dark)">
 <style>
   /* Защитник. Три спокойных матовых тона держат три группы проблем: деньги, увольнение и договор, здоровье и семья.
      Тон группы переходит в заголовок раздела. Синий, как паста ручки, только там, где отвечает или нажимает человек.
@@ -42,31 +43,41 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   :root{
     --bg:#ffffff; --surface:#ffffff; --sunk:#f2f4f3; --ink:#1f2324; --muted:#586062; --line:#d8dcdb; --edge:#8d9594;
     --acc:#2c4f8f; --acc-ink:#ffffff; --acc-soft:#e7edf7; --btn:#2c4f8f; --btn-ink:#ffffff; --btn-h:#213d72;
-    --gold-soft:#f3edda; --ok:#2f6b4a; --warn:#7d5a12; --bad:#a5322f;
-    --t1:#d3dfce; --t2:#d2dce7; --t3:#ead6d2; --tint:var(--t1);
-    --body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --gold-soft:#f3edda; --sheet:#fff; --sheet-ink:#141414; --sheet-a:#2c4f8f; --hw:700; --ok:#2f6b4a; --warn:#7d5a12; --bad:#a5322f;
+    --t1:#d3dfce; --t2:#d2dce7; --t3:#ead6d2; --tint:var(--t1); --c1:var(--ink); --c2:var(--ink); --c3:var(--ink); --tone:var(--c1);
+    --body:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     --g:max(16px,calc((100% - 1120px)/2)); --r:13px; --R:22px; --page:#f1f3f2; --ease:cubic-bezier(.3,.7,.2,1);
     --check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.3 3.3L13 5' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     --done:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill-rule='evenodd' d='M14 0a14 14 0 100 28 14 14 0 000-28zm-2 19.6l-5.2-5.2 1.7-1.7 3.5 3.5 7.6-7.7 1.7 1.7z'/%3E%3C/svg%3E");
     --lens:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M9 15A6 6 0 109 3a6 6 0 000 12zM13.5 13.5L18 18' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E");
     --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E");
-    color-scheme:light;
+    /* only: иначе браузер телефона с включённой «тёмной темой для сайтов» затемняет светлую тему сам, и выбор «Светлая» ничего не меняет */
+    color-scheme:only light;
   }
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-    --bg:#17191a; --surface:#1f2223; --sunk:#232728; --ink:#e4e7e5; --muted:#a4abac; --line:#363b3c; --edge:#6f7879;
-    --acc:#a9c1ec; --acc-ink:#152033; --acc-soft:#26314a; --btn:#a9c1ec; --btn-ink:#152033; --btn-h:#c3d4f3;
-    --gold-soft:#332e20; --page:#121415; --ok:#8cc7a4; --warn:#dcb867; --bad:#eda19b;
-    --t1:#26322a; --t2:#25303c; --t3:#3a2c2c; color-scheme:dark}}
+  /* тёмная тема мягкая: фон не чёрный, текст не белый, кнопки и лист документа не светятся */
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"],[data-theme="warm"]){
+    --bg:#181b1c; --surface:#212526; --sunk:#2b3032; --ink:#cfd3d1; --muted:#a4abac; --line:#363c3e; --edge:#6e7779;
+    --acc:#9fb5d8; --acc-ink:#1a2233; --acc-soft:#2a3342; --btn:#46669d; --btn-ink:#eaeff7; --btn-h:#3c5988;
+    --gold-soft:#2c2a23; --page:#181b1c; --ok:#86b398; --warn:#c9ab68; --bad:#dc9a94;
+    --t1:#242b28; --t2:#242a33; --t3:#2e2928; --c1:#a9c6af; --c2:#a6bddd; --c3:#dcb3ab; --tilemix:94%; --tilebase:#fff; --lift:none;
+    --sheet:#2b3032; --sheet-ink:#cfd3d1; --sheet-a:#9fb5d8; --hw:600; color-scheme:dark}}
   :root[data-theme="dark"]{
-    --bg:#17191a; --surface:#1f2223; --sunk:#232728; --ink:#e4e7e5; --muted:#a4abac; --line:#363b3c; --edge:#6f7879;
-    --acc:#a9c1ec; --acc-ink:#152033; --acc-soft:#26314a; --btn:#a9c1ec; --btn-ink:#152033; --btn-h:#c3d4f3;
-    --gold-soft:#332e20; --page:#121415; --ok:#8cc7a4; --warn:#dcb867; --bad:#eda19b;
-    --t1:#26322a; --t2:#25303c; --t3:#3a2c2c; color-scheme:dark}
-  [data-grp=g2]{--tint:var(--t2)}[data-grp=g3]{--tint:var(--t3)}
+    --bg:#181b1c; --surface:#212526; --sunk:#2b3032; --ink:#cfd3d1; --muted:#a4abac; --line:#363c3e; --edge:#6e7779;
+    --acc:#9fb5d8; --acc-ink:#1a2233; --acc-soft:#2a3342; --btn:#46669d; --btn-ink:#eaeff7; --btn-h:#3c5988;
+    --gold-soft:#2c2a23; --page:#181b1c; --ok:#86b398; --warn:#c9ab68; --bad:#dc9a94;
+    --t1:#242b28; --t2:#242a33; --t3:#2e2928; --c1:#a9c6af; --c2:#a6bddd; --c3:#dcb3ab; --tilemix:94%; --tilebase:#fff; --lift:none;
+    --sheet:#2b3032; --sheet-ink:#cfd3d1; --sheet-a:#9fb5d8; --hw:600; color-scheme:dark}
+  /* тёплая тема, как страница книги: не яркая и не тёмная */
+  :root[data-theme="warm"]{
+    --bg:#f8f2e6; --surface:#f8f2e6; --sunk:#eee5d3; --ink:#38322a; --muted:#645b4d; --line:#d8cdb8; --edge:#8f8471;
+    --acc:#3b5682; --acc-ink:#fbf6ec; --acc-soft:#e6e2d9; --btn:#3f5b88; --btn-ink:#fbf6ec; --btn-h:#314a71;
+    --gold-soft:#ecdfba; --page:#e9dfcb; --ok:#3a6546; --warn:#74520f; --bad:#97382e;
+    --t1:#d0d5b4; --t2:#cbd2d3; --t3:#e3c8b6; --sheet:#fbf6ec; --sheet-ink:#2d2822; --sheet-a:#3b5682}
+  [data-grp=g2]{--tint:var(--t2);--tone:var(--c2)}[data-grp=g3]{--tint:var(--t3);--tone:var(--c3)}
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;interpolate-size:allow-keywords;scroll-padding:calc(var(--hh,0px) + 12px) 0 96px}
   body{margin:0;font:16px/1.55 var(--body);background:var(--page);color:var(--ink);overflow-x:clip}
-  h1,h2,h3{font-weight:700;line-height:1.2;margin:0}
+  h1,h2,h3{font-weight:var(--hw);line-height:1.2;margin:0}
   h1,h2,h3,.tile b,.hero p{text-wrap:balance}p,li,.tile small,.hint{text-wrap:pretty}
   h2{font-size:25px;letter-spacing:-.012em;margin-bottom:12px}
   h3{font-size:17px}
@@ -81,12 +92,13 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .brand{flex:1 0 auto}
   .brand h1{font-size:20px;line-height:1.2;letter-spacing:-.01em}
   .brand small{display:block;font-size:13px;line-height:1.3;color:var(--muted)}
-  .head button,.head select{flex:none;width:auto;font:500 14px/1.3 var(--body);padding:9px 10px;border:0;background-color:transparent;color:var(--ink);box-shadow:none;border-radius:999px;cursor:pointer}
-  .head select{padding-right:26px}
+  .head button{flex:none;width:auto;font:500 14px/1.3 var(--body);padding:9px 10px;border:0;background-color:transparent;color:var(--ink);box-shadow:none;border-radius:999px;cursor:pointer}
+  #themeBtn{display:flex;align-items:center;gap:7px}
+  #themeBtn::before{content:"";box-sizing:border-box;width:16px;height:16px;border:1.8px solid;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
   #langBtn{margin:0 -10px 0 auto}
   @media (max-width:560px){.brand small{display:none}}
-  @media (max-width:359px){.head{gap:0}.brand h1{font-size:18px}.head button,.head select{font-size:13px;padding-inline:6px}.head select{padding-right:20px;background-position:right 11px center,right 6px center}#langBtn{margin-right:-6px}}
-  .head button:hover,.head select:hover{background-color:color-mix(in srgb,var(--ink) 7%,transparent)}
+  @media (max-width:359px){.head{gap:0}.brand h1{font-size:18px}.head button{font-size:13px;padding-inline:6px}#langBtn{margin-right:-6px}}
+  .head button:hover{background-color:color-mix(in srgb,var(--ink) 7%,transparent)}
 
   /* первый экран: вопрос и ответы на него */
   .hero{padding:12px var(--g) 18px}
@@ -113,13 +125,13 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   #hProb{container-type:inline-size}
   .cols{display:grid;gap:12px;padding-inline:var(--g)}
   .grp{--tint:var(--t1);background:var(--tint);--line:color-mix(in srgb,var(--ink) 13%,transparent);padding:20px 18px 8px;border-radius:var(--R)}
-  .g1{--tint:var(--t1)}.g2{--tint:var(--t2)}.g3{--tint:var(--t3)}
-  .tgrp{font-size:23px;letter-spacing:-.02em;margin:0 0 4px}
+  .g1{--tint:var(--t1);--tone:var(--c1)}.g2{--tint:var(--t2);--tone:var(--c2)}.g3{--tint:var(--t3);--tone:var(--c3)}
+  .tgrp{color:var(--tone);font-size:23px;letter-spacing:-.02em;margin:0 0 4px}
   .tiles{display:grid}
   button.tile{display:block;position:relative;width:100%;text-align:left;padding:15px 30px 15px 0;background:none;color:var(--ink);border:0;border-top:1px solid var(--line);border-radius:0;font-weight:400;font-size:17px;min-height:54px;line-height:1.3;transition:background-color .15s,box-shadow .15s}
   .tile:first-child,.q .tile{border-top-color:transparent}
   .tile b{font-weight:500}
-  .tile::after{content:"";position:absolute;right:0;top:calc(50% - 8px);width:16px;height:16px;background:var(--ink);opacity:.45;-webkit-mask:var(--chev) center/contain no-repeat;mask:var(--chev) center/contain no-repeat;transform:rotate(-90deg);transition:transform .2s var(--ease),opacity .2s}
+  .tile::after{content:"";position:absolute;right:0;top:calc(50% - 8px);width:16px;height:16px;background:var(--tone);opacity:.45;-webkit-mask:var(--chev) center/contain no-repeat;mask:var(--chev) center/contain no-repeat;transform:rotate(-90deg);transition:transform .2s var(--ease),opacity .2s}
   button.tile:hover::after{opacity:1;transform:translateX(4px) rotate(-90deg)}
   .tile small{display:block;font-size:14.5px;line-height:1.4;margin-top:3px;color:var(--muted)}
   .grp .tile small{display:none;color:color-mix(in srgb,var(--ink) 74%,var(--tint))}
@@ -270,7 +282,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   button:disabled{opacity:.45;cursor:default}
   button.sec,a.btn{background:none;border-color:var(--edge);color:var(--ink)}
   button.sec:hover,a.btn:hover{background:none;border-color:var(--ink)}
-  button.sec.on{background:var(--acc);color:var(--acc-ink)}
+  button.sec.on{background:var(--btn);color:var(--btn-ink)}
   a.btn{display:flex;align-items:center;justify-content:center;margin:0;text-align:center;text-decoration:none}
   #f>.row button{min-height:52px}#back{flex:0 1 34%}
   .fq{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
@@ -290,7 +302,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .mpg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
   .mb{padding:12px 0;background:none;border-color:var(--edge);color:var(--ink);font-weight:400;flex:none}
   .mb:hover{background:none;border-color:var(--ink)}
-  .mb.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+  .mb.on{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
   .mb:disabled{opacity:.35}
 
   /* таблица и списки */
@@ -328,7 +340,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .tl b.d{flex:0 0 92px;color:var(--acc);font-variant-numeric:tabular-nums}.tl.past b.d{color:var(--muted)}
 
   /* документ — лист бумаги */
-  pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15.5px/1.6 "Times New Roman",Times,serif;background:#fff;color:#141414;padding:26px 26px;margin:14px 0 0;max-height:300px;overflow:auto;border:1px solid var(--edge);border-radius:14px;color-scheme:light}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15.5px/1.6 "Times New Roman",Times,serif;background:var(--sheet);color:var(--sheet-ink);padding:26px 26px;margin:14px 0 0;max-height:300px;overflow:auto;border:1px solid var(--edge);border-radius:14px}
   pre.all{max-height:none}
   .full{display:block;background:none;border:0;padding:9px 0;color:var(--acc);font-weight:500;font-size:15px}.full:hover{background:none;text-decoration:underline;text-underline-offset:3px}.full+.row{margin-top:8px}
   @media (max-width:479px){.full+.row{gap:8px}.full+.row>button{flex:1 1 0;min-width:min-content;padding:10px 6px;font-size:14.5px}}
@@ -365,7 +377,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   /* законы: нажимаемые упоминания и окошко с описанием (на телефоне выезжает снизу) */
   a.lawa{color:var(--acc);cursor:pointer}
   a.lawa:hover{background:var(--acc-soft)}
-  pre a.lawa{color:#2c4f8f}pre a.lawa:hover{background:#e7edf7}
+  pre a.lawa{color:var(--sheet-a)}pre a.lawa:hover{background:var(--acc-soft)}
   #lawDlg{width:min(560px,calc(100vw - 32px));max-width:none;max-height:min(88vh,720px);overflow:auto;overscroll-behavior:contain;border:0;border-radius:var(--R);padding:26px 24px 20px;background:var(--surface);color:var(--ink);box-shadow:0 8px 40px rgba(15,20,22,.3);opacity:0;transform:translateY(24px);transition:opacity .28s,transform .38s var(--ease),display .38s allow-discrete,overlay .38s allow-discrete}
   #lawDlg[open]{opacity:1;transform:none}
   @starting-style{#lawDlg[open]{opacity:0;transform:translateY(24px)}}
@@ -378,6 +390,13 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   #lawDlg .lawgo{display:inline-block;font-weight:600;padding:8px 0;margin-bottom:14px}
   #lawDlg .lawgo+h3{border-top:1px solid var(--line);padding-top:18px}
   #lawDlg #lawNote{font-size:14px;color:var(--muted)}
+  /* выбор темы: у каждой свой образец */
+  .ths{display:grid;gap:8px;margin:16px 0}
+  .th small{display:block;font-size:14.5px;color:var(--muted)}
+  .th i{flex:none;box-sizing:border-box;width:62px;height:44px;margin-left:auto;padding:9px 9px 0;border:1px solid var(--edge);border-radius:11px;background:var(--p);--p:#e5eae8;--k:#fff;--b:#2c4f8f}
+  .th i::before{content:"";display:block;height:33px;border-radius:7px 7px 0 0;background:linear-gradient(var(--b),var(--b)) 7px 20px/20px 7px no-repeat,linear-gradient(var(--x),var(--x)) 7px 8px/28px 4px no-repeat,var(--k);--x:#1f2324}
+  .th[data-v=warm] i{--p:#e9dfcb;--k:#fbf6ec;--b:#3f5b88}.th[data-v=dark] i{--p:#181b1c;--k:#2b3032;--b:#46669d}.th[data-v=dark] i::before{--x:#cfd3d1}
+  .th[data-v=auto] i{--p:linear-gradient(90deg,#e5eae8 50%,#181b1c 50%);--k:linear-gradient(90deg,#fff 50%,#2b3032 50%)}.th[data-v=auto] i::before{background:var(--k)}
   #lawDlg #lawClose{width:100%;position:sticky;bottom:0;background:var(--btn);color:var(--btn-ink);box-shadow:0 0 0 12px var(--surface)}
   #lawDlg #lawClose:hover{background:var(--btn-h)}
   @media (max-width:599px){
@@ -420,8 +439,6 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
     /* нижняя полоса приподнята над содержанием */
     .dock,#f>.row{border-top:0;border-radius:20px 20px 0 0;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent),0 -8px 22px rgba(25,35,35,.16)}
   }
-  @media (max-width:979px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0b0d0e;--surface:#1f2324;--sunk:#2a3031;--line:#3d4546;--muted:#b3babb;--t1:#263d2c;--t2:#23364f;--t3:#4b302e;--tilemix:45%;--tilebase:#0b0d0e;--lift:none}}
-  @media (max-width:979px){:root[data-theme="dark"]{--page:#0b0d0e;--surface:#1f2324;--sunk:#2a3031;--line:#3d4546;--muted:#b3babb;--t1:#263d2c;--t2:#23364f;--t3:#4b302e;--tilemix:45%;--tilebase:#0b0d0e;--lift:none}}
   @media (max-width:979px){
     /* закрытый шаг дела: только название; тело появится, когда до него дойдёт очередь */
     .st.lock .stb,#trDocT{display:none}
@@ -445,7 +462,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
     .gtabs{display:flex;flex-wrap:wrap;gap:0 6px;padding-inline:var(--g)}
     .gtabs button{flex:1 1 0;min-width:min-content;display:grid;place-items:center;min-height:56px;margin-bottom:8px;padding:8px 6px;border:0;border-radius:16px;background:var(--tint);color:var(--ink);font-size:14.5px;font-weight:500;line-height:1.2}
     .gtabs button[aria-pressed=false]{background:color-mix(in srgb,var(--tint) 62%,var(--page))}
-    .gtabs button[aria-pressed=true]{margin-bottom:0;padding-bottom:12px;border-radius:16px 16px 0 0;font-weight:700}
+    .gtabs button[aria-pressed=true]{margin-bottom:0;padding-bottom:12px;border-radius:16px 16px 0 0;font-weight:700;color:var(--tone)}
     .q .gtabs{display:none}
     #hProb:not(.q) .grp{display:none;padding-top:10px}
     html:not([data-gt]) #hProb #g1,[data-gt=g1] #hProb #g1,[data-gt=g2] #hProb #g2,[data-gt=g3] #hProb #g3{display:block}
@@ -519,7 +536,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   <symbol id="i-env" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
 </svg>
 <div class="wrap">
-  <header class="head"><div class="brand" id="brand" title="На главную"><h1>Защитник</h1><small>Помощь работникам в Казахстане</small></div><select id="themeSel" aria-label="Тема"><option value="auto">Тема: авто</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select><button type="button" class="sec" id="langBtn">Қазақша</button></header>
+  <header class="head"><div class="brand" id="brand" title="На главную"><h1>Защитник</h1><small>Помощь работникам в Казахстане</small></div><button type="button" id="themeBtn" aria-haspopup="dialog">Тема</button><button type="button" class="sec" id="langBtn">Қазақша</button></header>
   <div id="home" class="hide">
       <div class="hstep pick hide" id="hCountry">
         <h2>Ваша страна</h2>
@@ -3349,12 +3366,18 @@ navInit();
   // новый «следующий шаг» заметен
   ['nextT','trNextT'].forEach(id=>{let was=$(id).textContent;new MutationObserver(()=>{const n=$(id).textContent;if(n===was)return;was=n;pop($(id),10)}).observe($(id),{childList:true,characterData:true,subtree:true})});
   if(LANG==='ru')document.querySelectorAll('#hProb .grp b,#hProb h3,#hProb h2').forEach(e=>{e.firstChild.nodeValue=nb(e.firstChild.nodeValue)});
-  // тема: как на устройстве, светлая или тёмная
-  const sel=$('themeSel'),own=R.dataset.theme||'',KEYT='zashchitnik_theme';let saved='';try{saved=localStorage.getItem(KEYT)||''}catch(e){}
-  const bar=v=>document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>{m.content=v==='light'||v==='auto'&&!i?'#e5eae8':'#0b0d0e'});
-  const paint=v=>{if(v==='auto'){if(own&&own!==saved)R.dataset.theme=own;else delete R.dataset.theme}else R.dataset.theme=v;bar(v)};
-  sel.value=saved||'auto';bar(sel.value);
-  sel.onchange=()=>{const v=sel.value;try{v==='auto'?localStorage.removeItem(KEYT):localStorage.setItem(KEYT,v)}catch(e){}go(()=>paint(v))};
+  // тема: как на устройстве, светлая, тёплая или тёмная
+  const own=R.dataset.theme||'',KEYT='zashchitnik_theme',THEMES={auto:['Как на устройстве','Светлая или тёмная, по настройкам телефона'],light:['Светлая','Для дня и яркого света'],warm:['Тёплая','Мягкий фон, глаза устают меньше'],dark:['Тёмная','Для вечера и темноты']},BAR={light:'#e5eae8',warm:'#e9dfcb',dark:'#181b1c'};
+  let cur='auto';try{const t=localStorage.getItem(KEYT);if(BAR[t])cur=t}catch(e){}
+  const host=own!==cur?own:''; // тему мог задать сайт, внутри которого открыта страница
+  const bar=v=>document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>{m.content=BAR[v]||BAR[i?'dark':'light']});
+  const paint=v=>{const cs=document.querySelector('meta[name=color-scheme]');if(cs)cs.content=v==='auto'?'light dark':v==='dark'?'dark':'only light';if(v!=='auto'||host)R.dataset.theme=v==='auto'?host:v;else delete R.dataset.theme;bar(v)};
+  const pick=v=>{cur=v;try{v==='auto'?localStorage.removeItem(KEYT):localStorage.setItem(KEYT,v)}catch(e){}paint(v)};
+  bar(cur);
+  $('themeBtn').onclick=()=>{const d=$('lawDlg'),K=Object.keys(THEMES);if(!d.showModal)return pick(K[(K.indexOf(cur)+1)%K.length]);
+    $('lawBody').innerHTML='<h3>'+L('Тема')+'</h3><div class="ths" role="radiogroup" aria-label="'+L('Тема')+'">'+K.map(v=>`<label class="opt th" data-v="${v}"><input type="radio" name="theme" value="${v}"${v===cur?' checked autofocus':''}><span>${L(THEMES[v][0])}<small>${L(THEMES[v][1])}</small></span><i></i></label>`).join('')+'</div>';
+    $('lawBody').querySelectorAll('input').forEach(e=>e.onchange=()=>pick(e.value));
+    $('lawNote').textContent=L('Если светлая тема всё равно тёмная, выключите затемнение сайтов в настройках браузера.');$('lawClose').textContent=L('Готово');d.showModal();d.scrollTop=0};
 })();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
