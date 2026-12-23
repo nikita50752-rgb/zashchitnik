@@ -220,19 +220,22 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .act .hint{margin:0 0 12px}.act .row{margin-top:12px}.act .row+.hint{margin:12px 0 0}.act>.row:first-child{margin-top:0}
   .ask{font-weight:600;margin:0 0 10px}.act input,.st input{margin-bottom:10px}
   .next .row button,.next .row .btn{flex:1 1 auto;padding-inline:11px}
-  .dq{display:flex;gap:8px}.dq button{flex:1 1 auto;min-height:48px;padding:10px 6px;font-size:15.5px;white-space:nowrap}.dq.open+.dsel{margin-top:10px}
+  .dq{display:flex;flex-wrap:wrap;gap:8px}.dq button{flex:1 1 auto;min-height:48px;padding:10px 6px;font-size:15.5px;white-space:nowrap}.dq.open+.dsel{margin-top:10px}
+  @media (max-width:359px){.dq{gap:6px}.dq button{padding-inline:4px;font-size:14.5px}}
   .dq button.on,.next .dq button.on{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
   /* списки даты и кнопка под ними нужны, только если выбрали «Другой день» */
   .dq:not(.open)+.dsel,.dq:not(.open)+.dsel+.msg:empty,.dq:not(.open)+.dsel+.msg+.row>button:first-child,.dq:not(.open)+.dsel+.msg+.row:has(>button:only-child){display:none}
   button.rem,button.undo,button.again{display:block;min-height:44px;font-weight:500;font-size:15px}
-  .rem{margin-top:10px}.next .rem{color:inherit;opacity:.85}.next .msg{color:inherit}.undo{margin-top:6px}
+  .rem{margin-top:10px}.next .rem,.next .undo{color:inherit;opacity:.85}.next .msg{color:inherit}.undo{margin-top:6px}
   .again{align-self:start;margin:0 4px 16px;color:var(--muted)!important}.again[data-sure="1"]{color:var(--bad)!important}
   .st.up .stb{color:var(--muted)}
   .grid2:has(>.hide){grid-template-columns:1fr}
   .next .eyebrow{font-size:15px;color:inherit;margin:0 0 4px}
   .next h2{font-size:23px!important;margin-bottom:8px}
-  .next button.sec{background:none;border-color:color-mix(in srgb,var(--ink) 45%,transparent)}
-  .next button.sec:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+  /* в карточке одна закрашенная кнопка: если сверху уже есть действие, ответы под чертой обычные */
+  .next button.sec,.next .row:not(:empty)+.act .row:not(.dq~*) button:not(.on){background:none;border-color:color-mix(in srgb,var(--ink) 45%,transparent);color:var(--ink)}
+  .next .row:empty{display:none}
+  .next button.sec:hover,.next .row:not(:empty)+.act .row:not(.dq~*) button:not(.on):hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
   .big{font-size:clamp(42px,12vw,68px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.035em;line-height:1.1;margin:0 0 10px}
   #trExtra>.more{margin-top:20px;padding-bottom:4px}#trExtra>.more[open]{padding-bottom:16px}
   .more{border-top:1px solid var(--line)}.dl+.more{margin-top:20px}.more summary{font-weight:600;font-size:18px;padding-block:14px}.more>.trl{margin:0 0 16px}.more+.row{border-top:1px solid var(--line);margin-top:0;padding-top:18px}
@@ -355,7 +358,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15.5px/1.6 "Times New Roman",Times,serif;background:var(--sheet);color:var(--sheet-ink);padding:26px 26px;margin:14px 0 0;max-height:300px;overflow:auto;border:1px solid var(--edge);border-radius:14px}
   pre.all{max-height:none}
   .full{display:block;background:none;border:0;padding:9px 0;color:var(--acc);font-weight:500;font-size:15px}.full:hover{background:none;text-decoration:underline;text-underline-offset:3px}.full+.row{margin-top:8px}
-  .row.four{display:grid;grid-template-columns:1fr 1fr}.row.four button{padding-inline:10px}
+  .row.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.row.four button{padding-inline:8px;overflow-wrap:anywhere}
   @media (min-width:700px){.row.four{grid-template-columns:repeat(4,1fr)}}
   .blk{margin:14px 0 0;font-size:15px;line-height:1.45}.blk .lnk{font-weight:600;padding:6px 0}
   #printDoc{display:none}
@@ -466,8 +469,8 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
     .note{margin-bottom:12px}
     /* на телефоне ссылки подвала стоят в два столбца, как строки одной таблички */
     .foot{padding-top:16px}
-    .flinks{display:grid;grid-template-columns:1fr 1fr;gap:1px;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--line)}
-    .flinks button,.flinks a{min-height:52px;padding:8px 14px;background:var(--surface);font-size:14.5px}
+    .flinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--line)}
+    .flinks button,.flinks a{min-width:0;min-height:52px;padding:8px 14px;background:var(--surface);font-size:14.5px;overflow-wrap:anywhere}
     .flinks button:hover{background:var(--surface)}
     .flinks>:nth-child(1 of :not(.hide)):nth-last-child(odd of :not(.hide)){grid-column:1/-1}
     .fsmall{margin-top:14px;padding-inline:2px}
@@ -649,6 +652,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <div id="trNextX"></div>
       <div class="row" id="trNextBtns"></div>
       <div class="act" id="trNextAct"></div>
+      <button type="button" class="lnk undo hide" id="trUndo">Отменить последнюю отметку</button>
       <button type="button" class="lnk rem" id="trIcs">Напоминания в календарь телефона</button>
       <div class="msg" id="trMi"></div>
     </div>
@@ -760,7 +764,6 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
     <div class="card" id="trCaseCard" data-w="case">
       <h2><span class="ico"><svg><use href="#i-flag"/></svg></span>Весь путь</h2>
       <div id="trSteps"></div>
-      <button type="button" class="lnk undo hide" id="trUndo">Отменить последнюю отметку</button>
       <div class="row"><button type="button" class="sec" id="trDone">Вопрос решён</button></div>
     </div>
     <div class="card" id="trEvCard" data-w="case">
@@ -866,6 +869,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <div id="nextX"></div>
       <div class="row" id="nextBtns"></div>
       <div class="act" id="nextAct"></div>
+      <button type="button" class="lnk undo hide" id="undo">Отменить последнюю отметку</button>
       <button type="button" class="lnk rem" id="ics">Напоминания в календарь телефона</button>
       <div class="msg" id="mi"></div>
     </div>
@@ -933,7 +937,6 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <h2><span class="ico"><svg><use href="#i-flag"/></svg></span>Весь путь</h2>
       <p class="hint" id="caseMoney" style="margin-top:0"></p>
       <div id="caseSteps"></div>
-      <button type="button" class="lnk undo hide" id="undo">Отменить последнюю отметку</button>
       <div class="row"><button type="button" class="sec" id="paidAll">Мне всё заплатили</button></div>
     </div>
 

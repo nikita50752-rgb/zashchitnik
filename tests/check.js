@@ -107,7 +107,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
       const mark=()=>g.evaluate(([p,k])=>(p==='pay'?CASE:TC())[k]||'',[p,sent]);
       await g.evaluate(p=>{const v=(i,x)=>{const e=document.getElementById(i);e.value=x;e.dispatchEvent(new Event('input',{bubbles:true}))};if(p==='pay'){v('per','300 000');v('months','2026-09');v('me','Иванов И');v('emp','ТОО');result()}else{v('trSal','300 000');v('trMe','Иванов И');v('trEmp','ТОО');trRender()}setPane('case')},p);
       is(p+': три списка даты видны сразу',!await g.isVisible(act+' .dsel'));is(p+': можно отменить, хотя отметок нет',!await g.isVisible(undo));
-      await g.click(act+' .dq [data-ago="1"]');is(p+': «Вчера» не отметило день',await mark());is(p+': дела нет в «Моих делах»',await g.evaluate(p=>!!CASES[p],p));
+      await g.click(act+' .dq [data-ago="1"]');is(p+': «Вчера» не отметило день',await mark());is(p+': отмену не видно рядом с шагом',await g.evaluate(u=>!!document.querySelector(u).closest('.next'),undo));is(p+': дела нет в «Моих делах»',await g.evaluate(p=>!!CASES[p],p));
       await g.click(undo);is(p+': отметка не отменилась',!await mark());
       await g.click(act+' .dq [data-ago=""]');is(p+': «Другой день» не открыл списки',await g.isVisible(act+' .dsel'));await g.click(act+' .dq [data-ago="0"]');is(p+': «Сегодня» не отметило день',await mark());
       await g.click('#crumbs a');await g.waitForFunction(()=>navView()==='h2');is(p+': на главной нет дела',await g.isVisible(`#contL [data-p0=${p}]`));await g.click(`#contL [data-p0=${p}]`);await g.waitForFunction(()=>PANE==='case');
