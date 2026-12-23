@@ -134,7 +134,7 @@ const low=t=>/^.[а-яёa-z ]/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t,do
 // n — название для документов, если подпись на экране туда не годится; s — документ, который просим у суда: без «своего учёта» и конвертов
 const nameOf=e=>info(e[0]).n||e[1];window.evName=nameOf;
 // что подтверждает документ, для иска (ГПК ст. 148): «трудовой договор (подтверждает факт работы)»
-window.evWhy=e=>{const x=info(e[0]),t=nameOf(e).split(/[ ,:]/)[0].toLowerCase();return !x.p||x.wit?'':` (подтвержда${x.m||/(ы|и|ые|ния|ства|фото)$/.test(t)?'ют':'ет'}${/^что /.test(x.p)?',':''} ${x.p})`};
+window.evWhy=e=>{const x=info(e[0]),t=nameOf(e).split(/[ ,:]/)[0].toLowerCase();return !x.p||x.wit?'':` (подтвержда${x.m||/(ы|и|ые|ния|ства|фото)$/.test(t)?'ют':'ет'}${/^(что|заключён ли) /.test(x.p)?',':''} ${x.p})`};
 // период известен только в расчёте зарплаты: это выбранные месяцы
 const period=t=>{const m=inPay()?$('months').value.split(',').filter(Boolean).sort():[];if(!m.length)return t;const [y,k]=m[m.length-1].split('-').map(Number);return t.replace('с ___ по ___',`с ${dstr(pd(m[0]+'-01'))} по ${dstr(new Date(y,k,0))}`)};
 const need=()=>{const c=kase();return items().filter(e=>(c.evq||{})[e[0]]&&!(c.ev||{})[e[0]]&&info(e[0]).own)},needRu=e=>'– '+low(period(info(e[0]).s||nameOf(e)))+(info(e[0]).p?'; нужно, чтобы подтвердить: '+info(e[0]).p:'')+'.';
