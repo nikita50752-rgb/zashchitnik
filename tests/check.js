@@ -128,6 +128,13 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     is('нет ответа на жалобу: срок иска посчитан неверно',m[0]&&m[1]);is('выплата посчитана с дохода до вычетов',await g.evaluate(()=>{openProblem('jobless','jobless');trDemo();const v=(i,x)=>{$(i).value=x;$(i).dispatchEvent(new Event('input',{bubbles:true}))},a=trCalcVals().pay;v('trA','2 000 000');v('trB','10');return a===103883&&trCalcVals().pay===21263}));
     ok('выплата при потере работы: свой путь и отмена',!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}
 
+  // приложения иска: документы о согласительной комиссии названы во всех случаях, кроме тех, где она не нужна (ТК ст. 159; ГПК ст. 149, 152)
+  {const [c,g]=await open({viewport:{width:390,height:844},reducedMotion:'reduce'});await g.goto(`${U}?lang=ru&p=fire`);await ready(g);await g.evaluate(()=>pack('temy'));
+    const r=await g.evaluate(()=>{const bad=[];let n=0;Object.keys(TR).filter(k=>!TR[k].solo).forEach(k=>{openProblem(KPAR[k]||k,k);trDemo();
+      [[{},TR[k].noKom?null:/заявления в согласительную комиссию/],[{komNone:true},TR[k].noKom?null:/документ об отсутствии согласительной комиссии/],[{komEx:'micro'},null]].forEach(([x,w])=>{Object.assign(TC(),{komNone:false,komEx:''},x);n++;
+        const t=trCourt(trF()).match(/Приложения:.*/)[0];if(w?!w.test(t)||x.komNone&&/решение/.test(t):/согласительн/.test(t))bad.push(k+' '+JSON.stringify(x)+': '+t.slice(0,300))})});return {bad,n}});
+    ok('иск: приложения о согласительной комиссии',r.n>100&&!r.bad.length&&!g.bad.length,[r.n,...r.bad.slice(0,6),...g.bad].join('\n   '));await c.close()}
+
   // документ: пустые места посчитаны и заполняются, на печать уходит только он
   {const [c,g]=await open({viewport:{width:390,height:844},reducedMotion:'reduce'}),fail=[],is=(n,v)=>v||fail.push(n);await g.goto(`${U}?lang=ru&p=vac`);await ready(g);
     await g.evaluate(()=>{trDemo();setPane('doc');document.querySelector('#trTabs [data-k=court]').click()});let n=await g.evaluate(()=>+document.getElementById('trDocB').dataset.n);is('в иске не найдены пустые места',n>0);
