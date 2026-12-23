@@ -76,7 +76,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
 
   // главная на телефоне: список одной группы виден без прокрутки, все проблемы открываются кнопками групп, поиск ищет во всех
   await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:390,height:844}}),fail=[],seen=new Set;await g.goto(`${U}?lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
-    for(const k of ['g1','g2','g3']){await g.click(`#gTabs [data-g=${k}]`);const r=await g.evaluate(()=>[...document.querySelectorAll('#hProb [data-p]')].filter(e=>e.offsetParent).map(e=>[e.dataset.p,e.getBoundingClientRect().bottom]));
+    for(const k of ['g1','g2','g3']){await g.click(`#gTabs [data-g=${k}]`);await g.waitForFunction(k=>document.getElementById(k).offsetParent&&!MV,k);const r=await g.evaluate(()=>[...document.querySelectorAll('#hProb [data-p]')].filter(e=>e.offsetParent).map(e=>[e.dataset.p,e.getBoundingClientRect().bottom]));
       r.forEach(([p])=>seen.add(p));if(r.some(([,y])=>y>844))fail.push(k+': список не помещается на экран')}
     if(P.some(p=>!seen.has(p)))fail.push('не найти: '+P.filter(p=>!seen.has(p)));
     await g.fill('#find',lang==='kk'?'жұмыстан шығарды':'меня уволили');if(!await g.isVisible('[data-p=fire]')||await g.isVisible('#gTabs'))fail.push('поиск не показал раздел из другой группы');
@@ -130,6 +130,16 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     await g.fill('#find','кактус');if(!await g.isVisible('#none')||!await g.isVisible('#hProb [data-p=pay]'))fail.push('поиск без ответа: пустой экран');
     for(const [q,p] of [['не выплачивают','pay'],['оштрафовали','fine'],['айлық','pay'],['құлап қалдым','injury']]){await g.fill('#find',q);if(!await g.isVisible(`#hProb [data-p=${p}]`)||await g.isVisible('#none'))fail.push('поиск не понял «'+q+'»')}
     ok(`подвал и поиск, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
+
+  // плавные переходы: быстрые нажатия и «Назад» не теряются, после движения ничего не остаётся; кто выключил движение, видит экран сразу
+  {const [c,g]=await open({viewport:{width:390,height:760}}),fail=[],is=(n,v)=>v||fail.push(n);await g.goto(U+'?lang=ru');await ready(g);
+    const tap=async q=>{await g.waitForFunction(q=>document.querySelector(q),q);const r=await g.evaluate(q=>{const r=document.querySelector(q).getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]},q);await g.mouse.click(...r);await g.waitForTimeout(90)};
+    const still=()=>g.waitForFunction(()=>!MV&&!document.documentElement.dataset.mv&&!document.querySelector('[style*=view-transition]'),null,{timeout:4000}).then(()=>1,()=>0);
+    await tap('#hProb [data-p=vac]');await g.waitForFunction(()=>PANE==='calc'&&navView()==='p:vac');for(const w of ['doc','case','more'])await tap(`#toc [data-w0=${w}]`);
+    is('быстрое нажатие потерялось',await g.waitForFunction(()=>navView()==='p:vac::more',null,{timeout:3000}).then(()=>1,()=>0));is('движение не закончилось',await still());
+    await g.evaluate(()=>{history.back();setTimeout(()=>history.back(),70);setTimeout(()=>history.back(),140)});is('быстрое «Назад» сбилось',await g.waitForFunction(()=>navView()==='p:vac'&&!MV,null,{timeout:4000}).then(()=>1,()=>0));is('движение не закончилось после «Назад»',await still());
+    await g.emulateMedia({reducedMotion:'reduce'});is('движение выключено, а экран сменился не сразу',await g.evaluate(()=>{document.querySelector('#toc [data-w0=doc]').click();return PANE==='doc'&&!MV}));
+    ok('плавные переходы',!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}
 
   // темы: светлая остаётся светлой, даже если браузер телефона сам затемняет сайты; в тёмной нет ярких пятен и слишком резкого текста
   {const [c,g]=await open({viewport:{width:390,height:664},colorScheme:'dark',reducedMotion:'reduce'}),fail=[];await (await c.newCDPSession(g)).send('Emulation.setAutoDarkModeOverride',{enabled:true});

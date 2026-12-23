@@ -521,7 +521,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   html:not(.vt)[data-dir=back] .step{animation-name:in-l}
   #firedBox,#vacBox,.share,#trShiftBox,.ans{animation:show .25s}
   html:not(.vt) .hstep,html:not(.vt) .lay{animation:show .25s}
-  /* переход между экранами: нажатия проходят насквозь, ждать конца движения не нужно */
+  /* переход между экранами */
   ::view-transition{pointer-events:none}
   ::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,.7,.1,1)}
   /* осталось на экране: переезжает и меняет размер, содержимое быстро перетекает */
@@ -1078,6 +1078,11 @@ function go(fn,how='soft',from,to){
   const t=MV=document.startViewTransition(()=>{mvIn=true;try{fn();tocNow()}finally{mvIn=false}R.dataset.mv=how;names(to&&to())});
   t.ready.catch(()=>{});t.finished.catch(()=>{}).then(()=>{if(MV===t){MV=null;mvName();delete R.dataset.mv}});
 }
+// пока идёт движение, браузер отдаёт нажатия всей странице. Обрываем движение и передаём нажатие тому, что под пальцем
+let mvHit=false;
+addEventListener('pointerdown',e=>{mvHit=!!MV&&e.target===document.documentElement;if(mvHit)MV.skipTransition()},true);
+addEventListener('click',e=>{if(!mvHit||e.target!==document.documentElement)return;mvHit=false;
+  const x=document.elementFromPoint(e.clientX,e.clientY),b=x&&x.closest('button,a,label,summary,input,select,textarea');if(b){b.focus({preventScroll:true});b.click()}},true);
 // появилось на том же экране: мягко всплывает
 function rise(e){if(e.animate&&!RM.matches&&!MV)e.animate([{opacity:0,transform:'translateY(10px)'},{}],{duration:340,easing:EASE})}
 // проявить текст, не мигая фоном
