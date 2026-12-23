@@ -161,13 +161,21 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     await g.click('#wipeBtn');await Promise.all([g.waitForEvent('load'),g.click('#wipeBtn')]);await ready(g);await go('pay');is('«Удалить мои данные» оставило файлы',await count()==='0,0'&&await g.evaluate(()=>new Promise(d=>{const r=indexedDB.open('zashchitnik');r.onsuccess=()=>{const q=r.result.transaction('data').objectStore('data').count();q.onsuccess=()=>d(!q.result)}})));
     ok(`доказательства: файлы, папка, удаление, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
 
-  // доказательства во всех разделах: у каждого пункта есть пояснение и перевод, самое нужное открыто
-  await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:320,height:640},reducedMotion:'reduce'}),fail=[];
+  // доказательства во всех разделах и случаях: у каждого пункта есть пояснение и перевод, статьи нажимаются, самое нужное открыто
+  {const fail=[];let D;new Function('addDok',fs.readFileSync(path.join(ROOT,'kz/dokaz.js'),'utf8'))(o=>D=o);
+    for(const k in D)for(const i in D[k])if(D[k][i].own&&!D[k][i].s)fail.push(`${k}.${i}: нет названия документа для просьбы к суду`);
+    ok('доказательства: у документов работодателя есть название для иска',!fail.length,fail.join('\n   '))}
+  await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:320,height:640},reducedMotion:'reduce'}),fail=[];let cases=0;
     for(const p of P){await g.goto(`${U}?p=${p}&lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l&&window.evDraw,lang);
-      const r=await g.evaluate(p=>{if(p==='pay')payDemo();else trDemo();setPane('ev');const w=document.getElementById(p==='pay'?'res':'trFlow').querySelector('[data-evb=list]'),I=[...w.querySelectorAll('.evi:not([data-e="+"])')];
-        return {n:I.length,open:I.filter(e=>e.open).length,no:I.filter(e=>!e.querySelector('summary small')||!e.querySelector('.evb p')).map(e=>e.dataset.e),wide:document.documentElement.scrollWidth-innerWidth,miss:[...MISS]}},p);
-      if(r.n<3||r.open!==1)fail.push(`${p}: пунктов ${r.n}, открыто ${r.open}`);if(r.no.length)fail.push(p+': нет пояснения: '+r.no);if(r.wide>0)fail.push(p+': прокрутка вбок '+r.wide);if(r.miss.length)fail.push(p+': нет перевода: '+r.miss.slice(0,3).join(' | '))}
-    ok(`доказательства во всех разделах, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
+      const R=await g.evaluate(async p=>{await pack('temy');const out=[];
+        for(const [k] of SUBS[p]||[[p]]){if(SUBS[p])openProblem(p,k);if(p==='pay')payDemo();else trDemo();setPane('ev');await new Promise(r=>setTimeout(r));
+          const w=document.getElementById(p==='pay'?'res':'trFlow').querySelector('[data-evb=list]'),I=[...w.querySelectorAll('.evi:not([data-e="+"])')],ids=t=>I.filter(t).map(e=>e.dataset.e);
+          out.push({k,n:I.length,open:I.filter(e=>e.open).length,no:ids(e=>!e.querySelector('summary small')||!e.querySelector('.evb p')),law:ids(e=>[...e.querySelectorAll('.evb p')].some(t=>/ст\. \d|\d-бап/.test(t.textContent)&&!t.querySelector('.lawa'))),
+            ask:!!w.querySelector('[data-x=ask]'),solo:p!=='pay'&&!!TR[k].solo,wide:document.documentElement.scrollWidth-innerWidth,miss:[...MISS]});MISS.clear()}
+        return out},p);
+      for(const r of R){cases++;const n=r.k===p?p:p+'/'+r.k;if(r.n<3||r.open!==1)fail.push(`${n}: пунктов ${r.n}, открыто ${r.open}`);if(r.no.length)fail.push(n+': нет пояснения: '+r.no);if(r.law.length)fail.push(n+': статья не нажимается: '+r.law);
+        if(r.solo&&r.ask)fail.push(n+': работодателя в деле нет, а сайт предлагает просить документ у него');if(r.wide>0)fail.push(n+': прокрутка вбок '+r.wide);if(r.miss.length)fail.push(n+': нет перевода: '+r.miss.slice(0,3).join(' | '))}}
+    ok(`доказательства во всех разделах, ${cases} случаев, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
 
   // подвал: ссылки ровными столбцами, все нажимаются пальцем; поиск без ответа не оставляет пустой экран
   await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:360,height:740},isMobile:true,hasTouch:true}),fail=[];await g.goto(`${U}?lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
