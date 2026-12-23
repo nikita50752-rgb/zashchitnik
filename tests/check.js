@@ -3,7 +3,7 @@ const http=require('http'),fs=require('fs'),path=require('path'),zlib=require('z
 const {chromium}=require('playwright');
 const ROOT=path.resolve(__dirname,'..'),MAX_KB=170; // столько сжатых килобайт можно загрузить до первого нажатия (сама страница)
 const TYPE={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.webmanifest':'application/manifest+json','.png':'image/png','.woff2':'font/woff2'};
-const P=['pay','fire','final','nocon','over','vac','sick','fine','injury','mom','book','change','night','env'];
+const P=['pay','fire','final','nocon','over','vac','sick','fine','injury','mom','book','change','night','env','loss','idle','prob','term','jobless','danger','harm'];
 let silent=false,bad=0;
 const srv=http.createServer((q,r)=>{if(silent)return; // сеть есть, но не отвечает
   const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));
@@ -20,24 +20,26 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
 
   const kb=Math.round(zlib.gzipSync(fs.readFileSync(ROOT+'/index.html')).length/1024);
   ok(`index.html сжатый — ${kb} КБ, предел ${MAX_KB}`,kb<=MAX_KB,'вынесите большие тексты в отдельный файл');
-  ok('нет ничего, что работает только через Claude',!['index.html','papka.js','kz/kk.js','kz/laws.js','kz/dokaz.js','sw.js'].some(f=>/claude/i.test(fs.readFileSync(path.join(ROOT,f),'utf8'))),'решение владельца 22.12.2026: такие части из приложения убраны');
+  ok('нет ничего, что работает только через Claude',!['index.html','papka.js','kz/kk.js','kz/laws.js','kz/dokaz.js','kz/temy.js','sw.js'].some(f=>/claude/i.test(fs.readFileSync(path.join(ROOT,f),'utf8'))),'решение владельца 22.12.2026: такие части из приложения убраны');
 
-  // все разделы на двух языках: без ошибок, без прокрутки вбок, всё переведено
-  await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open();const fail=[];
+  // все разделы и случаи внутри них на двух языках: без ошибок, без прокрутки вбок, всё переведено
+  await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open();const fail=[];let cases=0;
     for(const p of P){await g.goto(`${U}?p=${p}&lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
-      const r=await g.evaluate(p=>{if(p==='pay')payDemo();else trDemo();
-        [...document.querySelectorAll(p==='pay'?'.tab:not(#trTabs .tab)':'#trTabs .tab')].forEach(t=>t.click());
-        return {view:navView(),wide:document.documentElement.scrollWidth-innerWidth,doc:document.getElementById(p==='pay'?'doc':'trDoc').textContent.length,miss:[...MISS]}},p);
-      if(!r.view.startsWith('p:'+p))fail.push(p+': открылся другой экран');if(r.wide>0)fail.push(p+': прокрутка вбок '+r.wide);
-      if(r.doc<200)fail.push(p+': документ пустой');if(r.miss.length)fail.push(p+': нет перевода: '+r.miss.slice(0,3).join(' | '))}
-    ok(`14 разделов, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].slice(0,8).join('\n   '));await c.close()}));
+      const R=await g.evaluate(async p=>{await pack('temy');const out=[];
+        for(const [k] of SUBS[p]||[[p]]){if(SUBS[p])openProblem(p,k);if(p==='pay')payDemo();else trDemo();let doc='',short=0;
+          [...document.querySelectorAll(p==='pay'?'.tab:not(#trTabs .tab)':'#trTabs .tab:not(.hide)')].forEach(t=>{t.click();const d=document.getElementById(p==='pay'?'doc':'trDoc').textContent;doc+=d;if(d.length<200)short++});
+          out.push({k,view:navView(),wide:document.documentElement.scrollWidth-innerWidth,short,junk:(doc.match(/.{0,30}(undefined|NaN|\[object).{0,20}/)||[''])[0],miss:[...MISS]});MISS.clear()}
+        return out},p);
+      for(const r of R){cases++;const n=r.k===p?p:p+'/'+r.k;if(!r.view.startsWith('p:'+p))fail.push(n+': открылся другой экран');if(r.wide>0)fail.push(n+': прокрутка вбок '+r.wide);
+        if(r.short)fail.push(n+': документ пустой');if(r.junk)fail.push(n+': мусор в документе: '+r.junk);if(r.miss.length)fail.push(n+': нет перевода: '+r.miss.slice(0,3).join(' | '))}}
+    ok(`${P.length} разделов, ${cases} случаев, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].slice(0,8).join('\n   '));await c.close()}));
 
   // без интернета после первого захода
   {const [c,g]=await open({serviceWorkers:'allow'});await g.goto(U);await ready(g);await g.evaluate(()=>navigator.serviceWorker.ready);
     await g.waitForFunction(async()=>(await (await caches.open((await caches.keys())[0])).keys()).length>=12);
     await c.setOffline(true);await g.goto(U+'?p=over');await ready(g);await g.click('#langBtn');await g.waitForFunction(()=>LANG==='kk');
-    await g.evaluate(()=>trDemo());await g.click('#toc [data-w0=doc]');const [d]=await Promise.all([g.waitForEvent('download'),g.click('#dockB')]);
-    const z=fs.readFileSync(await d.path());ok('без интернета: раздел, законы, казахский и Word',z.readUInt32LE(0)===0x04034b50&&z.includes('word/document.xml')&&!g.bad.length,g.bad.join(' | '));
+    await g.evaluate(()=>trDemo());await g.goto(U+'?p=loss');await g.waitForFunction(()=>TR.loss&&trKind()==='loss');await g.evaluate(()=>trDemo());await g.click('#toc [data-w0=doc]');const [d]=await Promise.all([g.waitForEvent('download'),g.click('#dockB')]);
+    const z=fs.readFileSync(await d.path());ok('без интернета: разделы, законы, казахский и Word',z.readUInt32LE(0)===0x04034b50&&z.includes('word/document.xml')&&!g.bad.length,g.bad.join(' | '));
     await c.setOffline(false);silent=true;const t=Date.now(),g2=await c.newPage();await g2.goto(U,{waitUntil:'domcontentloaded',timeout:15000}).catch(()=>{});
     ok('сеть молчит: открывается из копии',Date.now()-t<5000,(Date.now()-t)+' мс');silent=false;await c.close()}
 
@@ -115,6 +117,17 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     const miss=await g.evaluate(()=>[...MISS]);is('нет перевода: '+miss.slice(0,3).join(' | '),!miss.length);
     ok(`путь дела и «Мои дела», ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
 
+  // выплата при потере работы: здесь свой путь без работодателя, каждый шаг отмечается, отметки снимаются по одной
+  {const [c,g]=await open({viewport:{width:390,height:844},reducedMotion:'reduce'}),fail=[],is=(n,v)=>v||fail.push(n);await g.goto(`${U}?lang=ru&p=jobless`);await ready(g);await g.waitForFunction(()=>TR.jobless&&trKind()==='jobless');
+    for(const [k,n] of [['jobless',4],['joblessno',3]]){await g.evaluate(k=>{openProblem('jobless',k);setPane('case')},k);const head=()=>g.evaluate(()=>$('trNext').innerText);let was=await head();const first=was;is(k+': шаг зовёт к работодателю',!/работодател/i.test(was));
+      for(let i=0;i<n;i++){await g.click('#trNextAct .dq [data-ago="0"]');const now=await head();is(k+': шаг '+(i+1)+' не сменился',now!==was);was=now}
+      is(k+': после последнего шага ещё спрашивают день',!await g.locator('#trNextAct .dq').count());
+      for(let i=0;i<n;i++)await g.click('#trUndo');is(k+': отметки не отменились',await head()===first&&!await g.isVisible('#trUndo'))}
+    // на жалобу не ответили за 5 рабочих дней: месяц на иск считается с конца этого срока; сумма: фонд берёт доход без 10% пенсионных взносов
+    const m=await g.evaluate(()=>{const t=T0();t.setDate(t.getDate()-20);setTC({p:{comp:iso(t)}});const due=addWork(t,5);$('trNextAct').querySelector('[data-d]').click();return [TC().p.ans===iso(due),$('trNextX').innerText.includes(dstr(addMon(due,1)))]});
+    is('нет ответа на жалобу: срок иска посчитан неверно',m[0]&&m[1]);is('выплата посчитана с дохода до вычетов',await g.evaluate(()=>{openProblem('jobless','jobless');trDemo();return trCalcVals().pay===103883}));
+    ok('выплата при потере работы: свой путь и отмена',!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}
+
   // документ: пустые места посчитаны и заполняются, на печать уходит только он
   {const [c,g]=await open({viewport:{width:390,height:844},reducedMotion:'reduce'}),fail=[],is=(n,v)=>v||fail.push(n);await g.goto(`${U}?lang=ru&p=vac`);await ready(g);
     await g.evaluate(()=>{trDemo();setPane('doc');document.querySelector('#trTabs [data-k=court]').click()});let n=await g.evaluate(()=>+document.getElementById('trDocB').dataset.n);is('в иске не найдены пустые места',n>0);
@@ -154,7 +167,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
       const r=await g.evaluate(p=>{if(p==='pay')payDemo();else trDemo();setPane('ev');const w=document.getElementById(p==='pay'?'res':'trFlow').querySelector('[data-evb=list]'),I=[...w.querySelectorAll('.evi:not([data-e="+"])')];
         return {n:I.length,open:I.filter(e=>e.open).length,no:I.filter(e=>!e.querySelector('summary small')||!e.querySelector('.evb p')).map(e=>e.dataset.e),wide:document.documentElement.scrollWidth-innerWidth,miss:[...MISS]}},p);
       if(r.n<3||r.open!==1)fail.push(`${p}: пунктов ${r.n}, открыто ${r.open}`);if(r.no.length)fail.push(p+': нет пояснения: '+r.no);if(r.wide>0)fail.push(p+': прокрутка вбок '+r.wide);if(r.miss.length)fail.push(p+': нет перевода: '+r.miss.slice(0,3).join(' | '))}
-    ok(`доказательства в 14 разделах, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
+    ok(`доказательства во всех разделах, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
 
   // подвал: ссылки ровными столбцами, все нажимаются пальцем; поиск без ответа не оставляет пустой экран
   await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:360,height:740},isMobile:true,hasTouch:true}),fail=[];await g.goto(`${U}?lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);

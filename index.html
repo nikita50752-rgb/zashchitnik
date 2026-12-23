@@ -124,7 +124,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .back{color:var(--acc);margin-bottom:6px}
   @media (min-width:900px){.hero{display:grid;grid-template-columns:1fr 400px;gap:0 40px;align-items:center;padding-block:14px 22px}.hero h2,.hero p{grid-column:1}.hero .find{grid-column:2;grid-row:1;margin:0}.hero .where{grid-column:2;grid-row:2;margin:0;padding:3px 0;justify-self:end}}
 
-  /* проблемы: три тона, на компьютере все 14 строк видны сразу */
+  /* проблемы: три тона, на компьютере строки плотнее */
   #hProb{container-type:inline-size}
   .cols{display:grid;gap:12px;padding-inline:var(--g)}
   .grp{--tint:var(--t1);background:var(--tint);--line:color-mix(in srgb,var(--ink) 13%,transparent);padding:20px 18px 8px;border-radius:var(--R)}
@@ -143,9 +143,9 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   @media (min-width:900px){
     .cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
     .grp{padding:20px 24px 12px}
-    .grp button.tile{padding-block:11px}
+    .grp button.tile{padding-block:9px;min-height:48px}
   }
-  @media (min-width:900px) and (min-height:800px){.grp .tile small{display:block}}
+  @media (min-width:900px) and (min-height:1040px){.grp .tile small{display:block}}
   .after{max-width:none;padding:22px var(--g) 0;margin:0;font-size:15px;color:var(--muted)}
   .after span{display:inline}
   /* выбор страны и темы */
@@ -218,6 +218,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .next .hint{color:color-mix(in srgb,var(--ink) 80%,var(--tint))}
   .act:empty{display:none}.act{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
   .act .hint{margin:0 0 12px}.act .row{margin-top:12px}.act .row+.hint{margin:12px 0 0}.act>.row:first-child{margin-top:0}
+  .noemp .empf{display:none}
   .ask{font-weight:600;margin:0 0 10px}.act input,.st input{margin-bottom:10px}
   .next .row button,.next .row .btn{flex:1 1 auto;padding-inline:11px}
   .dq{display:flex;flex-wrap:wrap;gap:8px}.dq button{flex:1 1 auto;min-height:48px;padding:10px 6px;font-size:15.5px;white-space:nowrap}.dq.open+.dsel{margin-top:10px}
@@ -300,6 +301,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   button.sec,a.btn{background:none;border-color:var(--edge);color:var(--ink)}
   button.sec:hover,a.btn:hover{background:none;border-color:var(--ink)}
   button.sec.on{background:var(--btn);color:var(--btn-ink)}
+  a.btn.pri{background:var(--btn);border-color:transparent;color:var(--btn-ink)}
   a.btn{display:flex;align-items:center;justify-content:center;margin:0;text-align:center;text-decoration:none}
   #f>.row button{min-height:52px}#back{flex:0 1 34%}
   .fq{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
@@ -521,7 +523,9 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
     html:not([data-gt]) #hProb #g1,[data-gt=g1] #hProb #g1,[data-gt=g2] #hProb #g2,[data-gt=g3] #hProb #g3{display:block}
     #hProb:not(.q) #g1{border-top-left-radius:0}#hProb:not(.q) #g3{border-top-right-radius:0}
     #hProb:not(.q) .tgrp{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
-    .grp button.tile{min-height:54px;padding-block:13px}
+    .grp .tiles{gap:6px}
+    .grp button.tile{min-height:48px;padding-block:9px;font-size:16.5px;line-height:1.25}
+    html[lang=kk] .hero h2{font-size:clamp(20px,6.2vw,27px)}
   }
   /* долг по месяцам на узком экране: месяц и сумма крупно, остальное подписано под ними */
   @media (max-width:599px){
@@ -625,7 +629,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <div class="hstep" id="hProb">
         <div class="hero">
           <h2>Что случилось на работе?</h2>
-          <p>Выберите свой случай. Посчитаем, сколько вам должны по законам Казахстана, и подготовим заявление.</p>
+          <p>Выберите случай. Посчитаем долг по законам Казахстана и подготовим заявление.</p>
           <div class="find"><input type="search" id="find" placeholder="Например: не дают отпуск" aria-label="Найти свою проблему" autocomplete="off" enterkeyhint="go"></div>
           <button type="button" class="back where hide" id="where" data-to="0"><span>Казахстан, трудовые споры</span> <u>изменить</u></button>
         </div>
@@ -640,6 +644,8 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
           <button type="button" class="tile" data-p="vac"><b>Не дают отпуск или не платят отпускные</b><small>Сколько должны и заявление на отпуск</small></button>
           <button type="button" class="tile" data-p="fine"><b>Штрафуют или удерживают из зарплаты</b><small>Как вернуть удержанные деньги</small></button>
           <button type="button" class="tile" data-p="env"><b>Зарплата «в конверте»</b><small>Чем грозит и что требовать</small></button>
+          <button type="button" class="tile" data-p="loss"><b>Повесили недостачу или ущерб</b><small>Когда можно не платить и как вернуть</small></button>
+          <button type="button" class="tile" data-p="idle"><b>Отправили домой без денег</b><small>Сколько положено за простой</small></button>
         </div></section>
         <section class="grp g2" id="g2"><h3 class="tgrp">Увольнение и договор</h3><div class="tiles">
           <button type="button" class="tile" data-p="fire"><b>Уволили или заставляют уволиться</b><small>Ваши права, сроки, восстановление</small></button>
@@ -647,11 +653,16 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
           <button type="button" class="tile" data-p="nocon"><b>Работаю без трудового договора</b><small>Как доказать, что вы работали</small></button>
           <button type="button" class="tile" data-p="book"><b>Не вносят договор в ЕСУТД или не отдают трудовую</b><small>ЕСУТД: государственный учёт договоров</small></button>
           <button type="button" class="tile" data-p="change"><b>Перевели или урезали зарплату без согласия</b><small>Как отказаться и вернуть недоплату</small></button>
+          <button type="button" class="tile" data-p="prob"><b>Уволили на испытательном сроке</b><small>Когда это незаконно, как вернуться</small></button>
+          <button type="button" class="tile" data-p="term"><b>Закончился срочный договор</b><small>Когда вас обязаны оставить</small></button>
+          <button type="button" class="tile" data-p="jobless"><b>Выплата от государства при потере работы</b><small>Сколько дадут и как получить</small></button>
         </div></section>
         <section class="grp g3" id="g3"><h3 class="tgrp">Здоровье и семья</h3><div class="tiles">
           <button type="button" class="tile" data-p="sick"><b>Не оплачивают больничный</b><small>Сколько положено и как потребовать</small></button>
           <button type="button" class="tile" data-p="injury"><b>Травма на работе</b><small>Первые дни, расследование, выплаты</small></button>
           <button type="button" class="tile" data-p="mom"><b>Беременность и декрет</b><small>Выплаты и защита от увольнения</small></button>
+          <button type="button" class="tile" data-p="danger"><b>Опасно работать: нет защиты, холод, жара</b><small>Как отказаться без наказания</small></button>
+          <button type="button" class="tile" data-p="harm"><b>Вредные условия без доплаты</b><small>Доплата, отпуск, короткий день</small></button>
         </div></section>
         </div>
         <p class="after">Бесплатно. Всё, что вы вводите, остаётся на вашем устройстве. Защитник не заменяет адвоката: перед судом покажите документы юристу.</p>
@@ -679,9 +690,17 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <label class="opt"><input type="radio" name="trouble" value="change"> Перевели или урезали зарплату без согласия</label>
       <label class="opt"><input type="radio" name="trouble" value="night"> Ночные смены и вахта: не доплачивают</label>
       <label class="opt"><input type="radio" name="trouble" value="env"> Зарплата «в конверте»</label>
+      <label class="opt"><input type="radio" name="trouble" value="loss"> Повесили недостачу или ущерб</label>
+      <label class="opt"><input type="radio" name="trouble" value="idle"> Отправили домой без денег</label>
+      <label class="opt"><input type="radio" name="trouble" value="prob"> Уволили на испытательном сроке</label>
+      <label class="opt"><input type="radio" name="trouble" value="term"> Закончился срочный договор</label>
+      <label class="opt"><input type="radio" name="trouble" value="jobless"> Выплата от государства при потере работы</label>
+      <label class="opt"><input type="radio" name="trouble" value="danger"> Опасно работать: нет защиты, холод, жара</label>
+      <label class="opt"><input type="radio" name="trouble" value="harm"> Вредные условия без доплаты</label>
     </div>
   </div>
 
+  <div class="tip hide" id="trWait" role="status"></div>
   <div id="trFlow" class="hide">
     <div class="tip hide" id="trDemoBar" style="margin:0 0 12px">Это пример с выдуманными данными. <a href="#" id="trDemoClear">Очистить и ввести своё</a></div>
     <button type="button" class="sec hide" id="trDemoBtn" data-w="calc" style="width:100%;margin:0 0 12px">Посмотреть на примере</button>
@@ -698,10 +717,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
     <div class="evgo" data-w="case" data-evb="go"></div>
     <div class="card" id="trCard" data-w="calc">
       <h2><span class="ico"><svg><use href="#i-scale"/></svg></span><span id="trTitle" class="hide"></span><span id="trCardT"></span></h2>
-      <div class="opts two hide" id="trSub">
-        <label class="opt"><input type="radio" name="trSub" value="fired" checked> Уже уволили</label>
-        <label class="opt"><input type="radio" name="trSub" value="press"> Заставляют уйти</label>
-      </div>
+      <div id="trSubBox" class="hide"><h3 style="margin:12px 0 8px" id="trSubL">Какой у вас случай</h3><div class="opts two" id="trSub" role="group" aria-labelledby="trSubL"></div></div>
       <div id="trDateBox"><label id="trDL"></label>
       <input id="trD" type="hidden">
       <div class="dsel"><select id="tdD"></select><select id="tdM"></select><select id="tdY"></select></div>
@@ -711,7 +727,8 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
           <label class="opt"><input type="radio" name="trVm" value="leave" checked> Иду в отпуск</label>
           <label class="opt"><input type="radio" name="trVm" value="comp"> Компенсация при увольнении</label>
         </div>
-        <div id="trSalW"><label>Ваша зарплата в месяц (оклад, до вычета налогов), ₸</label><input id="trSal" inputmode="numeric" placeholder="250 000"></div>
+        <div id="trOptBox" class="hide"><label id="trOptL"></label><input id="trOpt" type="hidden"><select id="trOptS"></select></div>
+        <div id="trSalW"><label id="trSalL">Ваша зарплата в месяц (оклад, до вычета налогов), ₸</label><input id="trSal" inputmode="numeric" placeholder="250 000"></div>
         <div id="trOvBox" class="hide">
           <label>Как вы работаете</label>
           <select id="trReg"><option value="std">Пять дней в неделю по 8 часов</option><option value="sum">По графику: сутки, 2 через 2, вахта</option></select>
@@ -747,7 +764,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
         </div>
         <div id="trMomBox" class="hide"><label>Какой у вас случай</label>
           <select id="trMomT"><option value="126">Обычные роды, 126 дней</option><option value="140">Осложнённые роды или двойня, 140 дней</option><option value="170">Зона ядерных испытаний, обычные роды, 170 дней</option><option value="184">Зона ядерных испытаний, осложнённые роды или двойня, 184 дня</option></select>
-          <p class="hint">Доход впишите тот, с которого платили соцотчисления: он виден в eGov или у бухгалтера. Работали не весь год — всё равно впишите сумму за 12 и 24 месяца, так считает и фонд.</p></div>
+          <p class="hint">Доход впишите тот, с которого платили соцотчисления. Это зарплата минус 10% пенсионных взносов, она видна в eGov или у бухгалтера. Работали не весь год? Всё равно впишите сумму за 12 и 24 месяца, так считает и фонд.</p></div>
         <div class="grid2"><div id="trAW"><label id="trAL"></label><input id="trA" inputmode="numeric"></div><div id="trBW"><label id="trBL"></label><input id="trB" inputmode="numeric"></div></div>
         <details id="trAvgBox" class="hide opt2"><summary>Уточнить расчёт</summary>
           <p class="hint">Можно пропустить. Эти цифры есть в расчётных листах или у бухгалтера, с ними сумма точнее.</p>
@@ -767,10 +784,10 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <h2><span class="ico"><svg><use href="#i-doc"/></svg></span>Ваш документ</h2>
       <p class="hint" style="margin-top:0">Всё, что впишете, сразу встанет в документ ниже.</p>
       <p class="hint kkOnly hide">Құжат орыс тілінде жасалады. Лауазымды және жұмыс берушінің атауын орысша жазыңыз.</p>
-      <div class="pair"><div><label>Ваши ФИО</label><input id="trMe" placeholder="Иванов Иван Иванович"></div><div><label>Должность</label><input id="trPos" placeholder="продавец"></div></div>
-      <label>Работодатель</label><input id="trEmp" placeholder="ТОО «Ромашка»">
+      <div class="pair"><div><label>Ваши ФИО</label><input id="trMe" placeholder="Иванов Иван Иванович"></div><div class="empf"><label id="trPosL">Должность</label><input id="trPos" placeholder="продавец"></div></div>
+      <div class="empf"><label>Работодатель</label><input id="trEmp" placeholder="ТОО «Ромашка»"></div>
       <details id="trMore" style="margin-top:14px"><summary><b>Данные для жалобы и иска</b> <span class="hint">(чтобы не дописывать от руки)</span></summary>
-        <div class="grid2"><div><label>БИН (если знаете)</label><input id="trBin" inputmode="numeric" maxlength="12"></div><div><label>Руководитель (если знаете)</label><input id="trBoss" placeholder="Петрову П. П."></div></div>
+        <div class="grid2 empf"><div><label>БИН (если знаете)</label><input id="trBin" inputmode="numeric" maxlength="12"></div><div><label>Руководитель (если знаете)</label><input id="trBoss" placeholder="Петрову П. П."></div></div>
         <div class="msg" id="trBinE"></div>
         <div class="grid2"><div><label>ИИН</label><input id="trIin" inputmode="numeric" maxlength="12"></div><div><label>Дата рождения</label><input id="trBirth" placeholder="дд.мм.гггг" maxlength="10"></div></div>
         <div class="msg" id="trIinE"></div>
@@ -778,8 +795,8 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
         <div class="tip hide" id="trAge">Вам нет 18 лет, и закон защищает вас сильнее: до 16 лет не больше 24 часов в неделю, с 16 до 18 не больше 36, ночью и сверхурочно работать нельзя (ТК ст. 69, 76, 77). В суд и к юристу идите с родителем или другим законным представителем.</div>
         <div class="grid2"><div><label>Телефон</label><input id="trTel" inputmode="tel" maxlength="30"></div><div><label>E-mail</label><input id="trMail" inputmode="email" maxlength="80"></div></div>
         <label>Ваш адрес</label><input id="trAddr" maxlength="200">
-        <label>Адрес работодателя</label><input id="trEmpAddr" maxlength="200">
-        <label>Город или область работодателя</label><input id="trCity" placeholder="Алматы" maxlength="80">
+        <div class="empf"><label>Адрес работодателя</label><input id="trEmpAddr" maxlength="200">
+        <label>Город или область работодателя</label><input id="trCity" placeholder="Алматы" maxlength="80"></div>
         <label>Пол (нужен для окончаний в документах)</label>
         <div class="opts two"><label class="opt"><input type="radio" name="trSex" value="m"> Мужской</label><label class="opt"><input type="radio" name="trSex" value="f"> Женский</label></div>
         <label>Кратко, что произошло</label><textarea id="trStory" rows="3" maxlength="1500" placeholder="Своими словами: когда, кто, что сказал или сделал. Попадёт в жалобу и иск."></textarea>
@@ -1209,16 +1226,16 @@ function setPane(w){if(!PANES.includes(w))w='calc';
   $('trFlow').dataset.pane=$('res').dataset.pane=w;if(w==='ev')evR();dockRender();navSync()}
 document.querySelectorAll('.evback').forEach(b=>b.onclick=()=>paneGo('case'));
 // дело уже начато — открываем сразу «Что дальше»
-function startPane(){delete document.documentElement.dataset.pdir;const c=inPay()?CASE:TC();PANE=(inPay()?c.claimDate:c.docDate)||c.done?'case':'calc';setPane(PANE)}
+function startPane(){delete document.documentElement.dataset.pdir;const c=inPay()?CASE:TC();PANE=(inPay()?c.claimDate:c.docDate||c.p)||c.done?'case':'calc';setPane(PANE)}
 const docKey=()=>inPay()?'pay'+cur:tcK()+trTab;
 // нижняя полоса: одна кнопка, и она всегда делает следующее по порядку
 function dockRender(){const d=$('dock'),pay=inPay(),on=pay?!$('res').classList.contains('hide'):!$('trFlow').classList.contains('hide'),show=on&&(PANE==='calc'||PANE==='doc');
   d.classList.toggle('hide',!show);if(!show)return;
   let l='',v='',b='',a='';
   if(PANE==='calc'){const sum=pay?CTX&&fmt(CTX.debt+CTX.pen):$('trBigBox').classList.contains('hide')?'':$('trBig').textContent;
-    v=sum||'';l=sum?(!pay&&tcK()==='mom'?L('Выплата'):L('Вам должны')):!pay&&TR[tcK()].calc?L('Впишите данные, и здесь появится сумма'):L('Шаг 1 из 3');
+    v=sum||'';l=sum?(!pay&&TR[tcK()].bigL&&$('trBigL').textContent===L(TR[tcK()].bigL)?L(TR[tcK()].bigL):!pay&&tcK()==='mom'?L('Выплата'):L('Вам должны')):!pay&&TR[tcK()].calc&&!TR[tcK()].nosum?L('Впишите данные, и здесь появится сумма'):L('Шаг 1 из 3');
     b=L('К документу');a='doc'}
-  else{const miss=[[pay?'me':'trMe','ФИО'],[pay?'emp':'trEmp','работодателя']].filter(([i])=>!$(i).value.trim());
+  else{const miss=[[pay?'me':'trMe','ФИО'],[pay?'emp':'trEmp','работодателя']].filter(([i])=>!$(i).value.trim()&&(pay||i==='trMe'||!TR[tcK()].noEmp));
     const id=idBad();
     if(miss.length){l=L('Осталось вписать:')+' '+miss.map(x=>L(x[1])).join(', ');b=L('Вписать');a=miss[0][0]}
     else if(id){l=L(/bin/i.test(id)?'Проверьте БИН: нужно 12 цифр':'Проверьте ИИН: нужно 12 цифр');b=L('Исправить');a=id}
@@ -1642,7 +1659,8 @@ PAYB.req=PAYB.claim;PAYB.court=PAYB.team=PAYB.insp;
 const blankPay=()=>PAYB[cur].find(i=>!$(i).value.trim());
 // какое поле заполнит линию: подставляем в пустые поля пробное слово и смотрим, стало ли линий меньше
 function blankTr(n){const t=['trMe','trEmp','trPos','trBoss','trIin','trBirth','trTel','trMail','trAddr','trEmpAddr','trCity','trBin','trStory'].find(i=>{const e=$(i);if(e.value.trim())return false;e.value=i==='trBirth'?'01.01.1990':'111111111111';const k=blanks(trDocText());e.value='';return k<n});
-  if(t)return t;const c=TR[tcK()];if(c.date&&!$('trD').value)return 'tdD';
+  if(t)return t;const q=chkList(tcK())[0],T=TC(),was=T.fq;if(q&&trTab==='main'&&!chkHit(tcK()).length){T.fq={[q[0]]:q[2]};const k=blanks(trDocText());T.fq=was;if(!was)delete T.fq;if(k<n)return 'trChk'}
+  const c=TR[tcK()];if(c.date&&!$('trD').value)return 'tdD';
   return c.calc&&$('trBigBox').classList.contains('hide')?[...document.querySelectorAll('#trCalcBox input:not([type=hidden]):not([type=radio]),#trCalcBox .dsel select')].filter(e=>!e.closest('.hide,details')&&!e.value).map(e=>e.id)[0]:undefined}
 function blankShow(id,t){const n=blanks(t),e=$(id),f=n&&(id==='docB'?blankPay():blankTr(n));e.classList.toggle('hide',!n);e.dataset.n=n;
   if(n)e.innerHTML='<b>'+L('Пустых мест в документе:')+' '+n+'.</b> '+(f?`<button type="button" class="lnk" data-f="${f}">${L('Заполнить')}</button> `+L('или дописать от руки.'):L('Допишите их от руки, когда распечатаете.'))}
@@ -1791,7 +1809,7 @@ function readD(p){
   return iso(t);
 }
 // отметку можно отменить: перед каждой запоминаем, как было
-const PROG=['claimDate','docDate','paid','paidSum','resp','inspDate','inspNum','inspSkip','inspRes','komNone','komEx','komDate','komRes','decDate','courtDate','credSent','done','doneDate'];
+const PROG=['p','claimDate','docDate','paid','paidSum','resp','inspDate','inspNum','inspSkip','inspRes','komNone','komEx','komDate','komRes','decDate','courtDate','credSent','done','doneDate'];
 function keepU(c,patch){if(!PROG.some(k=>k in patch))return;const o={};PROG.forEach(k=>{if(c[k])o[k]=c[k]});c.u=[...(c.u||[]).slice(-9),o]}
 function undoU(c){const u=c.u||[];if(!u.length)return;PROG.forEach(k=>delete c[k]);Object.assign(c,u[u.length-1],{u:u.slice(0,-1)})}
 // выбрали день и месяц — год ставим сами: последний прошедший, а для отпуска и родов ближайший будущий
@@ -1809,7 +1827,7 @@ function stepsTo(S,act,nx){$(act).innerHTML='';const key=nx&&nx.k;
   return (state,k,title,body)=>{const up=state==='now'&&key&&k===key;if(up)$(act).innerHTML=body;
     S.push(`<div class="st ${state}${up?' up':''}"><h3>${title}</h3><div class="stb">${up?L('Сейчас вы здесь'):body}</div></div>`)}}
 const EOL=['eotinish.kz ↗','https://eotinish.kz'],SUD=['office.sud.kz ↗','https://office.sud.kz'];
-const stepBtns=(b,d)=>b.map(([l,a],i)=>/^https:/.test(a)?`<a class="btn" href="${a}" target="_blank" rel="noopener noreferrer">${l}</a>`:`<button type="button" class="${i?'sec':''}" data-${d}="${a}">${l}</button>`).join('');
+const stepBtns=(b,d)=>b.map(([l,a],i)=>/^https:/.test(a)?`<a class="btn${i?'':' pri'}" href="${a}" target="_blank" rel="noopener noreferrer">${l}</a>`:`<button type="button" class="${i?'sec':''}" data-${d}="${a}">${l}</button>`).join('');
 const askDay=t=>'<div class="ask">'+t+'</div>';
 const inspBox=id=>askDay(L('Уже подали? Впишите номер и отметьте день'))+`<input id="${id}" placeholder="${L('номер обращения (если дали)')}" aria-label="${L('номер обращения (если дали)')}">`;
 function renderCase(){
@@ -2096,7 +2114,22 @@ $('sumShare').onclick=()=>doShare({box:$('sumShareBox'),msg:$('sumE'),text:summa
 
 /* ---------- другие беды на работе ---------- */
 const TRKEY='zashchitnik_tr', MRP26=4325, TRF=['trMe','trPos','trEmp','trBin','trBoss','trD'];
-const trKind=()=>{const t=val('trouble')||'pay';return t==='fire'&&val('trSub')==='press'?'press':t};
+// случаи внутри раздела: [ключ, подпись], первый открывается сам. Тексты новых случаев и тем лежат в kz/temy.js
+const SUBS={
+ fire:[['fire','Уже уволили'],['absent','Уволили за прогул'],['cut','Сокращают или стало мало работы'],['press','Давят: «пишите по собственному»'],['agree','Дают подписать соглашение сторон']],
+ change:[['change','Перевели или урезали зарплату'],['chtemp','Перевели временно, «по нужде»'],['chpart','Вручили уведомление о новых условиях']],
+ night:[['night','Ночные смены'],['watch','Вахта']],
+ injury:[['injury','Травму не расследуют или скрывают'],['injact','Спор с актом о травме'],['injpay','Возместить вред здоровью'],['injfam','Погиб близкий человек'],['injocc','Болезнь из-за работы']],
+ mom:[['mom','Декретный отпуск и выплаты'],['momcare','Отпуск по уходу до 3 лет'],['momlight','Лёгкий труд'],['mompart','Неполный день'],['momfeed','Перерывы на кормление'],['momterm','Заканчивается срочный договор'],['momadopt','Усыновили ребёнка']],
+ idle:[['idle','Отправили домой: работы нет'],['idleown','Заставляют писать «за свой счёт»']],
+ term:[['term','Уволили: срок закончился'],['termgo','Срок прошёл, а я работаю']],
+ jobless:[['jobless','Оформить выплату'],['joblessno','В выплате отказали']],
+ danger:[['danger','Работать опасно'],['dangppe','Не дают защиту и спецодежду'],['dangtemp','Холод или жара']]};
+const KPAR={};Object.keys(SUBS).forEach(t=>SUBS[t].forEach(x=>KPAR[x[0]]=t));
+let TSUB={}; // выбранный случай в каждом разделе
+const subOf=t=>{const s=SUBS[t];return !s?t:s.some(x=>x[0]===TSUB[t])?TSUB[t]:s[0][0]},trKind=()=>subOf(val('trouble')||'pay');
+// увольнение: основной документ — заявление в комиссию, срок 1 месяц
+const isFire=k=>k==='fire'||!!(TR[k]&&TR[k].fire);
 const LAWS=t=>` <span class="law">${t}</span>`;
 const TR={
  fire:{title:'Уволили или заставляют уволиться',date:'Дата, когда вам вручили копию приказа об увольнении',
@@ -2204,7 +2237,9 @@ const SICKCAP=25*MRP26;
 const MZPY={2023:70000,2024:85000,2025:85000,2026:85000,2027:110000};
 const gfssCap=y=>7*(MZPY[y]||MZPY[2027]);
 // средний доход за n месяцев до события, где каждый месяц урезан до предела своего года
-function gfssAvg(x,d,n){let t=0;for(let i=1;i<=n;i++)t+=Math.min(x,gfssCap(new Date(d.getFullYear(),d.getMonth()-i,1).getFullYear()));return t/n}
+// зарплата до вычетов → доход, с которого платят соцотчисления: минус 10% пенсионных взносов, не меньше МЗП и не больше 7 МЗП (СК ст. 245)
+const gfssBase=(x,y)=>Math.min(Math.max(x*.9,Math.min(x,MZPY[y]||MZPY[2027])),gfssCap(y));
+function gfssAvg(x,d,n,f=(x,y)=>Math.min(x,gfssCap(y))){let t=0;for(let i=1;i<=n;i++)t+=f(x,new Date(d.getFullYear(),d.getMonth()-i,1).getFullYear());return t/n}
 function momCalc(a,b){const D=trMomDates(),st=D?D.s:T0(),br=D?D.pdr:T0(),A=gfssAvg(a/12,st,12),B=Math.min(gfssAvg(b/24,br,24),gfssCap(br.getFullYear()));
   // уход: не меньше государственного пособия (5,76 МРП на первого ребёнка) и не больше 40% от 7 МЗП (Социальный кодекс, ст. 82, 85)
   const T=momT(),mrp=mrpOf(br.getFullYear()),care0=Math.round(B*0.4*0.9),low=b>0&&care0<Math.round(8.9*mrp);
@@ -2227,7 +2262,7 @@ const perRu=v=>v.n>1?'За период с '+dstr(v.s)+' по '+dstr(v.e):'В '+
 const rateRu=v=>nn(v.sal)+' тенге'+(v.n>1?' × '+v.n+' мес.':'')+' ÷ '+hh(v.norm)+' ч (норма '+(v.n>1?'учётного периода':'месяца')+') = '+hh(v.rate)+' тенге';
 const sumRegRu=v=>v.sumReg&&v.a?' У меня сменный график с суммированным учётом рабочего времени. Сверхурочные часы определены как разница между отработанными часами и нормой часов за учётный период по балансу рабочего времени, без часов в праздничные и выходные дни (пункт 10 статьи 75 ТК РК).':'';
 function trCalcVals(){const sal=n0('trSal'),a=n0('trA'),b=n0('trB'),k=trKind();
-  if(isHours(k))return hoursVals(k);
+  if(isHours(k))return hoursVals(k);if(TR[k].vals)return TR[k].vals({sal,a,b,opt:optV()});
   if(k==='vac'){const comp=val('trVm')==='comp',p1=ymd($('trP1').value),p2=ymd($('trP2').value);
     if(comp){if(!p1||!a)return {comp,a,p1};const s=addWork(p1,1);const e=new Date(s);e.setDate(e.getDate()+a-1);
       const days=wcount(s,e),av=avgOf(p1);return {comp,a,p1,days,...av,sum:Math.round(av.avg*days)}}
@@ -2240,7 +2275,7 @@ function trCalcVals(){const sal=n0('trSal'),a=n0('trA'),b=n0('trB'),k=trKind();
       parts.push({m:t.getMonth(),y:t.getFullYear(),d,r,cap,pay,capped:r>cap,est:!MRPY[t.getFullYear()]});raw+=r;sum+=pay;days+=d}
     return {p1,p2,...av,parts,days,raw:Math.round(raw),sum:Math.round(sum),capped:parts.some(x=>x.capped),est:parts.some(x=>x.est)}}
   if(k==='fine')return {sal,a,sum:a,half:sal/2};
-  if(k==='fire'){const x=trAbsence();return x?{d:x.d,av:x.av,days:x.days,capped:x.capped,sum:x.sum}:{}}
+  if(isFire(k)){const x=trAbsence();return x?{d:x.d,av:x.av,days:x.days,capped:x.capped,sum:x.sum}:{}}
   if(k==='env')return {a,b};
   if(k==='mom')return momCalc(a,b);
   if(k==='change'){const d=$('trD').value?pd($('trD').value):null;let mon=0;
@@ -2261,7 +2296,7 @@ Object.assign(TR,{
    [L('Сутки, 2 через 2, вахта: сверхурочные — это часы сверх нормы за учётный период, без праздников и ваших выходных. Уволились раньше — считают по день увольнения.'),'ТК ст. 75 п. 9, 75 п. 10'],
    [L('Неоплаченные часы — это долг по зарплате: за задержку положена пеня.'),'ТК ст. 113 п. 3'],
    [L('Записывайте часы: дату, время прихода и ухода, кто поручил. Фото табеля, сообщения начальника — хорошие доказательства.'),'']],
-  steps:()=>[L('Посчитайте доплату выше и соберите доказательства часов.'),
+  steps:()=>[L('Посчитайте доплату в шаге 1 и соберите доказательства часов.'),
    L('Отдайте требование (текст в шаге 2): 2 экземпляра, на втором — отметка о приёме.'),
    L('Не оплатили — жалоба в инспекцию труда через eotinish.kz, потом согласительная комиссия и суд (госпошлины нет).')],
   dl:d=>''},
@@ -2348,14 +2383,14 @@ Object.assign(TRDOC,{
   'Если требование не будет исполнено, я обращусь в инспекцию труда и в суд.'+trSign(o)}]
 });
 const MONP=['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'];
-TRF.push('trSal','trA','trB','trEarn','trWd','trNorm','trP1','trP2','trOm','trReg','trPer','trBrk','trMissH','trMomT');
+TRF.push('trOpt','trSal','trA','trB','trEarn','trWd','trNorm','trP1','trP2','trOm','trReg','trPer','trBrk','trMissH','trMomT');
 // месяц переработки: два списка; даты периода — по три списка (без системного календаря)
 function trOmFill(){const keep=[$('trOmM').value,$('trOmY').value];
   $('trOmM').innerHTML=MG.map((x,i)=>`<option value="${i}">${LANG==='kk'?MONKK[i]:MON[i]}</option>`).join('');
   $('trOmY').innerHTML=[0,1,2,3].map(i=>`<option>${NOW.getFullYear()-i}</option>`).join('');
   if(keep[0]!==''){$('trOmM').value=keep[0];$('trOmY').value=keep[1]}else{$('trOmM').value=NOW.getMonth();$('trOmY').value=NOW.getFullYear()}}
 function trOmSync(){$('trOm').value=$('trOmY').value+'-'+String(+$('trOmM').value+1).padStart(2,'0')}
-FS.p1=[-1,0,1,2].map(i=>NOW.getFullYear()-i).sort((a,b)=>b-a);FS.p2=FS.p1;
+FS.p1=[-1,0,1,2,3,4].map(i=>NOW.getFullYear()-i).sort((a,b)=>b-a);FS.p2=[-4,-3,-2,-1,0,1,2,3,4].map(i=>NOW.getFullYear()-i); // отпуск по уходу кончается через три года
 function pFill(){fillSel('p1',FS.p1);fillSel('p2',FS.p2)}
 function pSync(){[['p1','trP1'],['p2','trP2']].forEach(([p,h])=>{if(!$(h).value)return;const d=pd($(h).value);$(p+'D').value=d.getDate();$(p+'M').value=d.getMonth();$(p+'Y').value=d.getFullYear()})}
 function trCalcUpd(){trSave();trCalcRender();if(isHours(tcK()))shiftsOut();trBig();trDocShow();trNextRender()}
@@ -2365,9 +2400,14 @@ function trCalcUpd(){trSave();trCalcRender();if(isHours(tcK()))shiftsOut();trBig
   $(h).value=iso(new Date(y,m,+$(p+'D').value));trCalcUpd()})));
 ['trOmM','trOmY'].forEach(id=>$(id).addEventListener('change',()=>{trOmSync();$('trNorm').value='';trCalcUpd()}));
 document.querySelectorAll('input[name="trVm"]').forEach(e=>e.addEventListener('change',()=>{$('trP2').value='';pSync();trCalcUpd()}));
+// выбор из списка в расчёте: подписи у каждого случая свои
+function optV(){const c=TR[trKind()],o=c&&c.calc&&c.calc.show().opt;if(!o)return '';const v=$('trOpt').value;return o[1].some(x=>x[0]===v)?v:o[1][0][0]}
+$('trOptS').addEventListener('change',e=>{$('trOpt').value=e.target.value;trSave();trRender()});
 function trCalcRender(){const k=trKind(),c=TR[k]&&TR[k].calc;$('trCalcBox').classList.toggle('hide',!c);if(!c)return;
   const sh=c.show(),v=trCalcVals(),hrs=isHours(k);['trA','trB'].forEach(id=>$(id).inputMode=hrs?'decimal':'numeric');
-  $('trSalW').classList.toggle('hide',!!sh.noSal);$('trAW').classList.toggle('hide',!sh.a);if(sh.a)$('trAL').textContent=L(sh.a);
+  $('trSalW').classList.toggle('hide',!!sh.noSal);$('trSalL').textContent=L(sh.salL||'Ваша зарплата в месяц (оклад, до вычета налогов), ₸');
+  $('trOptBox').classList.toggle('hide',!sh.opt);if(sh.opt){$('trOptL').textContent=L(sh.opt[0]);$('trOptS').innerHTML=sh.opt[1].map(([x,n])=>`<option value="${x}">${esc(L(n))}</option>`).join('');$('trOptS').value=optV()}
+  $('trAW').classList.toggle('hide',!sh.a);if(sh.a)$('trAL').textContent=L(sh.a);
   $('trBW').classList.toggle('hide',!sh.b);if(sh.b)$('trBL').textContent=L(sh.b);
   $('trVmBox').classList.toggle('hide',!sh.vm);$('trMomBox').classList.toggle('hide',k!=='mom');$('trOvBox').classList.toggle('hide',!sh.ov);$('trAvgBox').classList.toggle('hide',!sh.avg);
   $('trPerBox').classList.toggle('hide',!sh.per);
@@ -2376,7 +2416,7 @@ function trCalcRender(){const k=trKind(),c=TR[k]&&TR[k].calc;$('trCalcBox').clas
     $('trPerW').classList.toggle('hide',!S);$('trOmL').textContent=v.n>1?L('Первый месяц учётного периода'):L('Месяц, за который считаем');$('trNormL').textContent=v.n>1?L('Норма часов за учётный период'):L('Норма часов в этом месяце');
     $('trNorm').placeholder=String(v.normAuto);$('trNormH').textContent=(v.n>1?L`По календарю за ${v.n} мес.: ${v.days} раб. дн. × 8 ч = ${v.normAuto} ч. В табеле другая норма (например, при 36-часовой неделе). Впишите её.`:L`По календарю: ${v.days} раб. дн. × 8 ч = ${v.normAuto} ч (40-часовая неделя). Если график другой, впишите норму из табеля.`)+(v.e.getFullYear()>CALY?' '+L`Календарь на ${v.e.getFullYear()} год предварительный: выходные ещё могут перенести.`:'')}
   [['trAvgBox',['trEarn','trWd']],['trNormBox',['trNorm']]].forEach(([d,f])=>{if(f.some(i=>$(i).value))$(d).open=true});
-  if(sh.avg){const ev=tcK()==='fire'?($('trD').value?pd($('trD').value):null):$('trP1').value?pd($('trP1').value):null;
+  if(sh.avg){const ev=isFire(tcK())||!sh.per?($('trD').value?pd($('trD').value):null):$('trP1').value?pd($('trP1').value):null;
     if(ev){const a=avgOf(ev);$('trWd').placeholder=String(a.wdAuto);$('trWdH').textContent=L`Расчётный период: ${dstr(a.from)} – ${dstr(a.to)}, по календарю ${a.wdAuto} раб. дн. Если болели, были в отпуске или работали не весь год, впишите, сколько дней отработали на самом деле.`}
     else{$('trWd').placeholder='';$('trWdH').textContent=L('Сначала укажите дату, и мы посчитаем рабочие дни за 12 месяцев до неё.')}}
   $('trRes').innerHTML=c.res(v)+trPenLine(k,v);limRender()}
@@ -2384,7 +2424,7 @@ $('trMomT').addEventListener('change',()=>{trSave();trRender()});$('trReg').addE
 ['trSal','trA','trB','trEarn','trWd','trNorm'].forEach(id=>$(id).addEventListener('input',e=>{
   if(id==='trNorm'||(id==='trA'||id==='trB')&&isHours(trKind())){const p=e.target.value.replace(/[^\d.,]/g,'').replace('.',',').split(',');e.target.value=p[0].slice(0,4)+(p.length>1?','+p.slice(1).join('').slice(0,2):'');trCalcUpd();return}
   // дней отпуска не больше 999: если вписать сюда сумму, счёт по дням повесил бы страницу
-  const n=id==='trA'&&trKind()==='vac'?Math.min(n0(id),999):n0(id),money=id==='trSal'||id==='trEarn'||((id==='trA'||id==='trB')&&['fine','mom','change','env'].includes(trKind()));e.target.value=n?(money?n.toLocaleString('ru-RU'):String(n)):'';trCalcUpd()}));
+  const n=id==='trA'&&trKind()==='vac'?Math.min(n0(id),999):n0(id),money=id==='trSal'||id==='trEarn'||((id==='trA'||id==='trB')&&(['fine','mom','change','env'].includes(trKind())||(TR[trKind()].mny||'').includes(id==='trA'?'a':'b')));e.target.value=n?(money?n.toLocaleString('ru-RU'):String(n)):'';trCalcUpd()}));
 trOmFill();pFill();
 function trOmLoad(){const v=$('trOm').value;if(v){const [y,m]=v.split('-').map(Number);$('trOmY').value=y;$('trOmM').value=m-1;if($('trOmY').value!==String(y))trOmFill()}trOmSync()}
 
@@ -2440,7 +2480,8 @@ Object.assign(TR,{
    [L('Перевод на другую работу — с вашего согласия, кроме случаев, прямо названных в законе.'),'ТК ст. 38'],
    [L('Работа та же, но меняют зарплату или график? Это возможно из-за изменений в производстве, с письменным предупреждением минимум за 15 календарных дней.'),'ТК ст. 46'],
    [L('Пока не подписано новое соглашение, зарплату обязаны платить по договору. Недоплата — долг с пеней.'),'ТК ст. 113'],
-   [L('Не пишите «отказываюсь работать»: за письменный отказ продолжать работу на новых условиях договор прекращают.'),'ТК ст. 46, 58',0]],
+   [L('Не пишите «отказываюсь работать»: за письменный отказ продолжать работу на новых условиях договор прекращают.'),'ТК ст. 46, 58',0],
+   [L('Поручили ещё и чужую работу? За неё положена доплата по соглашению. Отказаться можно, предупредив за 3 рабочих дня.'),'ТК ст. 111',0]],
   steps:()=>[L('Попросите письменное уведомление. Проверьте в нём причину и дату: от уведомления до изменения должно пройти не меньше 15 календарных дней.'),
    L('Не подписывайте допсоглашение и новый приказ, если не согласны. Попросите копии.'),
    L('Напишите, что не согласны с изменением, но от работы не отказываетесь. Потребуйте доплату (текст в шаге 2).'),
@@ -2458,10 +2499,10 @@ Object.assign(TR,{
    [L('Работодатель обязан отдельно учитывать ночные, сверхурочные, праздничные и выходные часы.'),'ТК ст. 79'],
    [L('Сменный график и вахта: часы считают за учётный период (суммированный учёт). Переработка сверх нормы периода — сверхурочные (×1,5). Проверьте табель и график.'),'ТК ст. 75 п. 10']],
   steps:()=>[L('Попросите табель учёта рабочего времени и расчётные листы.'),
-   L('Посчитайте доплату выше и отдайте требование (текст в шаге 2).'),
+   L('Посчитайте доплату в шаге 1 и отдайте требование (текст в шаге 2).'),
    L('Не доплатили — жалоба в инспекцию труда через eotinish.kz, потом согласительная комиссия и суд (госпошлины нет).')],
   dl:d=>''},
- env:{title:'Зарплата «в конверте»',date:null,
+ env:{nosum:true,title:'Зарплата «в конверте»',date:null,
   calc:{show:()=>({a:'Реальная зарплата в месяц, ₸',b:'Официальная (по договору), ₸',noSal:true}),res:v=>{const x=trEnvLoss();return x?L`Неофициально — ${fmt(x.d)} в месяц. Из-за этого вы теряете примерно: пенсионных взносов ${fmt(x.pens)} в год; декретных — ${fmt(x.mat)}; пособия по уходу — ${fmt(x.care)} в месяц. Больничный и отпускные тоже считаются меньше.`:L('Впишите реальную и официальную зарплату, и мы покажем, сколько вы теряете.')}},
   rights:()=>[
    [L('Пенсия, больничный, декретные, пособие при потере работы считаются только с официальной зарплаты. «Конверт» уменьшает их все.'),''],
@@ -2481,7 +2522,7 @@ Object.assign(TRDOC,{
   'Если несчастный случай не будет расследован, я обращусь в инспекцию труда и в суд.'+trSign(o)],
  mom:['Заявление на отпуск по беременности и родам','Отдайте работодателю вместе с листом нетрудоспособности (2 экземпляра, на втором — отметка о приёме).',
   o=>trHead(o)+'\n\nЗАЯВЛЕНИЕ\nо предоставлении отпуска по беременности и родам\n\n'+
-  'На основании статьи 99 Трудового кодекса Республики Казахстан и листа о временной нетрудоспособности № '+'_'.repeat(12)+' прошу предоставить мне отпуск по беременности и родам '+(trMomDates()?'с '+dstr(trMomDates().s)+' продолжительностью 126 календарных дней (при осложнённых родах или рождении двух и более детей — 140 календарных дней)':'с «___» ________ 20__ г. продолжительностью ____ календарных дней')+'.\n\n'+
+  'На основании статьи 99 Трудового кодекса Республики Казахстан и листа о временной нетрудоспособности № '+'_'.repeat(12)+' прошу предоставить мне отпуск по беременности и родам '+(trMomDates()?'с '+dstr(trMomDates().s)+' по '+dstr(trMomDates().e)+' продолжительностью '+ruDays(momT())+({126:' (70 дней до родов и 56 после)',140:' (70 дней до родов и 70 после: осложнённые роды или рождение двух и более детей)',170:' (91 день до родов и 79 после: я проживаю на территории, подвергшейся воздействию ядерных испытаний)',184:' (91 день до родов и 93 после: я проживаю на территории, подвергшейся воздействию ядерных испытаний; осложнённые роды или рождение двух и более детей)'})[momT()]:'с «___» ________ 20__ г. продолжительностью ____ календарных дней')+'.\n\n'+
   'Прошу также своевременно представить сведения, необходимые для назначения социальной выплаты из Государственного фонда социального страхования, и выплатить средний заработок, если это предусмотрено трудовым (коллективным) договором или актом работодателя (пункт 4 статьи 99 ТК РК).\n\n'+
   'Приложение: лист о временной нетрудоспособности.'+trSign(o)],
  book:['Требование внести договор в ЕСУТД','Отдайте работодателю (2 экземпляра, на втором — отметка о приёме) или отправьте заказным письмом с уведомлением.',
@@ -2514,7 +2555,7 @@ Object.assign(TRDOC,{
 const TCKEY='zashchitnik_tcase';
 let TCALL={};try{TCALL=JSON.parse(localStorage.getItem(TCKEY)||'{}')||{}}catch(e){TCALL={}}
 const tcK=()=>trKind();
-const TC=()=>TCALL[tcK()]||(TCALL[tcK()]={});
+const TC=()=>TCALL[tcK()]||(TCALL[tcK()]={}),komFam=()=>{const k=tcK();if(TR[k].noKom)TC().komEx='fam'};
 function setTC(patch){keepU(TC(),patch);Object.assign(TC(),patch);try{localStorage.setItem(TCKEY,JSON.stringify(TCALL))}catch(e){}trRender()}
 // доказательства по каждой беде
 const TEV={
@@ -2553,33 +2594,33 @@ TCL.press={subj:'о признании увольнения незаконным
 const TRU={fire:'незаконное увольнение',press:'принуждение к увольнению «по собственному желанию»',final:'невыплата окончательного расчёта и невыдача документов при увольнении',nocon:'допуск к работе без трудового договора',over:'неоплата сверхурочной работы и работы в выходные и праздничные дни',vac:'непредоставление (неоплата) ежегодного оплачиваемого отпуска',sick:'неоплата пособия по временной нетрудоспособности',fine:'незаконные «штрафы» и удержания из заработной платы',injury:'не проведено расследование несчастного случая на производстве и не возмещён вред, причинённый здоровью',mom:'нарушение прав в связи с беременностью и рождением ребёнка',book:'невнесение сведений о трудовом договоре в ЕСУТД',change:'изменение условий трудового договора без моего согласия',night:'неоплата работы в ночное время',env:'выплата части заработной платы неофициально («в конверте»)'};
 function trLaws(k,court){const raw=TR[k].rights().filter(r=>r[2]!==0).map(r=>r[1]).filter(Boolean),tk=[],ko=[]; // 0 — норма для сведения, в документы не идёт
   raw.forEach(x=>{if(x.startsWith('ТК'))x.replace(/^ТК ст\. /,'').split(', ').forEach(y=>{if(!tk.includes(y))tk.push(y)});else if(x.startsWith('КоАП'))ko.push(x.replace('КоАП ст. ',''))});
-  const tk2=tk.filter(y=>!tk.some(z=>z!==y&&z.startsWith(y+' п.')));
-  if(court&&k!=='fire'&&!tk2.includes('159'))tk2.push('159');
-  if(court)return 'статей '+tk2.join(', ')+' Трудового кодекса Республики Казахстан';
-  return 'Трудовой кодекс РК: ст. '+tk2.join(', ')+(ko.length?'; КоАП РК: ст. '+ko.join(', '):'')}
-function trLawsOld(k){const t=TR[k].rights().map(r=>r[1]).filter(Boolean),tk=[],ko=[];
-  t.forEach(x=>{const m=x.replace(/^ТК ст\. /,'');if(x.startsWith('ТК'))m.split(', ').forEach(y=>{if(!tk.includes(y))tk.push(y)});else if(x.startsWith('КоАП'))ko.push(x.replace('КоАП ст. ',''))});
-  return (tk.length?'Трудовой кодекс РК: ст. '+tk.join(', '):'Трудовой кодекс РК')+(ko.length?'; КоАП РК: ст. '+ko.join(', '):'')}
-function trPrice(k,v){const s=k==='night'?v.extra:k==='fine'?v.a:v.sum,money=['final','over','vac','sick','fine','injury','change','night','env','nocon'].includes(k);
-  const q=s?trPenRu(k,v):null;return (money?'Цена иска: '+(s?nn(q?q.total:s)+' тенге'+(q?' (в том числе пеня '+nn(q.pen)+' тенге на '+dstr(T0())+')':''):'_'.repeat(10)+' тенге')+'\n':'')+'Государственная пошлина: истец освобождён ('+(k==='injury'?'иск о возмещении вреда здоровью, подпункт 5':'требование, связанное с трудовой деятельностью, подпункт 1')+' статьи 668 Налогового кодекса РК)\n'}
+  const tk2=tk.filter(y=>!tk.some(z=>z!==y&&z.startsWith(y+' п.'))),x=TR[k].lawX; // lawX — нормы других законов, полным названием
+  if(court&&!isFire(k)&&!TR[k].noKom&&!tk2.includes('159'))tk2.push('159');
+  if(court)return (tk2.length>1?'статей ':'статьи ')+tk2.join(', ')+' Трудового кодекса Республики Казахстан'+(TR[k].lawC?', '+TR[k].lawC:'');
+  return [tk2.length?'Трудовой кодекс РК: ст. '+tk2.join(', '):'',ko.length?'КоАП РК: ст. '+ko.join(', '):'',x].filter(Boolean).join('; ')}
+function trPrice(k,v){const s=k==='night'?v.extra:k==='fine'?v.a:v.sum,money=['final','over','vac','sick','fine','injury','change','night','env','nocon'].includes(k)||!!TR[k].mon;
+  const q=s?trPenRu(k,v):null;return (money?'Цена иска: '+(s?nn(q?q.total:s)+' тенге'+(q?' (в том числе пеня '+nn(q.pen)+' тенге на '+dstr(T0())+')':''):'_'.repeat(10)+' тенге')+'\n':'')+'Государственная пошлина: истец освобождён ('+(k==='injury'||TR[k].inj?'иск о возмещении вреда здоровью, подпункт 5':'требование, связанное с трудовой деятельностью, подпункт 1')+' статьи 668 Налогового кодекса РК)\n'}
 const tevL=k=>[...(TEV[k]||[]),...(TC().evx||[])];
 function trEvRu(k){const ev=TC().ev||{},l=tevL(k).filter(e=>ev[e[0]]).map(e=>myDoc(evLow(evWho(TC(),e))));return l.length?l.join('; ')+'.':'_'.repeat(40)}
-function trSumLine(k,v){if(k==='mom'&&(v.pay||v.care))return 'Ориентир выплат ГФСС: '+(v.pay?'за декрет — '+nn(v.pay)+' тенге':'')+(v.pay&&v.care?'; ':'')+(v.care?'пособие по уходу до 1,5 лет — '+nn(v.care)+' тенге в месяц':'')+' (точную сумму назначает фонд).\n';
+function trSumLine(k,v){if(TR[k].sumL)return TR[k].sumL(v)||'';
+  if(k==='mom'&&(v.pay||v.care))return 'Ориентир выплат ГФСС: '+(v.pay?'за декрет — '+nn(v.pay)+' тенге':'')+(v.pay&&v.care?'; ':'')+(v.care?'пособие по уходу до 1,5 лет — '+nn(v.care)+' тенге в месяц':'')+' (точную сумму назначает фонд).\n';
   if(k==='env'){const x=trEnvLoss();if(x)return 'Неофициальная часть зарплаты — '+nn(x.d)+' тенге в месяц; недополученные пенсионные взносы — около '+nn(x.pens)+' тенге в год.\n'}
-  const s=k==='night'?v.extra:k==='fine'?v.a:v.sum,q=s&&TR[k].calc?trPenRu(k,v):null;return s?(k==='fire'?'Оплата вынужденного прогула по моему расчёту на '+dstr(T0())+': ':'Сумма по моему расчёту: ')+nn(s)+' тенге'+(q?'; пеня на '+dstr(T0())+' (с '+dstr(q.first)+', 1,25 × базовая ставка '+String(q.rate).replace('.',',')+'%) — '+nn(q.pen)+' тенге; всего — '+nn(q.total)+' тенге':'')+'.\n':''}
+  const s=k==='night'?v.extra:k==='fine'?v.a:v.sum,q=s&&TR[k].calc?trPenRu(k,v):null;return s?(isFire(k)?'Оплата вынужденного прогула по моему расчёту на '+dstr(T0())+': ':'Сумма по моему расчёту: ')+nn(s)+' тенге'+(q?'; пеня на '+dstr(T0())+' (с '+dstr(q.first)+', 1,25 × базовая ставка '+String(q.rate).replace('.',',')+'%) — '+nn(q.pen)+' тенге; всего — '+nn(q.total)+' тенге':'')+'.\n':''}
+// кто пишет и что нарушено: у семьи погибшего своё начало
+const whoRu=(k,o,court)=>TR[k].who?TR[k].who(o,court):court?'Я работаю (работал(а)) у ответчика, должность — '+ln(o.trPos,14)+'. Ответчик нарушил мои трудовые права: '+TRU[k]+'.':'Я работаю (работал(а)) в '+ln(o.trEmp,20)+(o.trBin?' (БИН '+o.trBin+')':'')+', должность — '+ln(o.trPos,14)+'. Работодатель нарушает мои трудовые права: '+TRU[k]+'.';
 function trInsp(o){const k=tcK(),c=TC(),v=trCalcVals();
   return 'Руководителю департамента Комитета государственной инспекции труда\nпо '+(o.trCity||'_'.repeat(26))+'\n(регион, где находится работодатель)\nОт: '+ln(o.trMe,24)+', ИИН '+(o.trIin||'_'.repeat(12))+'\nадрес: '+(o.trAddr||'_'.repeat(26))+', тел. '+(o.trTel||'_'.repeat(12))+(o.trMail?', e-mail: '+o.trMail:'')+'\n\nЖАЛОБА\nна нарушение трудовых прав\n\n'+
-  'Я работаю (работал(а)) в '+ln(o.trEmp,20)+(o.trBin?' (БИН '+o.trBin+')':'')+', должность — '+ln(o.trPos,14)+'. Работодатель нарушает мои трудовые права: '+TRU[k]+'.\n'+(trFacts(k)?trFacts(k)+'\n':'')+trSumLine(k,v)+
+  whoRu(k,o)+'\n'+(trFacts(k)?trFacts(k)+'\n':'')+trSumLine(k,v)+
   (c.docDate?'Письменное обращение («'+TRDOC[k][0]+'») вручено работодателю '+dstr(pd(c.docDate))+', оно не исполнено.\n':'')+
   '\nНормы закона: '+trLaws(k)+'.\n\nПрошу провести проверку соблюдения трудового законодательства, обязать работодателя устранить нарушение и привлечь виновных лиц к ответственности. О результатах прошу сообщить мне письменно.\n\nПриложения: копия обращения к работодателю с отметкой о вручении; '+(trAppx(k,1).length?trAppx(k,1).join('; '):'копия трудового договора (при наличии); '+'_'.repeat(20))+'.'+trSign(o)}
 function trCourt(o){const k=tcK(),c=TC(),v=trCalcVals(),cl=TCL[k];
-  const pre=[k==='fire'?(c.komEx?komCourt(k,c):c.komNone?komCourt(k,Object.assign({},c,{komDate:c.docDate,komRes:c.resp==='no'?'fail':''})):c.docDate?'— '+dstr(pd(c.docDate))+' подано заявление о восстановлении на работе в согласительную комиссию; спор не урегулирован (решение не принято, отказано или не исполнено);':'— заявление в согласительную комиссию: '+'_'.repeat(16)+' (если комиссии у работодателя нет — указать это);'):(c.docDate?'— '+dstr(pd(c.docDate))+' я вручил(а) работодателю письменное обращение «'+TRDOC[k][0]+'»; оно не исполнено;':'— письменное обращение к работодателю: '+'_'.repeat(20)+';'),
+  const pre=[isFire(k)?(c.komEx?komCourt(k,c):c.komNone?komCourt(k,Object.assign({},c,{komDate:c.docDate,komRes:c.resp==='no'?'fail':''})):c.docDate?'— '+dstr(pd(c.docDate))+' подано заявление о восстановлении на работе в согласительную комиссию; спор не урегулирован (решение не принято, отказано или не исполнено);':'— заявление в согласительную комиссию: '+'_'.repeat(16)+' (если комиссии у работодателя нет — указать это);'):(c.docDate?'— '+dstr(pd(c.docDate))+' я вручил(а) работодателю письменное обращение «'+TRDOC[k][0]+'»; оно не исполнено;':'— письменное обращение к работодателю: '+'_'.repeat(20)+';'),
     c.inspDate?'— '+dstr(pd(c.inspDate))+' подана жалоба в инспекцию труда'+(c.inspNum?' № '+c.inspNum:'')+'; нарушение не устранено;':'— жалоба в инспекцию труда: '+'_'.repeat(20)+';'];
-  if(k!=='fire')pre.push(komCourt(k,c));
+  if(!isFire(k))pre.push(komCourt(k,c));
   return 'В '+'_'.repeat(22)+' районный (городской) суд\nг. '+(o.trCity||'_'.repeat(16))+'\n\nИстец: '+ln(o.trMe,24)+', ИИН '+(o.trIin||'_'.repeat(12))+', дата рождения: '+(o.trBirth||'_'.repeat(10))+'\nадрес: '+(o.trAddr||'_'.repeat(24))+', тел. '+(o.trTel||'_'.repeat(12))+', e-mail: '+(o.trMail||'_'.repeat(12))+'\nОтветчик: '+ln(o.trEmp,20)+(o.trBin?', БИН '+o.trBin:', БИН '+'_'.repeat(12))+', адрес: '+(o.trEmpAddr||'_'.repeat(20))+'\n'+trPrice(k,v)+'\nИСКОВОЕ ЗАЯВЛЕНИЕ\n'+cl.subj+'\n\n'+
-  'Я работаю (работал(а)) у ответчика, должность — '+ln(o.trPos,14)+'. Ответчик нарушил мои трудовые права: '+TRU[k]+'.\n'+trSumLine(k,v)+'Обстоятельства: '+(trFacts(k)||'_'.repeat(50))+'\n\nСведения о соблюдении досудебного порядка:\n'+pre.join('\n')+'\nДействия по примирению: '+'_'.repeat(20)+' (если предпринимались; можно указать готовность к медиации).\n\nДоказательства: '+trEvRu(k)+'\n\n'+evAsk()+
+  whoRu(k,o,true)+'\n'+trSumLine(k,v)+'Обстоятельства: '+(trFacts(k)||'_'.repeat(50))+'\n\nСведения о соблюдении досудебного порядка:\n'+pre.join('\n')+'\nДействия по примирению: '+'_'.repeat(20)+' (если предпринимались; можно указать готовность к медиации).\n\nДоказательства: '+trEvRu(k)+'\n\n'+evAsk()+
   'На основании изложенного и '+trLaws(k,true)+' прошу:\n'+cl.ask(o,v)+'\n\n'+
-  'Приложения: копия искового заявления для ответчика; копия удостоверения личности; копия обращения к работодателю с отметкой о вручении; ответ инспекции труда (при наличии); '+(k==='fire'||c.komEx?'':'копия заявления в согласительную комиссию и её решение (при наличии); ')+(trAppx(k).length?trAppx(k).join('; '):'копия трудового договора; доказательства')+'.'+trSign(o)}
+  'Приложения: копия искового заявления для ответчика; копия удостоверения личности; копия обращения к работодателю с отметкой о вручении; ответ инспекции труда (при наличии); '+(isFire(k)||c.komEx?'':'копия заявления в согласительную комиссию и её решение (при наличии); ')+(trAppx(k).length?trAppx(k).join('; '):'копия трудового договора; доказательства')+'.'+trSign(o)}
 /* ---------- согласительная комиссия во всех разделах, кроме увольнения (там она — основной документ) и зарплаты (там свой шаг) ---------- */
 // обязательна до суда (ТК ст. 159; ГПК ст. 152 — судья возвращает иск). Исключения — ТК ст. 159 п. 1; nodoc — постановление Верховного Суда № 1 от 28.11.2024, п. 6
 const KOMEX={
@@ -2588,8 +2629,9 @@ const KOMEX={
  home:['Я домашний работник','я являюсь домашним работником'],
  head:['Я руководитель организации','я вхожу в исполнительный орган ответчика (руководитель)'],
  gos:['Госслужба, армия, полиция и другие органы','мой труд регулируется с особенностями, предусмотренными специальными законами'],
+ fam:['вы не работник, а родственник','спор не является трудовым: истец не состоял(а) с ответчиком в трудовых отношениях (подпункт 16 пункта 1 статьи 1 ТК РК)'],
  nodoc:['Нет документов о работе, спорим о том, работал ли я','спор идёт о наличии трудовых отношений, которые невозможно подтвердить документально']};
-const komEx=k=>Object.keys(KOMEX).filter(x=>x!=='nodoc'||k==='nocon');
+const komEx=k=>Object.keys(KOMEX).filter(x=>x!=='fam'&&(x!=='nodoc'||k==='nocon'));
 function komStep(k){return L('Перед судом подайте заявление в согласительную комиссию работодателя (вкладка «В комиссию» в шаге 2). Без этого судья может вернуть иск.')+
   (k==='press'?' '+L('Если уже уволили, на это 1 месяц со дня вручения приказа.'):k==='nocon'?' '+L('Если подтвердить работу документами нельзя, спор о том, работали ли вы, суд рассмотрит и без комиссии.'):'')+LAWS(L('ТК ст. 159'))}
 const komSum=(s,t)=>s?' в размере '+nn(s)+' тенге':t||'';
@@ -2612,14 +2654,14 @@ function trKom(o){const k=tcK(),c=TC(),v=trCalcVals(),none=c.komNone;
   return (none?trHead(o):trHead(o,'В согласительную комиссию\n'+ln(o.trEmp,24)+(o.trBin?' (БИН '+o.trBin+')':'')))+(o.trIin?'\nИИН '+o.trIin:'')+(o.trAddr?'\nадрес: '+o.trAddr:'')+
   '\n\nЗАЯВЛЕНИЕ\n'+(none?'о создании согласительной комиссии и рассмотрении индивидуального трудового спора':'о рассмотрении индивидуального трудового спора')+'\n\n'+
   'Я работаю (работал(а)) в '+ln(o.trEmp,20)+', должность — '+ln(o.trPos,14)+'. Суть спора: '+TRU[k]+'.\n'+(trFacts(k)?trFacts(k)+'\n':'')+trSumLine(k,v)+
-  (c.docDate&&k!=='fire'?'Письменное обращение («'+TRDOC[k][0]+'») вручено работодателю '+dstr(pd(c.docDate))+', оно не исполнено.\n':'')+
+  (c.docDate&&!isFire(k)?'Письменное обращение («'+TRDOC[k][0]+'») вручено работодателю '+dstr(pd(c.docDate))+', оно не исполнено.\n':'')+
   (none?'\nСогласительная комиссия в организации не создана. По пункту 2 статьи 159 Трудового кодекса Республики Казахстан она является постоянно действующим органом, создаваемым в организации. До её создания срок обращения по спору приостановлен (статья 160 ТК РК).\n':'')+
   '\nНа основании статей 159 и 160 Трудового кодекса Республики Казахстан прошу:\n1. '+(none?'Создать согласительную комиссию и рассмотреть':'Рассмотреть')+' настоящий индивидуальный трудовой спор в течение пятнадцати рабочих дней со дня регистрации заявления.\n'+
   '2. Принять решение: '+KOMASK[k](o,v)+'.\n3. Выдать мне копию решения в течение трёх рабочих дней со дня его принятия.\n\n'+
-  'Приложения: '+(k==='fire'?'копия приказа об увольнении; ':'копия обращения к работодателю с отметкой о вручении; ')+(trAppx(k,1).length?trAppx(k,1).join('; '):'_'.repeat(30))+'.'+trSign(o)+
+  'Приложения: '+(isFire(k)?'копия приказа об увольнении; ':'копия обращения к работодателю с отметкой о вручении; ')+(trAppx(k,1).length?trAppx(k,1).join('; '):'_'.repeat(30))+'.'+trSign(o)+
   '\n\nОтметка о приёме: ___________ / ___________  «___» ________ 20___ г.'}
 // строка о комиссии в иске
-function komCourt(k,c){if(c.komEx&&KOMEX[c.komEx])return '— обращение в согласительную комиссию не требуется: '+KOMEX[c.komEx][1]+(c.komEx==='nodoc'?' (пункт 6 нормативного постановления Верховного Суда РК № 1 от 28 ноября 2024 года);':' (пункт 1 статьи 159 ТК РК);');
+function komCourt(k,c){if(c.komEx&&KOMEX[c.komEx])return '— обращение в согласительную комиссию не требуется: '+KOMEX[c.komEx][1]+(c.komEx==='fam'?';':c.komEx==='nodoc'?' (пункт 6 нормативного постановления Верховного Суда РК № 1 от 28 ноября 2024 года);':' (пункт 1 статьи 159 ТК РК);');
   if(c.komNone)return '— согласительная комиссия у ответчика не создана; '+(c.komDate?dstr(pd(c.komDate)):'_'.repeat(12))+' я письменно потребовал(а) создать её и рассмотреть спор; '+(c.komRes==='fail'?'комиссия не создана, спор не рассмотрен;':'результат: '+'_'.repeat(16)+';');
   return c.komDate?'— '+dstr(pd(c.komDate))+' подано заявление в согласительную комиссию ответчика; '+(c.komRes==='fail'?'спор не урегулирован (решение не принято в срок, в требованиях отказано или решение не исполнено);':'результат: '+'_'.repeat(16)+';')
    :'— заявление в согласительную комиссию: '+'_'.repeat(20)+' (дата и результат; если комиссия не обязательна — указать почему);'}
@@ -2627,7 +2669,7 @@ function komCourt(k,c){if(c.komEx&&KOMEX[c.komEx])return '— обращение
 const komWhat=()=>'<div class="hint">'+L('Это комиссия внутри компании, в ней поровну людей от работодателя и от работников. Она разбирает спор до суда.')+'</div>';
 function komCard(st,k,c,open){const T=L('Согласительная комиссия'),undo='<div class="row"><button type="button" class="sec" data-ta="komUndo">'+L('Изменить')+'</button></div>';
   if(!open)return st('lock','',T,komWhat()+L('Откроется, если работодатель не решит вопрос.'));
-  if(c.komEx)return st('done','',T,L`Не нужна: ${esc(L((KOMEX[c.komEx]||[''])[0]))}.`+undo);
+  if(c.komEx)return st('done','',T,L`Не нужна: ${esc(L((KOMEX[c.komEx]||[''])[0]))}.`+(TR[k].noKom?'':undo));
   if(c.komRes==='fail')return st('done','',T,L`${esc(dstr(pd(c.komDate)))}.`+L(' Не помогло или решение не исполнили — в суд.')+decBox(k,c));
   if(c.komDate){const due=dstr(addWork(pd(c.komDate),15));return st('now','kom',T,c.komNone
     ?L`Требование создать комиссию отдано ${esc(dstr(pd(c.komDate)))}. Подождите до <b>${due}</b> (15 рабочих дней). Если комиссию не создали, идите в суд и приложите это требование. Суд может сначала вернуть спор в комиссию, поэтому покажите дело юристу.<div class="row"><button type="button" data-ta="komOk">Вопрос решили</button><button type="button" class="sec" data-ta="komFail">Комиссию не создали</button></div>`
@@ -2642,39 +2684,45 @@ function komCard(st,k,c,open){const T=L('Согласительная комис
 function komExBox(k){return '<details style="margin-top:10px"><summary>'+L('Кому комиссия не нужна')+'</summary><select id="tKomEx" style="margin-top:8px"><option value="">'+L('Выберите, что подходит')+'</option>'+komEx(k).map(x=>`<option value="${x}">${esc(L(KOMEX[x][0]))}</option>`).join('')+'</select><div class="msg" id="tKomE"></div><div class="row"><button type="button" class="sec" data-ta="komEx">'+L('Комиссия не нужна')+'</button></div></details>'}
 let trTab='main';
 // «Уволили», комиссии нет: вместо заявления в комиссию — требование её создать и рассмотреть спор
-const fireNone=()=>tcK()==='fire'&&trTab==='main'&&!!TC().komNone;
+const fireNone=()=>isFire(tcK())&&trTab==='main'&&!!TC().komNone;
 function trDocTitle(){return fireNone()?'Требование создать комиссию':trTab==='insp'?'Жалоба в инспекцию труда':trTab==='kom'?'Заявление в согласительную комиссию':trTab==='court'?'Исковое заявление':TRDOC[tcK()][0]}
 function trDocText(){const k=tcK(),o=trF();
   return gfix(trTab==='insp'?trInsp(o):trTab==='kom'?trKom(o):trTab==='court'?trCourt(o):fireNone()?trKom(o):TRDOC[k][2](o),k).replace(/г\.\./g,'г.').replace(/ +\./g,'.')}
-function trDocShow(){const k=tcK();
+function trDocShow(){const k=tcK(),solo=!!TR[k].solo;if(solo||TR[k].noKom&&trTab==='kom')trTab='main';
   $('trDoc').textContent=trDocText();blankShow('trDocB',$('trDoc').textContent);$('trHowEo').classList.toggle('hide',trTab!=='insp');
   $('trDocT').textContent=L(trDocTitle());
   $('trDocHint').textContent=fireNone()?L('Отдайте руководителю (2 экземпляра, на втором — отметка о приёме) или отправьте заказным письмом с уведомлением. Сохраните свой экземпляр — это доказательство.'):trTab==='insp'?L('Подайте онлайн на eotinish.kz — инструкция в шаге 2. Регион — где находится работодатель.'):trTab==='kom'?(TC().komNone?L('Отдайте руководителю (2 экземпляра, на втором — отметка о приёме) или отправьте заказным письмом с уведомлением. Сохраните свой экземпляр — это доказательство.'):L('Отдайте в согласительную комиссию работодателя (2 экземпляра, на втором — отметка о приёме) или отправьте заказным письмом с уведомлением.')):trTab==='court'?L('Проверьте и допишите пустые места. Подать можно онлайн через «Судебный кабинет» office.sud.kz. По трудовым искам госпошлина не нужна. Иск лучше показать юристу.'):L(TRDOC[k][1]);
   document.querySelectorAll('#trTabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.k===trTab));
-  $('trTabs').querySelector('[data-k="kom"]').classList.toggle('hide',k==='fire');
-  $('trTabs').querySelector('[data-k="main"]').textContent=L(k==='fire'&&TC().komNone?'Требование создать комиссию':TRDOC[k][0]);
+  $('trTabs').querySelectorAll('.tab').forEach(b=>b.classList.toggle('hide',b.dataset.k!=='main'&&solo||b.dataset.k==='kom'&&(isFire(k)||!!TR[k].noKom)));
+  $('trTabs').querySelector('[data-k="main"]').textContent=L(isFire(k)&&TC().komNone?'Требование создать комиссию':TRDOC[k][0]);
   $('trShareBox').classList.add('hide');$('trShareBox').textContent=''}
 document.querySelectorAll('#trTabs .tab').forEach(b=>b.onclick=()=>go(()=>{trTab=b.dataset.k;trDocShow();dockRender()}));
 // моё дело
 // заявление о восстановлении рассматривает комиссия — 15 рабочих дней (ТК ст. 159); на обращение к работодателю даём 5
-const tDue=c=>c.docDate?addWork(pd(c.docDate),tcK()==='fire'?15:5):null;
-const noKom=c=>tcK()==='fire'&&!!c.komEx;
-const back2=k=>k==='fire'||k==='press';
+const tDue=c=>c.docDate?addWork(pd(c.docDate),isFire(tcK())?15:TR[tcK()].wait||5):null;
+const noKom=c=>isFire(tcK())&&!!c.komEx;
+const back2=k=>isFire(k)||k==='press'||!!(TR[k]&&TR[k].back);
 // срок иска о восстановлении: 2 месяца со дня, когда вручили решение комиссии (ТК ст. 160)
 function decBox(k,c){if(!back2(k)||c.komEx||c.courtDate)return '';
   if(!c.decDate)return '<div class="hint" style="margin-top:8px">'+L('Когда вам вручили решение комиссии? С этого дня на иск о восстановлении есть 2 месяца (ТК ст. 160). Решения не дали — срок ещё не начался, но не тяните.')+'</div>'+dsel('tdc')+'<div class="row"><button type="button" class="sec" data-ta="dec">'+L('Посчитать срок')+'</button></div>';
   const t=monTerm(pd(c.decDate),2);return '<div class="dl" style="margin-top:8px">'+(t.over?L`Два месяца после решения комиссии истекли ${dstr(t.last)}. Подавайте иск сразу, попросите восстановить срок и покажите дело юристу.`:L`Решение вручили ${dstr(pd(c.decDate))}. Подайте иск до <b class="when">${dstr(t.left>=0?t.e:t.last)}</b> — осталось ${daysTo(t.left>=0?t.e:t.last)} дн. Жалоба в инспекцию этот срок не останавливает.`)+'</div><div class="row"><button type="button" class="sec" data-ta="decUndo">'+L('Изменить')+'</button></div>'}
+// спор не с работодателем (выплата из фонда): свои шаги вместо «работодатель, инспекция, комиссия, суд»
+// path: [ключ, название, пояснение, вопрос о дне, кнопка, что сказать после отметки, кнопки карточки шага]
+function soloCase(k,c,st){let now=true;TR[k].path.forEach(([id,t,,ask,btn,end,,skip])=>{const d=(c.p||{})[id];let z;
+  if(d)st('done','',L(t),esc(dstr(pd(d)))+'.'+(end?' '+end(pd(d)):''));
+  else if(now){now=false;st('now','p:'+id,L(t),askDay(L(ask))+dsel('tpx')+'<div class="row"><button type="button" data-ta="path" data-id="'+id+'">'+L(btn)+'</button>'+(skip&&(z=skip())?'<button type="button" class="sec" data-ta="path" data-id="'+id+'" data-d="'+z[1]+'">'+z[0]+'</button>':'')+'</div>')}
+  else st('lock','',L(t),L('Откроется после предыдущего шага.'))})}
 function trCaseRender(){const c=TC(),S=[],due=tDue(c),st=stepsTo(S,'trNextAct',trNextStep());
   $('trUndo').classList.toggle('hide',!(c.u||[]).length);
   if(c.done){$('trNextAct').innerHTML='';$('trSteps').innerHTML=`<div class="tip">${L`<b>Вопрос решён${c.doneDate?' '+esc(dstr(pd(c.doneDate))):''}.</b> Если что-то не доплатили — требуйте отдельно.`}</div>`;$('trDone').classList.add('hide');return}
-  $('trDone').classList.remove('hide');
-  const fr=tcK()==='fire';
+  $('trDone').classList.remove('hide');if(TR[tcK()].solo){soloCase(tcK(),c,st);$('trSteps').innerHTML=S.join('');return}
+  const fr=isFire(tcK());
   if(fr&&c.komEx)st('done','',L('Согласительная комиссия'),L`Не нужна: ${esc(L((KOMEX[c.komEx]||[''])[0]))}.`+'<div class="row"><button type="button" class="sec" data-ta="komUndo">'+L('Изменить')+'</button></div>');
   else if(fr&&!c.docDate)st('now','doc',c.komNone?L('Потребовать создать комиссию'):L('Подать заявление в комиссию'),komWhat()+(c.komNone
     ?'<div class="hint">'+L('Работодатель обязан создать комиссию, а пока её нет, срок обращения не идёт (ТК ст. 159, 160).')+'</div>'+askDay(L('Уже отдали? Когда?'))+L`${dsel('tdx')}<div class="row"><button type="button" data-ta="doc">Требование отдали</button><button type="button" class="sec" data-ta="komUndo">Комиссия всё-таки есть</button></div>`
     :askDay(L('Уже подали? Когда?'))+L`${dsel('tdx')}<div class="row"><button type="button" data-ta="doc">Заявление подали</button><button type="button" class="sec" data-ta="komNone">Комиссии нет</button></div>`+komExBox('fire')));
   else if(!c.docDate)st('now','doc',L('Отдать документ работодателю'),askDay(L('Уже отдали? Когда?'))+L`${dsel('tdx')}<div class="row"><button type="button" data-ta="doc">Документ отдан</button></div>`);
-  else st('done','',fr?(c.komNone?L('Требование отдано'):L('Заявление подано')):L('Документ отдан'),fr?L`${esc(dstr(pd(c.docDate)))}. Ждём решение до <b>${dstr(due)}</b> (15 рабочих дней).`:L`${esc(dstr(pd(c.docDate)))}. Ждём ответ до <b>${dstr(due)}</b> (5 рабочих дней).`);
+  else st('done','',fr?(c.komNone?L('Требование отдано'):L('Заявление подано')):L('Документ отдан'),fr?L`${esc(dstr(pd(c.docDate)))}. Ждём решение до <b>${dstr(due)}</b> (15 рабочих дней).`:TR[tcK()].wait?L`${esc(dstr(pd(c.docDate)))}. Ждём ответ до <b>${dstr(due)}</b> (${TR[tcK()].wait} рабочих дней).`:L`${esc(dstr(pd(c.docDate)))}. Ждём ответ до <b>${dstr(due)}</b> (5 рабочих дней).`);
   if(fr){if(c.komEx);
     else if(!c.docDate)st('lock','',L('Решение комиссии'),L('Откроется, когда подадите заявление.'));
     else if(!c.resp)st('now','resp',L('Решение комиссии'),L`<div class="row"><button type="button" data-ta="ok">Восстановили</button><button type="button" class="sec" data-ta="no">Отказали, молчат или не исполнили</button></div>`);
@@ -2682,19 +2730,20 @@ function trCaseRender(){const c=TC(),S=[],due=tDue(c),st=stepsTo(S,'trNextAct',t
   else if(!c.docDate)st('lock','',L('Ответ работодателя'),L('Откроется, когда отдадите документ.'));
   else if(!c.resp)st('now','resp',L('Ответ работодателя'),L`<div class="row"><button type="button" data-ta="ok">Решили / заплатили</button><button type="button" class="sec" data-ta="no">Не решили</button></div>`);
   else st('done','',L('Ответ работодателя'),L('Не решили, идём дальше.'));
-  const o3=c.resp==='no'||noKom(c),k=tcK(),skipT=k==='fire'?L('Сразу в суд'):L('Пропустить инспекцию');
+  const o3=c.resp==='no'||noKom(c),k=tcK(),skipT=isFire(k)?L('Сразу в суд'):L('Пропустить инспекцию');
   if(!o3)st('lock','',L('Жалоба в инспекцию труда'),L('Откроется, если работодатель не решит вопрос.'));
-  else if(c.inspSkip)st('done','',L('Жалоба в инспекцию труда'),k==='fire'?L('Пропустили — сразу в суд.'):L('Пропустили, идём дальше.'));
+  else if(c.inspSkip)st('done','',L('Жалоба в инспекцию труда'),isFire(k)?L('Пропустили — сразу в суд.'):L('Пропустили, идём дальше.'));
   else if(!c.inspDate)st('now','insp',L('Жалоба в инспекцию труда'),inspBox('tInspNum')+L`${dsel('tix')}<div class="row"><button type="button" data-ta="insp">Жалобу подали</button></div><div class="row"><button type="button" class="sec" data-ta="skip">${skipT}</button></div>`);
-  else st(c.inspRes?'done':'now','inspWait',L('Жалоба в инспекцию труда'),L`Подана ${esc(dstr(pd(c.inspDate)))}${c.inspNum?', № '+esc(c.inspNum):''}.`+(c.inspRes==='fail'?(k==='fire'?L(' Не помогло — в суд.'):L(' Не помогло, идём дальше.')):L` Ответ примерно к <b>${dstr(addWork(pd(c.inspDate),15))}</b> (15 рабочих дней).<div class="row"><button type="button" data-ta="inspOk">Помогло</button><button type="button" class="sec" data-ta="inspFail">Не помогло</button></div>`));
-  if(k!=='fire')komCard(st,k,c,o3);
-  const inspOut=c.inspSkip||c.inspRes==='fail',o4=o3&&(k==='fire'?inspOut:c.courtDate||c.komRes==='fail'||c.komEx&&inspOut);
-  if(!o4)st('lock','',L('Суд'),k==='fire'?L('Откроется после инспекции (или если решите сразу в суд).'):L('Откроется после инспекции и согласительной комиссии.'));
+  else st(c.inspRes?'done':'now','inspWait',L('Жалоба в инспекцию труда'),L`Подана ${esc(dstr(pd(c.inspDate)))}${c.inspNum?', № '+esc(c.inspNum):''}.`+(c.inspRes==='fail'?(isFire(k)?L(' Не помогло — в суд.'):L(' Не помогло, идём дальше.')):L` Ответ примерно к <b>${dstr(addWork(pd(c.inspDate),15))}</b> (15 рабочих дней).<div class="row"><button type="button" data-ta="inspOk">Помогло</button><button type="button" class="sec" data-ta="inspFail">Не помогло</button></div>`));
+  if(!isFire(k))komCard(st,k,c,o3);
+  const inspOut=c.inspSkip||c.inspRes==='fail',o4=o3&&(isFire(k)?inspOut:c.courtDate||c.komRes==='fail'||c.komEx&&inspOut);
+  if(!o4)st('lock','',L('Суд'),isFire(k)?L('Откроется после инспекции (или если решите сразу в суд).'):L('Откроется после инспекции и согласительной комиссии.'));
   else if(!c.courtDate)st('now','court',L('Суд'),askDay(L('Уже подали? Когда?'))+L`${dsel('tsx')}<div class="row"><button type="button" data-ta="court">Иск подали</button></div>`+(k==='press'&&!c.komEx?'<div class="hint">'+L('Срок для иска о восстановлении — 2 месяца со дня, когда вам вручили решение комиссии (ТК ст. 160).')+'</div>':''));
   else st('done','',L('Суд'),L`Иск подан ${esc(dstr(pd(c.courtDate)))}. Дату заседания пришлют в «Судебный кабинет».`);
   $('trSteps').innerHTML=S.join('')}
 ['trSteps','trNextAct'].forEach(i=>$(i).addEventListener('click',e=>{const b=e.target.closest('button[data-ta]');if(!b)return;const a=b.dataset.ta,c=TC();go(()=>{
   if(a==='doc'){const d=readD('tdx');if(d)setTC({docDate:d})}
+  else if(a==='path'){const d=b.dataset.d||readD('tpx');if(d)setTC({p:Object.assign({},c.p,{[b.dataset.id]:d})})}
   else if(a==='ok')setTC({resp:'ok',done:true,doneDate:iso(T0())});
   else if(a==='no')setTC({resp:'no'});
   else if(a==='insp'){const d=readD('tix');if(d&&d<c.docDate){$('tixE').textContent=L('Жалоба не может быть раньше обращения к работодателю.');return}if(d)setTC({inspDate:d,inspNum:$('tInspNum').value.trim().slice(0,40)})}
@@ -2716,10 +2765,12 @@ $('trUndo').onclick=()=>go(()=>{undoU(TC());setTC({})});
 function trNextStep(){const k=tcK(),c=TC(),ev=c.ev||{},n=tevL(k).filter(e=>ev[e[0]]).length,due=tDue(c);
   const toDoc=t=>[L('Открыть документ'),'doc:'+t],evB=[L('Доказательства'),'ev'];
   if(c.done)return {t:L('Вопрос решён'),x:L('Коллегам с той же бедой можно дать ссылку на Защитник.'),b:[[L('Сводка для юриста'),'sum']]};
-  const fr=k==='fire',dec=back2(k)&&!c.komEx&&c.decDate?' '+L`Иск о восстановлении — до ${dstr(addMon(pd(c.decDate),2))}.`:'';
+  if(TR[k].solo){const s=TR[k].path.find(x=>!(c.p||{})[x[0]]);if(!s)return {t:L('Все шаги пройдены'),x:L('Получили деньги? Отметьте «Вопрос решён».'),b:[]};
+    return {t:L(s[1]),x:s[2](),b:s[6]?s[6](toDoc):[],k:'p:'+s[0]}}
+  const fr=isFire(k),dec=back2(k)&&!c.komEx&&c.decDate?' '+L`Иск о восстановлении — до ${dstr(addMon(pd(c.decDate),2))}.`:'';
   if(!c.docDate&&!noKom(c)){const demo=$('trDemoBtn').classList.contains('hide')?[]:[[L('Посмотреть на примере'),'demo']];
     // пока ничего не вписано и документ не скачан, говорим, с чего начать
-    if(TR[k].calc&&!DLD[docKey()]&&$('trBigBox').classList.contains('hide')&&!['trSal','trA','trB'].some(i=>$(i).value.trim()))return {t:L('Начните с расчёта'),x:L('Впишите свои данные. Сайт посчитает сумму и поставит её в документ. Регистрация не нужна.'),b:[[L('Начать'),'calc'],...demo]};
+    if(TR[k].calc&&!TR[k].nosum&&!DLD[docKey()]&&$('trBigBox').classList.contains('hide')&&!['trSal','trA','trB','trP1'].some(i=>$(i).value.trim()))return {t:L('Начните с расчёта'),x:L('Впишите свои данные. Сайт посчитает сумму и поставит её в документ. Регистрация не нужна.'),b:[[L('Начать'),'calc'],...demo]};
     if(!$('trMe').value.trim()||!$('trEmp').value.trim())return {t:L('Заполните документ'),x:L`Впишите своё имя и работодателя. Получится «${L(TRDOC[k][0])}», его можно скачать и распечатать.`,b:[[L('Заполнить'),'doc:main'],...demo]};
     let x=L('Распечатайте 2 экземпляра: один отдайте, на втором пусть распишутся «принято».');
     if(fr&&$('trD').value&&!c.komNone)x+=' '+L`Срок для комиссии — до ${dstr(addMon(pd($('trD').value),1))}.`;
@@ -2727,10 +2778,10 @@ function trNextStep(){const k=tcK(),c=TC(),ev=c.ev||{},n=tevL(k).filter(e=>ev[e[
     return {t:fr?(c.komNone?L('Потребуйте создать комиссию'):L('Подайте заявление в комиссию')):L`Отдайте работодателю: «${L(TRDOC[k][0])}»`,x,b:[toDoc('main')],k:'doc'}}
   if(!c.resp&&!noKom(c)){const left=daysTo(due);if(fr)return left>=0?{t:L`Ждём решение комиссии до ${dstr(due)}`,x:L`Осталось ${left} дн. Копию решения выдают ещё за 3 рабочих дня. Пока ждёте, соберите доказательства.`,b:[evB],k:'resp'}:{t:L('Срок решения вышел. Что ответили?'),x:L('Отметьте, что решила комиссия, и появится следующий шаг.'),b:[],k:'resp'};return left>=0?{t:L`Ждём ответ до ${dstr(due)}`,x:L`Осталось ${left} дн. Пока ждёте — соберите доказательства.`,b:[evB],k:'resp'}:{t:L('Срок ответа вышел. Вопрос решили?'),x:L('Отметьте, что ответил работодатель, и появится следующий шаг.'),b:[],k:'resp'}}
   if(!c.inspDate&&!c.inspSkip)return {t:L('Подайте жалобу в инспекцию труда'),x:L('Онлайн на eotinish.kz, бесплатно. Текст готов. Инструкция есть в шаге 2.')+dec,b:[toDoc('insp'),[L('Как подать'),'eo'],EOL],k:'insp'};
-  if(k!=='fire'&&!c.komEx&&!c.courtDate){
+  if(!isFire(k)&&!c.komEx&&!c.courtDate){
     if(!c.komDate)return {t:L('Подайте заявление в согласительную комиссию'),x:L('Это обязательный шаг перед судом: без него судья может вернуть иск. Текст готов. Если комиссии нет или она вам не нужна, отметьте это ниже.'),b:[toDoc('kom')],k:'kom'};
     if(!c.komRes)return {t:L('Ждём решение комиссии'),x:L`Подождите до ${dstr(addWork(pd(c.komDate),15))} (15 рабочих дней) и отметьте результат. Не помогло — следующий шаг суд.`,b:[],k:'kom'}}
-  if(c.inspDate&&!c.inspRes&&(k==='fire'||c.komEx))return {t:L('Ждём ответ инспекции'),x:L`Ответ примерно к ${dstr(addWork(pd(c.inspDate),15))} (15 рабочих дней). Пришлют в кабинет eotinish и на почту.`+dec,b:[],k:'inspWait'};
+  if(c.inspDate&&!c.inspRes&&(isFire(k)||c.komEx))return {t:L('Ждём ответ инспекции'),x:L`Ответ примерно к ${dstr(addWork(pd(c.inspDate),15))} (15 рабочих дней). Пришлют в кабинет eotinish и на почту.`+dec,b:[],k:'inspWait'};
   if(!c.courtDate)return {t:L('Иск в суд'),x:L('Иск готов, даты вписаны. Проверьте пустые места и подайте через office.sud.kz. Лучше показать юристу.')+dec,b:[toDoc('court'),[L('Сводка для юриста'),'sum'],SUD],k:'court'};
   return {t:L('Иск подан, ждём заседание'),x:L('Дату суд пришлёт в «Судебный кабинет» и на почту. Соберите оригиналы документов.'),b:[]}}
 document.querySelectorAll('.full').forEach(b=>b.onclick=()=>go(()=>{const p=b.previousElementSibling,on=p.classList.toggle('all');b.textContent=L(on?'Свернуть текст':'Показать весь текст');if(!on){p.scrollTop=0;p.scrollIntoView({block:'nearest'})}}));
@@ -2748,29 +2799,21 @@ $('trNextBtns').onclick=e=>{const b=e.target.closest('[data-tna]');if(!b)return;
   else if(a.startsWith('doc:')){trTab=a.slice(4);trDocShow();to('trDocCard')}else if(a==='ev')paneGo('ev');else if(a==='sum')to('trSumCard');
   else if(a==='eo')paneGo('doc',()=>{trTab='insp';trDocShow();$('trHowEo').open=true;$('trHowEo').scrollIntoView()})};
 // большая сумма
-function trBig(){const k=tcK(),c=TR[k].calc,v=c?trCalcVals():{},s=k==='night'?v.extra:k==='fine'?v.a:k==='mom'?v.pay:v.sum;
+function trBig(){const k=tcK(),c=TR[k].calc,v=c?trCalcVals():{},s=TR[k].big?TR[k].big(v):k==='night'?v.extra:k==='fine'?v.a:k==='mom'?v.pay:v.sum;
   const q=k!=='mom'&&c?trPenRu(k,v):null;
   // сумма уже крупно сверху, поэтому подробности по нажатию; без суммы здесь подсказка, у декрета вторая выплата, они видны всегда
   const how=$('trHow'),bare=!s||k==='mom';if(bare||how.classList.contains('bare'))how.open=bare||innerWidth>=980;how.classList.toggle('bare',bare);
-  if(s&&$('trBigBox').classList.contains('hide'))requestAnimationFrame(()=>rise($('trBigBox')));$('trBigBox').classList.toggle('hide',!s);if(s){$('trBig').textContent=fmt(q?q.total:s);$('trBigL').textContent=k==='mom'?L('Выплата ГФСС за декрет (примерно)'):q?L`Вам должны с пеней: ${fmt(s)} + пеня ${fmt(q.pen)}`+'. '+L('Пеня: доплата за каждый день задержки.'):L('Вам должны по расчёту')}}
+  if(s&&$('trBigBox').classList.contains('hide'))requestAnimationFrame(()=>rise($('trBigBox')));$('trBigBox').classList.toggle('hide',!s);if(s){$('trBig').textContent=fmt(q?q.total:s);$('trBigL').textContent=TR[k].bigL&&!q?L(TR[k].bigL):k==='mom'?L('Выплата ГФСС за декрет (примерно)'):q?L`Вам должны с пеней: ${fmt(s)} + пеня ${fmt(q.pen)}`+'. '+L('Пеня: доплата за каждый день задержки.'):L('Вам должны по расчёту')}}
 // сводка юристу
-function trSummary(){const k=tcK(),o=trF(),c=TC(),ev=c.ev||{},v=trCalcVals();
-  const evs=(TEV[k]||[]).filter(e=>ev[e[0]]).map(e=>'— '+e[1]);
-  const steps=[c.docDate?'— обращение «'+TRDOC[k][0]+'» вручено '+dstr(pd(c.docDate))+(c.resp==='no'?', не исполнено':c.resp==='ok'?', вопрос решён':''):'— к работодателю письменно ещё не обращался(ась)',
-    c.inspDate?'— жалоба в инспекцию '+dstr(pd(c.inspDate))+(c.inspNum?' № '+c.inspNum:'')+(c.inspRes==='fail'?', не помогло':''):c.inspSkip?'— в инспекцию не обращался(ась), решил(а) сразу в суд':'',
-    c.courtDate?'— иск подан '+dstr(pd(c.courtDate)):''].filter(Boolean);
-  return 'СВОДКА ПО ДЕЛУ\n'+TRU[k]+'\n\nРаботник: '+(o.trMe||'—')+(o.trPos?', '+o.trPos:'')+'\nРаботодатель: '+(o.trEmp||'—')+(o.trBin?', БИН '+o.trBin:'')+
-   (o.trD&&TR[k].date?'\n'+TR[k].date+': '+dstr(pd(o.trD)):'')+'\n'+(trSumLine(k,v)?'\n'+trSumLine(k,v):'')+
-   '\nНормы: '+trLaws(k)+'\n\nЧто сделано:\n'+steps.join('\n')+'\n\nДоказательства:\n'+(evs.length?evs.join('\n'):'— пока не отмечены')+
-   '\n\nВопрос юристу: '+'_'.repeat(46)+'\n\nСоставлено в приложении «Защитник» '+dstr(T0())+'.'}
 $('trSumCopy').onclick=async()=>{const t=trSummary(),e=$('trSumE');try{await navigator.clipboard.writeText(t);e.textContent=L('Скопировано ✓ Вставьте в Telegram, WhatsApp или письмо.')}catch(x){e.textContent=L('Не дали скопировать. Нажмите «Сводка в Word».')}};
 $('trSumWord').onclick=async()=>{const e=$('trSumE');e.textContent='';  const name='Сводка по делу — '+(($('trMe').value.trim().split(/\s+/)[0])||'Защитник')+'.docx',blob=await makeDocx(trSummary());
   saveFile(name,blob);e.textContent=L('Если файл не скачался, нажмите «Скопировать сводку».')};
 $('trSumShare').onclick=()=>doShare({box:$('trSumShareBox'),msg:$('trSumE'),text:trSummary,name:'Сводка по делу — '+(($('trMe').value.trim().split(/\s+/)[0])||'Защитник')+'.docx',subj:'Сводка по делу'});
 // напоминания
 function trReminders(){const c=TC(),k=tcK(),R=[];if(c.done)return R;
-  if(k==='fire'&&$('trD').value&&!c.docDate&&!c.komEx&&!c.komNone){const e=addMon(pd($('trD').value),1);e.setDate(e.getDate()-3);R.push([e,L('Защитник: через 3 дня истекает месяц на заявление о восстановлении'),L('Подайте заявление в согласительную комиссию (ТК ст. 160).')])}
-  if(c.docDate&&!c.resp)R.push(k==='fire'?[tDue(c),L('Защитник: что решила согласительная комиссия?'),L('Узнайте решение комиссии и отметьте результат в Защитнике.')]:[tDue(c),L('Защитник: срок ответа работодателя'),L('Решили вопрос? Если нет — жалоба в инспекцию труда.')]);
+  if(TR[k].solo)return TR[k].rem().filter(r=>r[0]>=T0());
+  if(isFire(k)&&$('trD').value&&!c.docDate&&!c.komEx&&!c.komNone){const e=addMon(pd($('trD').value),1);e.setDate(e.getDate()-3);R.push([e,L('Защитник: через 3 дня истекает месяц на заявление о восстановлении'),L('Подайте заявление в согласительную комиссию (ТК ст. 160).')])}
+  if(c.docDate&&!c.resp)R.push(isFire(k)?[tDue(c),L('Защитник: что решила согласительная комиссия?'),L('Узнайте решение комиссии и отметьте результат в Защитнике.')]:[tDue(c),L('Защитник: срок ответа работодателя'),L('Решили вопрос? Если нет — жалоба в инспекцию труда.')]);
   if(back2(k)&&c.decDate&&!c.courtDate&&!c.komEx){const e=addMon(pd(c.decDate),2);[14,3].forEach(n=>{const d=new Date(e);d.setDate(d.getDate()-n);R.push([d,L`Защитник: до конца срока для иска ${n} дн.`,L`Подайте иск о восстановлении до ${dstr(e)} (ТК ст. 160).`])})}
   const lf=!back2(k)&&!c.courtDate?limFrom(k):null;if(lf){const e=addMon(lf,12),d=addMon(lf,11);R.push([d,L('Защитник: через месяц истекает год на спор'),L`Обратитесь в комиссию и суд до ${dstr(e)} (ТК ст. 160).`])}
   if(c.inspDate&&!c.inspRes)R.push([addWork(pd(c.inspDate),15),L('Защитник: ответ инспекции труда'),L('Проверьте ответ в кабинете eotinish.kz.')]);
@@ -2793,6 +2836,7 @@ function trPen(k,v){const rate=+$('rate').value||15.75,T=T0(),P=[];
   else if(k==='vac'&&v.sum)add(v.sum,v.comp?addWork(v.p1,3):subWork(v.p1,3));
   else if(k==='fine'&&v.a&&$('trD').value)add(v.a,pd($('trD').value));
   else if(k==='change'&&v.a>v.b&&$('trD').value){const d=pd($('trD').value);for(let i=0;i<v.mon;i++){const m=new Date(d.getFullYear(),d.getMonth()+i,1);add(v.a-v.b,payDue(m.getFullYear(),m.getMonth()))}}
+  if(TR[k].pen)TR[k].pen(v,add);
   if(!P.length)return null;
   const pen=P.reduce((s,x)=>s+x.p,0),amt=P.reduce((s,x)=>s+x.amt,0),first=P.reduce((a,x)=>x.due<a?x.due:a,P[0].due);
   return {rate,pen:Math.round(pen),amt,total:Math.round(amt+pen),first,days:P[0].days,n:P.length,late:P.some(x=>x.days>0)}}
@@ -2834,7 +2878,7 @@ function payDemoLeave(){const was=$('emp').value===DEMO_EMP;let d=DEMO.pay;if(!d
   drawM();syncFD();save();show();if(CTX)result(true)}
 function demoLeave(){payDemoLeave();trDemoLeave()}
 // у каждого раздела свои суммы, даты и рассказ: 10 часов переработки не должны стать «доходом» в декретных
-const PERK=['trA','trB','trEarn','trWd','trNorm','trP1','trP2','trD','trStory','trMissH'];
+const PERK=['trOpt','trA','trB','trEarn','trWd','trNorm','trP1','trP2','trD','trStory','trMissH'];
 let trCur=trKind();
 function trSwap(){const k=trKind();if(k===trCur)return;const f={};PERK.forEach(id=>{if($(id).value)f[id]=$(id).value});
   if(trCur!=='pay'){const any=Object.keys(f).length,c=TCALL[trCur]||(TCALL[trCur]={});if(any&&isHours(trCur))f.trOm=$('trOm').value;if(any)c.f=f;else delete c.f}
@@ -2842,8 +2886,8 @@ function trSwap(){const k=trKind();if(k===trCur)return;const f={};PERK.forEach(i
     ['tdD','tdM','tdY','p1D','p1M','p1Y','p2D','p2M','p2Y'].forEach(id=>$(id).value='');trSyncD();trOmLoad();pSync();trCur=k}
   try{localStorage.setItem(TCKEY,JSON.stringify(TCALL))}catch(e){}}
 function trDemo(){const k=trKind(),set=(id,v)=>{$(id).value=v},before=trSnap(),tc=copyOf(TCALL[k]);
-  ['trSal','trA','trB','trEarn','trWd','trNorm','trP1','trP2','trD','trBrk','trMissH','trStory','trReg','trPer','trMomT'].forEach(id=>$(id).value='');trSelFix();
-  const w=k==='mom';set('trMe',w?'Иванова Анна Сергеевна':'Иванов Иван Иванович');set('trPos','кассир');set('trEmp',DEMO_EMP);set('trBin','');set('trBoss','Петрову П. П.');
+  ['trSal','trA','trB','trEarn','trWd','trNorm','trP1','trP2','trD','trBrk','trMissH','trStory','trReg','trPer','trMomT','trOpt'].forEach(id=>$(id).value='');trSelFix();
+  const w=KPAR[k]==='mom';set('trMe',w?'Иванова Анна Сергеевна':'Иванов Иван Иванович');set('trPos','кассир');set('trEmp',DEMO_EMP);set('trBin','');set('trBoss','Петрову П. П.');
   set('trCity','Алматы');set('trTel','+7 700 000 00 00');set('trAddr','г. Алматы, ул. Примерная, 1');set('trEmpAddr','г. Алматы, ул. Образцовая, 5');setRad('trSex',w?'f':'m');
   const pm=ymOf(new Date(T0().getFullYear(),T0().getMonth()-1,1));
   const D={fire:()=>{set('trD',iso(dAgo(10)));set('trSal','300 000')},press:()=>set('trD',iso(dAgo(7))),final:()=>set('trD',iso(dAgo(20))),nocon:()=>set('trD',iso(dAgo(95))),book:()=>set('trD',iso(dAgo(60))),injury:()=>set('trD',iso(dAgo(5))),
@@ -2854,7 +2898,7 @@ function trDemo(){const k=trKind(),set=(id,v)=>{$(id).value=v},before=trSnap(),t
    fine:()=>{set('trSal','250 000');set('trA','30 000');const d=new Date(T0().getFullYear(),T0().getMonth()-1,10);set('trD',iso(d))},
    mom:()=>{set('trA','1 944 000');set('trB','4 200 000');set('trP1',iso(dAgo(-90)))},
    change:()=>{set('trA','300 000');set('trB','250 000');set('trD',iso(dAgo(95)))},env:()=>{set('trA','350 000');set('trB','150 000')}};
-  (D[k]||(()=>{}))();
+  (TR[k].demo||D[k]||(()=>{}))(set,dAgo);
   trSyncD();trOmLoad();pSync();DEMO.tr={k,before,after:trSnap(),tc};demoSave();trSave();trRender();setPane('calc')}
 function trDemoRender(){const isDemo=$('trEmp').value===DEMO_EMP,empty=!$('trMe').value.trim()&&!$('trEmp').value.trim();
   $('trDemoBar').classList.toggle('hide',!isDemo);$('trDemoBtn').classList.toggle('hide',!empty||isDemo)}
@@ -2929,7 +2973,7 @@ function trVacDays(){const m=Math.min(12,n0('trVacM'));return m?Math.round(24*m/
 // «Декрет»: даты по предполагаемой дате родов (70 дней до, 126 всего)
 function trMomDates(){const pdr=$('trP1').value?pd($('trP1').value):null;if(!pdr)return null;const T=momT(),pre=T>=170?91:70,s=new Date(pdr);s.setDate(s.getDate()-pre);const e=new Date(s);e.setDate(e.getDate()+T-1);return {pdr,s,e,T,pre}}
 // «Конверт»: сколько теряете
-function trEnvLoss(){const real=n0('trA'),off=n0('trB');if(!real||!off||real<=off)return null;const d=real-off,c=gfssCap(T0().getFullYear()),g=Math.min(real,c)-Math.min(off,c);return {d,pens:Math.round(d*0.1*12),mat:Math.round(g*4.2*0.9),care:Math.round(g*0.4*0.9)}}
+function trEnvLoss(){const real=n0('trA'),off=n0('trB');if(!real||!off||real<=off)return null;const d=real-off,y=T0().getFullYear(),g=gfssBase(real,y)-gfssBase(off,y);return {d,pens:Math.round(d*0.1*12),mat:Math.round(g*4.2*0.9),care:Math.round(g*0.4*0.9)}}
 // дневник смен (переработки и ночь). Время храним как UTC-мс, чтобы перевод часов на устройстве не сдвигал смены
 const HR=36e5,DAY=864e5;
 function shD(ds){const m=/^(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})$/.exec((ds||'').trim());if(!m)return null;
@@ -3017,11 +3061,11 @@ $('trShiftUse').onclick=()=>{shAuto();const c=shiftNow(),k=tcK(),set=(id,x)=>$(i
   trSave();trRender();setPane('calc');$('trCalcBox').scrollIntoView({behavior:SM(),block:'start'})};
 // частые вопросы по каждой беде
 const TFAQ={
- fire:[['Можно ли сразу в суд, без комиссии?','Обычно нет: сначала заявление в согласительную комиссию, на это 1 месяц. Сразу в суд могут идти работники микробизнеса, некоммерческих организаций и филиалов иностранных компаний до 15 человек, домашние работники и руководители. Комиссии нет, хотя она должна быть, — потребуйте её создать: пока её нет, срок не идёт (ТК ст. 160).'],['Что если пропустил месяц?','Подавайте всё равно и объясните причину: срок могут восстановить, если причина уважительная (болезнь, командировка и т.п.). И покажите дело юристу.'],['Сколько заплатят, если восстановят?','Среднюю зарплату за всё время вынужденного прогула, но не больше чем за 6 месяцев (ТК ст. 161). Калькулятор — выше.']],
+ fire:[['Можно ли сразу в суд, без комиссии?','Обычно нет: сначала заявление в согласительную комиссию, на это 1 месяц. Сразу в суд могут идти работники микробизнеса, некоммерческих организаций и филиалов иностранных компаний до 15 человек, домашние работники и руководители. Комиссии нет, хотя она должна быть, — потребуйте её создать: пока её нет, срок не идёт (ТК ст. 160).'],['Что если пропустил месяц?','Подавайте всё равно и объясните причину: срок могут восстановить, если причина уважительная (болезнь, командировка и т.п.). И покажите дело юристу.'],['Сколько заплатят, если восстановят?','Среднюю зарплату за всё время вынужденного прогула, но не больше чем за 6 месяцев (ТК ст. 161). Калькулятор в шаге 1.']],
  press:[['Начальник угрожает «по статье» — что делать?','Уволить «по статье» можно только за конкретное нарушение и после письменного объяснения. Фиксируйте угрозы и ничего не подписывайте.'],['Подписал(а) соглашение сторон — можно отменить?','Соглашение подписывают обе стороны; оспорить его можно, если подписано под давлением, — нужны доказательства. Обратитесь к юристу как можно скорее.']],
  final:[['Работодатель говорит «денег нет» — что делать?','Отсутствие денег не освобождает от выплаты, пеня продолжает расти. Если компания банкротится — смотрите «Не платят зарплату» → требование кредитора.'],['Трудовую книжку не отдают — это важно?','Стаж подтверждают договор и выписка ЕСУТД; если книжка у вас была — требуйте вернуть её в том же требовании.']],
  nocon:[['Работал(а) без договора — я вообще имею права?','Да. Если вы фактически работали по заданию работодателя, это трудовые отношения. Суд может установить их факт по доказательствам.'],['Меня оштрафуют за работу без договора?','Отвечает работодатель (КоАП ст. 86), а не работник.']],
- over:[['Переработку записали как «отгул» — это законно?','Отгул вместо денег — только с вашего согласия: не меньше часа отдыха за час переработки (ТК ст. 108).'],['Сколько можно перерабатывать?','Не больше 2 часов в день и 12 часов в месяц, а при сменном графике — 120 часов в год (ТК ст. 78). И обычно только с вашего письменного согласия (ТК ст. 77). Больше — отдельное нарушение, укажите его в жалобе.'],['Как доказать часы?','Свой учёт (дневник смен выше), переписка, где вас вызывают, табель, пропуска, свидетели.']],
+ over:[['Переработку записали как «отгул» — это законно?','Отгул вместо денег — только с вашего согласия: не меньше часа отдыха за час переработки (ТК ст. 108).'],['Сколько можно перерабатывать?','Не больше 2 часов в день и 12 часов в месяц, а при сменном графике — 120 часов в год (ТК ст. 78). И обычно только с вашего письменного согласия (ТК ст. 77). Больше — отдельное нарушение, укажите его в жалобе.'],['Как доказать часы?','Свой учёт (дневник смен в шаге 1), переписка, где вас вызывают, табель, пропуска, свидетели.']],
  vac:[['Можно не уходить в отпуск и получить деньги?','Пока вы работаете, деньги вместо отпуска платят, только если вас отозвали из него и вы договорились о выплате (ТК ст. 95). При увольнении платят за все неиспользованные дни (ТК ст. 96).'],['Отпуск «сгорает»?','Нет: неиспользованные дни переносятся, а не давать отпуск 2 года подряд запрещено.']],
  sick:[['Почему пособие меньше зарплаты?','Пособие считается по среднему заработку за рабочие дни болезни и ограничено 25 МРП в месяц. Работодатель может доплачивать сверх.'],['Больничный во время отпуска?','Попросите письменно перенести эти дни, пока отпуск ещё идёт: потом работодатель может отказать (ТК ст. 94). Пособие по больничному за дни оплачиваемого отпуска не платят (ТК ст. 133).']],
  fine:[['В договоре написаны штрафы — это законно?','Нет. Трудовой кодекс не предусматривает штрафов, такое условие не применяется (ТК ст. 64).'],['А если я сам(а) разрешил(а) удержание?','Добровольное письменное согласие — одно из оснований удержания, но не больше 50% зарплаты за месяц. «Штрафом» это всё равно быть не может.']],
@@ -3029,7 +3073,7 @@ const TFAQ={
  mom:[['Могут ли уволить в декрете?','Во время отпуска по инициативе работодателя увольняют только в редких случаях, например при ликвидации. А беременную со справкой, мать ребёнка до 3 лет и одинокого родителя ребёнка до 14 лет нельзя сократить или уволить из-за падения объёма работы (ТК ст. 54).'],['Декретные платит работодатель?','Основную выплату — фонд соцстрахования (ГФСС). Работодатель доплачивает, только если это есть в договоре.']],
  book:[['Где посмотреть, есть ли мой договор?','eGov → «Сведения о трудовой деятельности» или личный кабинет enbek.kz.'],['Нужна ли бумажная трудовая книжка?','Нет, стаж подтверждают договор и выписка ЕСУТД. Но если книжка у вас была — её обязаны вернуть.']],
  change:[['Что будет, если я откажусь?','Зависит от того, что меняют. Другую должность или другую работу без вашего согласия поручить нельзя, за отказ от неё не увольняют. Исключение: временный перевод до 3 месяцев в году из-за производственной необходимости, с оплатой не ниже вашей средней зарплаты (ТК ст. 38, 41).\nЕсли работа та же, но меняют зарплату или график, спросите причину. Из-за изменений в производстве работодатель может сделать это, предупредив письменно минимум за 15 календарных дней. Если вы письменно откажетесь продолжать работу, договор прекратят (ТК ст. 46, 58). Поэтому пишите, что не согласны с изменением, но от работы не отказываетесь.\nНет причины или предупреждения? Тогда изменение можно оспорить.'],['Урезали премию — это то же самое?','Если премия гарантирована договором — да. Если она «по решению руководства» — спорнее, нужен юрист.']],
- night:[['Вахта — ночные тоже доплачивают?','Да, оплата ночи не зависит от режима и графика сменности (разъяснение Минтруда).'],['В графике «сутки через трое» — как считать переработку?','Смена в 24 часа сама по себе не переработка. Сложите часы за учётный период, вычтите праздники и норму часов: остаток — сверхурочные (ТК ст. 75 п. 10). Дневник выше сделает это сам: выберите «По графику» и впишите первую смену.']],
+ night:[['Вахта — ночные тоже доплачивают?','Да, оплата ночи не зависит от режима и графика сменности (разъяснение Минтруда).'],['В графике «сутки через трое» — как считать переработку?','Смена в 24 часа сама по себе не переработка. Сложите часы за учётный период, вычтите праздники и норму часов: остаток — сверхурочные (ТК ст. 75 п. 10). Дневник в шаге 1 сделает это сам: выберите «По графику» и впишите первую смену.']],
  env:[['Мне тоже грозит ответственность?','Отвечает работодатель за неуплату налогов и взносов. Но вы теряете пенсию и пособия — поэтому выгодно требовать «белую» зарплату.'],['Как доказать реальную сумму?','Переводы на карту от работодателя или директора, переписка, ведомости, свидетели.']]};
 const KOMFAQ=[['Можно ли сразу в суд, без комиссии?','Обычно нет: сначала спор рассматривает согласительная комиссия работодателя, на это у неё 15 рабочих дней. Сразу в суд могут идти работники микробизнеса, некоммерческих организаций и филиалов иностранных компаний до 15 человек, домашние работники и руководители.'],
  ['Что делать, если комиссии в компании нет?','Письменно потребуйте её создать и рассмотреть спор: текст готов на вкладке «В комиссию», в «Что дальше» нажмите «Комиссии нет». Пока комиссии нет, срок обращения не идёт (ТК ст. 160). Сохраните экземпляр с отметкой о приёме: он понадобится суду.']];
@@ -3037,8 +3081,13 @@ const KOMFAQ=[['Можно ли сразу в суд, без комиссии?',
 const ALLFAQ=[['Мне нет 18. Права те же?','Да, и защита сильнее. До 16 лет можно работать не больше 24 часов в неделю, с 16 до 18 лет не больше 36 часов (ТК ст. 69). Ночные смены запрещены (ТК ст. 76), сверхурочные тоже (ТК ст. 77). Заработком вы распоряжаетесь сами.\nВ суд и к юристу идите с родителем или другим законным представителем.'],
  ['Я не гражданин Казахстана. Мне это подходит?','Да. Трудовой кодекс действует для работников на территории Казахстана (ТК ст. 8), поэтому зарплату и отпуск вы вправе требовать.\nГражданам России, Беларуси, Армении и Кыргызстана разрешение на работу не нужно (Договор о ЕАЭС, ст. 97). Остальным обычно нужно. Если разрешения нет или оно закончилось, сначала поговорите с юристом.']];
 const faqP=(a,x)=>L(a).split('\n').map(t=>`<p${x||''}>${esc(t)}</p>`).join('');
-function trFaqRender(){const k=tcK(),F=(TFAQ[k]||[]).concat(k==='fire'?[]:KOMFAQ,ALLFAQ);$('trFaqCard').classList.toggle('hide',!F.length);
+function trFaqRender(){const k=tcK(),F=(TFAQ[k]||[]).concat(isFire(k)||TR[k].solo||TR[k].noKom?[]:KOMFAQ,ALLFAQ);$('trFaqCard').classList.toggle('hide',!F.length);
   $('trFaq').innerHTML=F.map(([q,a])=>`<details><summary>${esc(L(q))}</summary>${faqP(a,' class="hint" style="margin:6px 0 10px"')}</details>`).join('')}
+// быстрая проверка в новых случаях: chk — [ключ, вопрос, ответ в пользу работника, что это значит, фраза для документов, для каких вариантов не спрашивать]
+const chkList=k=>(TR[k].chk||[]).filter(x=>!(x[5]&&x[5].includes(optV())));
+const chkHit=k=>{const q=TC().fq||{};return chkList(k).filter(x=>q[x[0]]===x[2])};
+const chkDoc=k=>chkHit(k).map(x=>x[4]).filter(Boolean);
+const chkRow=(q,id,t)=>`<div class="fq"><span>${esc(L(t))}</span><span class="fqb"><button type="button" class="sec${q[id]==='y'?' on':''}" data-fq="${id}" data-v="y" aria-pressed="${q[id]==='y'}">${L('Да')}</button><button type="button" class="sec${q[id]==='n'?' on':''}" data-fq="${id}" data-v="n" aria-pressed="${q[id]==='n'}">${L('Нет')}</button></span></div>`;
 // дополнения внутри блока расчёта
 function trExtraRender(){const k=tcK(),box=$('trExtra');let h='';
   if(k==='fire'){const R=trFireChk(),q=TC().fq||{},was=box.querySelector('.more');
@@ -3049,6 +3098,10 @@ function trExtraRender(){const k=tcK(),box=$('trExtra');let h='';
     '<p class="hint" id="trVacR">'+(d?L`Положено не меньше ${d} календарных дней отпуска (24 дня за полный год, за неполный — пропорционально). В договоре может быть больше.`:L('24 календарных дня за полный рабочий год; за неполный — пропорционально (например, за 10 месяцев — 20 дней).'))+'</p></details>'}
   if(k==='mom'){const m=trMomDates();if(m)h+='<div class="dl" style="margin-top:10px">'+L`Декретный отпуск начнётся ${dstr(m.s)} (за ${m.pre} дн. до родов) и продлится по ${dstr(m.e)} — всего ${m.T} дн. Подать на декретную выплату можно в течение 12 месяцев с начала отпуска, на пособие по уходу — 18 месяцев с рождения.`+'</div>'}
   if(k==='injury')h+='<div class="tip" style="margin-top:10px"><b>'+L('Первые 24 часа')+'</b><ol class="trl">'+[L('Получите медпомощь и скажите врачу, что травма на работе.'),L('Сообщите руководителю — сразу устно, потом письменно (текст в шаге 2).'),L('Сфотографируйте место, запишите имена и телефоны свидетелей.'),L('Не подписывайте объяснений «сам виноват» или «травма бытовая».'),L('Возьмите копию медзаключения или выписку.'),L('Работодатель молчит — жалоба в инспекцию труда через eotinish.kz.')].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>';
+  if(TR[k].chk){const q=TC().fq||{},H=chkHit(k),was=box.querySelector('.more');
+    h+=`<details class="more" data-k="${k}"${(was&&was.dataset.k===k?was.open:innerWidth>=980||!TR[k].calc||TR[k].nosum||Object.values(q).some(Boolean))?' open':''}><summary id="trChk">`+L(TR[k].chkT||'Быстрая проверка')+'</summary>'+chkList(k).map(x=>chkRow(q,x[0],x[1])).join('')+
+      (H.length?'<div class="tip" style="margin-top:8px"><b>'+L('Что говорит в вашу пользу:')+'</b><ul class="trl">'+H.map(x=>'<li>'+esc(L(x[3]))+'</li>').join('')+'</ul></div>':'')+'</details>'}
+  if(TR[k].extra)h+=TR[k].extra(trCalcVals());
   box.innerHTML=h}
 $('trExtra').addEventListener('click',e=>{const b=e.target.closest('[data-fq]');if(!b)return;const fq=Object.assign({},TC().fq||{});fq[b.dataset.fq]=fq[b.dataset.fq]===b.dataset.v?'':b.dataset.v;setTC({fq})});
 $('trExtra').addEventListener('input',e=>{if(e.target.id==='trVacM'){const n=n0('trVacM');e.target.value=n?String(Math.min(12,n)):'';const d=trVacDays();
@@ -3059,10 +3112,10 @@ const ruDays=n=>{const a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'календ�
 const TRX=['trIin','trBirth','trTel','trMail','trAddr','trEmpAddr','trCity','trStory'];
 TRF.push(...TRX);
 const fx=id=>($(id)&&$(id).value.trim())||'';
-const FIRED_K=['fire','final'];
+const FIRED_K=['fire','final'],isGone=k=>FIRED_K.includes(k)||isFire(k)||!!TR[k].gone;
 // окончания по полу: «работал(а)» → «работал» / «работала»
 function gfix(t,k){const sx=val('trSex');
-  t=t.replace(/Я работаю \(работал\(а\)\)/g,FIRED_K.includes(k)?'Я работал(а)':'Я работаю');
+  t=t.replace(/Я работаю \(работал\(а\)\)/g,isGone(k)?'Я работал(а)':'Я работаю');
   if(sx==='m')t=t.replace(/([А-Яа-яё]+)ся\(ась\)/g,'$1ся').replace(/([А-Яа-яё]+)\(а\)/g,'$1').replace(/не согласен \(не согласна\)/g,'не согласен').replace(/\(должен получать\)/g,'(должен получать)');
   else if(sx==='f')t=t.replace(/([А-Яа-яё]+)ся\(ась\)/g,(m,a)=>a+'ась').replace(/([А-Яа-яё]+)л\(а\)/g,'$1ла').replace(/([А-Яа-яё]+)\(а\)/g,'$1а').replace(/не согласен \(не согласна\)/g,'не согласна').replace(/получаю \(должен получать\)/g,'получаю (должна получать)');
   return t}
@@ -3085,6 +3138,7 @@ function trFacts(k){const o=trF(),v=trCalcVals(),D=x=>x?dstr(pd(x)):'',c=TC(),F=
   if(k==='book')F.push('Сведения о моём трудовом договоре в Единой системе учёта трудовых договоров отсутствуют (или внесены с ошибками).');
   if(k==='change'&&v.a&&v.b)F.push('С '+(o.trD?D(o.trD):'«___» ________ 20__ г.')+' без моего согласия изменены условия трудового договора: заработная плата снижена с '+nn(v.a)+' до '+nn(v.b)+' тенге в месяц.');
   if(k==='env'&&n0('trA')&&n0('trB'))F.push('Фактически мне выплачивается '+nn(n0('trA'))+' тенге в месяц, официально по договору — '+nn(n0('trB'))+' тенге.');
+  if(TR[k].facts)F.push(TR[k].facts(o,v,D),...chkDoc(k).map(x=>x+'.'));
   if(o.trStory)F.push(o.trStory.replace(/\s+/g,' ').slice(0,1500));
   return F.join(' ')}
 const myDoc=t=>t.replace(/^ваше /,'моё ').replace(/^ваш /,'мой ');
@@ -3093,54 +3147,58 @@ function trAppx(k,w){const c=TC(),ev=c.ev||{};return tevL(k).filter(e=>ev[e[0]]&
 // когда деньги должны были заплатить (или когда нарушили право) — от этого дня идёт годовой срок
 const MONEY=['final','over','vac','sick','fine','change','night','env'];
 function limFrom(k){const D=$('trD').value?pd($('trD').value):null,v=trCalcVals(),pay=d=>payDue(d.getFullYear(),d.getMonth());
-  const f=isHours(k)?((v.sum||v.extra)?pay(v.e):null):k==='vac'?(v.p1?(v.comp?addWork(v.p1,3):subWork(v.p1,3)):null):k==='final'?(D?addWork(D,3):null):k==='fine'?D:k==='change'?(D?pay(D):null):null;
+  const f=TR[k].lim?TR[k].lim(v,D):isHours(k)?((v.sum||v.extra)?pay(v.e):null):k==='vac'?(v.p1?(v.comp?addWork(v.p1,3):subWork(v.p1,3)):null):k==='final'?(D?addWork(D,3):null):k==='fine'?D:k==='change'?(D?pay(D):null):null;
   return f&&f<T0()?f:null}
-function limHtml(k){return back2(k)?'':limText(limFrom(k))}
+function limHtml(k){return back2(k)||TR[k].solo?'':TR[k].limT?TR[k].limT():limText(limFrom(k))}
 function limText(f){const w=LAWS(L('ТК ст. 160'));
   if(!f)return L('Срок: обратиться в комиссию и суд надёжно в течение 1 года со дня, когда вы узнали о нарушении.')+w;
   const e=addMon(f,12),e3=addMon(f,36);
   if(daysTo(e)>=0)return L`Срок: обратитесь в комиссию и суд до <b class="when">${dstr(e)}</b>. Это 1 год с ${dstr(f)}.`+w;
   return daysTo(e3)>=0?L`Год с ${dstr(f)} уже прошёл, но невыплаченные деньги за работу можно взыскать за 3 года, до <b class="when">${dstr(e3)}</b> (Конституционный Суд, № 81-НП от 08.06.2026). Не откладывайте и покажите дело юристу.`+w
     :L`С ${dstr(f)} прошло больше 3 лет. Взыскать эти деньги почти невозможно, спросите юриста, есть ли шанс восстановить срок.`+w}
-function limRender(){const e=$('trLim'),k=tcK();if(!e)return;e.innerHTML=limHtml(k);e.classList.toggle('hide',(!!TR[k].calc||k==='final')&&!limFrom(k))}
+function limRender(){const e=$('trLim'),k=tcK();if(!e)return;e.innerHTML=limHtml(k);e.classList.toggle('hide',!TR[k].limT&&(!!TR[k].calc||k==='final')&&!limFrom(k))}
 // сроки по беде
 function trDeadlines(k){const o=trF(),R=[];
-  if(k==='fire'&&o.trD){const c=TC(),e=addMon(pd(o.trD),1);R.push(c.komEx?'иск о восстановлении в суд — до '+dstr(addMon(pd(o.trD),12))+' (комиссия не обязательна; по НП КС № 88-НП от 12.06.2026 применяется 1 год)':c.komNone?'комиссия у работодателя не создана — месячный срок приостановлен до её создания (ТК ст. 160)':'заявление в согласительную комиссию — до '+dstr(e)+' (1 месяц со дня вручения приказа, ТК ст. 160)')}
+  if(isFire(k)&&o.trD){const c=TC(),e=addMon(pd(o.trD),1);R.push(c.komEx?'иск о восстановлении в суд — до '+dstr(addMon(pd(o.trD),12))+' (комиссия не обязательна; по НП КС № 88-НП от 12.06.2026 применяется 1 год)':c.komNone?'комиссия у работодателя не создана — месячный срок приостановлен до её создания (ТК ст. 160)':'заявление в согласительную комиссию — до '+dstr(e)+' (1 месяц со дня вручения приказа, ТК ст. 160)')}
   if(k==='press'&&o.trD){const e=addMon(pd(o.trD),1);R.push('отозвать заявление «по собственному» — до '+dstr(e)+' (в течение срока уведомления, ТК ст. 56 п. 4)')}
+  if(TR[k].dls)R.push(...TR[k].dls(o,trCalcVals()));if(TR[k].solo)return R;
   if(k==='final'&&o.trD)R.push('окончательный расчёт должен был быть выплачен до '+dstr(addWork(pd(o.trD),3))+' (ТК ст. 113 п. 4)');
   if(k==='mom'){const m=trMomDates();if(m)R.push('декретный отпуск с '+dstr(m.s)+' по '+dstr(m.e)+' ('+m.T+' дн.)')}
   if(k==='press'&&!TC().komEx&&!TC().komRes)R.push('если уже уволили: заявление о восстановлении в согласительную комиссию — 1 месяц со дня вручения приказа (ТК ст. 160)');
-  if(k!=='fire'&&TC().komDate&&!TC().komRes)R.push('рассмотрение спора согласительной комиссией — до '+dstr(addWork(pd(TC().komDate),15))+' (15 рабочих дней, ТК ст. 159)');
+  if(!isFire(k)&&TC().komDate&&!TC().komRes)R.push('рассмотрение спора согласительной комиссией — до '+dstr(addWork(pd(TC().komDate),15))+' (15 рабочих дней, ТК ст. 159)');
   const q=TR[k].calc?trPenRu(k,trCalcVals()):null;if(q)R.push('просрочка выплаты — с '+dstr(q.first)+', пеня растёт каждый день');
+  if(TR[k].limR){R.push(TR[k].limR);return R}
   const lf=limFrom(k);
   if(back2(k)){const c=TC();if(c.decDate&&!c.komEx)R.push('иск о восстановлении — до '+dstr(monTerm(pd(c.decDate),2).e)+' (2 месяца со дня вручения решения комиссии '+dstr(pd(c.decDate))+', ТК ст. 160)')}
-  else R.push('обращение в согласительную комиссию и суд — '+(lf?'до '+dstr(addMon(lf,12))+' (1 год с '+dstr(lf)+', ТК ст. 160)':'1 год с того дня, когда узнали о нарушении (ТК ст. 160)')+(MONEY.includes(k)?'; оплату труда, включая сверхурочные, по НП КС № 81-НП от 08.06.2026 можно взыскать в пределах 3 лет'+(lf?' (до '+dstr(addMon(lf,36))+')':''):''));
+  else R.push('обращение в согласительную комиссию и суд — '+(lf?'до '+dstr(addMon(lf,12))+' (1 год с '+dstr(lf)+', ТК ст. 160)':'1 год с того дня, когда узнали о нарушении (ТК ст. 160)')+(MONEY.includes(k)||TR[k].wage?'; оплату труда, включая сверхурочные, по НП КС № 81-НП от 08.06.2026 можно взыскать в пределах 3 лет'+(lf?' (до '+dstr(addMon(lf,36))+')':''):''));
   return R}
 // слабые места
 function trRisks(k){const o=trF(),ev=TC().ev||{},n=tevL(k).filter(e=>ev[e[0]]).length,R=[];
+  if(TR[k].solo)return R.concat(TR[k].risks?TR[k].risks():[]);if(TR[k].risks)R.push(...TR[k].risks());
   if(n<2)R.push('мало доказательств (отмечено '+n+')');
   if(!o.trBin)R.push('не указан БИН работодателя');
   if(TR[k].date&&!o.trD)R.push('не указана ключевая дата');
-  if(k==='fire'&&o.trD&&!TC().komEx&&!TC().komNone&&!TC().docDate){if(monTerm(pd(o.trD)).over)R.push('месячный срок для комиссии прошёл — нужна просьба о восстановлении срока')}
-  const c=TC();if(k!=='fire'&&!c.komEx&&!c.komDate)R.push('нет заявления в согласительную комиссию — без него суд может вернуть иск (ТК ст. 159)');
-  if(k!=='fire'&&c.komNone)R.push('комиссия у работодателя не создана — суд может сначала направить спор в неё');
+  if(isFire(k)&&o.trD&&!TC().komEx&&!TC().komNone&&!TC().docDate){if(monTerm(pd(o.trD)).over)R.push('месячный срок для комиссии прошёл — нужна просьба о восстановлении срока')}
+  const c=TC();if(!isFire(k)&&!c.komEx&&!c.komDate)R.push('нет заявления в согласительную комиссию — без него суд может вернуть иск (ТК ст. 159)');
+  if(!isFire(k)&&c.komNone)R.push('комиссия у работодателя не создана — суд может сначала направить спор в неё');
   if(['nocon','env'].includes(k))R.push('нет письменного договора / официальная сумма ниже реальной — всё держится на доказательствах');
-  if(['vac','sick','fire'].includes(k)&&!n0('trEarn'))R.push('средний заработок посчитан по окладу × 12, а не по расчётным листам');
+  if(TR[k].calc&&TR[k].calc.show().avg&&!n0('trEarn'))R.push('средний заработок посчитан по окладу × 12, а не по расчётным листам');
   if(['over','night'].includes(k)&&!shiftList().some(r=>r.d))R.push('часы не подтверждены учётом смен');
   if(isHours(k)&&trCalcVals().sumReg)R.push('сменный график: нужно подтвердить учётный период и норму часов (график, приказ или коллективный договор)');
   return R}
 const TQ={fire:['Подавать в согласительную комиссию или сразу в суд?','Достаточно ли доказательств, что основание увольнения незаконно?'],press:['Можно ли отозвать заявление, если работодатель отказывается его принять?','Как зафиксировать давление, чтобы это приняли в суде?'],final:['Как взыскать пеню за задержку расчёта?'],nocon:['Хватит ли моих доказательств, чтобы суд установил трудовые отношения?','Можно ли одновременно взыскать зарплату?'],over:['Как доказать часы, если табеля нет?','Правильно ли посчитана часовая ставка при моём графике?'],vac:['Правильно ли посчитан средний заработок?'],sick:['Кто должен платить пособие и в какой срок?'],fine:['Есть ли законное основание для удержания по документам работодателя?'],injury:['Как получить страховую выплату и возмещение вреда сверх неё?','Что делать, если акт оформлен как «бытовая травма»?'],mom:['Обязан ли работодатель доплачивать до средней зарплаты по моему договору?'],book:['Какой штраф грозит работодателю и как ускорить внесение договора?'],change:['Законно ли изменение условий в моей ситуации?','Как взыскать недоплату?'],night:['Как считается переработка при сменном графике / вахте?'],env:['Как доказать реальную зарплату в суде?','Какие риски для меня при обращении в налоговую?']};
 function trSummary(){const k=tcK(),o=trF(),c=TC(),ev=c.ev||{},v=trCalcVals();
   const have=tevL(k).filter(e=>ev[e[0]]).map(e=>evWho(TC(),e)),miss=tevL(k).filter(e=>!ev[e[0]]).map(e=>e[1]);
-  const steps=[noKom(c)?'– согласительная комиссия не обязательна: '+(KOMEX[c.komEx]||['',''])[1]:k==='fire'&&c.komNone?'– согласительная комиссия не создана'+(c.docDate?'; требование создать её вручено '+dstr(pd(c.docDate))+(c.resp==='no'?', не исполнено':'; ждём ответ'):''):c.docDate?'– обращение «'+TRDOC[k][0]+'» вручено '+dstr(pd(c.docDate))+(c.resp==='no'?'; не исполнено':c.resp==='ok'?'; вопрос решён':'; ждём ответ'):'– письменно к работодателю ещё не обращался(ась)',
+  const steps=[noKom(c)?'– согласительная комиссия не обязательна: '+(KOMEX[c.komEx]||['',''])[1]:isFire(k)&&c.komNone?'– согласительная комиссия не создана'+(c.docDate?'; требование создать её вручено '+dstr(pd(c.docDate))+(c.resp==='no'?', не исполнено':'; ждём ответ'):''):c.docDate?'– обращение «'+TRDOC[k][0]+'» вручено '+dstr(pd(c.docDate))+(c.resp==='no'?'; не исполнено':c.resp==='ok'?'; вопрос решён':'; ждём ответ'):'– письменно к работодателю ещё не обращался(ась)',
     c.inspDate?'– жалоба в инспекцию труда '+dstr(pd(c.inspDate))+(c.inspNum?', № '+c.inspNum:'')+(c.inspRes==='fail'?'; не помогло':c.inspRes==='ok'?'; помогло':'; ждём ответ'):c.inspSkip?'– в инспекцию не обращался(ась), решено идти в суд':'– инспекция труда: не обращался(ась)',
-    ...(k==='fire'?[]:[c.komEx?'– согласительная комиссия не обязательна: '+(KOMEX[c.komEx]||['',''])[1]:'– согласительная комиссия: '+(c.komDate?(c.komNone?'не создана, требование создать её вручено ':'заявление подано ')+dstr(pd(c.komDate))+(c.komRes==='fail'?'; не помогло':c.komRes==='ok'?'; спор решён':'; ждём ответ'):'не обращался(ась)')]),
+    ...(isFire(k)?[]:[c.komEx?'– согласительная комиссия не обязательна: '+(KOMEX[c.komEx]||['',''])[1]:'– согласительная комиссия: '+(c.komDate?(c.komNone?'не создана, требование создать её вручено ':'заявление подано ')+dstr(pd(c.komDate))+(c.komRes==='fail'?'; не помогло':c.komRes==='ok'?'; спор решён':'; ждём ответ'):'не обращался(ась)')]),
     ...(back2(k)&&c.decDate?['– решение согласительной комиссии вручено '+dstr(pd(c.decDate))]:[]),
     c.courtDate?'– иск подан '+dstr(pd(c.courtDate)):'– суд: иск не подавался'];
+  if(TR[k].solo)steps.splice(0,steps.length,...TR[k].path.map(x=>'– '+x[1].charAt(0).toLowerCase()+x[1].slice(1)+': '+((c.p||{})[x[0]]?dstr(pd(c.p[x[0]])):'ещё нет')));
   const sumL=trSumLine(k,v).trim();
   const B=['СВОДКА ПО ДЕЛУ','Спор: '+TRU[k]+' (Казахстан)','',
     '1. СТОРОНЫ',
-    '– Работник: '+(o.trMe||'—')+(o.trPos?', '+o.trPos:'')+(o.trIin?', ИИН '+o.trIin:'')+(o.trTel?', тел. '+o.trTel:'')+(o.trMail?', '+o.trMail:''),
+    '– '+(TR[k].me||'Работник')+': '+(o.trMe||'—')+(o.trPos?', '+o.trPos:'')+(o.trIin?', ИИН '+o.trIin:'')+(o.trTel?', тел. '+o.trTel:'')+(o.trMail?', '+o.trMail:''),
     '– Работодатель: '+(o.trEmp||'—')+(o.trBin?', БИН '+o.trBin:'')+(o.trEmpAddr?', '+o.trEmpAddr:'')+(o.trBoss?'; документы адресовать: '+o.trBoss:''),
     '','2. ЧТО СЛУЧИЛОСЬ',trFacts(k)||'— (не заполнено)',
     '','3. РАСЧЁТ',sumL||'— (суммы не рассчитаны)',
@@ -3174,30 +3232,46 @@ Object.keys(ID12).forEach(i=>['blur','input'].forEach(t=>$(i).addEventListener(t
 $('docCard').addEventListener('input',e=>{if(!FIELDS.includes(e.target.id)&&e.target.name!=='sex')return;if(e.target.id==='iin'||e.target.id==='bin')e.target.value=e.target.value.replace(/\D/g,'').slice(0,12);save();if(CTX)result(true)});
 document.querySelectorAll('input[name=trSex]').forEach(e=>e.addEventListener('change',()=>{trSave();trDocShow()}));
 
+// тексты новых случаев и тем — отдельный файл: грузится после открытия страницы или сразу, если нужен
+function addTemy(o){Object.keys(o).forEach(k=>{const t=o[k];
+  if(Array.isArray(t.rights)){const a=t.rights;t.rights=()=>a.map(([x,l,s])=>[L(x),l,s])}if(Array.isArray(t.steps)){const a=t.steps;t.steps=()=>a.map(x=>L(x))}
+  t.dl=t.dl||(()=>'');TR[k]=t;TRDOC[k]=t.doc;TEV[k]=t.ev;TCL[k]=t.claim;TRU[k]=t.viol;KOMASK[k]=t.kom;TFAQ[k]=t.faq;TQ[k]=t.ask})}
+function temyWait(){const w=$('trWait'),t0=()=>{if(!TR[trKind()])return;trRender();trDemoRender()};$('trFlow').classList.add('hide');w.classList.remove('hide');w.textContent=L('Открываем раздел…');
+  pack('temy').then(t0,()=>{w.innerHTML=L('Раздел не загрузился. Проверьте интернет.')+' <a href="#">'+L('Попробовать ещё раз')+'</a>';w.querySelector('a').onclick=e=>{e.preventDefault();temyWait()}})}
+// выбор случая внутри раздела
+let subShown='';
+function subRender(t,k){const s=SUBS[t];$('trSubBox').classList.toggle('hide',!s);if(!s){subShown='';return}
+  if(subShown!==t+LANG){subShown=t+LANG;$('trSub').innerHTML=s.map(([x,n])=>`<label class="opt"><input type="radio" name="trSub" value="${x}"> ${esc(L(n))}</label>`).join('')}
+  $('trSub').querySelectorAll('input').forEach(e=>e.checked=e.value===k)}
+function trPick(){demoLeave();trSwap();trTab='main';$('trTabs').classList.remove('all');if(inPay())payPrefill();else trPrefill();trSave();trRender();startPane()}
+$('trSub').addEventListener('change',e=>{TSUB[val('trouble')]=e.target.value;trPick()});
+
 function trRender(){const t=val('trouble')||'pay',k=trKind();
   $('trFlow').classList.toggle('hide',t==='pay');$('payFlow').classList.toggle('hide',t!=='pay');
-  if(t==='pay')return dockRender();
-  const c=TR[k];$('trTitle').textContent=L(c.title);$('trCardT').textContent=L(c.calc?'Расчёт':'Ваши права');$('trSub').classList.toggle('hide',t!=='fire');
+  $('trWait').classList.add('hide');if(t==='pay')return dockRender();
+  if(!TR[k])return temyWait();
+  komFam();const c=TR[k];$('trTitle').textContent=L(c.title);$('trCardT').textContent=L(c.calc?'Расчёт':'Ваши права');$('trPosL').textContent=L(c.posL||'Должность');subRender(t,k);
   const rl=c.rights().map(([x,l])=>'<li>'+x+(l?LAWS(L(l)):'')+'</li>').join('');
-  const st=c.steps().concat(k==='fire'?[]:[komStep(k)]).map(x=>'<li>'+x+'</li>').join('');
+  const st=c.steps().concat(isFire(k)||c.solo||c.noKom?[]:[komStep(k)]).map(x=>'<li>'+x+'</li>').join('');
   const dl=c.dl($('trD').value);
   // раскрытое человеком не закрывается при пересчёте
   const was={};$('trBody').querySelectorAll('details').forEach(d=>was[d.dataset.k]=d.open);
   const det=(n,t,b,open)=>`<details class="more" data-k="${k+n}"${(was[k+n]??open)?' open':''}><summary>${t}</summary>${b}</details>`;
   // где есть расчёт, на первом шаге только он; права тогда лежат в «Помощи»
   // срок важнее всего остального, поэтому стоит сразу под датой и суммой; при травме сначала первые сутки
-  $('trTerm').innerHTML=(dl?'<div class="dl" id="trDl">'+dl+'</div>':'')+(back2(k)?'':'<div class="dl" id="trLim"></div>');$('trExtra')[k==='injury'?'after':'before']($('trTerm'));
-  $('trBody').innerHTML=(k==='final'||k==='fire'?'<div class="row"><button type="button" class="sec" id="trCalc">'+L('Посчитать долг с пеней')+'</button></div>':'')+
+  $('trTerm').innerHTML=(dl?'<div class="dl" id="trDl">'+dl+'</div>':'')+(back2(k)||c.solo?'':'<div class="dl" id="trLim"></div>');$('trExtra')[k==='injury'?'after':'before']($('trTerm'));
+  $('trBody').innerHTML=(k==='final'||isFire(k)?'<div class="row"><button type="button" class="sec" id="trCalc">'+L('Посчитать долг с пеней')+'</button></div>':'')+
     (c.calc?'':det('r',L('Что говорит закон'),'<ul class="trl">'+rl+'</ul>',k!=='injury'||innerWidth>=980));
-  $('trRightsCard').classList.toggle('hide',!c.calc);$('trRights').innerHTML='<ul class="trl">'+rl+'</ul>';$('trOrd').innerHTML='<ol class="trl">'+st+'</ol>';
+  $('trRightsCard').classList.toggle('hide',!c.calc);$('trChkCard').classList.toggle('hide',!!c.solo);$('trDocCard').classList.toggle('noemp',!!c.noEmp);$('trRights').innerHTML='<ul class="trl">'+rl+'</ul>';$('trOrd').innerHTML='<ol class="trl">'+st+'</ol>';
   if($('trCalc'))$('trCalc').onclick=trToPay;
   limRender();$('trDateBox').classList.toggle('hide',!c.date);$('trDL').textContent=c.date?L(c.date):'';trCalcRender();
   trFull();
 }
-function trSave(){try{const o=trF();o.trouble=val('trouble');o.trSub=val('trSub');o.trVm=val('trVm');o.trSex=val('trSex');localStorage.setItem(TRKEY,JSON.stringify(o))}catch(e){}}
+function trSave(){try{const o=trF();o.trouble=val('trouble');o.subs=TSUB;o.trVm=val('trVm');o.trSex=val('trSex');localStorage.setItem(TRKEY,JSON.stringify(o))}catch(e){}}
 function trLoad(){try{const o=JSON.parse(localStorage.getItem(TRKEY)||'null');if(!o)return;
   TRF.forEach(k=>{if(o[k])$(k).value=o[k]});
-  ['trouble','trSub','trVm','trSex'].forEach(n=>{const e=document.querySelector(`input[name="${n}"][value="${o[n]}"]`);if(e)e.checked=true})}catch(e){}
+  if(o.subs&&typeof o.subs==='object')Object.keys(SUBS).forEach(t=>{if(typeof o.subs[t]==='string')TSUB[t]=o.subs[t]});else if(o.trSub==='press')TSUB.fire='press';
+  ['trouble','trVm','trSex'].forEach(n=>{const e=document.querySelector(`input[name="${n}"][value="${o[n]}"]`);if(e)e.checked=true})}catch(e){}
   trSelFix();trCur=trKind()}
 // у списков всегда есть выбранное значение
 function trSelFix(){[['trReg','std'],['trPer','1'],['trMomT','126']].forEach(([id,v])=>{if(!$(id).value)$(id).value=v})}
@@ -3221,7 +3295,7 @@ FS.td=[0,1,2,3].map(i=>NOW.getFullYear()-i);fillSel('td',FS.td);
   const t=new Date(y,m,+$('tdD').value);
   if(t>NOW){$('trD').value='';$('trM').textContent=L('Эта дата ещё не наступила.')}else $('trD').value=iso(t);
   trSave();trRender()}));
-document.querySelectorAll('input[name="trouble"],input[name="trSub"]').forEach(e=>e.addEventListener('change',()=>{demoLeave();trSwap();trTab='main';$('trTabs').classList.remove('all');if(inPay())payPrefill();else trPrefill();trSave();trRender();startPane()}));
+document.querySelectorAll('input[name="trouble"]').forEach(e=>e.addEventListener('change',trPick));
 ['trMe','trPos','trEmp','trBin','trBoss'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='trBin')$(id).value=$(id).value.replace(/\D/g,'');trSave();trDocShow();trDemoRender();dockRender()}));
 trLoad();trSyncD();trOmLoad();pSync();trRender();
 const trName=()=>trDocTitle()+' — '+(($('trMe').value.trim().split(/\s+/)[0])||'документ')+'.docx';
@@ -3236,20 +3310,22 @@ $('trShare').onclick=()=>doShare({box:$('trShareBox'),msg:$('trE'),text:()=>$('t
 const START=2; // первый экран нового посетителя: 0 — страна, 1 — тема, 2 — список проблем (этот экран в разметке стоит без класса hide)
 const PKEY='zashchitnik_path',LASTK='zashchitnik_last';
 const PTITLE={pay:'Не платят зарплату',fire:'Уволили или заставляют уволиться',final:'При увольнении не дали расчёт или документы',nocon:'Работаю без трудового договора'};
-Object.assign(PTITLE,{over:TR.over.title,vac:TR.vac.title,sick:TR.sick.title,fine:TR.fine.title,injury:TR.injury.title,mom:TR.mom.title,book:TR.book.title,change:TR.change.title,night:TR.night.title,env:TR.env.title});
+Object.assign(PTITLE,{over:TR.over.title,vac:TR.vac.title,sick:TR.sick.title,fine:TR.fine.title,injury:TR.injury.title,mom:TR.mom.title,book:TR.book.title,change:TR.change.title,night:TR.night.title,env:TR.env.title,
+  loss:'Повесили недостачу или ущерб',idle:'Отправили домой без денег',prob:'Уволили на испытательном сроке',term:'Закончился срочный договор',jobless:'Выплата от государства при потере работы',danger:'Опасно работать: нет защиты, холод, жара',harm:'Вредные условия без доплаты'});
 
 /* ---------- «Мои дела»: разделы, где человек что-то вписал, и на чём он остановился ---------- */
 const CASESK='zashchitnik_cases';let CASES={},contOpen=false;
 try{CASES=JSON.parse(localStorage.getItem(CASESK)||'{}')||{};const p=localStorage.getItem(LASTK);if(p){if(!CASES[p])CASES[p]=1;localStorage.setItem(CASESK,JSON.stringify(CASES));localStorage.removeItem(LASTK)}}catch(e){}
 const casesSave=()=>{try{localStorage.setItem(CASESK,JSON.stringify(CASES))}catch(e){}};
 function caseDrop(p){delete CASES[p];casesSave()}
-function caseLine(p){const pay=p==='pay',c=(pay?CASE:TCALL[p==='fire'&&val('trSub')==='press'?'press':p])||{},sent=pay?c.claimDate:c.docDate,ans=pay?c.paid:c.resp;
+function caseLine(p){const pay=p==='pay',k=subOf(p),c=(pay?CASE:TCALL[k])||{},X=TR[k]||{},sent=pay?c.claimDate:c.docDate,ans=pay?c.paid:c.resp;
   const wait=(d,n,t)=>{const e=addWork(pd(d),n);return daysTo(e)>=0?L(t)+' '+dstr(e):L('Срок ответа вышел. Отметьте, что ответили')};
   if(c.done)return L('Вопрос решён');
+  if(X.solo){const s=X.path.find(x=>!(c.p||{})[x[0]]);return L(s?s[1]:'Все шаги пройдены')}
   if(c.courtDate)return L('Иск подан, ждём заседание');
   if(c.komDate&&!c.komRes)return wait(c.komDate,15,'Ждём решение комиссии до');
   if(c.inspDate&&!c.inspRes)return wait(c.inspDate,15,'Ждём ответ инспекции до');
-  if(sent&&!ans)return p==='fire'&&c===TCALL.fire?wait(sent,15,'Ждём решение комиссии до'):wait(sent,5,'Ждём ответ до');
+  if(sent&&!ans)return isFire(k)?wait(sent,15,'Ждём решение комиссии до'):wait(sent,X.wait||5,'Ждём ответ до');
   if(sent)return L('Работодатель не помог, нужен следующий шаг');
   return pay&&CTX?L('Вам должны')+' '+fmt(CTX.debt+CTX.pen):L('Документ ещё не отдан')}
 function contRender(){const P=Object.keys(CASES).filter(p=>PTITLE[p]).sort((a,b)=>CASES[b]-CASES[a]),n=contOpen?P.length:2;
@@ -3278,8 +3354,9 @@ function renderCrumbs(){const c=$('crumbs');c.textContent='';
   const p=val('trouble')||'pay';$('appT').textContent=nb(L(PTITLE[p]));
   gtSet(document.documentElement.dataset.grp=(rowOf(p)||{closest:()=>({id:'g1'})}).closest('.grp').id);
   const b=a('',2),x=document.createElement('span');x.textContent=L('Все проблемы');b.append(x);b.title=x.textContent;c.append(b)}
-function openProblem(p){navKeep();const e=document.querySelector(`input[name="trouble"][value="${p}"]`);
-  if(!e.checked){e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))}else trRender();
+// sub — сразу открыть нужный случай внутри раздела
+function openProblem(p,sub){navKeep();const e=document.querySelector(`input[name="trouble"][value="${p}"]`),was=trKind();if(sub)TSUB[p]=sub;
+  if(!e.checked||trKind()!==was){e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))}else trRender();
   try{localStorage.setItem(PKEY,'kz/work')}catch(x){}
   $('home').classList.add('hide');$('app').classList.remove('hide');document.documentElement.classList.add('inapp');renderCrumbs();startPane();scrollTo(0,0);navSync()}
 document.querySelector('#hCountry [data-c="kz"]').onclick=()=>leave(1);
@@ -3300,6 +3377,13 @@ const FINDW={pay:'зп кинули не платят зарплата заде�
   final:'расчет расчетные после увольнения документы справка есеп айырысу',nocon:'без договора неофициально не оформили оформляют ресми емес испытательный стажировка шартсыз келісімшарт',
   book:'трудовая книжка есутд договор стаж отчислений пенсионные зейнетақы енпф еңбек кітапшасы стаж',change:'перевели другая должность снизили урезали понизили зарплату ауыстырды төмендетті',
   sick:'больничный болезнь заболел больница лист ауырдым еңбекке жарамсыздық аурухана',injury:'травма отравился отравление құлап қалдым авария несчастный случай упал сломал производство жарақат апат',
+  loss:'недостача ущерб касса инвентаризация материальная ответственность повесили долг вычли удержали разбил товар кем шығын касса түгендеу залал',
+  idle:'простой отправили домой нет работы заказов сырья за свой счет без содержания бос тұру үйге жіберді жұмыс жоқ',
+  prob:'испытательный срок не прошел испытание новичок сынақ мерзімі',
+  term:'срочный договор срок закончился истек не продлили продление шарт мерзімі бітті ұзарту',
+  jobless:'безработный пособие потеря работы биржа гфсс выплата отчисления центр занятости жұмыссыз жәрдемақы төлем',
+  danger:'опасно безопасность защита каска спецодежда холод жара техника безопасности қауіпті каска арнайы киім суық ыстық',
+  harm:'вредность вредные условия шум пыль химия молоко доплата 36 часов зиянды жағдай шаң шу сүт',
   mom:'беременная беременность декрет роды ребенок уход пособие декретные жүкті бала босану жәрдемақы'};
 const findN=t=>t.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-яәғқңөұүһі0-9 ]/g,' ');
 const FINDX=/^(на|не|я|и|в|с|у|по|за|из|от|до|меня|мне|мой|моя|мои|дали|дают|дает|дал|нет|что|как|это|он|они|работе|работа|работы|работу|мен|мені|маған|жұмыс|жұмыста|және)$/;
@@ -3397,7 +3481,7 @@ function lawScan(t){
 }
 function lawItem(id){const kk=LANG==='kk',m=LAWDB[id]?[id,id]:id.match(/^(\D+)(\d+)$/),c=LAWDB[m[1]];
   if(!m[2])return{t:kk?c.kk:c.ru,d:kk?c.dkk:c.dru,u:LAWS_OF.link(c.doc,'',kk)};
-  const a=c.a[m[2]];return{t:(kk?c.skk+', '+m[2]+'-бап. '+a[2]:c.sru+', статья '+m[2]+'. '+a[0]),d:kk?a[3]:a[1],u:LAWS_OF.link(c.doc,a[4]&&a[4][kk?1:0],kk)}}
+  const a=c.a[m[2]];return{t:(kk?c.skk+', '+m[2]+'-бап. '+a[2]:c.sru+', статья '+m[2]+'. '+a[0]),d:kk?a[3]:a[1],u:LAWS_OF.link(a[5]||c.doc,a[4]&&a[4][kk?1:0],kk)}}
 const LAW_SKIP='a,button,textarea,select,script,style,.lw,#lawDlg,#printDoc,#errToast';
 function lawLink(root){
   if(root.nodeType===3){if(root.parentElement&&!root.parentElement.closest(LAW_SKIP))lawNode(root);return}
@@ -3433,7 +3517,7 @@ const INFO={
   [L('Как удалить'),L('Нажмите внизу страницы «Удалить мои данные». Сделайте это на чужом или общем телефоне. Восстановить удалённое нельзя.')],
   OWNER.mail&&[L('Вопросы'),OWNER.mail]].filter(Boolean)],
  src:()=>[L('Источники и методика'),[
-  [L('Законы и правила'),['Трудовой кодекс РК от 23.11.2015 № 414-V (редакция на 07.09.2026).','Нормативные постановления Конституционного Суда № 81-НП от 08.06.2026 и № 88-НП от 12.06.2026.','КоАП РК (ст. 86, 87, 98), ГПК РК (ст. 148), АППК РК (ст. 63, 76), Налоговый кодекс РК 2025 г. (ст. 668).','Единые правила исчисления средней заработной платы (приказ МЗСР РК № 908 от 30.11.2015) — отпускные, больничный, прогул.','Правила ЕСУТД (приказ № 353 от 03.09.2020), Закон «О реабилитации и банкротстве», Закон «Об адвокатской деятельности и квалифицированной юридической помощи», Договор о ЕАЭС.'].map(x=>L(x))],
+  [L('Законы и правила'),['Трудовой кодекс РК от 23.11.2015 № 414-V (редакция на 07.09.2026).','Нормативные постановления Конституционного Суда № 81-НП от 08.06.2026 и № 88-НП от 12.06.2026.','КоАП РК (ст. 86, 87, 93, 94, 98, 230), ГПК РК (ст. 148), АППК РК (ст. 63, 76, 91, 92, 99, 100, 136), Налоговый кодекс РК 2025 г. (ст. 668).','Гражданский кодекс РК (ст. 187, 935, 937, 938, 940, 941, 946, 951), Закон РК «Об обязательном страховании работника от несчастных случаев» (ст. 19, 20): вред здоровью и гибель на работе.','Социальный кодекс РК (ст. 78, 82, 85, 99, 109, 113, 115, 116, 118, 245, 262): выплата при потере работы, декрет.','Закон РК «О государственных и социально ответственных услугах» (ст. 25), Правила № 237 от 22.06.2023 (п. 33, 35, 58) и № 214 от 09.06.2023 (п. 53): выплата при потере работы, жалобы.','Нормативное постановление Верховного Суда РК № 1 от 28 ноября 2024 года: трудовые споры.','Приказ № 1053 от 28.12.2015: список вредных производств. Приказ № ҚР ДСМ-15 от 16.02.2022: нормы температуры на рабочем месте.','Единые правила исчисления средней заработной платы (приказ МЗСР РК № 908 от 30.11.2015) — отпускные, больничный, прогул.','Правила ЕСУТД (приказ № 353 от 03.09.2020), Закон «О реабилитации и банкротстве», Закон «Об адвокатской деятельности и квалифицированной юридической помощи», Договор о ЕАЭС.'].map(x=>L(x))],
   [L('Суммы и ставки'),['МРП: 2026 год — 4 325 ₸, 2027 год — 4 693 ₸; базовая ставка Национального Банка — 15,75% (решение от 04.12.2026).','Выплаты ГФСС (декрет, уход за ребёнком) — по формулам с gov.kz; точную сумму назначает фонд.'].map(x=>L(x))],
   [L('Как считаем'),L('Расчёты примерные: точные суммы зависят от ваших документов. Если норму не удалось подтвердить, номер статьи не указан.')]]]};
 function infoOpen(k){const d=$('lawDlg'),b=$('lawBody'),[t,P]=INFO[k](),add=(n,x)=>{const e=document.createElement(n);e.textContent=x;b.append(e)};
@@ -3459,20 +3543,20 @@ $('langBtn').onclick=()=>{const b=$('langBtn');b.disabled=true;
 if(LANG0==='kk'){const kk=()=>pickLang('kk').catch(()=>addEventListener('online',kk,{once:true})).then(()=>document.documentElement.classList.remove('boot-kk'));kk()}
 // вернулся — сразу результат, а не шаг 1
 if(shownFlag()&&payReady()){try{result()}catch(e){}}
-if(Object.keys(PTITLE).includes(QS.get('p')))openProblem(QS.get('p'));
+{const p=QS.get('p');if(KPAR[p])openProblem(KPAR[p],p);else if(Object.keys(PTITLE).includes(p))openProblem(p)}
 if(location.search)try{history.replaceState(history.state,'',location.pathname)}catch(e){}
 navInit();
-(window.requestIdleCallback||setTimeout)(lawsOn);
+(window.requestIdleCallback||setTimeout)(()=>{lawsOn();pack('temy').then(()=>{if(!$('home').classList.contains('hide'))contRender()}).catch(()=>{})});
 /* ---------- оглавление раздела и мелкие анимации ---------- */
 (function(){
   const toc=$('toc'),R=document.documentElement;let sig='',raf=0;
   const shown=e=>!e.classList.contains('hide'),paneOk=()=>shown($('trFlow'))||shown($('res'));
   function build(){raf=0;
-    const tr=shown($('trFlow')),panes=tr||shown($('res')),c=panes?(tr?TC():CASE):{};
+    const wait=shown($('trWait')),tr=shown($('trFlow')),panes=!wait&&(tr||shown($('res'))),c=panes?(tr?TC():CASE):{};
     document.querySelector('.sub').classList.toggle('gone',panes||s>1);
     // пока нет суммы, у зарплаты открыт только расчёт
-    const T=[[L(tr&&!TR[tcK()].calc?'Права':'Расчёт'),'calc',panes&&(!tr||!!TR[tcK()].calc&&shown($('trBigBox')))],[L('Документ'),'doc',panes&&!!(DLD[docKey()]||c.docDate||c.claimDate)],[L('Что дальше'),'case',!!c.done],[L('Помощь'),'more']],lock=!panes&&!payReady();
-    const k=JSON.stringify([panes,PANE,lock,T]);if(k===sig)return size();sig=k;
+    const T=wait?[]:[[L(tr&&!TR[tcK()].calc?'Права':'Расчёт'),'calc',panes&&(!tr||!!TR[tcK()].calc&&shown($('trBigBox')))],[L('Документ'),'doc',panes&&!!(DLD[docKey()]||c.docDate||c.claimDate)],[L('Что дальше'),'case',!!c.done],[L('Помощь'),'more']],lock=!panes&&!payReady();
+    const k=JSON.stringify([wait,panes,PANE,lock,T]);if(k===sig)return size();sig=k;
     const f=toc.contains(document.activeElement)?[...toc.children].indexOf(document.activeElement):-1;
     toc.textContent='';
     T.forEach(([t,a,past],i)=>{const b=document.createElement('button'),on=a===(!panes?'calc':PANE==='ev'?'case':PANE);b.type='button';b.textContent=t;b.dataset.n=a==='more'?'?':i+1;
