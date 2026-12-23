@@ -236,7 +236,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   textarea{resize:vertical}
   select{appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(-45deg,transparent 50%,var(--muted) 50%);background-size:6px 6px;background-position:right 17px center,right 12px center;background-repeat:no-repeat}
   input.err{border-color:var(--bad)}
-  .msg{color:var(--bad);font-size:14.5px;margin-top:8px;min-height:1em}
+  .msg{color:var(--bad);font-size:14.5px;margin-top:8px;min-height:1em}#trBinE:empty,#trIinE:empty{display:none}
   .opts{display:grid;gap:8px}
   .two,.trq{grid-template-columns:repeat(2,minmax(0,1fr))}
   .opt{position:relative;min-width:0;overflow-wrap:anywhere}
@@ -357,7 +357,8 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .foot>*{max-width:76ch}
   .foot summary{font-weight:600;color:var(--ink);width:fit-content;padding:6px 34px 6px 0}
   .foot .row{gap:4px 22px;margin:8px 0 2px}
-  .foot button{flex:none;padding:7px 0;border:0;border-radius:0;font-weight:400;text-align:left;color:var(--acc)}
+  .lnk{display:inline;flex:none;width:auto;padding:0;border:0;border-radius:0;background:none;color:var(--acc);font:inherit;text-align:inherit}.lnk:hover{background:none;text-decoration:underline;text-underline-offset:3px}
+  .foot button,.foot .row a{flex:none;padding:7px 0;border:0;border-radius:0;font-weight:400;text-align:left;color:var(--acc)}
   .foot button:hover{text-decoration:underline;text-underline-offset:3px}.foot button[data-sure="1"]{color:var(--bad)}
   .foot ul{padding-left:18px;margin:8px 0}.foot li{margin:4px 0}
 
@@ -373,6 +374,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   @starting-style{#lawDlg[open]::backdrop{opacity:0}}
   #lawDlg h3{margin:0 0 10px;font-size:22px;font-weight:600;line-height:1.25}
   #lawDlg p{margin:0 0 10px;white-space:pre-line}
+  #lawDlg h4{margin:16px 0 4px;font-size:16px;font-weight:600}
   #lawDlg .lawgo{display:inline-block;font-weight:600;padding:8px 0;margin-bottom:14px}
   #lawDlg .lawgo+h3{border-top:1px solid var(--line);padding-top:18px}
   #lawDlg #lawNote{font-size:14px;color:var(--muted)}
@@ -487,7 +489,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
           <button type="button" class="tile" data-p="mom"><b>Беременность и декрет</b><small>Выплаты и защита от увольнения</small></button>
         </div></section>
         </div>
-        <p class="after"><span>Это бесплатно. Защитник не заменяет адвоката: перед судом покажите документы юристу.</span> <span>Всё, что вы вводите, хранится только на вашем устройстве.</span></p>
+        <p class="after"><span>Это бесплатно. Защитник не заменяет адвоката: перед судом покажите документы юристу.</span> <span>Всё, что вы вводите, хранится только на вашем устройстве.</span> <span data-t="agree">Пользуясь сайтом, вы соглашаетесь с <button type="button" class="lnk" data-info="terms">условиями</button>.</span></p>
       </div>
   </div>
 
@@ -597,8 +599,12 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <div class="pair"><div><label>Ваши ФИО</label><input id="trMe" placeholder="Иванов Иван Иванович"></div><div><label>Должность</label><input id="trPos" placeholder="продавец"></div></div>
       <label>Работодатель</label><input id="trEmp" placeholder="ТОО «Ромашка»">
       <div class="grid2"><div><label>БИН (если знаете)</label><input id="trBin" inputmode="numeric" maxlength="12"></div><div><label>Руководитель (если знаете)</label><input id="trBoss" placeholder="Петрову П. П."></div></div>
+      <div class="msg" id="trBinE"></div>
       <details id="trMore" style="margin-top:14px"><summary><b>Данные для жалобы и иска</b> <span class="hint">(чтобы не дописывать от руки)</span></summary>
         <div class="grid2"><div><label>ИИН</label><input id="trIin" inputmode="numeric" maxlength="12"></div><div><label>Дата рождения</label><input id="trBirth" placeholder="дд.мм.гггг" maxlength="10"></div></div>
+        <div class="msg" id="trIinE"></div>
+        <p class="hint">Остаётся только на этом устройстве. <button type="button" class="lnk" data-info="data">О ваших данных</button></p>
+        <div class="tip hide" id="trAge">Вам нет 18 лет, и закон защищает вас сильнее: до 16 лет не больше 24 часов в неделю, с 16 до 18 не больше 36, ночью и сверхурочно работать нельзя (ТК ст. 69, 76, 77). В суд и к юристу идите с родителем или другим законным представителем.</div>
         <div class="grid2"><div><label>Телефон</label><input id="trTel" inputmode="tel" maxlength="30"></div><div><label>E-mail</label><input id="trMail" inputmode="email" maxlength="80"></div></div>
         <label>Ваш адрес</label><input id="trAddr" maxlength="200">
         <label>Адрес работодателя</label><input id="trEmpAddr" maxlength="200">
@@ -643,13 +649,14 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <div class="row" style="margin-top:10px"><button type="button" class="sec" id="trSumShare">Поделиться</button></div>
       <div class="share hide" id="trSumShareBox"></div>
       <div class="msg" id="trSumE" style="color:var(--muted)"></div>
+      <p class="hint">Где спросить бесплатно: юридические клиники вузов, профсоюз, контакт-центр 1414. Бесплатная консультация адвоката за счёт государства положена, например, при травме на работе, смерти кормильца, инвалидности 1 или 2 группы, многодетным и малообеспеченным семьям (Закон «Об адвокатской деятельности и квалифицированной юридической помощи», ст. 26).</p>
     </div>
     <div class="card" id="trFaqCard" data-w="more">
       <h2><span class="ico"><svg><use href="#i-faq"/></svg></span>Частые вопросы</h2>
       <div id="trFaq"></div>
     </div>
-    <p class="note">Защитник не заменяет адвоката. В спорах об увольнении сроки короткие — по возможности покажите документ бесплатному юристу (юридические клиники вузов, ЦОН — консультации).</p>
-    <details class="src" data-w="more"><summary>По каким законам проверено</summary><p>Раздел сверен с Трудовым кодексом РК (ст. 23, 33, 35, 38, 49, 53, 54, 56, 62, 64, 65, 76, 79, 88, 92, 94, 96, 99, 108–110, 113, 115, 131, 133, 159–161, 186–189), нормативным постановлением Конституционного Суда № 88-НП от 12.06.2026 и КоАП РК (ст. 86, 98) на декабрь 2026 г.</p></details>
+    <p class="note">Защитник не заменяет адвоката. В спорах об увольнении сроки короткие — по возможности покажите документ бесплатному юристу (юридические клиники вузов) или позвоните на бесплатный номер 1414.</p>
+    <details class="src" data-w="more"><summary>По каким законам проверено</summary><p>Раздел сверен с Трудовым кодексом РК (ст. 8, 23, 33, 35, 38, 41, 46, 49, 53, 54, 56, 58, 62, 64, 65, 69, 76, 77, 79, 88, 92, 94–96, 99, 100, 108–110, 113, 115, 131, 133, 159–161, 186–189), нормативным постановлением Конституционного Суда № 88-НП от 12.06.2026 и КоАП РК (ст. 86, 98) на декабрь 2026 г.</p></details>
   </div>
 
   <div id="payFlow">
@@ -692,6 +699,10 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       </div>
       <label>Или точная общая сумма долга, ₸ <span class="hint">(если платили частично; можно оставить пустым)</span></label>
       <input id="exact" type="text" inputmode="numeric" placeholder="необязательно">
+      <div id="payDBox">
+        <label for="payD">Когда платят по договору <span class="hint">(от этого дня считаем пеню; если не знаете, возьмём 10-е число следующего месяца)</span></label>
+        <select id="payD"></select>
+      </div>
       <div id="vacBox" class="hide">
         <label>Не выплатили при увольнении: компенсация за неиспользованный отпуск и другое, ₸ <span class="hint">(если нет, оставьте пустым)</span></label>
         <input id="vac" type="text" inputmode="numeric" placeholder="необязательно">
@@ -734,6 +745,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       </div>
       <label>ИИН <span class="hint">(необязательно; хранится только на этом устройстве)</span></label>
       <input id="iin" inputmode="numeric" maxlength="12" placeholder="12 цифр">
+      <p class="hint"><button type="button" class="lnk" data-info="data">О ваших данных</button></p>
       <label>Телефон для ответа</label>
       <input id="tel" inputmode="tel" placeholder="+7 7__ ___ __ __">
       <label>Ваш адрес <span class="hint">(нужен для иска в суд; необязательно)</span></label>
@@ -847,6 +859,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
     <div class="card" data-w="more">
       <h2><span class="ico"><svg><use href="#i-users"/></svg></span>Не платят и коллегам?</h2>
       <p class="hint" style="margin-top:0" data-t="teamP">Добавьте коллег — получится одна <b>коллективная жалоба</b> от всех. На неё инспекция реагирует быстрее, а когда не платят многим, можно подключить и прокуратуру.</p>
+      <p class="hint">Вписывайте коллегу, только если он согласен. Данные останутся на вашем устройстве, но попадут в жалобу, которую вы отправите.</p>
       <div id="team"></div>
       <div class="row"><button type="button" class="sec" id="teamAdd">Добавить коллегу</button></div>
       <div class="msg" id="teamE"></div>
@@ -874,6 +887,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <div class="row" style="margin-top:10px"><button type="button" class="sec" id="sumShare">Поделиться</button></div>
       <div class="share hide" id="sumShareBox"></div>
       <div class="msg" id="sumE" style="color:var(--muted)"></div>
+      <p class="hint">Где спросить бесплатно: юридические клиники вузов, профсоюз, контакт-центр 1414. Бесплатная консультация адвоката за счёт государства положена, например, при травме на работе, смерти кормильца, инвалидности 1 или 2 группы, многодетным и малообеспеченным семьям (Закон «Об адвокатской деятельности и квалифицированной юридической помощи», ст. 26).</p>
     </div>
 
     <div class="card" id="faqCard" data-w="more">
@@ -881,7 +895,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <div id="faq"></div>
     </div>
 
-    <p class="note" data-t="note">Защитник не заменяет адвоката. Законы меняются: перед судом сверьте с <a href="https://adilet.zan.kz" target="_blank" rel="noopener">adilet.zan.kz</a> или спросите бесплатного юриста (юридические клиники вузов, ЦОН — консультации).</p>
+    <p class="note" data-t="note">Защитник не заменяет адвоката. Законы меняются: перед судом сверьте с <a href="https://adilet.zan.kz" target="_blank" rel="noopener">adilet.zan.kz</a> или спросите бесплатного юриста (юридические клиники вузов) либо позвоните на бесплатный номер 1414.</p>
     <details class="src" data-w="more"><summary>По каким законам проверено</summary><p>Проверено по Трудовому кодексу РК (ст. 113, 159, 160), нормативному постановлению Конституционного Суда № 81-НП от 08.06.2026, Налоговому кодексу РК 2025 г. (ст. 668 ч. 1 подп. 1 — госпошлина), ГК РК (ст. 50 п. 3), ТК РК (ст. 62, 113 п. 2) и КоАП РК (ст. 87) на декабрь 2026 г. Праздники, Курбан-айт и переносы выходных учтены по 2026 год включительно, календарь на 2027 год предварительный.</p></details>
     <div class="row" data-w="calc"><button type="button" class="sec" id="edit">Изменить ответы</button><button type="button" class="sec" id="again">Начать заново</button></div>
   </div>
@@ -890,8 +904,9 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   </div></div>
 </div>
 <footer class="foot">
-  <div>Версия 1.0, обновлено 6 декабря 2026</div>
-  <div>© 2026 Защитник. Все права защищены. Копирование кода, текстов и дизайна без письменного разрешения запрещено.</div>
+  <div id="fVer"></div>
+  <div id="fOwn"></div>
+  <div class="row"><button type="button" class="sec" data-info="terms">Условия использования</button><button type="button" class="sec" data-info="data">О ваших данных</button><a class="hide" id="fMail">Написать</a></div>
   <div class="row"><button type="button" class="sec hide" id="instBtn">Установить на телефон</button><button type="button" class="sec" id="wipeBtn">Удалить мои данные с этого устройства</button></div>
   <p class="hint hide" id="instTip">В Safari нажмите «Поделиться», потом «На экран „Домой“». Данные дела вписывайте уже там: сам Safari стирает их, если не открывать сайт 7 дней.</p>
   <details><summary>Источники и методика</summary>
@@ -900,6 +915,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <li>Нормативные постановления Конституционного Суда № 81-НП от 08.06.2026 и № 88-НП от 12.06.2026.</li>
       <li>КоАП РК (ст. 86, 87, 98), ГПК РК (ст. 148), АППК РК (ст. 63, 76), Налоговый кодекс РК 2025 г. (ст. 668).</li>
       <li>Единые правила исчисления средней заработной платы (приказ МЗСР РК № 908 от 30.11.2015) — отпускные, больничный, прогул.</li>
+      <li>Правила ЕСУТД (приказ № 353 от 03.09.2020), Закон «О реабилитации и банкротстве», Закон «Об адвокатской деятельности и квалифицированной юридической помощи», Договор о ЕАЭС.</li>
       <li>МРП: 2026 год — 4 325 ₸, 2027 год — 4 693 ₸; базовая ставка Национального Банка — 15,75% (решение от 04.12.2026).</li>
       <li>Выплаты ГФСС (декрет, уход за ребёнком) — по формулам с gov.kz; точную сумму назначает фонд.</li>
     </ul>
@@ -944,6 +960,10 @@ function bring(c){const w=paneOf(c);if(w&&w!==PANE){setPane(w);if(!c.previousEle
   if(c._fa)c._fa.finished.then(()=>c.scrollIntoView({behavior:SM(),block:'start'})).catch(()=>{})}
 /* ---------- страна и её файлы: законы и переводы лежат в папке страны и грузятся, когда нужны ---------- */
 const COUNTRY='kz';
+// Владелец сайта. Пока пусто, имя и почта нигде не показаны; впишите их здесь, и они появятся в подвале, условиях и тексте о данных
+const OWNER={name:'',mail:''};
+// Даты в подвале и условиях: сайт обновлён, законы сверены, условия действуют с
+const DATES={site:'2026-12-23',laws:'2026-12-22',terms:'2026-12-23'};
 let KK={},KKH={},LAWDB=null,LAWS_OF=null;
 const PACKS={};
 // pack('laws') загружает kz/laws.js, файл сам вызывает addLaws или addLang. Не загрузился — следующий вызов попробует снова
@@ -990,10 +1010,10 @@ function stApply(){
     else n.placeholder=LANG==='kk'?L(ru):ru});
   document.documentElement.lang=LANG==='kk'?'kk':'ru';document.title=L('Защитник — помощь работникам');
   $('langBtn').textContent=LANG==='kk'?'Русский':'Қазақша';
-  document.querySelectorAll('.kkOnly').forEach(e=>e.classList.toggle('hide',LANG!=='kk'));
+  document.querySelectorAll('.kkOnly').forEach(e=>e.classList.toggle('hide',LANG!=='kk'));footRender();
 }
 function setLang(l){LANG=l;try{localStorage.setItem('zashchitnik_lang',l)}catch(e){}
-  stApply();fillSel('fd',FS.fd);fillSel('fc',FS.fc);if(FS.td){fillSel('td',FS.td);trOmFill();pFill();pSync();trRender()}if(typeof renderCrumbs==='function')renderCrumbs();drawM();show();renderFaq();
+  stApply();fillSel('fd',FS.fd);fillSel('fc',FS.fc);if(FS.td){fillSel('td',FS.td);trOmFill();pFill();pSync();trRender()}if(typeof renderCrumbs==='function')renderCrumbs();payDFill();drawM();show();renderFaq();
   if(CTX)result(true);
   document.querySelectorAll('.msg').forEach(e=>e.textContent='');
   ['mw','mi','sumE','teamE','trE','trM'].forEach(id=>$(id)&&($(id).textContent=''));
@@ -1001,6 +1021,12 @@ function setLang(l){LANG=l;try{localStorage.setItem('zashchitnik_lang',l)}catch(
   ['shareBox','sumShareBox','trShareBox'].forEach(id=>{$(id).classList.add('hide');$(id).textContent=''});
   $('copy').textContent=L('Скопировать');
   wipeAsk(false);a11y(document);$('caseReset').textContent=L('Сбросить дело');$('caseReset').dataset.sure='';$('caseSync').textContent=L('Отмечайте, что уже сделали. Здесь появятся следующий шаг и даты.');}
+
+// 2026-12-23 словами на языке страницы
+const dayT=s=>{const d=pd(s);return LANG==='kk'?d.getFullYear()+' жылғы '+d.getDate()+' '+MONKK[d.getMonth()]:d.getDate()+' '+MG[d.getMonth()]+' '+d.getFullYear()+' года'};
+function footRender(){$('fVer').textContent=L`Версия 1.0, обновлено ${dayT(DATES.site)}. Законы сверены ${dayT(DATES.laws)}. Сайт сделан с помощью искусственного интеллекта.`;
+  $('fOwn').textContent=OWNER.name?L`© 2026 ${OWNER.name}. Все права защищены. Копирование кода, текстов и дизайна без письменного разрешения запрещено.`:L('© 2026 Защитник. Все права защищены. Копирование кода, текстов и дизайна без письменного разрешения запрещено.');
+  $('fMail').classList.toggle('hide',!OWNER.mail);if(OWNER.mail)$('fMail').href='mailto:'+OWNER.mail}
 
 /* ---------- раздел по экранам: расчёт, документ, что дальше, ещё ---------- */
 let PANE='calc';const PANES=['calc','doc','case','more'],DLD={};
@@ -1021,15 +1047,23 @@ function dockRender(){const d=$('dock'),pay=inPay(),on=pay?!$('res').classList.c
     v=sum||'';l=sum?(!pay&&tcK()==='mom'?L('Выплата'):L('Вам должны')):!pay&&TR[tcK()].calc?L('Впишите данные, и здесь появится сумма'):L('Шаг 1 из 3');
     b=L('К документу');a='doc'}
   else{const miss=pay?[]:[['trMe','ФИО'],['trEmp','работодателя']].filter(([i])=>!$(i).value.trim());
+    const id=!pay&&idBad();
     if(miss.length){l=L('Осталось вписать:')+' '+miss.map(x=>L(x[1])).join(', ');b=L('Вписать');a=miss[0][0]}
+    else if(id){l=L(id==='trBin'?'Проверьте БИН: нужно 12 цифр':'Проверьте ИИН: нужно 12 цифр');b=L('Исправить');a=id}
     else if(DLD[docKey()]){l=L('Готово. Теперь отдайте документ');b=L('Что дальше');a='case'}
     else{l=L('Документ готов');b=L('Скачать в Word');a='word'}}
   $('dockL').textContent=l;$('dockV').textContent=v;$('dockB').textContent=b;$('dockB').dataset.a=a}
 
+// день зарплаты по договору: '' — не указан, n5 — 5-е следующего месяца, s25 — 25-е того же, s31 — его последний день
+const PAYD=['',...Array.from({length:9},(_,i)=>'n'+(i+1)),...Array.from({length:17},(_,i)=>'s'+(i+15))];
+const payDay=(v,T=L)=>v==='s31'?T('последний день того же месяца'):v[0]==='n'?T`${v.slice(1)}-е число следующего месяца`:T`${v.slice(1)}-е число того же месяца`;
+const ruT=(a,...v)=>Array.isArray(a)?a.reduce((s,x,i)=>s+x+(i<v.length?v[i]:''),''):a; // для документов: всегда по-русски
+function payDFill(){const v=$('payD').value;$('payD').innerHTML=PAYD.map(x=>`<option value="${x}">${x?payDay(x):L('Не знаю или не указано')}</option>`).join('');$('payD').value=v}
+const payBy=()=>val('contract')==='no'?'':$('payD').value;
 const N=5; let s=1;
 const val=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value;
 const KEY='zashchitnik_v2';
-const FIELDS=['firedD','per','months','exact','vac','emp','empAddr','bin','boss','pos','me','iin','tel','addr','rate'];
+const FIELDS=['firedD','per','months','exact','vac','emp','empAddr','bin','boss','pos','me','iin','tel','addr','rate','payD'];
 const CHECKS=['komis','proof','enpf'];
 
 function save(){try{const o={};FIELDS.forEach(k=>o[k]=$(k).value);CHECKS.forEach(k=>o[k]=$(k).checked);
@@ -1045,7 +1079,7 @@ function show(){if(typeof payDemoRender==='function')setTimeout(payDemoRender,0)
   $('back').style.visibility=s>1?'visible':'hidden';
   $('next').textContent=s===N?L('Получить результат'):L('Дальше');
   $('firedBox').classList.toggle('hide',val('status')!=='fired');
-  $('vacBox').classList.toggle('hide',val('status')!=='fired');
+  $('vacBox').classList.toggle('hide',val('status')!=='fired');$('payDBox').classList.toggle('hide',val('contract')==='no');
   navSync();
 }
 /* ---------- «Назад» телефона и браузера: каждый экран — запись в истории ---------- */
@@ -1134,8 +1168,8 @@ function monTerm(d,n){const e=addMon(d,n||1),last=new Date(e);while(!isWork(last
   return {e,last,left:daysTo(e),ext:last>e,over:daysTo(last)<0}}
 const monNote=m=>m.ext?' '+L`Это нерабочий день, поэтому по закону срок продлевается до ${dstr(m.last)}. Но надёжнее успеть раньше.`:'';
 function plus3work(d){return addWork(d,3)}
-// срок зарплаты за месяц m: 10-е число следующего месяца; если выходной/праздник — накануне (ст. 113)
-function payDue(y,m){const t=new Date(y,m+1,10);while(!isWork(t))t.setDate(t.getDate()-1);return t}
+// срок зарплаты за месяц m: 10-е число следующего месяца или день из договора (см. PAYD); если выходной/праздник — накануне (ст. 113 п. 1)
+function payDue(y,m,by){const d=by?+by.slice(1):10,t=by&&by[0]==='s'?new Date(y,m,Math.min(d,new Date(y,m+1,0).getDate())):new Date(y,m+1,d);while(!isWork(t))t.setDate(t.getDate()-1);return t}
 const vacOn=()=>val('status')==='fired'&&num('vac')>0;
 
 function result(quiet){setTimeout(()=>{if(typeof payDemoRender==='function')payDemoRender()},0);
@@ -1145,17 +1179,18 @@ function result(quiet){setTimeout(()=>{if(typeof payDemoRender==='function')payD
   const per=num('per'), exact=num('exact');
   const firedDue=fired&&$('firedD').value?plus3work(pd($('firedD').value)):null;
 
-  // помесячно: срок = 10-е следующего месяца (или 3 раб. дня после увольнения, если раньше)
+  // помесячно: срок = 10-е следующего месяца или день из договора (или 3 раб. дня после увольнения, если раньше)
+  const by=payBy();
   const rows=[];
   for(const k of selM()){
     const [y,m1]=k.split('-').map(Number), m=m1-1;
-    let due=payDue(y,m); if(firedDue&&firedDue<due)due=firedDue;
+    let due=payDue(y,m,by); if(firedDue&&firedDue<due)due=firedDue;
     if(due>today)continue;
     rows.push({name:MON[m]+' '+y,due,m,y});
   }
   const cnt=rows.length;
   const vac=vacOn()&&firedDue&&firedDue<=today?num('vac'):0;
-  if(!cnt&&!vac){s=2;show();$('m2').textContent=fired?L('По отмеченным месяцам срок выплаты ещё не наступил (до 10-го числа следующего месяца, при увольнении — 3 рабочих дня).'):L('По отмеченным месяцам срок выплаты ещё не наступил (до 10-го числа следующего месяца).');return}
+  if(!cnt&&!vac){s=2;show();$('m2').textContent=by?L('По отмеченным месяцам срок выплаты ещё не наступил.'):fired?L('По отмеченным месяцам срок выплаты ещё не наступил (до 10-го числа следующего месяца, при увольнении — 3 рабочих дня).'):L('По отмеченным месяцам срок выплаты ещё не наступил (до 10-го числа следующего месяца).');return}
   const sal=cnt?(exact>0?exact:per*cnt):0;
   rows.forEach(r=>r.amt=sal/cnt);
   const all=rows.slice(); if(vac)all.push({name:L('при увольнении'),due:firedDue,amt:vac,vac:1});
@@ -1170,7 +1205,7 @@ function result(quiet){setTimeout(()=>{if(typeof payDemoRender==='function')payD
     (rate?L`Пеня = долг × 1,25 × ${String(rate).replace('.',',')}% ÷ 365 × дни просрочки (ТК РК ст. 113 п. 3). Расчёт примерный: суд считает по ставке на день выплаты.`:L`Пеню не посчитал: впишите базовую ставку Нацбанка в шаге 5.`)+
     (exact>0&&cnt>1?L` Сумма разделена поровну на ${cnt} мес.`:'')+
     (vac?L` Включая ${fmt(vac)} при увольнении (компенсация за отпуск и др.).`:'')+
-    L` Если 10-е число — выходной или праздник, срок — накануне.`;
+    (by?L` Срок по договору: ${payDay(by)}. Если это выходной или праздник, срок — накануне.`:L` Если 10-е число — выходной или праздник, срок — накануне.`);
   $('tbl').innerHTML=L`<tr><th>За что</th><th>Сумма</th><th>Срок был</th><th>Дней</th><th>Пеня</th></tr>`+
     all.map(r=>`<tr><td>${rowUI(r)}</td><td>${fmt(r.amt*kf)}</td><td>${dstr(r.due)}</td><td>${r.days}</td><td>${fmt(r.p)}</td></tr>`).join('');
 
@@ -1195,7 +1230,7 @@ function result(quiet){setTimeout(()=>{if(typeof payDemoRender==='function')payD
     ?L`<b>Согласительная комиссия</b> в компании: подайте туда письменное заявление. Это обязательный шаг перед судом. <span class="law">ст. 159</span>`
     :L`<b>Согласительная комиссия.</b> Письменно спросите у работодателя или отдела кадров, есть ли она. Если есть, сначала подайте заявление туда (обязательный шаг перед судом, ст. 159). Комиссия не нужна, если работодатель — микропредприятие или некоммерческая организация до 15 человек, а также для домашних работников: тогда сразу в суд. Если комиссии нет, сохраните письменный ответ об этом.`);
   P.push(L`<b>Суд</b>, если не помогло: иск о взыскании зарплаты и пени (готовый текст — вкладка «Иск в суд» в шаге 2). Подать можно онлайн через «Судебный кабинет» <a href="https://office.sud.kz" target="_blank" rel="noopener">office.sud.kz</a> или в районный суд по адресу работодателя. Госпошлину платить не нужно (Налоговый кодекс РК, ст. 668).`);
-  P.push(L`<b>Бесплатная помощь юриста</b>: юридические клиники вузов, профсоюз (если он есть в компании). Если не платят сразу многим работникам, жалобу можно подать и в прокуратуру — тоже через <a href="https://eotinish.kz" target="_blank" rel="noopener">eotinish.kz</a>.`);
+  P.push(L`<b>Бесплатная помощь юриста</b>: юридические клиники вузов, профсоюз (если он есть в компании), контакт-центр 1414. Если не платят сразу многим работникам, жалобу можно подать и в прокуратуру — тоже через <a href="https://eotinish.kz" target="_blank" rel="noopener">eotinish.kz</a>.`);
   $('plan').innerHTML=P.map(x=>`<li>${x}</li>`).join('');
 
   const me=$('me').value.trim(), emp=$('emp').value.trim(), pos=$('pos').value.trim();
@@ -1204,6 +1239,7 @@ function result(quiet){setTimeout(()=>{if(typeof payDemoRender==='function')payD
   const months=!cnt?'':cnt===1?`за ${first.name} г.`:consec?`за период ${first.name} — ${last.name} г. (${cnt} мес.)`:`за ${rows.map(r=>r.name).join(', ')} г. (${cnt} мес.)`;
   const vacTxt=vac?`При увольнении мне не выплачены компенсация за неиспользованный ежегодный оплачиваемый трудовой отпуск и иные причитающиеся выплаты в размере ${fmt(vac)}.`:'';
   const owe=(cnt?`Заработная плата ${months} мне не выплачена${vac?` (${fmt(sal)})`:''}.`:'')+(cnt&&vac?' ':'')+vacTxt+` ${paidS?`С учётом частичной оплаты (${fmt(paidS)}) з`:'З'}адолженность составляет ${fmt(debt)}`;
+  const byTxt=by&&cnt?`; дата выплаты заработной платы по трудовому договору — ${payDay(by,ruT)}`:'';
   const doc=`Руководителю ${emp}${$('boss').value.trim()?'\n'+$('boss').value.trim():''}
 От: ${me}${pos?',\n'+pos:''}${$('iin').value?'\nИИН '+$('iin').value:''}
 тел. ${$('tel').value.trim()||'_______________'}
@@ -1215,7 +1251,7 @@ function result(quiet){setTimeout(()=>{if(typeof payDemoRender==='function')payD
 
 ${owe}.
 
-Согласно статье 113 Трудового кодекса Республики Казахстан заработная плата выплачивается не реже одного раза в месяц, не позднее первой декады следующего месяца${fired?', а при прекращении трудового договора — не позднее трёх рабочих дней после его прекращения':''}. При задержке выплаты работодатель выплачивает работнику задолженность и пеню за каждый календарный день просрочки исходя из 1,25-кратной базовой ставки Национального Банка Республики Казахстан.
+Согласно статье 113 Трудового кодекса Республики Казахстан заработная плата выплачивается не реже одного раза в месяц, не позднее первой декады следующего месяца${fired?', а при прекращении трудового договора — не позднее трёх рабочих дней после его прекращения':''}${byTxt}. При задержке выплаты работодатель выплачивает работнику задолженность и пеню за каждый календарный день просрочки исходя из 1,25-кратной базовой ставки Национального Банка Республики Казахстан.
 
 ТРЕБУЮ в течение 5 (пяти) рабочих дней со дня получения настоящей претензии:
 1. Выплатить задолженность по заработной плате в размере ${fmt(debt)}.
@@ -1303,7 +1339,7 @@ ${komTxt}
 
 Действия по примирению: ______________________ (если предпринимались; можно указать готовность к медиации).
 
-Согласно статье 113 Трудового кодекса РК заработная плата выплачивается не позднее первой декады следующего месяца${fired?', а при прекращении трудового договора — не позднее трёх рабочих дней после его прекращения':''}; при задержке работодатель обязан выплатить пеню исходя из 1,25-кратной базовой ставки Национального Банка РК за каждый календарный день просрочки.
+Согласно статье 113 Трудового кодекса РК заработная плата выплачивается не позднее первой декады следующего месяца${fired?', а при прекращении трудового договора — не позднее трёх рабочих дней после его прекращения':''}${byTxt}; при задержке работодатель обязан выплатить пеню исходя из 1,25-кратной базовой ставки Национального Банка РК за каждый календарный день просрочки.
 
 Расчёт задолженности и пени на ${dstr(today)}${rate?` (базовая ставка ${String(rate).replace('.',',')}%)`:''}:
 ${calcTxt}
@@ -1666,7 +1702,7 @@ $('ics').onclick=()=>{
 
 function shownFlag(){try{return localStorage.getItem(KEY+'_shown')==='1'}catch(e){return false}}
 
-load();
+payDFill();load();
 ['per','exact','vac'].forEach(id=>{const n=num(id);$(id).value=n?n.toLocaleString('ru-RU'):''});
 const lm=selM(); if(lm.length)yView=+lm[lm.length-1].split('-')[0];
 drawM();syncFD();show();
@@ -1729,7 +1765,7 @@ $('nextBtns').onclick=e=>{const b=e.target.closest('[data-na]');if(!b)return;con
 /* ---------- проверка работодателя ---------- */
 const CHK={ok:'Компания работает — значит, долг реально взыскать. Действуйте по шагам: претензия → инспекция → комиссия → суд.',
   liq:'Компания закрывается. Не ждите ответа на претензию: сразу подайте требование в ликвидационную комиссию — вкладка «Требование кредитора» в документах. Срок — в объявлении о ликвидации (по ГК РК ст. 50 п. 3 — не меньше 2 месяцев с публикации). Параллельно — жалоба в инспекцию.',
-  bank:'Банкротство. Требование нужно заявить управляющему в течение 1 месяца со дня публикации объявления (Закон «О реабилитации и банкротстве»). Долг по зарплате — в первой очереди. Готовый текст — вкладка «Требование кредитора». Опоздаете — получить деньги будет намного сложнее.',
+  bank:'Банкротство. Требование нужно заявить управляющему в течение 1 месяца со дня публикации объявления (Закон «О реабилитации и банкротстве», ст. 90 п. 3). Долг по зарплате — в первой очереди. Готовый текст — вкладка «Требование кредитора». Опоздали? Всё равно заявляйте: требование о зарплате, поданное до конца расчётов с кредиторами, включают в первую очередь (Закон «О реабилитации и банкротстве», ст. 101 п. 4).',
   idle:'Компания может «исчезнуть». Не тяните: претензия, сразу жалоба в инспекцию и иск. В иске можно попросить суд арестовать счета и имущество (обеспечение иска) — спросите об этом юриста.'};
 function renderChk(){
   const b=$('bin').value.trim();
@@ -1853,7 +1889,7 @@ const TR={
   rights:()=>[
    [L('Срок спора считается со дня, когда вам вручили копию приказа об увольнении (или прислали заказным письмом). Сохраните приказ и конверт.'),'ТК ст. 160'],
    [L('Во время больничного или отпуска уволить по инициативе работодателя нельзя (кроме отдельных случаев, например ликвидации).'),''],
-   [L('Беременную нельзя уволить по сокращению или из-за снижения объёма работ, если она предоставила справку.'),'ТК ст. 54'],
+   [L('Беременную (если она отдала справку), мать ребёнка до 3 лет и одинокого родителя ребёнка до 14 лет нельзя уволить по сокращению или из-за снижения объёма работ.'),'ТК ст. 54'],
    [L('При сокращении — письменное предупреждение не меньше чем за 1 месяц и компенсация: средняя зарплата за месяц.'),'ТК ст. 53, 131'],
    [L('Окончательный расчёт — не позднее 3 рабочих дней после увольнения.'),'ТК ст. 113 п. 4'],
    [L('Если вас восстановят, работодатель заплатит за всё время вынужденного прогула — до 6 месяцев зарплаты. Решение о восстановлении исполняется сразу.'),'ТК ст. 161']],
@@ -2161,8 +2197,8 @@ Object.assign(TR,{
   rights:()=>[
    [L('Отпуск по беременности и родам — 126 календарных дней (70 до родов и 56 после), при осложнённых родах или двойне — 140. В зоне ядерных испытаний — 170 или 184.'),'ТК ст. 99'],
    [L('Деньги за декрет платит фонд соцстрахования (ГФСС), если за вас платили соцотчисления. Работодатель доплачивает до средней зарплаты, только если это записано в договоре.'),'ТК ст. 99 п. 4'],
-   [L('Потом — отпуск по уходу за ребёнком до 3 лет (без сохранения зарплаты), взять может мать или отец; пособие до 1,5 лет платит ГФСС.'),'ТК ст. 99'],
-   [L('Беременную нельзя уволить по сокращению или из-за снижения объёма работ, если она предоставила справку.'),'ТК ст. 54'],
+   [L('Потом — отпуск по уходу за ребёнком до 3 лет (без сохранения зарплаты), взять может мать или отец; пособие до 1,5 лет платит ГФСС.'),'ТК ст. 99, 100'],
+   [L('Беременную (если она отдала справку), мать ребёнка до 3 лет и одинокого родителя ребёнка до 14 лет нельзя уволить по сокращению или из-за снижения объёма работ.'),'ТК ст. 54'],
    [L('Время декретного отпуска засчитывается в трудовой стаж.'),'']],
   steps:()=>[L('Отдайте работодателю лист нетрудоспособности по беременности и заявление на отпуск (текст в шаге 2).'),
    L('Подайте заявление на выплату ГФСС через eGov или ЦОН (лучше сразу после выдачи листа).'),
@@ -2170,7 +2206,7 @@ Object.assign(TR,{
   dl:d=>''},
  book:{title:'Не вносят договор в ЕСУТД или не отдают трудовую',date:'Дата, с которой вы работаете',
   rights:()=>[
-   [L('Работодатель обязан внести ваш трудовой договор в Единую систему учёта трудовых договоров (ЕСУТД) — не позднее 5 рабочих дней после подписания. Так же — изменения и увольнение.'),'ТК ст. 23'],
+   [L('Работодатель вносит в Единую систему учёта трудовых договоров (ЕСУТД) новый договор за 5 рабочих дней после подписания, изменения за 15 календарных дней, увольнение за 3 рабочих дня (приказ № 353).'),'ТК ст. 23'],
    [L`С 12.03.2026 за невнесение или неверные сведения в ЕСУТД — штраф работодателю от 30 до 150 МРП (${fmt(30*MRP26)} – ${fmt(150*MRP26)}).`,'КоАП ст. 98'],
    [L('Стаж подтверждают трудовой договор, выписка из ЕСУТД, трудовая книжка (если она у вас была).'),'ТК ст. 35'],
    [L('Проверить себя: eGov — услуга «Сведения о трудовой деятельности», или кабинет enbek.kz.'),'']],
@@ -2186,9 +2222,12 @@ Object.assign(TR,{
    [L('Должность, зарплата и режим работы — условия трудового договора. Их меняют по соглашению сторон, письменно.'),'ТК ст. 33'],
    [L('Об изменении условий одна сторона уведомляет другую; на ответ — 5 рабочих дней. Вы вправе не согласиться.'),''],
    [L('Перевод на другую работу — с вашего согласия, кроме случаев, прямо названных в законе.'),'ТК ст. 38'],
-   [L('Пока не подписано новое соглашение, зарплату обязаны платить по договору. Недоплата — долг с пеней.'),'ТК ст. 113']],
-  steps:()=>[L('Не подписывайте допсоглашение и новый приказ, если не согласны. Попросите копии.'),
-   L('Письменно откажитесь от изменений и потребуйте доплату (текст в шаге 2).'),
+   [L('Работа та же, но меняют зарплату или график? Это возможно из-за изменений в производстве, с письменным предупреждением минимум за 15 календарных дней.'),'ТК ст. 46'],
+   [L('Пока не подписано новое соглашение, зарплату обязаны платить по договору. Недоплата — долг с пеней.'),'ТК ст. 113'],
+   [L('Не пишите «отказываюсь работать»: за письменный отказ продолжать работу на новых условиях договор прекращают.'),'ТК ст. 46, 58',0]],
+  steps:()=>[L('Попросите письменное уведомление. Проверьте в нём причину и дату: от уведомления до изменения должно пройти не меньше 15 календарных дней.'),
+   L('Не подписывайте допсоглашение и новый приказ, если не согласны. Попросите копии.'),
+   L('Напишите, что не согласны с изменением, но от работы не отказываетесь. Потребуйте доплату (текст в шаге 2).'),
    L('Не доплатили — жалоба в инспекцию через eotinish.kz. За отказ уволили — раздел «Уволили или заставляют уволиться».')],
   dl:d=>''},
  night:{title:'Ночные смены и вахта: не доплачивают',date:null,
@@ -2239,6 +2278,7 @@ Object.assign(TRDOC,{
   o=>{const v=trCalcVals();return trHead(o)+'\n\nЗАЯВЛЕНИЕ\nоб отказе от изменения условий трудового договора\n\n'+
   'Мне предложено (без моего согласия установлено) изменение условий трудового договора'+(o.trD?' с '+dstr(pd(o.trD)):'')+': '+'_'.repeat(36)+' (перевод на другую должность / снижение заработной платы / иное).\n\n'+
   'С изменением условий не согласен (не согласна). По статье 33 Трудового кодекса Республики Казахстан условия трудового договора изменяются по соглашению сторон в письменной форме; перевод на другую работу допускается с согласия работника (статья 38 ТК РК).\n\n'+
+  'От продолжения работы не отказываюсь. Готов(а) работать на условиях действующего трудового договора. Это заявление не является отказом от продолжения работы по подпункту 2) пункта 1 статьи 58 Трудового кодекса Республики Казахстан. Прошу письменно сообщить причину изменения условий и дату, с которой вы его вводите.\n\n'+
   'Прошу:\n1. Сохранить условия трудового договора, включая должность и размер заработной платы '+(v.a?nn(v.a)+' тенге':'_'.repeat(10)+' тенге')+'.\n2. Выплатить недоплаченную заработную плату'+(v.sum?' — '+nn(v.sum)+' тенге':'')+' и пеню за задержку (пункт 3 статьи 113 ТК РК).\n\n'+
   'Если требование не будет исполнено, я обращусь в инспекцию труда и в суд.'+trSign(o)}],
  night:['Требование оплатить ночные часы','Отдайте работодателю (2 экземпляра, на втором — отметка о приёме) или отправьте заказным письмом с уведомлением.',
@@ -2295,7 +2335,7 @@ const TCL={
 };
 TCL.press={subj:'о признании увольнения незаконным и восстановлении на работе',ask:(o,v)=>'1. Признать незаконным расторжение трудового договора по моей инициативе: заявление об увольнении подано под давлением работодателя'+(o.trD?' '+dstr(pd(o.trD)):'')+' и отозвано в срок уведомления (пункт 4 статьи 56 ТК РК).\n2. Восстановить меня на прежней работе (должность — '+ln(o.trPos,14)+').\n3. Взыскать с ответчика заработную плату за время вынужденного прогула (пункт 1 статьи 161 ТК РК).'};TEV.press=TEV.press||TEV.fire;
 const TRU={fire:'незаконное увольнение',press:'принуждение к увольнению «по собственному желанию»',final:'невыплата окончательного расчёта и невыдача документов при увольнении',nocon:'допуск к работе без трудового договора',over:'неоплата сверхурочной работы и работы в выходные и праздничные дни',vac:'непредоставление (неоплата) ежегодного оплачиваемого отпуска',sick:'неоплата пособия по временной нетрудоспособности',fine:'незаконные «штрафы» и удержания из заработной платы',injury:'не проведено расследование несчастного случая на производстве и не возмещён вред, причинённый здоровью',mom:'нарушение прав в связи с беременностью и рождением ребёнка',book:'невнесение сведений о трудовом договоре в ЕСУТД',change:'изменение условий трудового договора без моего согласия',night:'неоплата работы в ночное время',env:'выплата части заработной платы неофициально («в конверте»)'};
-function trLaws(k,court){const raw=TR[k].rights().map(r=>r[1]).filter(Boolean),tk=[],ko=[];
+function trLaws(k,court){const raw=TR[k].rights().filter(r=>r[2]!==0).map(r=>r[1]).filter(Boolean),tk=[],ko=[]; // 0 — норма для сведения, в документы не идёт
   raw.forEach(x=>{if(x.startsWith('ТК'))x.replace(/^ТК ст\. /,'').split(', ').forEach(y=>{if(!tk.includes(y))tk.push(y)});else if(x.startsWith('КоАП'))ko.push(x.replace('КоАП ст. ',''))});
   const tk2=tk.filter(y=>!tk.some(z=>z!==y&&z.startsWith(y+' п.')));
   if(court&&k!=='fire'&&!tk2.includes('159'))tk2.push('159');
@@ -2609,7 +2649,7 @@ function payDemoAvail(){return !$('emp').value.trim()&&!$('me').value.trim()&&!$
 function payDemo(){const before=paySnap(),cs=copyOf(CASE),m1=new Date(T0().getFullYear(),T0().getMonth()-3,1),m2=new Date(T0().getFullYear(),T0().getMonth()-2,1);
   const k=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
   document.querySelector('input[name=status][value=work]').checked=true;document.querySelector('input[name=contract][value=yes]').checked=true;
-  $('per').value='300 000';$('months').value=k(m1)+','+k(m2);$('emp').value=DEMO_EMP;$('me').value='Иванов Иван Иванович';$('pos').value='кассир';$('boss').value='Петрову П. П.';
+  $('per').value='300 000';$('months').value=k(m1)+','+k(m2);$('emp').value=DEMO_EMP;$('me').value='Иванов Иван Иванович';$('pos').value='кассир';$('boss').value='Петрову П. П.';$('payD').value='';
   DEMO.pay={before,after:paySnap(),cs};demoSave();save();s=N;result()}
 $('payDemoBtn').onclick=()=>{if(payDemoAvail())payDemo()};
 function payDemoRender(){$('payDemoBtn').classList.toggle('hide',!payDemoAvail());$('payDemoBar').classList.toggle('hide',$('emp').value!==DEMO_EMP||$('res').classList.contains('hide'))}
@@ -2762,19 +2802,23 @@ const TFAQ={
  final:[['Работодатель говорит «денег нет» — что делать?','Отсутствие денег не освобождает от выплаты, пеня продолжает расти. Если компания банкротится — смотрите «Не платят зарплату» → требование кредитора.'],['Трудовую книжку не отдают — это важно?','Стаж подтверждают договор и выписка ЕСУТД; если книжка у вас была — требуйте вернуть её в том же требовании.']],
  nocon:[['Работал(а) без договора — я вообще имею права?','Да. Если вы фактически работали по заданию работодателя, это трудовые отношения. Суд может установить их факт по доказательствам.'],['Меня оштрафуют за работу без договора?','Отвечает работодатель (КоАП ст. 86), а не работник.']],
  over:[['Переработку записали как «отгул» — это законно?','Отгул вместо денег — только с вашего согласия: не меньше часа отдыха за час переработки (ТК ст. 108).'],['Сколько можно перерабатывать?','Не больше 2 часов в день и 12 часов в месяц, а при сменном графике — 120 часов в год (ТК ст. 78). И обычно только с вашего письменного согласия (ТК ст. 77). Больше — отдельное нарушение, укажите его в жалобе.'],['Как доказать часы?','Свой учёт (дневник смен выше), переписка, где вас вызывают, табель, пропуска, свидетели.']],
- vac:[['Можно не уходить в отпуск и получить деньги?','Неиспользованную часть отпуска по соглашению с работодателем можно заменить деньгами, но сам отпуск нужно предоставлять. При увольнении платят компенсацию за все неиспользованные дни.'],['Отпуск «сгорает»?','Нет: неиспользованные дни переносятся, а не давать отпуск 2 года подряд запрещено.']],
- sick:[['Почему пособие меньше зарплаты?','Пособие считается по среднему заработку за рабочие дни болезни и ограничено 25 МРП в месяц. Работодатель может доплачивать сверх.'],['Больничный во время отпуска?','Отпуск продлевается или переносится на дни болезни.']],
+ vac:[['Можно не уходить в отпуск и получить деньги?','Пока вы работаете, деньги вместо отпуска платят, только если вас отозвали из него и вы договорились о выплате (ТК ст. 95). При увольнении платят за все неиспользованные дни (ТК ст. 96).'],['Отпуск «сгорает»?','Нет: неиспользованные дни переносятся, а не давать отпуск 2 года подряд запрещено.']],
+ sick:[['Почему пособие меньше зарплаты?','Пособие считается по среднему заработку за рабочие дни болезни и ограничено 25 МРП в месяц. Работодатель может доплачивать сверх.'],['Больничный во время отпуска?','Попросите письменно перенести дни отпуска, которые вы проболели (ТК ст. 94). Пособие по больничному за дни оплачиваемого отпуска не платят (ТК ст. 133).']],
  fine:[['В договоре написаны штрафы — это законно?','Нет. Трудовой кодекс не предусматривает штрафов, такое условие не применяется (ТК ст. 64).'],['А если я сам(а) разрешил(а) удержание?','Добровольное письменное согласие — одно из оснований удержания, но не больше 50% зарплаты за месяц. «Штрафом» это всё равно быть не может.']],
  injury:[['Работодатель просит сказать, что травма бытовая — соглашаться?','Нет. От этого зависят 100% больничного и страховая выплата. Говорите врачу правду и сообщите работодателю письменно.'],['Сколько заплатит страховая?','Зависит от степени утраты трудоспособности (её устанавливает медико-социальная экспертиза) — точный расчёт сделает страховщик; лучше с юристом.']],
- mom:[['Могут ли уволить в декрете?','По инициативе работодателя — только в исключительных случаях (например, ликвидация). Беременных со справкой нельзя сокращать.'],['Декретные платит работодатель?','Основную выплату — фонд соцстрахования (ГФСС). Работодатель доплачивает, только если это есть в договоре.']],
+ mom:[['Могут ли уволить в декрете?','Во время отпуска по инициативе работодателя увольняют только в редких случаях, например при ликвидации. А беременную со справкой, мать ребёнка до 3 лет и одинокого родителя ребёнка до 14 лет нельзя сократить или уволить из-за падения объёма работы (ТК ст. 54).'],['Декретные платит работодатель?','Основную выплату — фонд соцстрахования (ГФСС). Работодатель доплачивает, только если это есть в договоре.']],
  book:[['Где посмотреть, есть ли мой договор?','eGov → «Сведения о трудовой деятельности» или личный кабинет enbek.kz.'],['Нужна ли бумажная трудовая книжка?','Нет, стаж подтверждают договор и выписка ЕСУТД. Но если книжка у вас была — её обязаны вернуть.']],
- change:[['Что будет, если я откажусь?','Отказ — ваше право. Если после отказа увольняют — это спор, раздел «Уволили». Сохраните копию отказа с отметкой.'],['Урезали премию — это то же самое?','Если премия гарантирована договором — да. Если она «по решению руководства» — спорнее, нужен юрист.']],
+ change:[['Что будет, если я откажусь?','Зависит от того, что меняют. Другую должность или другую работу без вашего согласия поручить нельзя, за отказ от неё не увольняют. Исключение: временный перевод до 3 месяцев в году из-за производственной необходимости, с оплатой не ниже вашей средней зарплаты (ТК ст. 38, 41).\nЕсли работа та же, но меняют зарплату или график, спросите причину. Из-за изменений в производстве работодатель может сделать это, предупредив письменно минимум за 15 календарных дней. Если вы письменно откажетесь продолжать работу, договор прекратят (ТК ст. 46, 58). Поэтому пишите, что не согласны с изменением, но от работы не отказываетесь.\nНет причины или предупреждения? Тогда изменение можно оспорить.'],['Урезали премию — это то же самое?','Если премия гарантирована договором — да. Если она «по решению руководства» — спорнее, нужен юрист.']],
  night:[['Вахта — ночные тоже доплачивают?','Да, оплата ночи не зависит от режима и графика сменности (разъяснение Минтруда).'],['В графике «сутки через трое» — как считать переработку?','Смена в 24 часа сама по себе не переработка. Сложите часы за учётный период, вычтите праздники и норму часов: остаток — сверхурочные (ТК ст. 75 п. 10). Дневник выше сделает это сам: выберите «По графику» и впишите первую смену.']],
  env:[['Мне тоже грозит ответственность?','Отвечает работодатель за неуплату налогов и взносов. Но вы теряете пенсию и пособия — поэтому выгодно требовать «белую» зарплату.'],['Как доказать реальную сумму?','Переводы на карту от работодателя или директора, переписка, ведомости, свидетели.']]};
 const KOMFAQ=[['Можно ли сразу в суд, без комиссии?','Обычно нет: сначала спор рассматривает согласительная комиссия работодателя, на это у неё 15 рабочих дней. Сразу в суд могут идти работники микробизнеса, некоммерческих организаций и филиалов иностранных компаний до 15 человек, домашние работники и руководители.'],
  ['Что делать, если комиссии в компании нет?','Письменно потребуйте её создать и рассмотреть спор: текст готов на вкладке «В комиссию», в блоке «Что уже сделано» нажмите «Комиссии нет». Пока комиссии нет, срок обращения не идёт (ТК ст. 160). Сохраните экземпляр с отметкой о приёме: он понадобится суду.']];
-function trFaqRender(){const k=tcK(),F=(TFAQ[k]||[]).concat(k==='fire'?[]:KOMFAQ);$('trFaqCard').classList.toggle('hide',!F.length);
-  $('trFaq').innerHTML=F.map(([q,a])=>`<details><summary>${esc(L(q))}</summary><p class="hint" style="margin:6px 0 10px">${esc(L(a))}</p></details>`).join('')}
+// вопросы, которые есть в каждом разделе
+const ALLFAQ=[['Мне нет 18. Права те же?','Да, и защита сильнее. До 16 лет можно работать не больше 24 часов в неделю, с 16 до 18 лет не больше 36 часов (ТК ст. 69). Ночные смены запрещены (ТК ст. 76), сверхурочные тоже (ТК ст. 77). Заработком вы распоряжаетесь сами.\nВ суд и к юристу идите с родителем или другим законным представителем.'],
+ ['Я не гражданин Казахстана. Мне это подходит?','Да. Трудовой кодекс действует для работников на территории Казахстана (ТК ст. 8), поэтому зарплату и отпуск вы вправе требовать.\nГражданам России, Беларуси, Армении и Кыргызстана разрешение на работу не нужно (Договор о ЕАЭС, ст. 97). Остальным обычно нужно. Если разрешения нет или оно закончилось, сначала поговорите с юристом.']];
+const faqP=(a,x)=>L(a).split('\n').map(t=>`<p${x||''}>${esc(t)}</p>`).join('');
+function trFaqRender(){const k=tcK(),F=(TFAQ[k]||[]).concat(k==='fire'?[]:KOMFAQ,ALLFAQ);$('trFaqCard').classList.toggle('hide',!F.length);
+  $('trFaq').innerHTML=F.map(([q,a])=>`<details><summary>${esc(L(q))}</summary>${faqP(a,' class="hint" style="margin:6px 0 10px"')}</details>`).join('')}
 // дополнения внутри блока расчёта
 function trExtraRender(){const k=tcK(),box=$('trExtra');let h='';
   if(k==='fire'){const R=trFireChk(),q=TC().fq||{};
@@ -2889,7 +2933,21 @@ function trSummary(){const k=tcK(),o=trF(),c=TC(),ev=c.ev||{},v=trCalcVals();
   return gfix(B.join('\n'),k)}
 function trPrefillX(){[['trIin','iin'],['trTel','tel'],['trAddr','addr'],['trEmpAddr','empAddr']].forEach(([a,b])=>{if($(a)&&!$(a).value&&$(b)&&$(b).value)$(a).value=$(b).value});
   if(!val('trSex')&&val('sex')&&$('me').value.trim()){const e=document.querySelector(`input[name=trSex][value=${val('sex')}]`);if(e)e.checked=true}}
-TRX.forEach(id=>$(id).addEventListener('input',e=>{if(id==='trIin')e.target.value=e.target.value.replace(/\D/g,'').slice(0,12);trSave();trDocShow()}));
+TRX.forEach(id=>$(id).addEventListener('input',e=>{if(id==='trIin')e.target.value=e.target.value.replace(/\D/g,'').slice(0,12);if(id==='trBirth')trAgeShow();trSave();trDocShow()}));
+// моложе 18 — особые правила; дата рождения уже вписана, поэтому говорим о них сразу
+function trAgeShow(){const m=$('trBirth').value.trim().match(/^(\d{1,2})[.,/ -](\d{1,2})[.,/ -](\d{4})$/),T=T0(),y=m?T.getFullYear()-m[3]-(T<new Date(T.getFullYear(),m[2]-1,+m[1])?1:0):99;$('trAge').classList.toggle('hide',y<0||y>=18)}
+// ИИН и БИН с ошибкой вернут на исправление (АППК ст. 63, ГПК ст. 148), поэтому такой документ не отдаём
+const ID12={trBin:'БИН — ровно 12 цифр (или оставьте пустым).',trIin:'ИИН — ровно 12 цифр (или оставьте пустым).'};
+const id12=i=>!$(i).value||/^\d{12}$/.test($(i).value);
+function idBad(){return Object.keys(ID12).find(i=>!id12(i)&&document.activeElement!==$(i))}
+function idMark(i,x){$(i).classList.toggle('err',x);$(i+'E').textContent=x?L(ID12[i]):''}
+// ошибку показываем, когда человек вышел из поля, и убираем, как только он исправил
+function idShow(){Object.keys(ID12).forEach(i=>idMark(i,!id12(i)&&(document.activeElement!==$(i)||!!$(i+'E').textContent)));dockRender()}
+// поле может лежать в свёрнутом блоке: он раскрывается плавно и первые кадры фокус не принимает
+function goField(i){const w=$(i),d=w.closest('details'),shut=d&&!d.open,see=()=>w.scrollIntoView({block:'center',behavior:SM()});let n=0;if(shut)d.open=true;
+  (function f(){w.focus({preventScroll:true});if(document.activeElement!==w&&n++<30)requestAnimationFrame(f);else shut?setTimeout(see,400):see()})()}
+Object.keys(ID12).forEach(i=>['blur','input'].forEach(t=>$(i).addEventListener(t,idShow)));
+$('trDocCard').addEventListener('click',e=>{const i=e.target.closest('#trWord,#trCopy,#trShare')&&idBad();if(!i)return;e.stopPropagation();idMark(i,true);goField(i)},true);
 document.querySelectorAll('input[name=trSex]').forEach(e=>e.addEventListener('change',()=>{trSave();trDocShow()}));
 
 function trRender(){const t=val('trouble')||'pay',k=trKind();
@@ -3013,14 +3071,14 @@ $('contB').onclick=()=>{homeY=scrollY;go(()=>openProblem($('contB').dataset.p0))
 $('dockB').onclick=()=>{const a=$('dockB').dataset.a;
   if(a==='word'){DLD[docKey()]=1;$(inPay()?'word':'trWord').click();setTimeout(dockRender,700)}
   else if(PANES.includes(a))setPane(a);
-  else{$(a).focus({preventScroll:true});$(a).scrollIntoView({block:'center',behavior:SM()})}};
+  else goField(a)};
 ['copy','share','trCopy','trShare','word','trWord'].forEach(i=>$(i).addEventListener('click',()=>{DLD[docKey()]=1;if(inPay())dockRender();else trNextRender()}));
 
 
 /* ---------- частые вопросы ---------- */
 const FAQ=[
  ['Могут ли уволить за жалобу?','Нет: жалоба в инспекцию или иск — не основание для увольнения по Трудовому кодексу. Если всё же уволят, сохраните приказ и сразу идите к юристу — такое увольнение оспаривают в суде, и тянуть с этим нельзя.'],
- ['Можно не выходить на работу, пока не платят?','Осторожно. Некоторые юристы пишут о праве приостановить работу при задержке больше месяца с письменным уведомлением, но в тексте Трудового кодекса мы это не подтвердили. Без письменного уведомления и совета юриста не прекращайте ходить — это могут оформить как прогул и уволить.'],
+ ['Можно не выходить на работу, пока не платят?','Нет, просто не выходить опасно: это оформят как прогул. В Трудовом кодексе нет права остановить работу из-за задержки зарплаты.\nНо можно уйти быстро и с компенсацией. Письменно сообщите работодателю, что он нарушает договор. Если за 7 рабочих дней он не заплатил, подайте заявление об увольнении за 3 рабочих дня (ТК ст. 56 п. 3). При таком уходе положена компенсация за потерю работы в размере средней зарплаты за месяц (ТК ст. 131). Долг и пеню обязаны выплатить тоже.'],
  ['Зарплата «в конверте» — что взыщут?','Проще всего — официальную часть: ту, что в договоре и в выписке ЕНПФ. Неофициальную — только если докажете: переводы на карту, переписка про суммы, свидетели. Суд оценивает доказательства.'],
  ['Работодатель — ИП, а не ТОО. Это важно?','Права те же. Плюс: ИП отвечает по долгам своим личным имуществом, и закрытие ИП долг не списывает.'],
  ['Начальник говорит «денег нет, подождите».','Это не освобождает от обязанности платить, а пеня продолжает расти каждый день. Можно подождать, но только с письменной датой выплаты — и всё равно вручите претензию: она фиксирует долг.'],
@@ -3029,8 +3087,8 @@ const FAQ=[
  ['Я уже уволился и уехал в другой город.','Почти всё можно онлайн: жалоба — eotinish.kz, иск — «Судебный кабинет» office.sud.kz. Жалобу подают в инспекцию по месту работодателя.'],
  ['Можно пожаловаться анонимно?','Анонимные обращения госорганы, как правило, не рассматривают. Если страшно — подайте коллективную жалобу (блок «Не платят и коллегам?») или подайте после увольнения: срок есть.'],
  ['Компания закрывается или банкротится.','Действовать надо быстро и по-другому — см. блок «Проверьте работодателя»: там готовое требование кредитора и сроки.'],
- ['Сколько ждать денег после суда?','После вступления решения в силу суд выдаёт исполнительный лист, его передают судебному исполнителю — он взыскивает со счетов и имущества. Срок зависит от того, есть ли у компании деньги.']];
-function renderFaq(){$('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${L(q)}</summary><p>${L(a)}</p></details>`).join('')}
+ ['Сколько ждать денег после суда?','После вступления решения в силу суд выдаёт исполнительный лист, его передают судебному исполнителю — он взыскивает со счетов и имущества. Срок зависит от того, есть ли у компании деньги.'],...ALLFAQ];
+function renderFaq(){$('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${L(q)}</summary>${faqP(a)}</details>`).join('')}
 renderFaq();
 
 /* ---------- коллеги (коллективная жалоба) ---------- */
@@ -3102,6 +3160,29 @@ function lawNode(n){const t=n.nodeValue,R=lawScan(t);if(!R.length)return;
   box.append(t.slice(p));box._src=n;n.replaceWith(box)}
 // перед сменой языка возвращаем исходные узлы: stApply меняет текст именно в них
 function lawUnlink(){document.querySelectorAll('.lw').forEach(b=>b.replaceWith(b._src||b.textContent))}
+/* ---------- условия использования и текст о данных: в том же окошке, что и законы ---------- */
+const INFO={
+ terms:()=>[L('Условия использования'),[
+  [L('Что это'),L('«Защитник» бесплатно рассказывает о трудовых правах по законам Республики Казахстан, считает примерные суммы и помогает составить заявления. Это справочный сервис. Он не адвокат и не юридический консультант и не представляет вас в суде или госорганах.')],
+  OWNER.name&&[L('Кто сделал'),OWNER.name+'. '+(OWNER.mail?L`Связь: ${OWNER.mail}.`:'')],
+  [L('Искусственный интеллект'),L`Код, тексты и дизайн созданы с помощью ИИ под управлением владельца. Во время работы сервис ИИ не использует: ответы написаны заранее и одинаковы для всех. Нормы сверены с adilet.zan.kz ${dayT(DATES.laws)}. Юрист тексты не проверял.`],
+  [L('Что проверить самому'),L('Законы меняются. Перед подачей документа откройте указанную статью на adilet.zan.kz. Если спор об увольнении, травме или большой сумме, покажите документы юристу.')],
+  [L('Суммы'),L('Расчёты примерные. Точную сумму определяет работодатель, фонд, инспекция или суд по документам.')],
+  [L('Ваши данные и чужие'),L('За правдивость того, что вы пишете в документах, отвечаете вы. Данные коллег и родственников вписывайте с их согласия.')],
+  [L('Ответственность'),L('Владелец не отвечает за решения работодателя, инспекции и суда и за ошибки в данных, которые вы вписали. Это не отменяет ответственность, которую по закону нельзя исключить.')],
+  [L('Ваши документы'),L('Документы, которые вы составили, ваши. Используйте их свободно. Код и дизайн сервиса копировать без разрешения нельзя.')],
+  [L('Возраст'),L('Если вам нет 18, пользуйтесь сервисом вместе с родителем или другим законным представителем, особенно перед обращением в суд.')],
+  [L('Право'),L`Действует право Республики Казахстан. Условия вступили в силу ${dayT(DATES.terms)}.`]].filter(Boolean).map(([h,t],i)=>[i+1+'. '+h,t])],
+ data:()=>[L('О ваших данных'),[
+  [L('Где они лежат'),L('Всё, что вы вписываете, хранится только в браузере на вашем устройстве. Владелец сервиса этого не видит и не получает. Счётчиков посещений и рекламы нет.')],
+  [L('Что видит хостинг'),L('Сайт размещён на GitHub Pages. GitHub записывает IP-адрес посетителя для безопасности. Данные вашего дела туда не попадают.')],
+  [L('Когда вы отправляете документ'),L('Если вы нажмёте «Поделиться», отправите файл или жалобу, данные уйдут туда, куда вы их отправили. Дальше за них отвечает получатель.')],
+  [L('Как удалить'),L('Нажмите внизу страницы «Удалить мои данные с этого устройства». Сделайте это на чужом или общем телефоне. Восстановить удалённое нельзя.')],
+  OWNER.mail&&[L('Вопросы'),OWNER.mail]].filter(Boolean)]};
+function infoOpen(k){const d=$('lawDlg'),b=$('lawBody'),[t,P]=INFO[k](),add=(n,x)=>{const e=document.createElement(n);e.textContent=x;b.append(e)};
+  b.textContent='';add('h3',t);P.forEach(([h,x])=>{add('h4',h);add('p',x)});
+  $('lawNote').textContent='';$('lawClose').textContent=LANG==='kk'?'Жабу':'Закрыть';d.showModal();d.scrollTop=0}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-info]');if(b&&$('lawDlg').showModal){e.preventDefault();infoOpen(b.dataset.info)}});
 function lawOpen(ids){const d=$('lawDlg'),kk=LANG==='kk',b=$('lawBody');b.textContent='';
   ids.forEach(id=>{const x=lawItem(id),h=document.createElement('h3'),p=document.createElement('p'),a=document.createElement('a');
     h.textContent=x.t;p.textContent=x.d;a.className='lawgo';a.href=x.u;a.target='_blank';a.rel='noopener noreferrer';a.textContent=kk?'Ресми мәтінді оқу ↗':'Читать официальный текст ↗';b.append(h,p,a)});
@@ -3115,7 +3196,7 @@ $('lawDlg').addEventListener('click',e=>{if(e.target===$('lawDlg'))$('lawDlg').c
 function lawsOn(){pack('laws').then(()=>{lawLink(document.body);
   new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.isConnected)lawLink(n)}))).observe(document.body,{childList:true,subtree:true})})
   .catch(()=>addEventListener('online',lawsOn,{once:true}))}
-foldInit();
+footRender();foldInit();
 $('langBtn').onclick=()=>{const b=$('langBtn');b.disabled=true;
   pickLang(LANG==='kk'?'ru':'kk').catch(()=>toast('Қазақ тілі жүктелмеді. Интернетті тексеріңіз. · Казахский язык не загрузился, проверьте интернет.')).then(()=>{b.disabled=false})};
 if(LANG0==='kk'){const kk=()=>pickLang('kk').catch(()=>addEventListener('online',kk,{once:true})).then(()=>document.documentElement.classList.remove('boot-kk'));kk()}

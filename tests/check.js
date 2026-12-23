@@ -45,5 +45,24 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     await Promise.all([g.waitForEvent('load'),g.click('#wipeBtn')]);await ready(g);
     ok('«Удалить мои данные» стирает всё',await g.evaluate(()=>!/Иванов/.test(JSON.stringify(localStorage))&&!document.getElementById('trMe').value));await c.close()}
 
+  // правки юридической проверки: их легко потерять при слиянии веток
+  await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open(),fail=[];const is=(n,v)=>v||fail.push(n);
+    await g.goto(`${U}?p=change&lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);await g.evaluate(()=>trDemo());
+    const doc=()=>g.textContent('#trDoc');await g.click('#toc [data-w0=doc]');
+    is('отказ от изменений: нет оговорки о ст. 58',(await doc()).includes('От продолжения работы не отказываюсь'));
+    is('в жалобу попала ст. 58',!await g.evaluate(()=>/58/.test(trLaws('change')+trLaws('change',1))));
+    await g.evaluate(()=>{document.getElementById('trMore').open=true});await g.fill('#trIin','123');await g.fill('#trBirth','01.01.'+(new Date().getFullYear()-16));
+    is('моложе 18: нет подсказки',await g.isVisible('#trAge'));
+    let got=0;g.on('download',()=>got++);await g.click('#trWord');await g.waitForTimeout(600);
+    is('ИИН из 3 цифр: документ всё равно скачался',!got);is('ИИН из 3 цифр: нет сообщения',(await g.textContent('#trIinE')).trim());
+    for(const [k,n] of [['terms',9],['data',4]]){await g.click(`.foot [data-info=${k}]`);is(k+': мало пунктов',await g.locator('#lawBody h4').count()>=n);await g.click('#lawClose')}
+    // день зарплаты из договора: пеня считается раньше, и это видно в документе
+    await g.goto(`${U}?p=pay&lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
+    const pay=await g.evaluate(()=>{payDemo();const a=CTX.pen,q=payDue(2026,1),w=payDue(2026,1,'n5'),z=payDue(2026,1,'s31');document.getElementById('payD').value='n5';result();
+      return {more:CTX.pen>a,doc:document.getElementById('doc').textContent.includes('по трудовому договору — 5-е число следующего месяца'),d:[q,w,z].map(x=>x.getDate()+'.'+(x.getMonth()+1)).join()}});
+    is('день зарплаты: пеня не выросла',pay.more);is('день зарплаты: нет в документе',pay.doc);is('день зарплаты: сроки '+pay.d,pay.d==='10.3,5.3,27.2');
+    const miss=await g.evaluate(()=>[...MISS]);is('нет перевода: '+miss.slice(0,3).join(' | '),!miss.length);
+    ok(`правки юридической проверки, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
+
   await b.close();srv.close();srv.closeAllConnections();console.log(bad?`\nНе прошло: ${bad}`:'\nВсё в порядке');process.exit(bad?1:0)
 })().catch(e=>{console.error('✗',e.message);process.exit(1)});
