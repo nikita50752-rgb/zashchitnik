@@ -294,7 +294,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
 
   /* кнопки */
   .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  button,a.btn{font:inherit;font-weight:600;line-height:1.3;padding:13px 18px;border-radius:var(--r);border:1px solid transparent;background:var(--btn);color:var(--btn-ink);cursor:pointer;flex:1;transition:background-color .15s,border-color .15s,color .15s;-webkit-tap-highlight-color:transparent}
+  button,a.btn{font:inherit;font-weight:600;line-height:1.3;padding:13px 18px;border-radius:var(--r);border:1px solid transparent;background:var(--btn);color:var(--btn-ink);cursor:pointer;flex:1;transition:background-color .2s,border-color .2s,color .2s,transform .2s var(--ease);-webkit-tap-highlight-color:transparent}
   button:hover{background:var(--btn-h)}
   button:disabled{opacity:.45;cursor:default}
   button.sec,a.btn{background:none;border-color:var(--edge);color:var(--ink)}
@@ -517,20 +517,35 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   @keyframes in-r{from{opacity:0;transform:translateX(16px)}}
   @keyframes in-l{from{opacity:0;transform:translateX(-16px)}}
   @keyframes show{from{opacity:0}}
-  .step{animation:in-r .3s var(--ease)}
-  [data-dir=back] .step{animation-name:in-l}
+  html:not(.vt) .step{animation:in-r .3s var(--ease)}
+  html:not(.vt)[data-dir=back] .step{animation-name:in-l}
   #firedBox,#vacBox,.share,#trShiftBox,.ans{animation:show .25s}
   html:not(.vt) .hstep,html:not(.vt) .lay{animation:show .25s}
-  .head{view-transition-name:head}
-  /* полоса группы сжимается в заголовок раздела, название строки становится заголовком */
+  /* переход между экранами: нажатия проходят насквозь, ждать конца движения не нужно */
+  ::view-transition{pointer-events:none}
   ::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,.7,.1,1)}
-  ::view-transition-old(root){animation:.16s ease-out both vt-out}
-  ::view-transition-new(root){animation:.3s ease-out .1s both show}
-  ::view-transition-group(band){overflow:clip;z-index:1}::view-transition-group(name){z-index:2}
+  /* осталось на экране: переезжает и меняет размер, содержимое быстро перетекает */
+  ::view-transition-old(*),::view-transition-new(*){animation-duration:.24s;animation-timing-function:cubic-bezier(.6,0,.3,1)}
+  ::view-transition-group(top),::view-transition-group(toc),::view-transition-group(dock){z-index:1}
+  ::view-transition-group(.card){overflow:clip;overflow-clip-margin:2px;border-radius:var(--R)}
+  /* ушло и пришло: старое сразу гаснет, новое въезжает следом, в сторону перехода */
+  html[data-mv]::view-transition-old(*):only-child{animation:mv-out .15s ease-in both}
+  html[data-mv]::view-transition-new(*):only-child{animation:show .26s ease-out .07s both,mv-in .46s cubic-bezier(.2,.75,.15,1) .04s both}
+  html[data-mv=fwd]{--mv-o:-20px 0;--mv-i:40px 0}
+  html[data-mv=back]{--mv-o:20px 0;--mv-i:-40px 0}
+  html[data-mv=open]{--mv-i:0 26px}
+  html[data-mv=home]{--mv-o:0 16px}
+  html[data-mv]::view-transition-old(dock):only-child,html[data-mv]::view-transition-new(dock):only-child{--mv-o:0 40px;--mv-i:0 72px}
+  html[data-mv]::view-transition-old(head):only-child,html[data-mv]::view-transition-new(head):only-child,html[data-mv]::view-transition-old(foot):only-child,html[data-mv]::view-transition-new(foot):only-child{--mv-o:0 0;--mv-i:0 0}
+  html[data-mv]::view-transition-old(toc):only-child{--mv-o:0 0}html[data-mv]::view-transition-new(toc):only-child{animation:show .26s ease-out .16s both}
+  /* заголовок раздела выезжает сверху вместе с шагами, если страницу успели прокрутить */
+  html[data-mv=fwd]::view-transition-new(top):only-child,html[data-mv=back]::view-transition-new(top):only-child{--mv-i:0 -100%;animation:mv-in .42s cubic-bezier(.3,.7,.1,1) both}
+  @keyframes mv-out{to{opacity:0;translate:var(--mv-o,0 0)}}
+  @keyframes mv-in{from{translate:var(--mv-i,0 0)}}
+  /* полоса группы сжимается в заголовок раздела, название строки становится заголовком */
+  ::view-transition-group(band){overflow:clip;z-index:2}::view-transition-group(name){z-index:3}
   ::view-transition-old(band),::view-transition-new(band){height:100%;width:100%;object-fit:none;object-position:0 0}
-  ::view-transition-old(band){animation:.14s ease-out both vt-out}::view-transition-new(band){animation:none}
   ::view-transition-old(name),::view-transition-new(name){height:100%;width:100%;object-fit:contain;object-position:0 0}
-  @keyframes vt-out{to{opacity:0}}
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after,::backdrop,::details-content{animation:none!important;transition:none!important}
     ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
@@ -1046,26 +1061,39 @@ if(VT)document.documentElement.classList.add('vt');
 // короткое слово держится за следующее: «выходные и праздники» не рвётся на «и»
 const nb=t=>t.replace(/(^|[\s(«])([А-Яа-яЁё]{1,2}) (?=\S)/g,'$1$2\u00a0');
 function SM(){return RM.matches?'auto':'smooth'}
-// переход между экранами: from и to — пары {имя: элемент}, одинаковые имена плавно переходят друг в друга
-function go(fn,from,to){
-  if(!VT||RM.matches){fn();return}
-  const set=(o,on)=>{for(const k in o||{})if(o[k])o[k].style.viewTransitionName=on?k:''};let dst=null;
-  set(from,1);
-  const t=document.startViewTransition(()=>{set(from,0);fn();dst=to&&to();set(dst,1)});
-  t.ready.catch(()=>{});t.finished.catch(()=>{}).then(()=>set(dst,0));
+/* Переход между экранами. Каждая видимая часть получает имя: что осталось, плавно меняет место и размер, новое въезжает, старое уходит.
+   how: fwd и back — соседний экран, open и home — раздел и список, soft — перемена внутри экрана, plain — вся страница (тема, язык) */
+let MV=null,mvIn=false,mvEls=[],tocNow=()=>{};
+function mvName(o){mvEls.forEach(e=>e.style.viewTransitionName=e.style.viewTransitionClass='');mvEls=[];for(const k in o||{})if(o[k]){const e=o[k];e.style.viewTransitionName=k;if(k!=='band'&&e.matches('.card,.grp'))e.style.viewTransitionClass='card';mvEls.push(e)}}
+function mvParts(){const o={},put=(k,e)=>{if(!e||o[k]||!e.checkVisibility())return;const r=e.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight)o[k]=e},all=q=>document.querySelectorAll(q);
+  if($('gTabs').checkVisibility()){put('gt',$('gTabs'));all('.grp').forEach(e=>put('grp',e))}
+  all('#hProb .after').forEach(e=>put('after',e));
+  put('top',document.querySelector('.apptop'));put('toc',$('toc'));
+  all('[data-pane]>*,#f>.step,#payDemoBtn').forEach((e,i)=>put('c'+i,e));
+  put('dock',document.querySelector('#f>.row'));put('dock',$('dock'));put('head',document.querySelector('.head'));put('foot',document.querySelector('.foot'));return o}
+function go(fn,how='soft',from,to){
+  if(!VT||RM.matches||document.hidden)return void fn();
+  const R=document.documentElement,names=x=>mvName(how==='plain'?{}:Object.assign(mvParts(),x));
+  R.dataset.mv=how;names(from);
+  const t=MV=document.startViewTransition(()=>{mvIn=true;try{fn();tocNow()}finally{mvIn=false}R.dataset.mv=how;names(to&&to())});
+  t.ready.catch(()=>{});t.finished.catch(()=>{}).then(()=>{if(MV===t){MV=null;mvName();delete R.dataset.mv}});
 }
+// появилось на том же экране: мягко всплывает
+function rise(e){if(e.animate&&!RM.matches&&!MV)e.animate([{opacity:0,transform:'translateY(10px)'},{}],{duration:340,easing:EASE})}
+// проявить текст, не мигая фоном
+function inkIn(e){if(e.animate&&!RM.matches&&!mvIn&&!MV)e.animate([{color:'transparent'},{}],{duration:260,easing:'ease-out'})}
 // плавно раскрыть или свернуть блок
 function foldSet(c,open){
   if(c.classList.contains('shut')===!open)return;
   const h=c.querySelector('h2'),h0=c.offsetHeight;c.classList.remove('closing');c.classList.toggle('shut',!open);if(h)h.setAttribute('aria-expanded',open);
-  if(RM.matches||!c.animate)return;
+  if(RM.matches||!c.animate||!h0)return; // карточка на другом экране раскрывается сразу
   const h1=c.offsetHeight;if(!open)c.classList.add('closing');
   if(c._fa)c._fa.cancel();
   const a=c._fa=c.animate([{height:h0+'px',overflow:'clip'},{height:h1+'px',overflow:'clip'}],{duration:Math.min(460,240+Math.abs(h1-h0)*.25),easing:EASE});
   a.onfinish=()=>{if(c._fa===a){c._fa=null;c.classList.remove('closing')}};
 }
 // прокрутить к блоку; если он ещё раскрывался и страница была короче, докрутить
-function bring(c){const w=paneOf(c);if(w&&w!==PANE){setPane(w);if(!c.previousElementSibling||c.matches('#trCard,#trDocCard,#trNext,#nextCard'))return}
+function bring(c){const w=paneOf(c);if(w&&w!==PANE)return paneGo(w,()=>{if(c.previousElementSibling&&!c.matches('#trCard,#trDocCard,#trNext,#nextCard'))c.scrollIntoView({block:'start'})});
   c.scrollIntoView({behavior:SM(),block:'start'});
   if(c._fa)c._fa.finished.then(()=>c.scrollIntoView({behavior:SM(),block:'start'})).catch(()=>{})}
 /* ---------- страна и её файлы: законы и переводы лежат в папке страны и грузятся, когда нужны ---------- */
@@ -1087,7 +1115,7 @@ const QS=new URLSearchParams(location.search);
 let LANG='ru';
 const LANG0=(()=>{const q=QS.get('lang');if(q)return q==='kk'?'kk':'ru';try{return localStorage.getItem('zashchitnik_lang')==='kk'?'kk':'ru'}catch(e){return 'ru'}})();
 // казахский включается, когда загрузился словарь
-function pickLang(l){return l==='kk'?pack('kk').then(()=>setLang('kk')):Promise.resolve(setLang('ru'))}
+function pickLang(l,soft){const set=()=>soft?go(()=>setLang(l),'plain'):setLang(l);return l==='kk'?pack('kk').then(set):Promise.resolve(set())}
 const MISS=new Set();
 function kkGet(k){if(KK[k]!=null)return KK[k];const m=k.match(/^(\s*)([\s\S]*?)(\s*)$/);const t=KK[m[2]];return t!=null?m[1]+t+m[3]:null}
 function L(a,...v){
@@ -1142,9 +1170,12 @@ function footRender(){$('fVer').textContent=L`Версия 1.0, обновлен
 let PANE='calc';const PANES=['calc','doc','case','more'];let DLD={};
 const paneOf=e=>{const c=e.closest('[data-pane]>*');return c?c.dataset.w||(c.classList.contains('card')?'more':null):null};
 const inPay=()=>(val('trouble')||'pay')==='pay';
+const paneDir=w=>PANES.indexOf(w)<PANES.indexOf(PANE)?'back':'fwd';
+// сменить экран раздела плавно; after — что сделать на новом экране
+function paneGo(w,after){go(()=>{setPane(w);if(after)after()},paneDir(w))}
 // показать экран раздела; каждый экран — запись в истории, поэтому «Назад» телефона возвращает на прошлый
 function setPane(w){if(!PANES.includes(w))w='calc';
-  if(w!==PANE){navKeep();document.documentElement.dataset.pdir=PANES.indexOf(w)<PANES.indexOf(PANE)?'back':'fwd';PANE=w;scrollTo(0,0)}
+  if(w!==PANE){navKeep();if(mvIn)delete document.documentElement.dataset.pdir;else document.documentElement.dataset.pdir=paneDir(w);PANE=w;scrollTo(0,0)}
   $('trFlow').dataset.pane=$('res').dataset.pane=w;dockRender();navSync()}
 // дело уже начато — открываем сразу «Что дальше»
 function startPane(){delete document.documentElement.dataset.pdir;const c=inPay()?CASE:TC();PANE=(inPay()?c.claimDate:c.docDate)||c.done?'case':'calc';setPane(PANE)}
@@ -1162,7 +1193,7 @@ function dockRender(){const d=$('dock'),pay=inPay(),on=pay?!$('res').classList.c
     else if(id){l=L(/bin/i.test(id)?'Проверьте БИН: нужно 12 цифр':'Проверьте ИИН: нужно 12 цифр');b=L('Исправить');a=id}
     else if(DLD[docKey()]){l=L('Готово. Теперь отдайте документ');b=L('Что дальше');a='case'}
     else{const n=+$(pay?'docB':'trDocB').dataset.n;l=n?L('Пустых мест:')+' '+n:L('Документ готов');b=L('Скачать в Word');a='word'}}
-  $('dockL').textContent=l;$('dockV').textContent=v;$('dockB').textContent=b;$('dockB').dataset.a=a}
+  const B=$('dockB'),V=$('dockV');if(v&&!V.textContent)inkIn(V);if(B.textContent!==b)inkIn(B);$('dockL').textContent=l;V.textContent=v;B.textContent=b;B.dataset.a=a}
 
 // день зарплаты по договору: '' — не указан, n5 — 5-е следующего месяца, s25 — 25-е того же, s31 — его последний день
 const PAYD=['',...Array.from({length:9},(_,i)=>'n'+(i+1)),...Array.from({length:17},(_,i)=>'s'+(i+15))];
@@ -1213,11 +1244,18 @@ function navShow(v){navLock=true;
       setPane(w)}}
   finally{navLock=false}
   const t=navSt();if(t&&t.nav!==navView())navPut(Object.assign({},t,{nav:navView()}))}
-addEventListener('popstate',()=>{
+// куда ведёт переход: в раздел, к списку, вперёд или назад по экранам
+const navPos=v=>{const [,,x,w]=v.split(':'),i=PANES.indexOf(w);return /^\d$/.test(x)?+x:10+Math.max(i,0)};
+function navGo(v,fn){const a=navView(),p=v.split(':')[1];
+  if(a[0]==='h'&&v[0]==='h')go(fn,'soft');else if(a[0]==='h')go(fn,'open',rowParts(p),topParts);
+  else if(v[0]==='h')go(fn,'home',scrollY<200?topParts():{},()=>rowParts(a.split(':')[1]));
+  else go(fn,navPos(v)<navPos(a)?'back':'fwd')}
+addEventListener('popstate',e=>{
   if(navWait){clearTimeout(navWait);navWait=0;navSync();return}
   const t=navSt();if(!navOn||!t)return;
   if($('lawDlg').open){$('lawDlg').close();navPut({nav:navView(),prev:t.nav},true);return} // открыто окошко с законом — «Назад» закрывает его
-  navShow(t.nav);navFocus();scrollTo(0,t.y||0)});
+  const run=()=>{navShow(t.nav);navFocus();scrollTo(0,t.y||0)};
+  if(e.hasUAVisualTransition)run();else navGo(t.nav,run)}); // жест «Назад» телефон рисует сам
 function navInit(){const t=navSt(),w=((t&&t.nav||'').split(':'))[3];if(w&&navView().split(':')[1]===t.nav.split(':')[1])setPane(w);const v=navView();navOn=true;try{history.scrollRestoration='manual'}catch(e){}
   if(t)navPut(Object.assign({},t,{nav:v}));
   else if(v[0]==='p'){navPut({nav:'h2'});navPut({nav:v,prev:'h2'},true)} // открыли сразу раздел — «Назад» ведёт к списку проблем
@@ -1244,18 +1282,18 @@ function check(){
   if(s===1&&val('status')==='fired'&&!$('firedD').value){$('m1').textContent=L('Выберите день, месяц и год увольнения.');goField('fdD');return false}
   return true;
 }
-$('back').onclick=()=>{if(s>1){s--;show()}};
-$('next').onclick=()=>{if(!check())return;if(s<N){s++;show();scrollTo(0,0)}else result()};
-$('edit').onclick=()=>{payForm(N);scrollTo(0,0)};
+$('back').onclick=()=>{if(s>1)go(()=>{s--;show()},'back')};
+$('next').onclick=()=>{if(check())go(()=>{if(s<N){s++;show();scrollTo(0,0)}else result()},'fwd')};
+$('edit').onclick=()=>go(()=>{payForm(N);scrollTo(0,0)},'back');
 // «Начать заново» стирает ответы и отметки этого раздела, поэтому спрашивает дважды. Имя и работодатель остаются
 function sureBtn(b,ask,fn){let t;const off=()=>{clearTimeout(t);b.dataset.sure='';b.textContent=L('Начать это дело заново')};
-  b.onclick=()=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=L(ask);t=setTimeout(off,5000);return}off();fn()};b._off=off}
+  b.onclick=()=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=L(ask);t=setTimeout(off,5000);return}off();go(fn,'back')};b._off=off}
 sureBtn($('again'),'Сотрём ответы и отметки. Нажмите ещё раз',()=>{demoLeave();
   ['firedD','per','months','exact','vac'].forEach(k=>$(k).value='');['fdD','fdM','fdY'].forEach(k=>$(k).value='');setRad('status','work');setRad('contract','yes');
   CASE={};CTX=null;try{localStorage.setItem(CKEY,'{}');localStorage.removeItem(KEY+'_shown')}catch(e){}caseDrop('pay');DLD={};cur='claim';save();drawM();payForm(1);scrollTo(0,0)});
 
 const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' ₸';
-const dstr=d=>d.toLocaleDateString('ru-RU');
+const dstr=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();
 const MON=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
 // Производственный календарь РК (пятидневка). Раз в год, когда Минтруд публикует баланс рабочего времени, проверить три строки:
 // KURBAN — первый день Курбан-айта; MOVED — переносы по приказам Минтруда (1 — рабочий день, 0 — выходной); CALY — последний год с официальным балансом.
@@ -1561,7 +1599,7 @@ let DOCS={},cur='claim';
 function addWork(d,n){const t=new Date(d);let k=0;while(k<n){t.setDate(t.getDate()+1);if(isWork(t))k++}return t}
 function setDoc(k){cur=k;if($('shareBox')){$('shareBox').classList.add('hide');$('shareBox').textContent=''}$('doc').textContent=DOCS[k][0];$('docHint').textContent=L(DOCS[k][1]);blankShow('docB',DOCS[k][0]);$('howEo').classList.toggle('hide',k!=='insp'&&k!=='team');dockRender();
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.d===k));$('copy').textContent=L('Скопировать');}
-$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(b)setDoc(b.dataset.d)};
+$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(b)go(()=>setDoc(b.dataset.d))};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('doc').textContent);$('copy').textContent=L('Скопировано ✓')}catch(e){
   const r=document.createRange();r.selectNodeContents($('doc'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('copy').textContent=L('Текст выделен. Нажмите «Копировать»')}};
 /* ---------- пустые места: сколько линий осталось в документе и какое поле их заполнит ---------- */
@@ -1710,7 +1748,7 @@ function dsel(p){
 }
 // «Сегодня» и «Вчера» сразу ставят отметку, «Другой день» открывает три списка и кнопку под ними
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.dq button');if(!b)return;const q=b.parentNode,p=q.dataset.p;
-  if(b.dataset.ago===''){const on=q.classList.toggle('open');b.setAttribute('aria-expanded',on);b.classList.toggle('on',on);if(on)$(p+'D').focus();return}
+  if(b.dataset.ago==='')return go(()=>{const on=q.classList.toggle('open');b.setAttribute('aria-expanded',on);b.classList.toggle('on',on);if(on)$(p+'D').focus()});
   const d=T0();d.setDate(d.getDate()-b.dataset.ago);$(p+'D').value=d.getDate();$(p+'M').value=d.getMonth();$(p+'Y').value=d.getFullYear();
   let r=q;while(r&&!r.matches('.row'))r=r.nextElementSibling;if(r)r.querySelector('button').click()});
 function readD(p){
@@ -1796,9 +1834,10 @@ function renderCase(){
 }
 ['caseSteps','nextAct'].forEach(i=>$(i).addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
+  if(a==='partOpen'){$('partBox').classList.remove('hide');$('partSum').focus();return}
+  go(()=>{
   if(a==='claim'){const d=readD('cdx');if(d)setCase({claimDate:d})}
   else if(a==='full')setCase({paid:'full',done:true,doneDate:iso(T0())});
-  else if(a==='partOpen'){$('partBox').classList.remove('hide');$('partSum').focus()}
   else if(a==='part'){const n=+String($('partSum').value).replace(/\D/g,'');
     const left=CTX.debt0-(n||0);
     if(!n){$('partE').textContent=L('Впишите сумму.');return}
@@ -1812,11 +1851,11 @@ function renderCase(){
   else if(a==='komNone')setCase({komNone:true});
   else if(a==='komPaid')setCase({komRes:'paid',done:true,doneDate:iso(T0())});
   else if(a==='komFail')setCase({komRes:'fail'});
-  else if(a==='court'){const d=readD('sdx');if(d&&d<CASE.claimDate){$('sdxE').textContent=L('Иск не может быть раньше претензии.');return}if(d)setCase({courtDate:d})}
+  else if(a==='court'){const d=readD('sdx');if(d&&d<CASE.claimDate){$('sdxE').textContent=L('Иск не может быть раньше претензии.');return}if(d)setCase({courtDate:d})}})
 }));
 document.addEventListener('input',e=>{if(e.target.id==='partSum'){const n=+e.target.value.replace(/\D/g,'');e.target.value=n?n.toLocaleString('ru-RU'):''}});
-$('paidAll').onclick=()=>setCase({done:true,doneDate:iso(T0())});
-$('undo').onclick=()=>{undoU(CASE);setCase({})};
+$('paidAll').onclick=()=>go(()=>setCase({done:true,doneDate:iso(T0())}));
+$('undo').onclick=()=>go(()=>{undoU(CASE);setCase({})});
 
 /* напоминания .ics */
 function icsDate(d,h){return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(h).padStart(2,'0')+'0000'}
@@ -1902,8 +1941,8 @@ function renderNext(){const n=nextStep();tabsFit($('tabs'),n?n.b:[]);dockRender(
   $('nextBtns').innerHTML=stepBtns(n.b,'na');$('ics').classList.toggle('hide',!reminders().length)}
 $('nextBtns').onclick=e=>{const b=e.target.closest('[data-na]');if(!b)return;const a=b.dataset.na;
   if(a.startsWith('doc:')){setDoc(a.slice(4));bring($('doc').closest('.card'))}
-  else if(a==='credSent')setCase({credSent:iso(T0())});
-  else if(a.startsWith('open:')){const el=$(a.slice(5));if(a==='open:howEo'){setDoc('insp');el.open=true;setPane('doc');el.scrollIntoView({behavior:SM()})}else openCard(el)}};
+  else if(a==='credSent')go(()=>setCase({credSent:iso(T0())}));
+  else if(a.startsWith('open:')){const el=$(a.slice(5));if(a==='open:howEo'){paneGo('doc',()=>{setDoc('insp');el.open=true;el.scrollIntoView()})}else openCard(el)}};
 
 /* ---------- проверка работодателя ---------- */
 const CHK={ok:'Компания работает — значит, долг реально взыскать. Действуйте по шагам: претензия → инспекция → комиссия → суд.',
@@ -2580,7 +2619,7 @@ function trDocShow(){const k=tcK();
   $('trTabs').querySelector('[data-k="kom"]').classList.toggle('hide',k==='fire');
   $('trTabs').querySelector('[data-k="main"]').textContent=L(k==='fire'&&TC().komNone?'Требование создать комиссию':TRDOC[k][0]);
   $('trShareBox').classList.add('hide');$('trShareBox').textContent=''}
-document.querySelectorAll('#trTabs .tab').forEach(b=>b.onclick=()=>{trTab=b.dataset.k;trDocShow();dockRender()});
+document.querySelectorAll('#trTabs .tab').forEach(b=>b.onclick=()=>go(()=>{trTab=b.dataset.k;trDocShow();dockRender()}));
 // доказательства
 function trEvRender(){const k=tcK(),L0=TEV[k]||[],ev=TC().ev||{},n=L0.filter(e=>ev[e[0]]).length;
   $('trEvCnt').textContent=L`Собрано ${n} из ${L0.length}. Хватит двух или трёх, но чем больше, тем проще доказать свою правоту.`;
@@ -2624,7 +2663,7 @@ function trCaseRender(){const c=TC(),S=[],due=tDue(c),st=stepsTo(S,'trNextAct',t
   else if(!c.courtDate)st('now','court',L('Суд'),askDay(L('Уже подали? Когда?'))+L`${dsel('tsx')}<div class="row"><button type="button" data-ta="court">Иск подали</button></div>`+(k==='press'&&!c.komEx?'<div class="hint">'+L('Срок для иска о восстановлении — 2 месяца со дня, когда вам вручили решение комиссии (ТК ст. 160).')+'</div>':''));
   else st('done','',L('Суд'),L`Иск подан ${esc(dstr(pd(c.courtDate)))}. Дату заседания пришлют в «Судебный кабинет».`);
   $('trSteps').innerHTML=S.join('')}
-['trSteps','trNextAct'].forEach(i=>$(i).addEventListener('click',e=>{const b=e.target.closest('button[data-ta]');if(!b)return;const a=b.dataset.ta,c=TC();
+['trSteps','trNextAct'].forEach(i=>$(i).addEventListener('click',e=>{const b=e.target.closest('button[data-ta]');if(!b)return;const a=b.dataset.ta,c=TC();go(()=>{
   if(a==='doc'){const d=readD('tdx');if(d)setTC({docDate:d})}
   else if(a==='ok')setTC({resp:'ok',done:true,doneDate:iso(T0())});
   else if(a==='no')setTC({resp:'no'});
@@ -2640,9 +2679,9 @@ function trCaseRender(){const c=TC(),S=[],due=tDue(c),st=stepsTo(S,'trNextAct',t
   else if(a==='komEx'){const x=$('tKomEx').value;if(!x){$('tKomE').textContent=L('Сначала выберите причину.');return}setTC({komEx:x})}
   else if(a==='komOk')setTC({komRes:'ok',done:true,doneDate:iso(T0())});
   else if(a==='komFail')setTC({komRes:'fail'});
-  else if(a==='court'){const d=readD('tsx');if(d&&d<c.docDate){$('tsxE').textContent=L('Иск не может быть раньше обращения к работодателю.');return}if(d)setTC({courtDate:d})}}));
-$('trDone').onclick=()=>setTC({done:true,doneDate:iso(T0())});
-$('trUndo').onclick=()=>{undoU(TC());setTC({})};
+  else if(a==='court'){const d=readD('tsx');if(d&&d<c.docDate){$('tsxE').textContent=L('Иск не может быть раньше обращения к работодателю.');return}if(d)setTC({courtDate:d})}})}));
+$('trDone').onclick=()=>go(()=>setTC({done:true,doneDate:iso(T0())}));
+$('trUndo').onclick=()=>go(()=>{undoU(TC());setTC({})});
 // следующий шаг
 function trNextStep(){const k=tcK(),c=TC(),ev=c.ev||{},n=(TEV[k]||[]).filter(e=>ev[e[0]]).length,due=tDue(c);
   const toDoc=t=>[L('Открыть документ'),'doc:'+t],evB=[L('Доказательства'),'ev'];
@@ -2664,26 +2703,26 @@ function trNextStep(){const k=tcK(),c=TC(),ev=c.ev||{},n=(TEV[k]||[]).filter(e=>
   if(c.inspDate&&!c.inspRes&&(k==='fire'||c.komEx))return {t:L('Ждём ответ инспекции'),x:L`Ответ примерно к ${dstr(addWork(pd(c.inspDate),15))} (15 рабочих дней). Пришлют в кабинет eotinish и на почту.`+dec,b:[],k:'inspWait'};
   if(!c.courtDate)return {t:L('Иск в суд'),x:L('Иск готов, даты вписаны. Проверьте пустые места и подайте через office.sud.kz. Лучше показать юристу.')+dec,b:[toDoc('court'),[L('Сводка для юриста'),'sum'],SUD],k:'court'};
   return {t:L('Иск подан, ждём заседание'),x:L('Дату суд пришлёт в «Судебный кабинет» и на почту. Соберите оригиналы документов.'),b:[]}}
-document.querySelectorAll('.full').forEach(b=>b.onclick=()=>{const p=b.previousElementSibling,on=p.classList.toggle('all');b.textContent=L(on?'Свернуть текст':'Показать весь текст');if(!on){p.scrollTop=0;p.scrollIntoView({block:'nearest'})}});
+document.querySelectorAll('.full').forEach(b=>b.onclick=()=>go(()=>{const p=b.previousElementSibling,on=p.classList.toggle('all');b.textContent=L(on?'Свернуть текст':'Показать весь текст');if(!on){p.scrollTop=0;p.scrollIntoView({block:'nearest'})}}));
 // на виду документ для текущего шага, остальные под кнопкой «Другие документы»
 function tabsFit(box,b){const d=(b.find(x=>x[1].startsWith('doc:'))||['',''])[1].slice(4),T=[...box.querySelectorAll('.tab:not(.hide)')];
   T.forEach((t,i)=>t.classList.toggle('need',(t.dataset.k||t.dataset.d)===d||!d&&!i||['team','cred'].includes(t.dataset.d)));
   box.querySelector('.oth').classList.toggle('hide',!T.some(t=>!t.matches('.need,.on')))}
-document.querySelectorAll('.oth').forEach(b=>b.onclick=e=>{e.stopPropagation();b.parentNode.classList.add('all');b.parentNode.querySelector('.tab:not(.hide):not(.need):not(.on)').focus()});
+document.querySelectorAll('.oth').forEach(b=>b.onclick=e=>{e.stopPropagation();go(()=>{b.parentNode.classList.add('all');b.parentNode.querySelector('.tab:not(.hide):not(.need):not(.on)').focus()})});
 function trNextRender(){trCaseRender();const n=trNextStep();tabsFit($('trTabs'),n.b);dockRender();$('trNextT').textContent=n.t;$('trNextX').textContent=n.x;
   $('trNextBtns').innerHTML=stepBtns(n.b,'tna');$('trIcs').classList.toggle('hide',!trReminders().length)}
 $('trDocCard').addEventListener('change',()=>{trDemoRender();trNextRender()});
-$('trNextBtns').onclick=e=>{const b=e.target.closest('[data-tna]');if(!b)return;const a=b.dataset.tna,go=id=>{const c=$(id);if(c.classList.contains('fold')){foldSet(c,true);foldSave()}bring(c)};
-  if(a==='calc'){go('trCard');const f=[...document.querySelectorAll('#trCalcBox input:not([type=hidden]):not([type=radio])')].find(e=>e.offsetParent);if(f)f.focus({preventScroll:true})}
-  else if(a==='demo')trDemo();
-  else if(a.startsWith('doc:')){trTab=a.slice(4);trDocShow();go('trDocCard')}else if(a==='ev')go('trEvCard');else if(a==='sum')go('trSumCard');
-  else if(a==='eo'){trTab='insp';trDocShow();$('trHowEo').open=true;setPane('doc');$('trHowEo').scrollIntoView({behavior:SM()})}};
+$('trNextBtns').onclick=e=>{const b=e.target.closest('[data-tna]');if(!b)return;const a=b.dataset.tna,to=id=>{const c=$(id);if(c.classList.contains('fold')){foldSet(c,true);foldSave()}bring(c)};
+  if(a==='calc'){setPane('calc');const f=[...document.querySelectorAll('#trCalcBox input:not([type=hidden]):not([type=radio])')].find(e=>e.offsetParent);if(f)f.focus({preventScroll:true})}
+  else if(a==='demo')go(trDemo);
+  else if(a.startsWith('doc:')){trTab=a.slice(4);trDocShow();to('trDocCard')}else if(a==='ev')to('trEvCard');else if(a==='sum')to('trSumCard');
+  else if(a==='eo')paneGo('doc',()=>{trTab='insp';trDocShow();$('trHowEo').open=true;$('trHowEo').scrollIntoView()})};
 // большая сумма
 function trBig(){const k=tcK(),c=TR[k].calc,v=c?trCalcVals():{},s=k==='night'?v.extra:k==='fine'?v.a:k==='mom'?v.pay:v.sum;
   const q=k!=='mom'&&c?trPenRu(k,v):null;
   // сумма уже крупно сверху, поэтому подробности по нажатию; без суммы здесь подсказка, у декрета вторая выплата, они видны всегда
   const how=$('trHow'),bare=!s||k==='mom';if(bare||how.classList.contains('bare'))how.open=bare||innerWidth>=980;how.classList.toggle('bare',bare);
-  $('trBigBox').classList.toggle('hide',!s);if(s){$('trBig').textContent=fmt(q?q.total:s);$('trBigL').textContent=k==='mom'?L('Выплата ГФСС за декрет (примерно)'):q?L`Вам должны с пеней: ${fmt(s)} + пеня ${fmt(q.pen)}`+'. '+L('Пеня: доплата за каждый день задержки.'):L('Вам должны по расчёту')}}
+  if(s&&$('trBigBox').classList.contains('hide'))requestAnimationFrame(()=>rise($('trBigBox')));$('trBigBox').classList.toggle('hide',!s);if(s){$('trBig').textContent=fmt(q?q.total:s);$('trBigL').textContent=k==='mom'?L('Выплата ГФСС за декрет (примерно)'):q?L`Вам должны с пеней: ${fmt(s)} + пеня ${fmt(q.pen)}`+'. '+L('Пеня: доплата за каждый день задержки.'):L('Вам должны по расчёту')}}
 // сводка юристу
 function trSummary(){const k=tcK(),o=trF(),c=TC(),ev=c.ev||{},v=trCalcVals();
   const evs=(TEV[k]||[]).filter(e=>ev[e[0]]).map(e=>'— '+e[1]);
@@ -2792,7 +2831,7 @@ function trDemoRender(){const isDemo=$('trEmp').value===DEMO_EMP,empty=!$('trMe'
 sureBtn($('trReset'),'Сотрём ответы и отметки. Нажмите ещё раз',()=>{demoLeave();const k=trKind();
   ['trSal','trBrk',...PERK,'tdD','tdM','tdY','p1D','p1M','p1Y','p2D','p2M','p2Y'].forEach(i=>$(i).value='');TCALL[k]={};try{localStorage.setItem(TCKEY,JSON.stringify(TCALL))}catch(e){}
   caseDrop(val('trouble'));DLD={};trTab='main';$('trExtra').textContent='';trSave();trSyncD();trRender();setPane('calc');scrollTo(0,0)});
-$('trDemoBtn').onclick=trDemo;$('trDemoClear').onclick=e=>{e.preventDefault();trDemoLeave();trRender()};
+$('trDemoBtn').onclick=()=>go(trDemo);$('trDemoClear').onclick=e=>{e.preventDefault();go(()=>{trDemoLeave();trRender()})};
 // пример для «Не платят зарплату»
 function payDemoAvail(){return !$('months').value&&!num('per')&&!num('exact')}
 function payDemo(){const before=paySnap(),cs=copyOf(CASE),m1=new Date(T0().getFullYear(),T0().getMonth()-3,1),m2=new Date(T0().getFullYear(),T0().getMonth()-2,1);
@@ -2800,9 +2839,9 @@ function payDemo(){const before=paySnap(),cs=copyOf(CASE),m1=new Date(T0().getFu
   document.querySelector('input[name=status][value=work]').checked=true;document.querySelector('input[name=contract][value=yes]').checked=true;
   $('per').value='300 000';$('months').value=k(m1)+','+k(m2);$('emp').value=DEMO_EMP;$('me').value='Иванов Иван Иванович';$('pos').value='кассир';$('boss').value='Петрову П. П.';$('payD').value='';setRad('sex','m');
   DEMO.pay={before,after:paySnap(),cs};demoSave();save();s=N;result()}
-$('payDemoBtn').onclick=()=>{if(payDemoAvail())payDemo()};
+$('payDemoBtn').onclick=()=>{if(payDemoAvail())go(payDemo,'fwd')};
 function payDemoRender(){$('payDemoBtn').classList.toggle('hide',!payDemoAvail());$('payDemoBar').classList.toggle('hide',$('emp').value!==DEMO_EMP||$('res').classList.contains('hide'))}
-$('payDemoClear').onclick=e=>{e.preventDefault();payDemoLeave();scrollTo(0,0)};
+$('payDemoClear').onclick=e=>{e.preventDefault();go(()=>{payDemoLeave();scrollTo(0,0)},'back')};
 
 /* ---------- доступность: подписи полей и сообщения для программ чтения с экрана ---------- */
 let LBN=0;
@@ -3196,10 +3235,10 @@ const rowOf=p=>document.querySelector(`#hProb [data-p="${p}"]`);
 const rowParts=p=>{const r=rowOf(p);return r?{band:r.closest('.grp'),name:r.querySelector('b')}:{}};
 const topParts=()=>({band:document.querySelector('.apptop'),name:$('appT')});
 function leave(step){const inApp=!$('app').classList.contains('hide'),p=val('trouble')||'pay';
-  go(()=>{goHome(step);if(step===2&&inApp)scrollTo(0,homeY)},inApp&&scrollY<200?topParts():{},()=>step===2&&inApp?rowParts(p):{})}
+  go(()=>{goHome(step);if(step===2&&inApp)scrollTo(0,homeY)},inApp?'home':'soft',inApp&&scrollY<200?topParts():{},()=>step===2&&inApp?rowParts(p):{})}
 // на телефоне главная показывает одну группу, остальные открываются кнопками над списком
 function gtSet(g){document.documentElement.dataset.gt=g;document.querySelectorAll('#gTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g))}
-$('gTabs').onclick=e=>{const b=e.target.closest('button');if(b)gtSet(b.dataset.g)};
+$('gTabs').onclick=e=>{const b=e.target.closest('button');if(b)go(()=>gtSet(b.dataset.g))};
 function renderCrumbs(){const c=$('crumbs');c.textContent='';
   const a=(t,step)=>{const e=document.createElement('a');e.href='#';e.textContent=t;e.onclick=ev=>{ev.preventDefault();leave(step)};return e};
   const sep=()=>document.createTextNode('›');
@@ -3213,7 +3252,7 @@ function openProblem(p){navKeep();const e=document.querySelector(`input[name="tr
 document.querySelector('#hCountry [data-c="kz"]').onclick=()=>leave(1);
 document.querySelector('#hCat [data-cat="work"]').onclick=()=>leave(2);
 document.querySelectorAll('#home .back').forEach(b=>b.onclick=()=>leave(+b.dataset.to));
-document.querySelectorAll('#hProb [data-p]').forEach(b=>b.onclick=()=>{homeY=scrollY;go(()=>openProblem(b.dataset.p),rowParts(b.dataset.p),topParts)});
+document.querySelectorAll('#hProb [data-p]').forEach(b=>b.onclick=()=>{homeY=scrollY;go(()=>openProblem(b.dataset.p),'open',rowParts(b.dataset.p),topParts)});
 $('brand').onclick=()=>leave(2);$('brand').style.cursor='pointer';
 // trouble переключили внутри приложения (например, «Посчитать долг») — обновить строку пути
 document.querySelectorAll('input[name="trouble"]').forEach(e=>e.addEventListener('change',renderCrumbs));
@@ -3245,12 +3284,12 @@ $('find').addEventListener('keydown',e=>{if(e.key==='Enter'){const n=findRun();i
 /* ---------- «Мои дела»: запись и нажатия ---------- */
 ['input','change','click'].forEach(t=>$('app').addEventListener(t,e=>{if(!e.isTrusted||t==='click'&&!e.target.closest('[data-ta],[data-a],.mb,.dq'))return;
   if(e.target.closest('.again')||(inPay()?$('emp'):$('trEmp')).value===DEMO_EMP)return;CASES[val('trouble')||'pay']=Date.now();casesSave()}));
-$('contL').onclick=e=>{const b=e.target.closest('[data-p0]');if(b){homeY=scrollY;go(()=>openProblem(b.dataset.p0))}};
-$('contAll').onclick=()=>{contOpen=true;contRender();$('contL').children[2].focus()};
+$('contL').onclick=e=>{const b=e.target.closest('[data-p0]');if(b){homeY=scrollY;go(()=>openProblem(b.dataset.p0),'open')}};
+$('contAll').onclick=()=>go(()=>{contOpen=true;contRender();$('contL').children[2].focus()});
 /* ---------- кнопка внизу раздела ---------- */
 $('dockB').onclick=()=>{const a=$('dockB').dataset.a;
   if(a==='word'){DLD[docKey()]=1;$(inPay()?'word':'trWord').click();setTimeout(dockRender,700)}
-  else if(PANES.includes(a))setPane(a);
+  else if(PANES.includes(a))paneGo(a);
   else goField(a)};
 ['copy','share','print','trCopy','trShare','trPrint','word','trWord'].forEach(i=>$(i).addEventListener('click',()=>{DLD[docKey()]=1;if(inPay())dockRender();else trNextRender()}));
 
@@ -3382,7 +3421,7 @@ function lawsOn(){pack('laws').then(()=>{lawLink(document.body);
   .catch(()=>addEventListener('online',lawsOn,{once:true}))}
 footRender();foldInit();laterOpen();
 $('langBtn').onclick=()=>{const b=$('langBtn');b.disabled=true;
-  pickLang(LANG==='kk'?'ru':'kk').catch(()=>toast('Қазақ тілі жүктелмеді. Интернетті тексеріңіз. · Казахский язык не загрузился, проверьте интернет.')).then(()=>{b.disabled=false})};
+  pickLang(LANG==='kk'?'ru':'kk',true).catch(()=>toast('Қазақ тілі жүктелмеді. Интернетті тексеріңіз. · Казахский язык не загрузился, проверьте интернет.')).then(()=>{b.disabled=false})};
 if(LANG0==='kk'){const kk=()=>pickLang('kk').catch(()=>addEventListener('online',kk,{once:true})).then(()=>document.documentElement.classList.remove('boot-kk'));kk()}
 // вернулся — сразу результат, а не шаг 1
 if(shownFlag()&&payReady()){try{result()}catch(e){}}
@@ -3404,10 +3443,11 @@ navInit();
     toc.textContent='';
     T.forEach(([t,a,past],i)=>{const b=document.createElement('button'),on=a===(panes?PANE:'calc');b.type='button';b.textContent=t;b.dataset.n=a==='more'?'?':i+1;
       b.className=[a==='more'?'m':'',past?'past':'',on?'on':''].join(' ').trim();if(on)b.setAttribute('aria-current','step');
-      b.dataset.w0=a;b.disabled=lock&&!on;b.onclick=()=>{if(on)return scrollTo({top:0,behavior:SM()});if(!panes)result();if(paneOk())setPane(a)};
+      b.dataset.w0=a;b.disabled=lock&&!on;b.onclick=()=>{if(on)return scrollTo({top:0,behavior:SM()});go(()=>{if(!panes)result();if(paneOk())setPane(a)},panes?paneDir(a):'fwd')};
       toc.append(b)});
     const x=document.createElement('a');x.href='#';x.className='all';x.textContent=L('Все проблемы');x.onclick=e=>{e.preventDefault();leave(2)};toc.append(x);
     if(f>=0&&toc.children[f])toc.children[f].focus({preventScroll:true});size()}
+  tocNow=build;
   // высота закреплённой шапки: под неё не должны уезжать поля и заголовки
   function size(){const st=innerWidth<980,a=0,h=a+(st?toc.offsetHeight:0),l=document.querySelector('.flow').getBoundingClientRect().top+scrollY;
     [['--ah',a],['--hh',h],['--lt',st&&scrollY<2?Math.round(l):null]].forEach(([n,v])=>{if(v!==null&&R.style.getPropertyValue(n)!==v+'px')R.style.setProperty(n,v+'px')})}
@@ -3420,7 +3460,7 @@ navInit();
   // направление шагов анкеты
   document.addEventListener('click',e=>{const b=e.target.closest('#next,#back,#edit');if(b)R.dataset.dir=b.id==='next'?'fwd':'back'},true);
   // лист документа меняется при выборе вкладки
-  const pop=(el,y)=>{if(el&&el.animate&&!RM.matches)el.animate([{opacity:0,transform:`translateY(${y}px)`},{opacity:1,transform:'none'}],{duration:380,easing:EASE})};
+  const pop=(el,y)=>{if(el&&el.animate&&!RM.matches&&(!VT||el===$('fcOut')))el.animate([{opacity:0,transform:`translateY(${y}px)`},{opacity:1,transform:'none'}],{duration:380,easing:EASE})};
   document.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){const c=t.closest('.card');pop(c.querySelector('pre')||$('fcOut'),12)}});
   // новый «следующий шаг» заметен
   ['nextT','trNextT'].forEach(id=>{let was=$(id).textContent;new MutationObserver(()=>{const n=$(id).textContent;if(n===was)return;was=n;pop($(id),10)}).observe($(id),{childList:true,characterData:true,subtree:true})});
@@ -3431,7 +3471,7 @@ navInit();
   const host=own!==cur?own:''; // тему мог задать сайт, внутри которого открыта страница
   const bar=v=>document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>{m.content=BAR[v]||BAR[i?'dark':'light']});
   const paint=v=>{const cs=document.querySelector('meta[name=color-scheme]');if(cs)cs.content=v==='auto'?'light dark':v==='dark'?'dark':'only light';if(v!=='auto'||host)R.dataset.theme=v==='auto'?host:v;else delete R.dataset.theme;bar(v)};
-  const pick=v=>{cur=v;try{v==='auto'?localStorage.removeItem(KEYT):localStorage.setItem(KEYT,v)}catch(e){}paint(v)};
+  const pick=v=>{cur=v;try{v==='auto'?localStorage.removeItem(KEYT):localStorage.setItem(KEYT,v)}catch(e){}go(()=>paint(v),'plain')};
   bar(cur);
   $('themeBtn').onclick=()=>{const d=$('lawDlg'),K=Object.keys(THEMES);if(!d.showModal)return pick(K[(K.indexOf(cur)+1)%K.length]);
     $('lawBody').innerHTML='<h3>'+L('Тема')+'</h3><div class="ths" role="radiogroup" aria-label="'+L('Тема')+'">'+K.map(v=>`<label class="opt th" data-v="${v}"><input type="radio" name="theme" value="${v}"${v===cur?' checked autofocus':''}><span>${L(THEMES[v][0])}<small>${L(THEMES[v][1])}</small></span><i></i></label>`).join('')+'</div>';
