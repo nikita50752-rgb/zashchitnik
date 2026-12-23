@@ -19,6 +19,8 @@ async function drop(L0){if(!mem)await tx(['meta','data'],'readwrite',(a,b)=>{L0.
 
 /* ---------- дело, пункты и файлы ---------- */
 const caseOf=()=>inPay()?{}:TR[tcK()]||{},pays=()=>!!caseOf().solo||tcK()==='injfam'&&!inPay();
+// свой путь, но не выплата (налоговая, исполнение решения): [название, зачем собирать, что проверить]
+const pap=()=>caseOf().pap;
 const kase=()=>inPay()?CASE:TC(),key=()=>inPay()?'pay':tcK(),items=()=>inPay()?payL():tevL(tcK());
 const info=id=>(DOK[key()]||{})[id]||DOK.all[id]||{},filesOf=id=>META.filter(m=>m.c===key()&&m.e===id);
 const box=()=>inPay()?$('res'):$('trFlow'),part=n=>box().querySelector(`[data-evb=${n}]`),own=id=>/^x/.test(id);
@@ -38,9 +40,9 @@ const count=()=>{const ev=kase().ev||{},I=items();return [I.filter(e=>ev[e[0]]).
 const bar=(n,N)=>`<i class="evbar" aria-hidden="true"><i style="width:${N?Math.round(n/N*100):0}%"></i></i>`;
 const allFiles=()=>items().reduce((n,e)=>n+filesOf(e[0]).length,0);
 function draw(){sync();const [n,N]=count(),f=allFiles(),g=part('go');if(!g)return;
-  g.innerHTML=`<button type="button" class="go1"><span><b>${L(caseOf().solo?'Документы для выплаты':'Доказательства')}</b><small>${n?L`Собрано ${n} из ${N}`+(f?' · '+nFiles(f):''):L(pays()?'Сфотографируйте документы, и сайт соберёт из них папку':'Сфотографируйте документы и переписку, и сайт соберёт папку для юриста и суда')}</small>${n?bar(n,N):''}</span></button>`;
+  g.innerHTML=`<button type="button" class="go1"><span><b>${L(pap()?pap()[0]:caseOf().solo?'Документы для выплаты':'Доказательства')}</b><small>${n?L`Собрано ${n} из ${N}`+(f?' · '+nFiles(f):''):L(pays()?'Сфотографируйте документы, и сайт соберёт из них папку':'Сфотографируйте документы и переписку, и сайт соберёт папку для юриста и суда')}</small>${n?bar(n,N):''}</span></button>`;
   if(PANE!=='ev')return;
-  part('head').innerHTML=`<h2>${n?L`Собрано ${n} из ${N}`:L(pays()?'Соберите документы':'Соберите доказательства')}</h2>${bar(n,N)}<div>${n?L(caseOf().solo?'Проверьте, всё ли есть. Без нужной бумаги в выплате могут отказать.':'Собирать всё не обязательно, но чем больше, тем проще доказать свою правоту.'):pays()?L('Выплату назначают по документам. Сложите их сюда, и сайт сам соберёт папку.'):L('Работодатель может сказать: «Такого не было». Ответят ему документы, переписка и свидетели. Сложите их сюда, и сайт сам соберёт папку для юриста и суда.')}</div>`+
+  part('head').innerHTML=`<h2>${n?L`Собрано ${n} из ${N}`:L(pays()?'Соберите документы':'Соберите доказательства')}</h2>${bar(n,N)}<div>${n?L(pap()?pap()[2]:caseOf().solo?'Проверьте, всё ли есть. Без нужной бумаги в выплате могут отказать.':'Собирать всё не обязательно, но чем больше, тем проще доказать свою правоту.'):pap()?L(pap()[1]):pays()?L('Выплату назначают по документам. Сложите их сюда, и сайт сам соберёт папку.'):L('Работодатель может сказать: «Такого не было». Ответят ему документы, переписка и свидетели. Сложите их сюда, и сайт сам соберёт папку для юриста и суда.')}</div>`+
     `<p class="hint">${mem?L('Этот браузер не сохраняет файлы: они пропадут, когда вы закроете страницу. Соберите папку и скачайте её сразу.'):L('Файлы лежат только на этом устройстве. Сайт никуда их не отправляет.')}</p>`+
     (!mem&&IOS&&!APPED?`<p class="hint">${L('Safari стирает их, если не открывать сайт 7 дней. Скачайте папку или добавьте сайт на экран «Домой».')}</p>`:'');
   const I=items(),two=I.length>4,list=part('list'),fk=list.contains(document.activeElement)&&document.activeElement.dataset.x,typed=list.dataset.k===key()?[...list.querySelectorAll('input[id],textarea[id]')].map(e=>[e.id,e.value]):[];

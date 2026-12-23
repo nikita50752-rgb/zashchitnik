@@ -95,6 +95,7 @@ a:hover,a:focus-visible,.where:hover u{text-decoration:underline}
 .grp :is(button,a).tile{padding-block:9px;min-height:48px}
 }
 @media (min-width:900px) and (min-height:1040px){.grp .tile small{display:block}}
+#gW{margin:16px var(--g) 8px;padding-block:6px}
 .after{max-width:none;padding:22px var(--g) 0;margin:0;font-size:15px;color:var(--muted)}
 .after span{display:inline}
 .pick{padding:30px var(--g) 8px}.pick>*{max-width:640px}
@@ -351,6 +352,7 @@ pre a.lawa{color:var(--sheet-a)}pre a.lawa:hover{background:var(--acc-soft)}
 #lawDlg .lawgo{display:inline-block;font-weight:600;padding:8px 0;margin-bottom:14px}
 #lawDlg .lawgo+h3{border-top:1px solid var(--line);padding-top:18px}
 #lawDlg #lawNote{font-size:14px;color:var(--muted)}
+#lawDlg .adrT a{display:flex;align-items:center;min-height:44px;font-weight:600}#lawDlg .adrT span{display:block;font-size:14.5px;color:var(--muted)}#lawDlg #adrB{margin-top:18px}#lawDlg #adrB .lawgo{margin-bottom:4px}
 .ths{display:grid;gap:8px;margin:16px 0}
 .th small{display:block;font-size:14.5px;color:var(--muted)}
 .th i{flex:none;box-sizing:border-box;width:62px;height:44px;margin-left:auto;padding:9px 9px 0;border:1px solid var(--edge);border-radius:11px;background:var(--p);--p:#e5eae8;--k:#fff;--b:#2c4f8f}
@@ -385,6 +387,7 @@ label{margin-top:20px}.msg:empty{min-height:0;margin:0}
 .two{gap:8px;padding:0;background:none;box-shadow:none}
 .two .opt{border-color:var(--edge);background:var(--surface);min-height:52px}
 .two .opt:has(input:checked){background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+#trSub:has(.opt:nth-child(4):last-child){display:grid;grid-template-columns:1fr 1fr}
 .fq{display:block;padding:14px;margin-top:8px;border:0;border-radius:15px;background:var(--sunk);font-size:16px}
 .fqb{margin-top:10px;gap:8px}.fqb button{flex:1;min-height:46px}.fqb button:not(.on){background:var(--surface)}
 #trDemoBtn,#payDemoBtn{min-height:44px;margin:0 0 6px!important}
@@ -420,7 +423,7 @@ button:active{transform:scale(.985)}
 .gtabs button[aria-pressed=true]{margin-bottom:0;padding-bottom:12px;border-radius:16px 16px 0 0;font-weight:700;color:var(--tone)}
 .q .gtabs{display:none}
 #hProb:not(.q) .grp{display:none;padding-top:10px}
-html:not([data-gt]) #hProb #g1,[data-gt=g1] #hProb #g1,[data-gt=g2] #hProb #g2,[data-gt=g3] #hProb #g3{display:block}
+html:not([data-gt]) #hProb #g1,[data-gt=g1] #hProb #g1,[data-gt=g2] #hProb #g2,[data-gt=g3] #hProb #g3,#hProb:not(.q) #gW{display:block}
 #hProb:not(.q) #g1{border-top-left-radius:0}#hProb:not(.q) #g3{border-top-right-radius:0}
 #hProb:not(.q) .tgrp{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 .grp .tiles{gap:6px}
