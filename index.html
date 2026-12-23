@@ -2814,7 +2814,8 @@ function trNextStep(){const k=tcK(),c=TC(),ev=c.ev||{},n=tevL(k).filter(e=>ev[e[
   const toDoc=t=>[L('Открыть документ'),'doc:'+t],evB=[L('Доказательства'),'ev'];
   if(c.done)return {t:L('Вопрос решён'),x:L('Коллегам с той же бедой можно дать ссылку на Защитник.'),b:[[L('Сводка для юриста'),'sum']]};
   if(TR[k].solo){const s=TR[k].path.find(x=>!(c.p||{})[x[0]]);if(!s)return {t:L('Все шаги пройдены'),x:L(TR[k].doneX||'Получили деньги? Отметьте «Вопрос решён».'),b:[]};
-    return {t:L(s[1]),x:s[2](),b:s[6]?s[6](toDoc):[],k:'p:'+s[0]}}
+    return {t:TR[k].nextT&&TR[k].nextT(s[0])||L(s[1]),x:s[2](),b:s[6]?s[6](toDoc):[],k:'p:'+s[0]}}
+  if(TR[k].paid&&!c.docDate&&TR[k].paid(trCalcVals()))return {t:L('По этим суммам долга нет'),x:L('Проверьте, всё ли учли: ответьте на вопросы в шаге 1. Нашли то, что не заплатили? Документ готов в шаге 2.'),b:[[L('К расчёту'),'calc']]};
   const fr=isFire(k),dec=back2(k)&&!c.komEx&&c.decDate?' '+L`Иск о восстановлении — до ${dstr(addMon(pd(c.decDate),2))}.`:'';
   if(!c.docDate&&!noKom(c)){const demo=$('trDemoBtn').classList.contains('hide')?[]:[[L('Посмотреть на примере'),'demo']];
     // пока ничего не вписано и документ не скачан, говорим, с чего начать
@@ -2890,6 +2891,8 @@ function trPen(k,v){const rate=+$('rate').value||15.75,T=T0(),P=[];
   const pen=P.reduce((s,x)=>s+x.p,0),amt=P.reduce((s,x)=>s+x.amt,0),first=P.reduce((a,x)=>x.due<a?x.due:a,P[0].due);
   return {rate,pen:Math.round(pen),amt,total:Math.round(amt+pen),first,days:P[0].days,n:P.length,late:P.some(x=>x.days>0)}}
 function trPenLine(k,v){const q=trPen(k,v);if(!q)return '';
+  const W=TR[k].penW,pr=String(q.rate).replace('.',',');
+  if(q.late&&W)return '<br>'+L`Пеня на сегодня: <b>${fmt(q.pen)}</b> (${W(v)}; ставка ${pr}% × 1,25).`+' '+L`Всего с пеней: <b>${fmt(q.total)}</b>.`;
   if(!q.late)return '<br><span class="hint">'+L`Срок выплаты — ${dstr(q.first)}. Если не заплатят вовремя, начнёт расти пеня.`+'</span>';
   return '<br>'+(q.n>1?L`Пеня на сегодня: <b>${fmt(q.pen)}</b> (по каждому месяцу с 10-го числа следующего; ставка ${String(q.rate).replace('.',',')}% × 1,25).`:L`Пеня на сегодня: <b>${fmt(q.pen)}</b> — ${q.days} дн. просрочки с ${dstr(q.first)} (сумма × 1,25 × ${String(q.rate).replace('.',',')}% ÷ 365 × дни).`)+' '+L`Всего с пеней: <b>${fmt(q.total)}</b>.`}
 function trPenRu(k,v){const q=trPen(k,v);return q&&q.late?{pen:q.pen,total:q.total,first:q.first,rate:q.rate}:null}
