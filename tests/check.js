@@ -20,7 +20,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
 
   const kb=Math.round(zlib.gzipSync(fs.readFileSync(ROOT+'/index.html')).length/1024);
   ok(`index.html сжатый — ${kb} КБ, предел ${MAX_KB}`,kb<=MAX_KB,'вынесите большие тексты в отдельный файл');
-  ok('нет ничего, что работает только через Claude',!['index.html','kz/kk.js','kz/laws.js','sw.js'].some(f=>/claude/i.test(fs.readFileSync(path.join(ROOT,f),'utf8'))),'решение владельца 22.12.2026: такие части из приложения убраны');
+  ok('нет ничего, что работает только через Claude',!['index.html','papka.js','kz/kk.js','kz/laws.js','kz/dokaz.js','sw.js'].some(f=>/claude/i.test(fs.readFileSync(path.join(ROOT,f),'utf8'))),'решение владельца 22.12.2026: такие части из приложения убраны');
 
   // все разделы на двух языках: без ошибок, без прокрутки вбок, всё переведено
   await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open();const fail=[];
@@ -34,7 +34,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
 
   // без интернета после первого захода
   {const [c,g]=await open({serviceWorkers:'allow'});await g.goto(U);await ready(g);await g.evaluate(()=>navigator.serviceWorker.ready);
-    await g.waitForFunction(async()=>(await (await caches.open((await caches.keys())[0])).keys()).length>=10);
+    await g.waitForFunction(async()=>(await (await caches.open((await caches.keys())[0])).keys()).length>=12);
     await c.setOffline(true);await g.goto(U+'?p=over');await ready(g);await g.click('#langBtn');await g.waitForFunction(()=>LANG==='kk');
     await g.evaluate(()=>trDemo());await g.click('#toc [data-w0=doc]');const [d]=await Promise.all([g.waitForEvent('download'),g.click('#dockB')]);
     const z=fs.readFileSync(await d.path());ok('без интернета: раздел, законы, казахский и Word',z.readUInt32LE(0)===0x04034b50&&z.includes('word/document.xml')&&!g.bad.length,g.bad.join(' | '));
@@ -122,6 +122,39 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     await g.emulateMedia({media:'print'});const r=await g.evaluate(()=>{printFill();const t=i=>document.getElementById(i).textContent.replace(/\s/g,'');return {same:t('printDoc')===t('trDoc'),only:document.getElementById('printDoc').checkVisibility()&&!document.querySelector('.wrap').checkVisibility(),link:document.querySelectorAll('#printDoc a').length}});
     is('на печати другой текст',r.same);is('на печать попала сама страница',r.only);is('в печатном документе ссылки',!r.link);
     ok('документ: пустые места и печать',!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}
+
+  // доказательства: файлы лежат на устройстве и не пропадают, папка собирается целой, стереть дело и данные можно вместе с файлами
+  await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),fail=[],is=(n,v)=>v||fail.push(n);
+    const go=async p=>{await g.goto(`${U}?lang=${lang}&p=${p}`);await ready(g);await g.waitForFunction(l=>LANG===l&&window.evDraw,lang)},png=fs.readFileSync(path.join(ROOT,'icon-192.png'));
+    const N=k=>g.waitForFunction(k=>evN(k)===2,k,{timeout:5000}).then(()=>1,()=>0);
+    for(const [p,box,k,id,q] of [['pay','#res','pay','dog','list'],['over','#trFlow','over','tab','list']]){await go(p);
+      await g.evaluate(p=>{const v=(i,x)=>{const e=document.getElementById(i);e.value=x;e.dispatchEvent(new Event('input',{bubbles:true}))};if(p==='pay'){v('per','300 000');v('months','2026-09');v('me','Иванов И');v('emp','ТОО');result()}else{v('trSal','300 000');v('trMe','Иванов И');v('trEmp','ТОО');trRender()}setPane('case')},p);
+      await g.click(box+' [data-evb=go] button');const it=x=>`${box} [data-e=${x}]`,show=async x=>{if(!await g.isVisible(it(x)+' .evb'))await g.click(it(x)+' summary')};
+      await show(id);const [f]=await Promise.all([g.waitForEvent('filechooser'),g.click(it(id)+' [data-x=file]')]);
+      await f.setFiles([{name:'Скан.png',mimeType:'image/png',buffer:png},{name:'Письмо.txt',mimeType:'text/plain',buffer:Buffer.from('текст')}]);is(p+': файлы не сохранились',await N(k));
+      await show(q);await g.click(it(q)+' [data-x=ask]');await show('wit');await g.fill('#evwN','Петров Пётр');await g.click(it('wit')+' [data-x=wit]');
+      const doc=await g.evaluate(p=>{if(p==='pay')return DOCS.court[0];document.querySelector('#trTabs [data-k=court]').click();return document.getElementById('trDoc').textContent},p);
+      is(p+': в иске нет свидетеля',/Прошу вызвать свидетелей[^]*Петров Пётр/.test(doc));is(p+': в иске нет просьбы истребовать документ',/Прошу истребовать у ответчика/.test(doc));
+      await g.reload();await ready(g);await g.waitForFunction(()=>window.evDraw&&PANE==='ev');is(p+': файлы пропали после обновления страницы',await N(k));
+      await g.click(box+' [data-x=build]');const [d]=await Promise.all([g.waitForEvent('download'),g.click(box+' [data-x=zip]')]);const z=fs.readFileSync(await d.path()),names=[];
+      // архив читаем по оглавлению: размер и контрольная сумма каждого файла должны сойтись
+      for(let i=z.readUInt32LE(z.length-6),n=z.readUInt16LE(z.length-12);n--;){const m=z.readUInt16LE(i+28),at=z.readUInt32LE(i+42),len=z.readUInt32LE(i+24),from=at+30+z.readUInt16LE(at+26)+z.readUInt16LE(at+28),raw=z.subarray(from,from+len),name=z.toString('utf8',i+46,i+46+m);
+        let r=-1;for(const b of raw){r^=b;for(let j=0;j<8;j++)r=r>>>1^(r&1?0xEDB88320:0)}names.push(name);if((r^-1)>>>0!==z.readUInt32LE(i+16))fail.push(p+': файл в папке испорчен: '+name);if(/pdf$/.test(name)&&!/^%PDF[^]*%%EOF$/.test(raw.toString('latin1')))fail.push(p+': PDF не закончен');i+=46+m+z.readUInt16LE(i+30)+z.readUInt16LE(i+32)}
+      is(p+': в папке не то: '+names.join(', '),names.length===4&&names[0]==='Опись доказательств.docx'&&names.some(n=>/^1\. .*\.pdf$/.test(n))&&names.some(n=>/^1\. .*\.txt$/.test(n))&&names.some(n=>/^Оригиналы фото\/1\. .*\.png$/.test(n)));
+      is(p+': шире экрана',await g.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))}
+    const count=()=>g.evaluate(()=>[evN('pay'),evN('over')].join());
+    await g.evaluate(()=>setPane('case'));await g.click('#trReset');await g.click('#trReset');is('«Начать заново» не стёрло файлы дела или стёрло чужие: '+await count(),await g.waitForFunction(()=>evN('over')===0&&evN('pay')===2,null,{timeout:3000}).then(()=>1,()=>0));
+    const miss=await g.evaluate(()=>[...MISS]);is('нет перевода: '+miss.slice(0,3).join(' | '),!miss.length);
+    await g.click('#wipeBtn');await Promise.all([g.waitForEvent('load'),g.click('#wipeBtn')]);await ready(g);await go('pay');is('«Удалить мои данные» оставило файлы',await count()==='0,0'&&await g.evaluate(()=>new Promise(d=>{const r=indexedDB.open('zashchitnik');r.onsuccess=()=>{const q=r.result.transaction('data').objectStore('data').count();q.onsuccess=()=>d(!q.result)}})));
+    ok(`доказательства: файлы, папка, удаление, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
+
+  // доказательства во всех разделах: у каждого пункта есть пояснение и перевод, самое нужное открыто
+  await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:320,height:640},reducedMotion:'reduce'}),fail=[];
+    for(const p of P){await g.goto(`${U}?p=${p}&lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l&&window.evDraw,lang);
+      const r=await g.evaluate(p=>{if(p==='pay')payDemo();else trDemo();setPane('ev');const w=document.getElementById(p==='pay'?'res':'trFlow').querySelector('[data-evb=list]'),I=[...w.querySelectorAll('.evi:not([data-e="+"])')];
+        return {n:I.length,open:I.filter(e=>e.open).length,no:I.filter(e=>!e.querySelector('summary small')||!e.querySelector('.evb p')).map(e=>e.dataset.e),wide:document.documentElement.scrollWidth-innerWidth,miss:[...MISS]}},p);
+      if(r.n<3||r.open!==1)fail.push(`${p}: пунктов ${r.n}, открыто ${r.open}`);if(r.no.length)fail.push(p+': нет пояснения: '+r.no);if(r.wide>0)fail.push(p+': прокрутка вбок '+r.wide);if(r.miss.length)fail.push(p+': нет перевода: '+r.miss.slice(0,3).join(' | '))}
+    ok(`доказательства в 14 разделах, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
 
   // подвал: ссылки ровными столбцами, все нажимаются пальцем; поиск без ответа не оставляет пустой экран
   await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:360,height:740},isMobile:true,hasTouch:true}),fail=[];await g.goto(`${U}?lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
