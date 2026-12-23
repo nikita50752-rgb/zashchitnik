@@ -175,7 +175,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     const map=out['sitemap.xml'],lost=list.flat().filter(u=>!map.includes(`<loc>${SITE+u}</loc>`));ok('карта сайта называет все страницы',!lost.length,lost.join());
 
     const [c,g]=await open({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),fail=[],is=(n,v)=>v||fail.push(n),pane=w=>g.waitForFunction(w=>document.getElementById('trFlow').dataset.pane===w&&!document.documentElement.dataset.mv,w,{timeout:4000}).then(()=>1,()=>0);
-    for(const p of apps){await g.goto(`${U}?p=${p}&lang=ru`);await ready(g);is(`кнопка ?p=${p} не открывает раздел`,await g.evaluate(p=>navView().startsWith('p:'+p),p))}
+    for(const p of apps){await g.goto(`${U}?p=${p}&lang=ru`);await ready(g);is(`кнопка ?p=${p} не открывает раздел`,await g.evaluate(p=>{const k=typeof KPAR==='object'&&KPAR[p];return navView().startsWith('p:'+(k||p))&&(!k||trKind()===p)},p))}
     const [ru,kk]=[0,1].map(i=>list[i].find(u=>(out[u+'index.html'].match(/\?p=pay/)||[]).length)); // первая страница про зарплату
     await g.goto(U+ru);await g.tap('.row[data-w=calc] a');is('кнопка под ответом не открыла шаги',await pane('doc'));await g.tap('#toc .s:nth-child(3)');is('не открылся закон',await pane('case'));is('шаг открылся не сверху',await g.evaluate(()=>scrollY<2));
     await g.goBack();is('«Назад» не вернул на шаг',await pane('doc'));await g.goBack();is('«Назад» не вернул к ответу',await pane('calc'));
