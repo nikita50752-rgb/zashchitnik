@@ -2821,6 +2821,7 @@ function trNextStep(){const k=tcK(),c=TC(),ev=c.ev||{},n=tevL(k).filter(e=>ev[e[
     // пока ничего не вписано и документ не скачан, говорим, с чего начать
     if(TR[k].calc&&!TR[k].nosum&&!DLD[docKey()]&&$('trBigBox').classList.contains('hide')&&!['trSal','trA','trB','trP1'].some(i=>$(i).value.trim()))return {t:L('Начните с расчёта'),x:L('Впишите свои данные. Сайт посчитает сумму и поставит её в документ. Регистрация не нужна.'),b:[[L('Начать'),'calc'],...demo]};
     if(!$('trMe').value.trim()||!$('trEmp').value.trim())return {t:L('Заполните документ'),x:L`Впишите своё имя и работодателя. Получится «${L(TRDOC[k][0])}», его можно скачать и распечатать.`,b:[[L('Заполнить'),'doc:main'],...demo]};
+    if(TR[k].chkW&&TR[k].chkW())return {t:L('Сначала спросите причину'),x:TR[k].chkW()+' '+L('Документ в шаге 2 уже изменён: вместо отказа в нём эта просьба.'),b:[toDoc('main')],k:'doc'};
     let x=L('Распечатайте 2 экземпляра: один отдайте, на втором пусть распишутся «принято».');
     if(fr&&$('trD').value&&!c.komNone)x+=' '+L`Срок для комиссии — до ${dstr(addMon(pd($('trD').value),1))}.`;
     if(n<2)x+=' '+L('Заодно соберите доказательства, хватит 2–3 пунктов.');
@@ -3137,7 +3138,7 @@ function trFaqRender(){const k=tcK(),F=(TFAQ[k]||[]).concat(isFire(k)||TR[k].sol
   $('trFaq').innerHTML=F.map(([q,a])=>`<details><summary>${esc(L(q))}</summary>${faqP(a,' class="hint" style="margin:6px 0 10px"')}</details>`).join('')}
 // быстрая проверка в новых случаях: chk — [ключ, вопрос, ответ в пользу работника, что это значит, фраза для документов, для каких вариантов не спрашивать]
 const chkList=k=>(TR[k].chk||[]).filter(x=>!(x[5]&&x[5].includes(optV())));
-const chkHit=k=>{const q=TC().fq||{};return chkList(k).filter(x=>q[x[0]]===x[2])};
+const chkHit=k=>{const q=TC().fq||{};return chkList(k).filter(x=>q[x[0]]===x[2]&&(!x[6]||x[6]()))};
 const chkDoc=k=>chkHit(k).map(x=>x[4]).filter(Boolean);
 const chkRow=(q,id,t)=>`<div class="fq"><span>${esc(L(t))}</span><span class="fqb"><button type="button" class="sec${q[id]==='y'?' on':''}" data-fq="${id}" data-v="y" aria-pressed="${q[id]==='y'}">${L('Да')}</button><button type="button" class="sec${q[id]==='n'?' on':''}" data-fq="${id}" data-v="n" aria-pressed="${q[id]==='n'}">${L('Нет')}</button></span></div>`;
 // дополнения внутри блока расчёта
@@ -3152,7 +3153,7 @@ function trExtraRender(){const k=tcK(),box=$('trExtra');let h='';
   if(k==='injury')h+='<div class="tip" style="margin-top:10px"><b>'+L('Первые 24 часа')+'</b><ol class="trl">'+[L('Получите медпомощь и скажите врачу, что травма на работе.'),L('Сообщите руководителю — сразу устно, потом письменно (текст в шаге 2).'),L('Сфотографируйте место, запишите имена и телефоны свидетелей.'),L('Не подписывайте объяснений «сам виноват» или «травма бытовая».'),L('Возьмите копию медзаключения или выписку.'),L('Работодатель молчит — жалоба в инспекцию труда через eotinish.kz.')].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>';
   if(TR[k].chk){const q=TC().fq||{},H=chkHit(k),was=box.querySelector('.more');
     h+=`<details class="more" data-k="${k}"${(was&&was.dataset.k===k?was.open:innerWidth>=980||!TR[k].calc||TR[k].nosum||Object.values(q).some(Boolean))?' open':''}><summary id="trChk">`+L(TR[k].chkT||'Быстрая проверка')+'</summary>'+chkList(k).map(x=>chkRow(q,x[0],x[1])).join('')+
-      (H.length?'<div class="tip" style="margin-top:8px"><b>'+L('Что говорит в вашу пользу:')+'</b><ul class="trl">'+H.map(x=>'<li>'+esc(L(x[3]))+'</li>').join('')+'</ul></div>':'')+'</details>'}
+      (H.length?'<div class="tip" style="margin-top:8px"><b>'+L('Что говорит в вашу пользу:')+'</b><ul class="trl">'+H.map(x=>'<li>'+esc(L(x[3]))+'</li>').join('')+'</ul></div>':'')+(TR[k].chkW&&TR[k].chkW()?'<div class="dl" style="margin-top:8px">'+esc(TR[k].chkW())+'</div>':'')+'</details>'}
   if(TR[k].extra)h+=TR[k].extra(trCalcVals());
   box.innerHTML=h}
 $('trExtra').addEventListener('click',e=>{const b=e.target.closest('[data-fq]');if(!b)return;const fq=Object.assign({},TC().fq||{});fq[b.dataset.fq]=fq[b.dataset.fq]===b.dataset.v?'':b.dataset.v;setTC({fq})});
