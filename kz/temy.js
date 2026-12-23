@@ -603,7 +603,8 @@ jobless:{solo:true,gone:true,mny:'a',me:'Заявитель',title:'Выплат
    '<br><span class="hint">'+L('Ориентир: средний доход за 24 месяца без 10% пенсионных взносов × 45% × коэффициент стажа. Из самой выплаты тоже вычитают 10%. Точную сумму назначает фонд.')+(v.cut?' '+L('В расчёте учтён верхний предел дохода и выплаты.'):'')+' '+L('Уже получали такую выплату раньше? Стаж будет меньше, ответ в «Помощи».')+'</span>'},
  // с 1 января 2027 года показываем новый срок всем, кто не отметил, что подал на выплату ещё в 2026 году
  vals:({a,b})=>{const D=jobReg(),p=TC().p||{},app=/^2026/.test(p.app||''),y0=D.getFullYear(),y=T0().getFullYear()>2026&&!app?2027:y0,n=Math.min(b,600);if(!a||!n)return {a,b:n};
-  const A=gfssAvg(a/24,D,24,gfssBase),K=n<12?.7:n<24?.75:n<36?.85:n<48?.9:n<60?.95:Math.min(1.3,1+.02*Math.floor((n-60)/12)),raw=A*.45*K,cap=y>=2027?gfssCap(y)*.45:Infinity,g=Math.min(raw,cap),M=x=>n<12?1:n<24?2:x>=2027?3:n<36?3:n<48?4:n<60?5:6,pay=n<6?0:Math.round(g*.9);
+  // доход пришёл за k месяцев из 24, а делит фонд всё равно на 24; нижняя граница МЗП только для тех, кто получал не меньше неё
+  const k=Math.min(24,n),m=a/k,A=gfssAvg(m,D,k,(x,y)=>x<mzp(y)?x*.9:gfssBase(x,y))*k/24,K=n<12?.7:n<24?.75:n<36?.85:n<48?.9:n<60?.95:Math.min(1.3,1+.02*Math.floor((n-60)/12)),raw=A*.45*K,cap=y>=2027?gfssCap(y)*.45:Infinity,g=Math.min(raw,cap),M=x=>n<12?1:n<24?2:x>=2027?3:n<36?3:n<48?4:n<60?5:6,pay=n<6?0:Math.round(g*.9);
   return {a,b:n,D,cc:jobAsk(),app,reg:!!p.reg,pay,mon:M(y),sum:n<6?0:pay*M(y),alt:y<2027&&M(2027)<M(y)?M(2027):0,old:y>y0&&M(y0)>M(y)?M(y0):0,cut:a/24*.9>A+.5||raw>cap}},
  big:v=>v.pay,bigL:'Примерно в месяц на руки',sumL:v=>v.pay?'Ориентир выплаты: '+nn(v.pay)+' тенге в месяц, '+v.mon+' мес. (точную сумму назначает фонд).\n':'',
  rights:[
