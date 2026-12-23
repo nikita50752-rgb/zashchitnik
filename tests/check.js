@@ -20,7 +20,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
 
   const kb=Math.round(zlib.gzipSync(fs.readFileSync(ROOT+'/index.html')).length/1024);
   ok(`index.html сжатый — ${kb} КБ, предел ${MAX_KB}`,kb<=MAX_KB,'вынесите большие тексты в отдельный файл');
-  ok('нет ничего, что работает только через Claude',!['index.html','papka.js','kz/kk.js','kz/laws.js','kz/dokaz.js','kz/temy.js','sw.js'].some(f=>/claude/i.test(fs.readFileSync(path.join(ROOT,f),'utf8'))),'решение владельца 22.12.2026: такие части из приложения убраны');
+  ok('нет ничего, что работает только через Claude',!['index.html','papka.js','kz/kk.js','kz/laws.js','kz/dokaz.js','kz/temy.js','kz/adresa.js','sw.js'].some(f=>/claude/i.test(fs.readFileSync(path.join(ROOT,f),'utf8'))),'решение владельца 22.12.2026: такие части из приложения убраны');
 
   // все разделы и случаи внутри них на двух языках: без ошибок, без прокрутки вбок, всё переведено
   await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open();const fail=[];let cases=0;
@@ -47,6 +47,17 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
   {const [c,g]=await open();await g.goto(U+'?p=over');await ready(g);await g.click('#toc [data-w0=doc]');await g.fill('#trMe','Иванов Иван');await g.click('#wipeBtn');
     await Promise.all([g.waitForEvent('load'),g.click('#wipeBtn')]);await ready(g);
     ok('«Удалить мои данные» стирает всё',await g.evaluate(()=>!/Иванов/.test(JSON.stringify(localStorage))&&!document.getElementById('trMe').value));await c.close()}
+
+  // адреса инспекций труда: все регионы, на двух языках, регион берётся из того, что вписано о работодателе
+  await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open(),fail=[],is=(n,v)=>v||fail.push(n);await g.goto(`${U}?p=vac&lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
+    await g.evaluate(()=>{document.getElementById('trCity').value='Алматинская область'});await g.click('.foot [data-info=adr]');await g.waitForSelector('#adrS');
+    is('регион не узнан',await g.inputValue('#adrS')==='almobl-enbek');
+    const r=await g.evaluate(()=>[...document.querySelectorAll('#adrS option')].map(o=>o.value).filter(Boolean).map(v=>{const s=document.getElementById('adrS'),b=document.getElementById('adrB');s.value=v;s.onchange({target:s});
+      return [v,b.querySelector('p').textContent.length>15&&[...b.querySelectorAll('a[href^="tel:"]')].every(a=>/^tel:\+7\d{10}$/.test(a.getAttribute('href')))&&b.querySelectorAll('a[href^="tel:"]').length>1&&b.querySelector('.lawgo').href.includes('/'+v+'?')]}));
+    is('регионов '+r.length,r.length===20);is('плохой адрес или номер: '+r.filter(x=>!x[1]).map(x=>x[0]),r.every(x=>x[1]));is('окошко шире экрана',await g.evaluate(()=>document.getElementById('lawDlg').scrollWidth<=innerWidth));
+    await g.click('#lawClose');const n=await g.evaluate(()=>{trDemo();setTC({docDate:iso(T0()),resp:'no'});trRender();setPane('case');return document.querySelectorAll('#trNext [data-info=adr]').length});is('нет кнопки у жалобы в инспекцию',n===1);
+    const miss=await g.evaluate(()=>[...MISS]);is('нет перевода: '+miss.slice(0,3).join(' | '),!miss.length);
+    ok(`адреса инспекций труда, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
 
   // правки юридической проверки: их легко потерять при слиянии веток
   await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open(),fail=[];const is=(n,v)=>v||fail.push(n);

@@ -351,6 +351,7 @@ pre a.lawa{color:var(--sheet-a)}pre a.lawa:hover{background:var(--acc-soft)}
 #lawDlg .lawgo{display:inline-block;font-weight:600;padding:8px 0;margin-bottom:14px}
 #lawDlg .lawgo+h3{border-top:1px solid var(--line);padding-top:18px}
 #lawDlg #lawNote{font-size:14px;color:var(--muted)}
+#lawDlg .adrT a{display:flex;align-items:center;min-height:44px;font-weight:600}#lawDlg .adrT span{display:block;font-size:14.5px;color:var(--muted)}#lawDlg #adrB{margin-top:18px}#lawDlg #adrB .lawgo{margin-bottom:4px}
 .ths{display:grid;gap:8px;margin:16px 0}
 .th small{display:block;font-size:14.5px;color:var(--muted)}
 .th i{flex:none;box-sizing:border-box;width:62px;height:44px;margin-left:auto;padding:9px 9px 0;border:1px solid var(--edge);border-radius:11px;background:var(--p);--p:#e5eae8;--k:#fff;--b:#2c4f8f}
