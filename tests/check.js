@@ -88,11 +88,48 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
   // анкета на телефоне: текст ошибки виден сразу под полем, его не закрывает нижняя полоса
   await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:390,height:664},reducedMotion:'reduce'}),fail=[];await g.goto(`${U}?lang=${lang}&p=pay`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
     await g.click('label:has(input[name=status][value=fired])');
-    for(const [step,what,at,fill] of [[1,'дата увольнения','fdD'],[2,'зарплата','per'],[2,'месяцы','mGrid',{per:'300 000'}],[3,'работодатель','emp'],[3,'БИН','bin',{emp:'ТОО',bin:'12'}],[5,'ФИО','me'],[5,'ИИН','iin',{me:'Иванов И. И.',iin:'12'}]]){
+    for(const [step,what,at,fill] of [[1,'дата увольнения','fdD'],[2,'зарплата','per'],[2,'месяцы','mGrid',{per:'300 000'}]]){
       await g.evaluate(([n,f])=>{s=n;show();Object.entries(f||{}).forEach(([k,v])=>document.getElementById(k).value=v)},[step,fill]);await g.click('#next');
       const seen=await g.waitForFunction(i=>{const m=[...document.querySelectorAll('#f .msg')].find(e=>e.textContent&&e.offsetParent);if(!m)return false;const r=m.getBoundingClientRect(),f=document.getElementById(i).getBoundingClientRect();
         return r.top-f.bottom<60&&[r.top+2,r.bottom-2].every(y=>m.contains(document.elementFromPoint(r.left+4,y)))},at,{timeout:3000}).catch(()=>null);if(!seen)fail.push('не видно ошибку: '+what)}
+    // в документе: полоса внизу ведёт к пустому полю, ошибка в БИН и ИИН видна под полем
+    for(const p of ['pay','vac']){await g.goto(`${U}?lang=${lang}&p=${p}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
+      const F=p==='pay'?['me','emp','bin','iin']:['trMe','trEmp','trBin','trIin'];await g.evaluate(p=>{if(p==='pay')payDemo();else trDemo();setPane('doc')},p);
+      for(const i of F){const old=await g.inputValue('#'+i);await g.evaluate(([i,v])=>{const e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},[i,/bin|iin/i.test(i)?'12':'']);await g.evaluate(()=>document.activeElement.blur());
+        await g.click('#dockB');const at=await g.waitForFunction(i=>document.activeElement.id===i,i,{timeout:3000}).catch(()=>null);if(!at)fail.push(p+': полоса не ведёт к полю '+i);
+        if(/bin|iin/i.test(i)&&!await g.waitForFunction(i=>{const m=document.getElementById(i+'E'),r=m.getBoundingClientRect(),f=document.getElementById(i).closest('.grid2,div').getBoundingClientRect();return m.textContent&&r.height>0&&r.top>=0&&r.bottom<innerHeight-70},i,{timeout:3000}).catch(()=>null))fail.push(p+': не видно ошибку '+i);
+        await g.evaluate(([i,v])=>{const e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},[i,/bin|iin/i.test(i)?'':old])}}
     ok(`ошибки анкеты на телефоне, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
+
+  // путь дела: день отмечается одним нажатием, отметка отменяется, стереть дело можно только со второго нажатия, начатое видно на главной
+  await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:390,height:844},reducedMotion:'reduce'}),fail=[],is=(n,v)=>v||fail.push(n);
+    for(const [p,act,undo,again,sent] of [['pay','#nextAct','#undo','#again','claimDate'],['vac','#trNextAct','#trUndo','#trReset','docDate']]){await g.goto(`${U}?lang=${lang}&p=${p}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
+      const mark=()=>g.evaluate(([p,k])=>(p==='pay'?CASE:TC())[k]||'',[p,sent]);
+      await g.evaluate(p=>{const v=(i,x)=>{const e=document.getElementById(i);e.value=x;e.dispatchEvent(new Event('input',{bubbles:true}))};if(p==='pay'){v('per','300 000');v('months','2026-09');v('me','Иванов И');v('emp','ТОО');result()}else{v('trSal','300 000');v('trMe','Иванов И');v('trEmp','ТОО');trRender()}setPane('case')},p);
+      is(p+': три списка даты видны сразу',!await g.isVisible(act+' .dsel'));is(p+': можно отменить, хотя отметок нет',!await g.isVisible(undo));
+      await g.click(act+' .dq [data-ago="1"]');is(p+': «Вчера» не отметило день',await mark());is(p+': дела нет в «Моих делах»',await g.evaluate(p=>!!CASES[p],p));
+      await g.click(undo);is(p+': отметка не отменилась',!await mark());
+      await g.click(act+' .dq [data-ago=""]');is(p+': «Другой день» не открыл списки',await g.isVisible(act+' .dsel'));await g.click(act+' .dq [data-ago="0"]');is(p+': «Сегодня» не отметило день',await mark());
+      await g.click('#crumbs a');await g.waitForFunction(()=>navView()==='h2');is(p+': на главной нет дела',await g.isVisible(`#contL [data-p0=${p}]`));await g.click(`#contL [data-p0=${p}]`);await g.waitForFunction(()=>PANE==='case');
+      await g.click(again);is(p+': дело стёрлось с первого нажатия',await mark());await g.click(again);is(p+': дело не стёрлось',!await mark()&&!await g.evaluate(p=>CASES[p],p));is(p+': пропало имя',await g.evaluate(()=>document.getElementById('me').value||document.getElementById('trMe').value))}
+    const miss=await g.evaluate(()=>[...MISS]);is('нет перевода: '+miss.slice(0,3).join(' | '),!miss.length);
+    ok(`путь дела и «Мои дела», ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
+
+  // документ: пустые места посчитаны и заполняются, на печать уходит только он
+  {const [c,g]=await open({viewport:{width:390,height:844},reducedMotion:'reduce'}),fail=[],is=(n,v)=>v||fail.push(n);await g.goto(`${U}?lang=ru&p=vac`);await ready(g);
+    await g.evaluate(()=>{trDemo();setPane('doc');document.querySelector('#trTabs [data-k=court]').click()});let n=await g.evaluate(()=>+document.getElementById('trDocB').dataset.n);is('в иске не найдены пустые места',n>0);
+    for(let i=0;i<9&&await g.locator('#trDocB button').count();i++){await g.click('#trDocB button');await g.waitForTimeout(60);const id=await g.evaluate(()=>document.activeElement.id);await g.fill('#'+id,id==='trBirth'?'01.01.1990':'990101300123');const m=await g.evaluate(()=>+document.getElementById('trDocB').dataset.n);if(m>=n)fail.push('поле не убрало пустое место: '+id);n=m}
+    await g.emulateMedia({media:'print'});const r=await g.evaluate(()=>{printFill();const t=i=>document.getElementById(i).textContent.replace(/\s/g,'');return {same:t('printDoc')===t('trDoc'),only:document.getElementById('printDoc').checkVisibility()&&!document.querySelector('.wrap').checkVisibility(),link:document.querySelectorAll('#printDoc a').length}});
+    is('на печати другой текст',r.same);is('на печать попала сама страница',r.only);is('в печатном документе ссылки',!r.link);
+    ok('документ: пустые места и печать',!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}
+
+  // подвал: ссылки ровными столбцами, все нажимаются пальцем; поиск без ответа не оставляет пустой экран
+  await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:360,height:740},isMobile:true,hasTouch:true}),fail=[];await g.goto(`${U}?lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
+    const B=await g.evaluate(()=>[...document.querySelectorAll('.flinks>*')].filter(e=>e.offsetParent).map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.right),r.height,e.scrollWidth>e.clientWidth]}));
+    if(new Set(B.map(x=>x[0])).size>2||new Set(B.map(x=>x[1])).size>2)fail.push('ссылки стоят неровно');if(B.some(x=>x[2]<44))fail.push('ссылка ниже 44 точек');if(B.some(x=>x[3]))fail.push('текст ссылки не помещается');
+    await g.fill('#find','кактус');if(!await g.isVisible('#none')||!await g.isVisible('#hProb [data-p=pay]'))fail.push('поиск без ответа: пустой экран');
+    for(const [q,p] of [['не выплачивают','pay'],['оштрафовали','fine'],['айлық','pay'],['құлап қалдым','injury']]){await g.fill('#find',q);if(!await g.isVisible(`#hProb [data-p=${p}]`)||await g.isVisible('#none'))fail.push('поиск не понял «'+q+'»')}
+    ok(`подвал и поиск, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
 
   // темы: светлая остаётся светлой, даже если браузер телефона сам затемняет сайты; в тёмной нет ярких пятен и слишком резкого текста
   {const [c,g]=await open({viewport:{width:390,height:664},colorScheme:'dark',reducedMotion:'reduce'}),fail=[];await (await c.newCDPSession(g)).send('Emulation.setAutoDarkModeOverride',{enabled:true});
