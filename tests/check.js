@@ -2,7 +2,7 @@
 const http=require('http'),fs=require('fs'),path=require('path'),zlib=require('zlib');
 const {chromium}=require('playwright');
 const ROOT=path.resolve(__dirname,'..'),MAX_KB=170; // столько сжатых килобайт можно загрузить до первого нажатия (сама страница)
-const TYPE={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webmanifest':'application/manifest+json','.png':'image/png','.woff2':'font/woff2'};
+const TYPE={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.webmanifest':'application/manifest+json','.png':'image/png','.woff2':'font/woff2'};
 const P=['pay','fire','final','nocon','over','vac','sick','fine','injury','mom','book','change','night','env'];
 let silent=false,bad=0;
 const srv=http.createServer((q,r)=>{if(silent)return; // сеть есть, но не отвечает
@@ -156,6 +156,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     ok('темы на телефоне: светлая и тёплая не темнеют, тёмная не слепит',!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}
 
   // страницы для поиска: свежие, открываются без ошибок, ссылки живые, шаги, окошки, язык и тема работают как в приложении
+  TYPE['.css']='text/css; charset=utf-8';
   {const O=require('../tools/otvety/sobrat.js'),out=await O.build(chromium),old=O.stale(out);
     ok('страницы для поиска не отстали от приложения',!old.length,old.slice(0,5).join('\n   ')+'\n   запустите node tools/otvety/sobrat.js и положите изменения в коммит');
     const SITE=(fs.readFileSync(ROOT+'/index.html','utf8').match(/rel="canonical" href="([^"]+)"/)||[])[1],isFile=u=>{const f=path.join(ROOT,new URL(u).pathname.replace(/\/$/,'/index.html'));return fs.existsSync(f)};
