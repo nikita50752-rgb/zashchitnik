@@ -32,12 +32,14 @@ function inApp({i,DIR,HASH,W,LAW_PLUS}){
   for(const c in LAW_PLUS)for(const n in LAW_PLUS[c])LAWDB[c].a[n]=LAWDB[c].a[n]||LAW_PLUS[c][n];
   const kk=i===1,D={},$=x=>document.getElementById(x),sp=t=>t.replace(/(\d) (?=\d{3}(?!\d))/g,'$1\u00a0').replace(/(\d) (₸|%|МРП|АЕК)/g,'$1\u00a0$2').replace(/(ст\.|п\.) (?=\d)/g,'$1\u00a0'),bad=[];
   const by=k=>OTVETY.find(p=>p.k===k)||bad.push('нет страницы '+k)&&OTVETY[0];
+  // «от 28 ноября» оставляем с обычным пробелом: по нему lawLink узнаёт постановление
+  const nbs=t=>kk?t:nb(t).replace(/(^| )от\u00a0(?=\d)/g,'$1от ');
   const SITES=/(eotinish\.kz|office\.sud\.kz|enbek\.kz|kgd\.gov\.kz)/g;
-  const rich=t=>{const s=esc(sp(kk?t:nb(t))),links=[];
+  const rich=t=>{const s=esc(sp(nbs(t))),links=[];
     const x=s.replace(/\{(\w+)\|([^}]+)\}/g,(m,k,w)=>{links.push(`<a href="../${by(k).slug[i]}/">${w.replace(SITES,'$1')}</a>`);return '\u0001'+(links.length-1)+'\u0002'})
       .replace(SITES,'<a href="https://$1" target="_blank" rel="noopener noreferrer">$1</a>');
     return x.replace(/\u0001(\d+)\u0002/g,(m,n)=>links[n])};
-  const law=t=>` <span class="law">${esc(kk?t:nb(t))}</span>`;
+  const law=t=>` <span class="law">${esc(nbs(t))}</span>`;
   const card=(w,h,b,id)=>`<section class="card" data-w="${w}"${id?` id="${id}"`:''}><h2>${esc(h)}</h2>${b}</section>`;
   const Q=[TFAQ,{k:KOMFAQ,a:ALLFAQ,f:FAQ}].flatMap(o=>Object.values(o)).flat();
   const faq=q=>{if(Array.isArray(q))return [q[0][i],'<p class="hint" style="margin:6px 0 10px">'+rich(q[1][i])+'</p>'];
@@ -57,8 +59,8 @@ function inApp({i,DIR,HASH,W,LAW_PLUS}){
     H+=`<section class="near" data-w="more"><h2>${esc(W.see[i])}</h2>${p.see.map(link).join('')}<a class="go1" href="../"><span><b>${esc(W.all[i])}</b></span></a></section>`;
     const box=document.createElement('div');box.innerHTML=H;lawLink(box);
     box.querySelectorAll('a.lawa').forEach(a=>a.dataset.law.split(' ').forEach(x=>used.add(x)));
-    // номер статьи, который не стал ссылкой: такого закона нет в kz/laws.js
-    const w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(!n.parentElement.closest('a')&&/(^|[^а-яё])ст\. ?\d|\d-ба[пб]|№ ?\d+-Н/i.test(n.nodeValue))bad.push(p.k+': закон не стал ссылкой: '+n.nodeValue.trim().slice(0,90));
+    // номер статьи или постановления, который не стал ссылкой: такого закона нет в kz/laws.js
+    const w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(!n.parentElement.closest('a')&&/(^|[^а-яё])ст\. ?\d|\d-ба[пб]|№ ?\d+-Н|№ ?\d+ от |қарашадағы № ?\d/i.test(n.nodeValue))bad.push(p.k+': закон не стал ссылкой: '+n.nodeValue.trim().slice(0,90));
     D[p.k]={html:box.innerHTML,law:Object.fromEntries([...used].sort().map(x=>{const a=lawItem(x);return [x,[a.t,a.d,a.u]]}))}});
   // общее: окошки, подвал
   const dlg=$('lawDlg'),info={};['terms','data','src'].forEach(k=>{infoOpen(k);info[k]=$('lawBody').innerHTML;dlg.close()});
