@@ -33,8 +33,8 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
 <meta property="og:image" content="https://nikita50752-rgb.github.io/zashchitnik/thumb.png">
 <meta property="og:url" content="https://nikita50752-rgb.github.io/zashchitnik/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f1f3f2" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#121415" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#e5eae8" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0b0d0e" media="(prefers-color-scheme:dark)">
 <style>
   /* Защитник. Три спокойных матовых тона держат три группы проблем: деньги, увольнение и договор, здоровье и семья.
      Тон группы переходит в заголовок раздела. Синий, как паста ручки, только там, где отвечает или нажимает человек.
@@ -77,13 +77,13 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .hint{color:var(--muted);font-size:14.5px;font-weight:400}
 
   /* шапка */
-  .head{display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top,0px)) var(--g) 12px}
-  .brand{flex:1;min-width:0}
+  .head{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;padding:calc(12px + env(safe-area-inset-top,0px)) var(--g) 12px}
+  .brand{flex:1 0 auto}
   .brand h1{font-size:20px;line-height:1.2;letter-spacing:-.01em}
   .brand small{display:block;font-size:13px;line-height:1.3;color:var(--muted)}
   .head button,.head select{flex:none;width:auto;font:500 14px/1.3 var(--body);padding:9px 10px;border:0;background-color:transparent;color:var(--ink);box-shadow:none;border-radius:999px;cursor:pointer}
   .head select{padding-right:26px}
-  #langBtn{margin-right:-10px}
+  #langBtn{margin:0 -10px 0 auto}
   @media (max-width:560px){.brand small{display:none}}
   @media (max-width:359px){.head{gap:0}.brand h1{font-size:18px}.head button,.head select{font-size:13px;padding-inline:6px}.head select{padding-right:20px;background-position:right 11px center,right 6px center}#langBtn{margin-right:-6px}}
   .head button:hover,.head select:hover{background-color:color-mix(in srgb,var(--ink) 7%,transparent)}
@@ -205,7 +205,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .next button.sec{background:none;border-color:color-mix(in srgb,var(--ink) 45%,transparent)}
   .next button.sec:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
   .big{font-size:clamp(42px,12vw,68px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.035em;line-height:1.1;margin:0 0 10px}
-  #trCard h3{font-size:21px;letter-spacing:-.01em}
+  #trCard h3{font-size:21px;letter-spacing:-.01em;margin:12px 0 4px}
   .more{border-top:1px solid var(--line)}.dl+.more{margin-top:20px}.more summary{font-weight:600;font-size:18px;padding-block:14px}.more>.trl{margin:0 0 16px}.more+.row{border-top:1px solid var(--line);margin-top:0;padding-top:18px}
   .trl .law{display:block;margin-top:2px}
   .sub.gone{display:none}
@@ -239,14 +239,13 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .msg{color:var(--bad);font-size:14.5px;margin-top:8px;min-height:1em}#trBinE:empty,#trIinE:empty{display:none}
   .opts{display:grid;gap:8px}
   .two,.trq{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .opt{position:relative;min-width:0;overflow-wrap:anywhere}
-  @media (max-width:340px){.two{grid-template-columns:minmax(0,1fr)}}
+  .opt{position:relative;min-width:0;overflow-wrap:break-word}
   .opt{display:flex;gap:11px;align-items:center;padding:13px 14px;border:1px solid var(--edge);border-radius:var(--r);cursor:pointer;font-weight:400;line-height:1.35;margin:0;transition:border-color .15s,background-color .15s}
   .opt:hover{border-color:var(--ink)}
   .opt:has(input:checked){background:var(--acc-soft);border-color:var(--acc)}
   /* выбор из двух: переключатель, как в приложениях */
-  .two{gap:4px;padding:4px;background:var(--sunk);border-radius:calc(var(--r) + 4px);box-shadow:inset 0 0 0 1px var(--line)}
-  .two .opt{justify-content:center;text-align:center;border-color:transparent;padding:11px 8px}.two .opt:hover{border-color:var(--edge)}
+  .two{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--sunk);border-radius:calc(var(--r) + 4px);box-shadow:inset 0 0 0 1px var(--line)}
+  .two .opt{flex:1 1 0;min-width:min-content;justify-content:center;text-align:center;border-color:transparent;padding:11px 8px}.two .opt:hover{border-color:var(--edge)}
   .two .opt input{position:absolute;opacity:0;pointer-events:none}
   .two .opt:has(input:checked){background:var(--surface);border-color:var(--acc);font-weight:600}
   .opt:has(:focus-visible),.ev:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
@@ -257,7 +256,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   input[type=checkbox]::before{-webkit-mask:var(--check) center/contain no-repeat;mask:var(--check) center/contain no-repeat}
   input[type=radio]:checked,input[type=checkbox]:checked{background:var(--acc);border-color:var(--acc)}
   input:checked::before{transform:none}
-  .dsel{display:grid;grid-template-columns:1fr 1.45fr 1.15fr;gap:8px}
+  .dsel{display:flex;flex-wrap:wrap;gap:8px}.dsel select{flex:1 1 0;width:auto;min-width:min-content}.dsel select:nth-of-type(2){flex-grow:1.4}
   .dsel select{padding:13px 22px 13px 11px;background-position:right 13px center,right 8px center}
   @media (min-width:700px){.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end}
@@ -358,7 +357,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .foot summary{font-weight:600;color:var(--ink);width:fit-content;padding:6px 34px 6px 0}
   .foot .row{gap:4px 22px;margin:8px 0 2px}
   .lnk{display:inline;flex:none;width:auto;padding:0;border:0;border-radius:0;background:none;color:var(--acc);font:inherit;text-align:inherit}.lnk:hover{background:none;text-decoration:underline;text-underline-offset:3px}
-  .foot button,.foot .row a{flex:none;padding:7px 0;border:0;border-radius:0;font-weight:400;text-align:left;color:var(--acc)}
+  .foot button,.foot .row a{flex:0 1 auto;max-width:100%;padding:7px 0;border:0;border-radius:0;font-weight:400;text-align:left;color:var(--acc)}
   .foot button:hover{text-decoration:underline;text-underline-offset:3px}.foot button[data-sure="1"]{color:var(--bad)}
   .foot ul{padding-left:18px;margin:8px 0}.foot li{margin:4px 0}
 
@@ -385,7 +384,55 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
     @starting-style{#lawDlg[open]{transform:translateY(100%);opacity:1}}
   }
 
-  @media (max-width:420px){.tbl{font-size:12.5px}.tbl th{font-size:12px}.tbl td,.tbl th{padding:9px 2px}pre{padding:22px 18px}.trq{grid-template-columns:1fr}}
+  @media (max-width:420px){pre{padding:22px 18px}.trq{grid-template-columns:1fr}}
+
+  /* телефон: каждый блок отделён от соседнего, чтобы на ярком солнце и слабом экране ничего не сливалось */
+  @media (max-width:979px){
+    :root{--page:#e5eae8;--line:#cbd3d0;--muted:#4c5557;--t1:#c4d8bc;--t2:#c1d1e5;--t3:#ecccc5;--tile:var(--surface);--lift:0 1px 2px rgba(25,35,35,.1)}
+    /* на главной каждая проблема своя кнопка */
+    .grp{padding:18px 10px 10px}
+    .tgrp{margin:0 8px 12px}
+    .grp .tiles,.pick .tiles{gap:8px}
+    .pick .tiles{background:none;padding:0}
+    .grp button.tile,.pick button.tile{padding:15px 44px 15px 16px;min-height:58px;background:var(--tile);border:0;border-radius:15px;box-shadow:var(--lift)}
+    .grp button.tile:active,.pick button.tile:active{background:color-mix(in srgb,var(--ink) 9%,var(--tile))}
+    .grp .tile::after,.pick .tile::after{right:16px;opacity:.6}
+    .cols{gap:16px}
+    /* раздел: плашки с краем, внутри плашки части разделены полосой */
+    .card,[data-pane]>.tip,button.go1{border:1px solid var(--line);box-shadow:var(--lift)}
+    .card{margin-bottom:14px}
+    .next{border-color:transparent}
+    [data-pane]>.tip{background:var(--gold-soft);border-color:transparent;box-shadow:none}
+    #trCard h3{margin:26px -16px 0;padding:22px 16px 4px;border-top:12px solid var(--page)}
+    label{margin-top:24px}.msg:empty{min-height:0;margin:0}
+    /* название раздела уезжает, под рукой остаются только шаги */
+    .apptop{position:static}
+    #toc{top:env(safe-area-inset-top,0px);box-shadow:0 calc(-1*env(safe-area-inset-top,0px)) 0 var(--tint),0 1px 0 color-mix(in srgb,var(--ink) 16%,transparent),0 6px 14px rgba(25,35,35,.08)}
+    /* ответ из двух: две отдельные кнопки, выбранная закрашена */
+    .two{gap:8px;padding:0;background:none;box-shadow:none}
+    .two .opt{border-color:var(--edge);background:var(--surface);min-height:52px}
+    .two .opt:has(input:checked){background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+    /* быстрая проверка: вопрос сверху, ответы под ним */
+    .fq{display:block;padding:14px;margin-top:8px;border:0;border-radius:15px;background:var(--sunk);font-size:16px}
+    .fqb{margin-top:10px;gap:8px}.fqb button{flex:1;min-height:46px}.fqb button:not(.on){background:var(--surface)}
+    #trDemoBtn,#payDemoBtn{padding:10px 16px;border:1px solid var(--edge);border-radius:999px;background:var(--surface)}
+    /* нижняя полоса приподнята над содержанием */
+    .dock,#f>.row{border-top:0;border-radius:20px 20px 0 0;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent),0 -8px 22px rgba(25,35,35,.16)}
+  }
+  @media (max-width:979px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0b0d0e;--surface:#1f2324;--sunk:#2a3031;--line:#3d4546;--muted:#b3babb;--t1:#263d2c;--t2:#23364f;--t3:#4b302e;--tile:color-mix(in srgb,var(--tint) 45%,#0b0d0e);--lift:none}}
+  @media (max-width:979px){:root[data-theme="dark"]{--page:#0b0d0e;--surface:#1f2324;--sunk:#2a3031;--line:#3d4546;--muted:#b3babb;--t1:#263d2c;--t2:#23364f;--t3:#4b302e;--tile:color-mix(in srgb,var(--tint) 45%,#0b0d0e);--lift:none}}
+  /* долг по месяцам на узком экране: месяц и сумма крупно, остальное подписано под ними */
+  @media (max-width:599px){
+    .tbl,.tbl tbody{display:block}
+    .tbl tr{display:grid;grid-template-columns:1fr auto;gap:3px 14px;padding:13px 0;border-bottom:1px solid var(--line)}
+    .tbl tr:last-child{border-bottom:0;padding-bottom:0}
+    .tbl tr:first-child{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+    .tbl td{padding:0;border:0;text-align:left;color:var(--muted)}
+    .tbl td:nth-child(even){text-align:right}
+    .tbl td:nth-child(1),.tbl td:nth-child(2){font-size:16.5px;font-weight:600;color:var(--ink)}
+    .tbl td:nth-child(n+3)::before{content:attr(data-l) ": "}
+    .tbl td:nth-child(5){grid-column:1/-1}
+  }
   @media (min-width:600px){.row button,.row .btn{flex:0 1 auto}#f>.row #next,.dock button{flex:0 0 auto;min-width:190px}}
 
   /* движение: всё через transform и opacity, без ожидания прокрутки */
@@ -1201,13 +1248,17 @@ function result(quiet){setTimeout(()=>{if(typeof payDemoRender==='function')payD
   all.forEach(r=>{r.days=Math.max(0,Math.floor((today-r.due)/864e5));r.p=r.amt*kf*1.25*rate/100/365*r.days;pen+=r.p});
 
   $('total').textContent=fmt(debt+pen);
-  $('calc').innerHTML=L('Пеня: доплата за каждый день задержки.')+'<br>'+(paidS?L`Было ${fmt(debt0)}, заплатили ${fmt(paidS)}. `:'')+L`Долг ${fmt(debt)} + пеня ≈ ${fmt(pen)} на ${dstr(today)}.<br>`+
+  const how=$('calc').querySelector('details'),open=how&&how.open;
+  $('calc').innerHTML='<p>'+((paidS?L`Было ${fmt(debt0)}, заплатили ${fmt(paidS)}. `:'')+L`Долг ${fmt(debt)} + пеня ≈ ${fmt(pen)} на ${dstr(today)}.<br>`).replaceAll(' ₸','\u00a0₸')+L('Пеня: доплата за каждый день задержки.')+'</p>'+
+    `<details class="opt2"${open?' open':''}><summary>${L('Как посчитали')}</summary><p>`+
     (rate?L`Пеня = долг × 1,25 × ${String(rate).replace('.',',')}% ÷ 365 × дни просрочки (ТК РК ст. 113 п. 3). Расчёт примерный: суд считает по ставке на день выплаты.`:L`Пеню не посчитал: впишите базовую ставку Нацбанка в шаге 5.`)+
     (exact>0&&cnt>1?L` Сумма разделена поровну на ${cnt} мес.`:'')+
     (vac?L` Включая ${fmt(vac)} при увольнении (компенсация за отпуск и др.).`:'')+
-    (by?L` Срок по договору: ${payDay(by)}. Если это выходной или праздник, срок — накануне.`:L` Если 10-е число — выходной или праздник, срок — накануне.`);
+    (by?L` Срок по договору: ${payDay(by)}. Если это выходной или праздник, срок — накануне.`:L` Если 10-е число — выходной или праздник, срок — накануне.`)+'</p></details>';
   $('tbl').innerHTML=L`<tr><th>За что</th><th>Сумма</th><th>Срок был</th><th>Дней</th><th>Пеня</th></tr>`+
     all.map(r=>`<tr><td>${rowUI(r)}</td><td>${fmt(r.amt*kf)}</td><td>${dstr(r.due)}</td><td>${r.days}</td><td>${fmt(r.p)}</td></tr>`).join('');
+  // на телефоне таблица становится списком: подписи берём из шапки, роли оставляем для чтения с экрана
+  const rows2=[...$('tbl').rows];$('tbl').setAttribute('role','table');rows2.forEach((tr,i)=>{tr.setAttribute('role','row');[...tr.cells].forEach((c,j)=>{c.setAttribute('role',i?'cell':'columnheader');if(i)c.dataset.l=rows2[0].cells[j].textContent})});
 
   const oldest=all[0].due, limit=addMon(oldest,36);
   const YEAR1=addMon(oldest,12);
@@ -2822,7 +2873,7 @@ function trFaqRender(){const k=tcK(),F=(TFAQ[k]||[]).concat(k==='fire'?[]:KOMFAQ
 // дополнения внутри блока расчёта
 function trExtraRender(){const k=tcK(),box=$('trExtra');let h='';
   if(k==='fire'){const R=trFireChk(),q=TC().fq||{};
-    h+='<h3 style="margin:12px 0 4px">'+L('Законно ли уволили? Быстрая проверка')+'</h3>'+FQ.map(([id,t])=>`<div class="fq"><span>${esc(L(t))}</span><span class="fqb"><button type="button" class="sec${q[id]==='y'?' on':''}" data-fq="${id}" data-v="y">${L('Да')}</button><button type="button" class="sec${q[id]==='n'?' on':''}" data-fq="${id}" data-v="n">${L('Нет')}</button></span></div>`).join('')+
+    h+='<h3>'+L('Законно ли уволили? Быстрая проверка')+'</h3>'+FQ.map(([id,t])=>`<div class="fq"><span>${esc(L(t))}</span><span class="fqb"><button type="button" class="sec${q[id]==='y'?' on':''}" data-fq="${id}" data-v="y">${L('Да')}</button><button type="button" class="sec${q[id]==='n'?' on':''}" data-fq="${id}" data-v="n">${L('Нет')}</button></span></div>`).join('')+
       (R.length?'<div class="tip" style="margin-top:8px"><b>'+L('Что говорит в вашу пользу:')+'</b><ul class="trl">'+R.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'');
   }
   if(k==='vac'){const d=trVacDays();h+='<label>'+L('Сколько месяцев вы отработали в текущем рабочем году?')+'</label><input id="trVacM" inputmode="numeric" value="'+esc($('trVacM')?$('trVacM').value:'')+'" placeholder="12">'+
@@ -3227,7 +3278,7 @@ navInit();
     const x=document.createElement('a');x.href='#';x.className='all';x.textContent=L('Все проблемы');x.onclick=e=>{e.preventDefault();leave(2)};toc.append(x);
     if(f>=0&&toc.children[f])toc.children[f].focus({preventScroll:true});size()}
   // высота закреплённой шапки: под неё не должны уезжать поля и заголовки
-  function size(){const st=innerWidth<980,a=st?document.querySelector('.apptop').offsetHeight:0,h=a+(st?toc.offsetHeight:0),l=document.querySelector('.flow').getBoundingClientRect().top+scrollY;
+  function size(){const st=innerWidth<980,a=0,h=a+(st?toc.offsetHeight:0),l=document.querySelector('.flow').getBoundingClientRect().top+scrollY;
     [['--ah',a],['--hh',h],['--lt',st&&scrollY<2?Math.round(l):null]].forEach(([n,v])=>{if(v!==null&&R.style.getPropertyValue(n)!==v+'px')R.style.setProperty(n,v+'px')})}
   const later=()=>{raf=raf||requestAnimationFrame(build)};
   new MutationObserver(later).observe($('app'),{subtree:true,childList:true,attributes:true,attributeFilter:['class','data-pane']});
@@ -3245,7 +3296,7 @@ navInit();
   if(LANG==='ru')document.querySelectorAll('#hProb .grp b,#hProb h3,#hProb h2').forEach(e=>{e.firstChild.nodeValue=nb(e.firstChild.nodeValue)});
   // тема: как на устройстве, светлая или тёмная
   const sel=$('themeSel'),own=R.dataset.theme||'',KEYT='zashchitnik_theme';let saved='';try{saved=localStorage.getItem(KEYT)||''}catch(e){}
-  const bar=v=>document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>{m.content=v==='light'||v==='auto'&&!i?'#f1f3f2':'#121415'});
+  const bar=v=>document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>{m.content=v==='light'||v==='auto'&&!i?'#e5eae8':'#0b0d0e'});
   const paint=v=>{if(v==='auto'){if(own&&own!==saved)R.dataset.theme=own;else delete R.dataset.theme}else R.dataset.theme=v;bar(v)};
   sel.value=saved||'auto';bar(sel.value);
   sel.onchange=()=>{const v=sel.value;try{v==='auto'?localStorage.removeItem(KEYT):localStorage.setItem(KEYT,v)}catch(e){}go(()=>paint(v))};
