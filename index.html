@@ -484,6 +484,8 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
     .two{gap:8px;padding:0;background:none;box-shadow:none}
     .two .opt{border-color:var(--edge);background:var(--surface);min-height:52px}
     .two .opt:has(input:checked){background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+    /* четыре случая: всегда два и два, иначе кнопки прыгают при выборе */
+    #trSub:has(.opt:nth-child(4):last-child){display:grid;grid-template-columns:1fr 1fr}
     /* быстрая проверка: вопрос сверху, ответы под ним */
     .fq{display:block;padding:14px;margin-top:8px;border:0;border-radius:15px;background:var(--sunk);font-size:16px}
     .fqb{margin-top:10px;gap:8px}.fqb button{flex:1;min-height:46px}.fqb button:not(.on){background:var(--surface)}
@@ -2150,7 +2152,7 @@ const SUBS={
  jobless:[['jobless','Оформить выплату'],['joblessno','В выплате отказали']],
  danger:[['danger','Работать опасно'],['dangppe','Не дают защиту и спецодежду'],['dangtemp','Холод или жара']],
  fine:[['fine','Оштрафовали или удержали деньги'],['finerep','Объявили выговор или замечание'],['finedu','Требуют деньги за обучение']],
- vac:[['vac','Не дают отпуск или не платят'],['vacback','Вызывают из отпуска'],['vacstudy','Учебный отпуск'],['vacfam','Свадьба, рождение ребёнка, похороны']],
+ vac:[['vac','Не дают отпуск или не платят'],['vacback','Вызывают из отпуска'],['vacstudy','Учебный отпуск'],['vacfam','Свадьба, рождение, похороны']],
  env:[['env','Требовать от работодателя'],['envtax','Написать в налоговую']],
  sick:[['sick','Не оплачивают больничный'],['sicklong','Болею больше двух месяцев']],
  won:[['won','Решение суда не исполняют'],['wonslow','Исполнитель ничего не делает'],['woninsp','Не исполняют предписание инспектора']]};
