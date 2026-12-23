@@ -64,5 +64,34 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     const miss=await g.evaluate(()=>[...MISS]);is('нет перевода: '+miss.slice(0,3).join(' | '),!miss.length);
     ok(`правки юридической проверки, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
 
+  // крупный шрифт в телефоне: шапка не наезжает сама на себя, страница не шире экрана, долг по месяцам читается списком
+  await Promise.all(['ru','kk'].map(async lang=>{const W=360,[c,g]=await open({viewport:{width:W,height:740},isMobile:true,hasTouch:true}),fail=[];
+    const grow=()=>g.evaluate(()=>[...document.body.querySelectorAll('*')].map(e=>[e,parseFloat(getComputedStyle(e).fontSize)]).forEach(([e,s])=>e.style.fontSize=s*1.35+'px'));
+    for(const p of ['','pay','fire']){await g.goto(`${U}?${p&&`p=${p}&`}lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);if(p)await g.evaluate(p=>p==='pay'?payDemo():trDemo(),p);await grow();
+      const r=await g.evaluate(()=>{const R=e=>e.getBoundingClientRect(),q=document.createRange();q.selectNodeContents(document.querySelector('#brand h1'));const a=R(q),b=R(document.getElementById('themeSel')),t=document.querySelector('#tbl td:nth-child(3)');
+        return {wide:document.documentElement.scrollWidth,hit:a.right>b.left&&a.bottom>b.top&&b.bottom>a.top,lbl:t&&getComputedStyle(t,'::before').content}});
+      if(r.wide>W)fail.push(`${p||'главная'}: шире экрана, ${r.wide}`);if(r.hit)fail.push(`${p||'главная'}: «Тема» поверх названия`);if(p==='pay'&&!/:/.test(r.lbl||''))fail.push('у срока в списке нет подписи')}
+    ok(`крупный шрифт на телефоне, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
+
+  // главная на телефоне: список одной группы виден без прокрутки, все проблемы открываются кнопками групп, поиск ищет во всех
+  await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:390,height:844}}),fail=[],seen=new Set;await g.goto(`${U}?lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
+    for(const k of ['g1','g2','g3']){await g.click(`#gTabs [data-g=${k}]`);const r=await g.evaluate(()=>[...document.querySelectorAll('#hProb [data-p]')].filter(e=>e.offsetParent).map(e=>[e.dataset.p,e.getBoundingClientRect().bottom]));
+      r.forEach(([p])=>seen.add(p));if(r.some(([,y])=>y>844))fail.push(k+': список не помещается на экран')}
+    if(P.some(p=>!seen.has(p)))fail.push('не найти: '+P.filter(p=>!seen.has(p)));
+    await g.fill('#find',lang==='kk'?'жұмыстан шығарды':'меня уволили');if(!await g.isVisible('[data-p=fire]')||await g.isVisible('#gTabs'))fail.push('поиск не показал раздел из другой группы');
+    await g.click('[data-p=fire]');await g.waitForFunction(()=>navView().startsWith('p:fire'));await g.evaluate(()=>{document.getElementById('find').value='';findRun();leave(2)});await g.waitForFunction(()=>navView()==='h2');
+    if(!await g.isVisible('[data-p=fire]'))fail.push('после раздела открыта не та группа');
+    const tints=await g.evaluate(()=>[...document.querySelectorAll('#gTabs button')].map(e=>getComputedStyle(e).getPropertyValue('--tint').trim()));if(new Set(tints).size!==3)fail.push('кнопки групп одного цвета: '+tints);
+    ok(`главная на телефоне, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
+
+  // анкета на телефоне: текст ошибки виден сразу под полем, его не закрывает нижняя полоса
+  await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:390,height:664},reducedMotion:'reduce'}),fail=[];await g.goto(`${U}?lang=${lang}&p=pay`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
+    await g.click('label:has(input[name=status][value=fired])');
+    for(const [step,what,at,fill] of [[1,'дата увольнения','fdD'],[2,'зарплата','per'],[2,'месяцы','mGrid',{per:'300 000'}],[3,'работодатель','emp'],[3,'БИН','bin',{emp:'ТОО',bin:'12'}],[5,'ФИО','me'],[5,'ИИН','iin',{me:'Иванов И. И.',iin:'12'}]]){
+      await g.evaluate(([n,f])=>{s=n;show();Object.entries(f||{}).forEach(([k,v])=>document.getElementById(k).value=v)},[step,fill]);await g.click('#next');
+      const seen=await g.waitForFunction(i=>{const m=[...document.querySelectorAll('#f .msg')].find(e=>e.textContent&&e.offsetParent);if(!m)return false;const r=m.getBoundingClientRect(),f=document.getElementById(i).getBoundingClientRect();
+        return r.top-f.bottom<60&&[r.top+2,r.bottom-2].every(y=>m.contains(document.elementFromPoint(r.left+4,y)))},at,{timeout:3000}).catch(()=>null);if(!seen)fail.push('не видно ошибку: '+what)}
+    ok(`ошибки анкеты на телефоне, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
+
   await b.close();srv.close();srv.closeAllConnections();console.log(bad?`\nНе прошло: ${bad}`:'\nВсё в порядке');process.exit(bad?1:0)
 })().catch(e=>{console.error('✗',e.message);process.exit(1)});

@@ -33,8 +33,8 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
 <meta property="og:image" content="https://nikita50752-rgb.github.io/zashchitnik/thumb.png">
 <meta property="og:url" content="https://nikita50752-rgb.github.io/zashchitnik/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f1f3f2" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#121415" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#e5eae8" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0b0d0e" media="(prefers-color-scheme:dark)">
 <style>
   /* Защитник. Три спокойных матовых тона держат три группы проблем: деньги, увольнение и договор, здоровье и семья.
      Тон группы переходит в заголовок раздела. Синий, как паста ручки, только там, где отвечает или нажимает человек.
@@ -77,13 +77,13 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .hint{color:var(--muted);font-size:14.5px;font-weight:400}
 
   /* шапка */
-  .head{display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top,0px)) var(--g) 12px}
-  .brand{flex:1;min-width:0}
+  .head{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;padding:calc(12px + env(safe-area-inset-top,0px)) var(--g) 12px}
+  .brand{flex:1 0 auto}
   .brand h1{font-size:20px;line-height:1.2;letter-spacing:-.01em}
   .brand small{display:block;font-size:13px;line-height:1.3;color:var(--muted)}
   .head button,.head select{flex:none;width:auto;font:500 14px/1.3 var(--body);padding:9px 10px;border:0;background-color:transparent;color:var(--ink);box-shadow:none;border-radius:999px;cursor:pointer}
   .head select{padding-right:26px}
-  #langBtn{margin-right:-10px}
+  #langBtn{margin:0 -10px 0 auto}
   @media (max-width:560px){.brand small{display:none}}
   @media (max-width:359px){.head{gap:0}.brand h1{font-size:18px}.head button,.head select{font-size:13px;padding-inline:6px}.head select{padding-right:20px;background-position:right 11px center,right 6px center}#langBtn{margin-right:-6px}}
   .head button:hover,.head select:hover{background-color:color-mix(in srgb,var(--ink) 7%,transparent)}
@@ -113,7 +113,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   #hProb{container-type:inline-size}
   .cols{display:grid;gap:12px;padding-inline:var(--g)}
   .grp{--tint:var(--t1);background:var(--tint);--line:color-mix(in srgb,var(--ink) 13%,transparent);padding:20px 18px 8px;border-radius:var(--R)}
-  .g2{--tint:var(--t2)}.g3{--tint:var(--t3)}
+  .g1{--tint:var(--t1)}.g2{--tint:var(--t2)}.g3{--tint:var(--t3)}
   .tgrp{font-size:23px;letter-spacing:-.02em;margin:0 0 4px}
   .tiles{display:grid}
   button.tile{display:block;position:relative;width:100%;text-align:left;padding:15px 30px 15px 0;background:none;color:var(--ink);border:0;border-top:1px solid var(--line);border-radius:0;font-weight:400;font-size:17px;min-height:54px;line-height:1.3;transition:background-color .15s,box-shadow .15s}
@@ -205,7 +205,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .next button.sec{background:none;border-color:color-mix(in srgb,var(--ink) 45%,transparent)}
   .next button.sec:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
   .big{font-size:clamp(42px,12vw,68px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.035em;line-height:1.1;margin:0 0 10px}
-  #trCard h3{font-size:21px;letter-spacing:-.01em}
+  #trExtra>.more{margin-top:20px;padding-bottom:4px}#trExtra>.more[open]{padding-bottom:16px}
   .more{border-top:1px solid var(--line)}.dl+.more{margin-top:20px}.more summary{font-weight:600;font-size:18px;padding-block:14px}.more>.trl{margin:0 0 16px}.more+.row{border-top:1px solid var(--line);margin-top:0;padding-top:18px}
   .trl .law{display:block;margin-top:2px}
   .sub.gone{display:none}
@@ -213,6 +213,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .sum{background:var(--acc-soft);border-radius:16px;padding:16px 18px;margin-top:20px}.sum+.dl{margin-top:8px}.sum .big{font-size:clamp(34px,9.5vw,48px);margin:0}
   .tip{font-size:15px}[data-pane]>.tip{background:var(--surface)}
   .dl{background:var(--gold-soft)}
+  #trHow{margin-top:8px}#trHow>.dl{margin-top:4px}#trHow.bare>summary{display:none}
   .dl b.when{font-size:18px}
   .note{font-size:14px;color:var(--muted);max-width:70ch;line-height:1.5;margin:14px 4px 18px}
   .src{font-size:14px;color:var(--muted);max-width:70ch;margin:-8px 4px 20px}.src summary{width:fit-content;color:var(--acc)}.src summary::after{background:var(--acc)}.src p{margin:4px 0 0;line-height:1.6}
@@ -236,17 +237,16 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   textarea{resize:vertical}
   select{appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(-45deg,transparent 50%,var(--muted) 50%);background-size:6px 6px;background-position:right 17px center,right 12px center;background-repeat:no-repeat}
   input.err{border-color:var(--bad)}
-  .msg{color:var(--bad);font-size:14.5px;margin-top:8px;min-height:1em}#trBinE:empty,#trIinE:empty{display:none}
+  .msg{color:var(--bad);font-size:14.5px;margin-top:8px;min-height:1em}#f .msg:empty{min-height:0;margin:0}#trBinE:empty,#trIinE:empty{display:none}
   .opts{display:grid;gap:8px}
   .two,.trq{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .opt{position:relative;min-width:0;overflow-wrap:anywhere}
-  @media (max-width:340px){.two{grid-template-columns:minmax(0,1fr)}}
+  .opt{position:relative;min-width:0;overflow-wrap:break-word}
   .opt{display:flex;gap:11px;align-items:center;padding:13px 14px;border:1px solid var(--edge);border-radius:var(--r);cursor:pointer;font-weight:400;line-height:1.35;margin:0;transition:border-color .15s,background-color .15s}
   .opt:hover{border-color:var(--ink)}
   .opt:has(input:checked){background:var(--acc-soft);border-color:var(--acc)}
   /* выбор из двух: переключатель, как в приложениях */
-  .two{gap:4px;padding:4px;background:var(--sunk);border-radius:calc(var(--r) + 4px);box-shadow:inset 0 0 0 1px var(--line)}
-  .two .opt{justify-content:center;text-align:center;border-color:transparent;padding:11px 8px}.two .opt:hover{border-color:var(--edge)}
+  .two{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--sunk);border-radius:calc(var(--r) + 4px);box-shadow:inset 0 0 0 1px var(--line)}
+  .two .opt{flex:1 1 0;min-width:min-content;justify-content:center;text-align:center;border-color:transparent;padding:11px 8px}.two .opt:hover{border-color:var(--edge)}
   .two .opt input{position:absolute;opacity:0;pointer-events:none}
   .two .opt:has(input:checked){background:var(--surface);border-color:var(--acc);font-weight:600}
   .opt:has(:focus-visible),.ev:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
@@ -257,7 +257,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   input[type=checkbox]::before{-webkit-mask:var(--check) center/contain no-repeat;mask:var(--check) center/contain no-repeat}
   input[type=radio]:checked,input[type=checkbox]:checked{background:var(--acc);border-color:var(--acc)}
   input:checked::before{transform:none}
-  .dsel{display:grid;grid-template-columns:1fr 1.45fr 1.15fr;gap:8px}
+  .dsel{display:flex;flex-wrap:wrap;gap:8px}.dsel select{flex:1 1 0;width:auto;min-width:min-content}.dsel select:nth-of-type(2){flex-grow:1.4}
   .dsel select{padding:13px 22px 13px 11px;background-position:right 13px center,right 8px center}
   @media (min-width:700px){.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end}
@@ -331,7 +331,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15.5px/1.6 "Times New Roman",Times,serif;background:#fff;color:#141414;padding:26px 26px;margin:14px 0 0;max-height:300px;overflow:auto;border:1px solid var(--edge);border-radius:14px;color-scheme:light}
   pre.all{max-height:none}
   .full{display:block;background:none;border:0;padding:9px 0;color:var(--acc);font-weight:500;font-size:15px}.full:hover{background:none;text-decoration:underline;text-underline-offset:3px}.full+.row{margin-top:8px}
-  @media (max-width:479px){.full+.row>button:first-child{flex:1 0 100%}}
+  @media (max-width:479px){.full+.row{gap:8px}.full+.row>button{flex:1 1 0;min-width:min-content;padding:10px 6px;font-size:14.5px}}
   .share .sv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
   .share .sv a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;background:var(--bg);text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
   .share .sv i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:15px}
@@ -358,7 +358,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .foot summary{font-weight:600;color:var(--ink);width:fit-content;padding:6px 34px 6px 0}
   .foot .row{gap:4px 22px;margin:8px 0 2px}
   .lnk{display:inline;flex:none;width:auto;padding:0;border:0;border-radius:0;background:none;color:var(--acc);font:inherit;text-align:inherit}.lnk:hover{background:none;text-decoration:underline;text-underline-offset:3px}
-  .foot button,.foot .row a{flex:none;padding:7px 0;border:0;border-radius:0;font-weight:400;text-align:left;color:var(--acc)}
+  .foot button,.foot .row a{flex:0 1 auto;max-width:100%;padding:7px 0;border:0;border-radius:0;font-weight:400;text-align:left;color:var(--acc)}
   .foot button:hover{text-decoration:underline;text-underline-offset:3px}.foot button[data-sure="1"]{color:var(--bad)}
   .foot ul{padding-left:18px;margin:8px 0}.foot li{margin:4px 0}
 
@@ -385,7 +385,86 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
     @starting-style{#lawDlg[open]{transform:translateY(100%);opacity:1}}
   }
 
-  @media (max-width:420px){.tbl{font-size:12.5px}.tbl th{font-size:12px}.tbl td,.tbl th{padding:9px 2px}pre{padding:22px 18px}.trq{grid-template-columns:1fr}}
+  @media (max-width:420px){pre{padding:22px 18px}.trq{grid-template-columns:1fr}}
+
+  /* телефон: каждый блок отделён от соседнего, чтобы на ярком солнце и слабом экране ничего не сливалось */
+  @media (max-width:979px){
+    :root{--page:#e5eae8;--line:#cbd3d0;--muted:#4c5557;--t1:#c4d8bc;--t2:#c1d1e5;--t3:#ecccc5;--tilemix:0%;--tilebase:var(--surface);--lift:0 1px 2px rgba(25,35,35,.1)}
+    /* на главной каждая проблема своя кнопка; в тёмной теме она берёт оттенок своей группы */
+    .grp,.pick{--tile:color-mix(in srgb,var(--tint) var(--tilemix),var(--tilebase))}
+    .grp{padding:18px 10px 10px}
+    .tgrp{margin:0 8px 12px}
+    .grp .tiles,.pick .tiles{gap:8px}
+    .pick .tiles{background:none;padding:0}
+    .grp button.tile,.pick button.tile{padding:15px 44px 15px 16px;min-height:58px;background:var(--tile);border:0;border-radius:15px;box-shadow:var(--lift)}
+    .grp button.tile:active,.pick button.tile:active{background:color-mix(in srgb,var(--ink) 9%,var(--tile))}
+    .grp .tile::after,.pick .tile::after{right:16px;opacity:.6}
+    .cols{gap:16px}
+    /* раздел: плашки с краем, внутри плашки части разделены полосой */
+    .card,[data-pane]>.tip,button.go1{border:1px solid var(--line);box-shadow:var(--lift)}
+    .card{margin-bottom:14px}
+    .next{border-color:transparent}
+    [data-pane]>.tip{background:var(--gold-soft);border-color:transparent;box-shadow:none}
+    label{margin-top:20px}.msg:empty{min-height:0;margin:0}
+    /* название раздела уезжает, под рукой остаются только шаги */
+    .apptop{position:static}
+    #toc{top:env(safe-area-inset-top,0px);box-shadow:0 calc(-1*env(safe-area-inset-top,0px)) 0 var(--tint),0 1px 0 color-mix(in srgb,var(--ink) 16%,transparent),0 6px 14px rgba(25,35,35,.08)}
+    /* ответ из двух: две отдельные кнопки, выбранная закрашена */
+    .two{gap:8px;padding:0;background:none;box-shadow:none}
+    .two .opt{border-color:var(--edge);background:var(--surface);min-height:52px}
+    .two .opt:has(input:checked){background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+    /* быстрая проверка: вопрос сверху, ответы под ним */
+    .fq{display:block;padding:14px;margin-top:8px;border:0;border-radius:15px;background:var(--sunk);font-size:16px}
+    .fqb{margin-top:10px;gap:8px}.fqb button{flex:1;min-height:46px}.fqb button:not(.on){background:var(--surface)}
+    #trDemoBtn,#payDemoBtn{padding:10px 16px;border:1px solid var(--edge);border-radius:999px;background:var(--surface)}
+    /* нижняя полоса приподнята над содержанием */
+    .dock,#f>.row{border-top:0;border-radius:20px 20px 0 0;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent),0 -8px 22px rgba(25,35,35,.16)}
+  }
+  @media (max-width:979px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0b0d0e;--surface:#1f2324;--sunk:#2a3031;--line:#3d4546;--muted:#b3babb;--t1:#263d2c;--t2:#23364f;--t3:#4b302e;--tilemix:45%;--tilebase:#0b0d0e;--lift:none}}
+  @media (max-width:979px){:root[data-theme="dark"]{--page:#0b0d0e;--surface:#1f2324;--sunk:#2a3031;--line:#3d4546;--muted:#b3babb;--t1:#263d2c;--t2:#23364f;--t3:#4b302e;--tilemix:45%;--tilebase:#0b0d0e;--lift:none}}
+  @media (max-width:979px){
+    /* закрытый шаг дела: только название; тело появится, когда до него дойдёт очередь */
+    .st.lock .stb,#trDocT{display:none}
+    #caseSteps .st.lock,#trSteps .st.lock{padding-bottom:16px}
+    pre{max-height:230px}
+    .inapp #fOwn,.inapp .foot>details,[data-pane=calc]>.note{display:none}
+    .note{margin-bottom:12px}
+    .foot{padding-top:18px}.foot .row{gap:0 20px;margin-top:6px}
+    button:active{transform:scale(.985)}
+  }
+  .gtabs{display:none}
+  /* телефон: вся главная на одном экране. Группы кнопками, под ними список выбранной */
+  @media (max-width:699px){
+    #hProb{display:flex;flex-direction:column}.hero{display:contents}
+    .hero h2{margin:2px var(--g) 0;font-size:clamp(23px,7vw,31px)}
+    .hero p{margin:6px var(--g) 0;font-size:15.5px;line-height:1.4;color:var(--muted);text-wrap:pretty}
+    .hero .find{margin:14px var(--g) 16px}
+    .hero .where{order:5;margin:10px var(--g) 0;padding:4px 0}
+    .after{order:6;padding-top:6px;font-size:14px}
+    .foot{margin-top:24px}
+    .gtabs{display:flex;flex-wrap:wrap;gap:0 6px;padding-inline:var(--g)}
+    .gtabs button{flex:1 1 0;min-width:min-content;display:grid;place-items:center;min-height:56px;margin-bottom:8px;padding:8px 6px;border:0;border-radius:16px;background:var(--tint);color:var(--ink);font-size:14.5px;font-weight:500;line-height:1.2}
+    .gtabs button[aria-pressed=false]{background:color-mix(in srgb,var(--tint) 62%,var(--page))}
+    .gtabs button[aria-pressed=true]{margin-bottom:0;padding-bottom:12px;border-radius:16px 16px 0 0;font-weight:700}
+    .q .gtabs{display:none}
+    #hProb:not(.q) .grp{display:none;padding-top:10px}
+    html:not([data-gt]) #hProb #g1,[data-gt=g1] #hProb #g1,[data-gt=g2] #hProb #g2,[data-gt=g3] #hProb #g3{display:block}
+    #hProb:not(.q) #g1{border-top-left-radius:0}#hProb:not(.q) #g3{border-top-right-radius:0}
+    #hProb:not(.q) .tgrp{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+    .grp button.tile{min-height:54px;padding-block:13px}
+  }
+  /* долг по месяцам на узком экране: месяц и сумма крупно, остальное подписано под ними */
+  @media (max-width:599px){
+    .tbl,.tbl tbody{display:block}
+    .tbl tr{display:grid;grid-template-columns:1fr auto;gap:3px 14px;padding:13px 0;border-bottom:1px solid var(--line)}
+    .tbl tr:last-child{border-bottom:0;padding-bottom:0}
+    .tbl tr:first-child{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+    .tbl td{padding:0;border:0;text-align:left;color:var(--muted)}
+    .tbl td:nth-child(even){text-align:right}
+    .tbl td:nth-child(1),.tbl td:nth-child(2){font-size:16.5px;font-weight:600;color:var(--ink)}
+    .tbl td:nth-child(n+3)::before{content:attr(data-l) ": "}
+    .tbl td:nth-child(5){grid-column:1/-1}
+  }
   @media (min-width:600px){.row button,.row .btn{flex:0 1 auto}#f>.row #next,.dock button{flex:0 0 auto;min-width:190px}}
 
   /* движение: всё через transform и opacity, без ожидания прокрутки */
@@ -467,6 +546,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
         </div>
         <div class="cont hide" id="cont"><button type="button" class="go1" id="contB"><span><small>Продолжить</small><b id="contT"></b></span></button></div>
         <div class="none hide" id="none"><p>Ничего не нашлось. Напишите другими словами или выберите из списка.</p><button type="button" class="sec" id="noneB">Показать весь список</button></div>
+        <div class="gtabs" id="gTabs"><button type="button" class="g1" data-g="g1" aria-pressed="true">Деньги</button><button type="button" class="g2" data-g="g2" aria-pressed="false">Увольнение и договор</button><button type="button" class="g3" data-g="g3" aria-pressed="false">Здоровье и семья</button></div>
 <div class="cols">
         <section class="grp g1" id="g1"><h3 class="tgrp">Деньги</h3><div class="tiles">
           <button type="button" class="tile" data-p="pay"><b>Не платят зарплату</b><small>Долг с пеней, претензия и иск</small></button>
@@ -587,7 +667,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
           <p class="hint" id="trWdH" style="margin-top:4px"></p>
         </details>
         <div class="sum hide" id="trBigBox" aria-live="polite"><div class="big" id="trBig"></div><div class="hint" id="trBigL"></div></div>
-        <div class="dl" id="trRes"></div>
+        <details class="opt2 bare" id="trHow" open><summary>Как посчитали</summary><div class="dl" id="trRes"></div></details>
       </div>
       <div id="trExtra"></div>
       <div id="trBody"></div>
@@ -598,9 +678,9 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <p class="hint kkOnly hide">Құжат орыс тілінде жасалады. Лауазымды және жұмыс берушінің атауын орысша жазыңыз.</p>
       <div class="pair"><div><label>Ваши ФИО</label><input id="trMe" placeholder="Иванов Иван Иванович"></div><div><label>Должность</label><input id="trPos" placeholder="продавец"></div></div>
       <label>Работодатель</label><input id="trEmp" placeholder="ТОО «Ромашка»">
-      <div class="grid2"><div><label>БИН (если знаете)</label><input id="trBin" inputmode="numeric" maxlength="12"></div><div><label>Руководитель (если знаете)</label><input id="trBoss" placeholder="Петрову П. П."></div></div>
-      <div class="msg" id="trBinE"></div>
       <details id="trMore" style="margin-top:14px"><summary><b>Данные для жалобы и иска</b> <span class="hint">(чтобы не дописывать от руки)</span></summary>
+        <div class="grid2"><div><label>БИН (если знаете)</label><input id="trBin" inputmode="numeric" maxlength="12"></div><div><label>Руководитель (если знаете)</label><input id="trBoss" placeholder="Петрову П. П."></div></div>
+        <div class="msg" id="trBinE"></div>
         <div class="grid2"><div><label>ИИН</label><input id="trIin" inputmode="numeric" maxlength="12"></div><div><label>Дата рождения</label><input id="trBirth" placeholder="дд.мм.гггг" maxlength="10"></div></div>
         <div class="msg" id="trIinE"></div>
         <p class="hint">Остаётся только на этом устройстве. <button type="button" class="lnk" data-info="data">О ваших данных</button></p>
@@ -641,6 +721,10 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <h2><span class="ico"><svg><use href="#i-clip"/></svg></span>Доказательства</h2>
       <p class="hint" id="trEvCnt" style="margin-top:0"></p>
       <div class="opts" id="trEvList"></div>
+    </div>
+    <div class="card" id="trChkCard" data-w="more">
+      <h2><span class="ico"><svg><use href="#i-bank"/></svg></span>Проверьте работодателя</h2>
+      <p class="hint" style="margin:0">Проверьте работодателя по БИН на kgd.gov.kz (банкротство, ликвидация, долги). Если компания закрывается — срочно к юристу: сроки для требований короткие.</p>
     </div>
     <div class="card" id="trSumCard" data-w="more">
       <h2><span class="ico"><svg><use href="#i-send"/></svg></span>Отправить юристу</h2>
@@ -697,16 +781,18 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
         <div class="mpg" id="mGrid"></div>
         <div class="hint" id="mSel" style="margin-top:8px"></div>
       </div>
+      <div id="vacBox" class="hide">
+        <label>Не выплатили при увольнении: компенсация за неиспользованный отпуск и другое, ₸ <span class="hint">(если нет, оставьте пустым)</span></label>
+        <input id="vac" type="text" inputmode="numeric" placeholder="необязательно">
+      </div>
+      <details class="opt2 later"><summary>Уточнить расчёт <span class="hint">(платили частично или другой день зарплаты)</span></summary>
       <label>Или точная общая сумма долга, ₸ <span class="hint">(если платили частично; можно оставить пустым)</span></label>
       <input id="exact" type="text" inputmode="numeric" placeholder="необязательно">
       <div id="payDBox">
         <label for="payD">Когда платят по договору <span class="hint">(от этого дня считаем пеню; если не знаете, возьмём 10-е число следующего месяца)</span></label>
         <select id="payD"></select>
       </div>
-      <div id="vacBox" class="hide">
-        <label>Не выплатили при увольнении: компенсация за неиспользованный отпуск и другое, ₸ <span class="hint">(если нет, оставьте пустым)</span></label>
-        <input id="vac" type="text" inputmode="numeric" placeholder="необязательно">
-      </div>
+      </details>
       <div class="msg" id="m2"></div>
     </div>
 
@@ -715,14 +801,16 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <p class="hint kkOnly hide" style="margin-top:0">Бұл деректер орыс тіліндегі құжаттарға түседі — атауды, мекенжайды, басшыны және лауазымды орысша жазыңыз.</p>
       <label style="margin-top:0">Название компании или ИП</label>
       <input id="emp" placeholder="ТОО «Пример»">
-      <label>Адрес работодателя <span class="hint">(нужен для жалобы и иска; можно позже)</span></label>
-      <input id="empAddr" placeholder="г. Алматы, ул. Абая, 1, офис 5">
-      <label>БИН / ИИН работодателя <span class="hint" data-t="binHint">(12 цифр, есть в договоре или на <a href="https://kgd.gov.kz/ru/services/taxpayer_search" target="_blank" rel="noopener">kgd.gov.kz</a>; необязательно)</span></label>
-      <input id="bin" inputmode="numeric" maxlength="12" placeholder="12 цифр">
       <label>Руководитель <span class="hint">(кому — Иванову И. И.; если не знаете, оставьте пустым)</span></label>
       <input id="boss" placeholder="Иванову И. И.">
       <label>Ваша должность</label>
       <input id="pos" placeholder="продавец-консультант">
+      <details class="later" style="margin-top:14px"><summary><b>Данные для жалобы и иска</b> <span class="hint">(чтобы не дописывать от руки)</span></summary>
+      <label>Адрес работодателя <span class="hint">(нужен для жалобы и иска; можно позже)</span></label>
+      <input id="empAddr" placeholder="г. Алматы, ул. Абая, 1, офис 5">
+      <label>БИН / ИИН работодателя <span class="hint" data-t="binHint">(12 цифр, есть в договоре или на <a href="https://kgd.gov.kz/ru/services/taxpayer_search" target="_blank" rel="noopener">kgd.gov.kz</a>; необязательно)</span></label>
+      <input id="bin" inputmode="numeric" maxlength="12" placeholder="12 цифр">
+      </details>
       <div class="msg" id="m3"></div>
     </div>
 
@@ -743,15 +831,19 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
         <label class="opt"><input type="radio" name="sex" value="m" checked> Мужчина</label>
         <label class="opt"><input type="radio" name="sex" value="f"> Женщина</label>
       </div>
+      <label>Телефон для ответа</label>
+      <input id="tel" inputmode="tel" placeholder="+7 7__ ___ __ __">
+      <details class="later" style="margin-top:14px"><summary><b>Данные для жалобы и иска</b> <span class="hint">(чтобы не дописывать от руки)</span></summary>
       <label>ИИН <span class="hint">(необязательно; хранится только на этом устройстве)</span></label>
       <input id="iin" inputmode="numeric" maxlength="12" placeholder="12 цифр">
       <p class="hint"><button type="button" class="lnk" data-info="data">О ваших данных</button></p>
-      <label>Телефон для ответа</label>
-      <input id="tel" inputmode="tel" placeholder="+7 7__ ___ __ __">
       <label>Ваш адрес <span class="hint">(нужен для иска в суд; необязательно)</span></label>
       <input id="addr" placeholder="г. Алматы, мкр. Самал-2, д. 1, кв. 1">
+      </details>
+      <details class="opt2 later"><summary>Уточнить расчёт</summary>
       <label>Базовая ставка Нацбанка РК, % <span class="hint" data-t="rateHint">— для пени. 15,75% (сохранена решением 04.12.2026; следующее решение — в январе 2027); если её изменили, впишите новую с <a href="https://nationalbank.kz/ru" target="_blank" rel="noopener">nationalbank.kz</a></span></label>
       <input id="rate" type="number" step="0.25" value="15.75">
+      </details>
       <div class="msg" id="m5"></div>
     </div>
 
@@ -1116,19 +1208,25 @@ function navInit(){const t=navSt(),w=((t&&t.nav||'').split(':'))[3];if(w&&navVie
   if(t)navPut(Object.assign({},t,{nav:v}));
   else if(v[0]==='p'){navPut({nav:'h2'});navPut({nav:v,prev:'h2'},true)} // открыли сразу раздел — «Назад» ведёт к списку проблем
   else navPut({nav:v})}
-function bad(id,msgId,text){$(id).classList.add('err');$(msgId).textContent=text;$(id).focus();return false}
+// необязательные поля анкеты свёрнуты, пока в них ничего не вписано; на компьютере места хватает, там они открыты
+function laterOpen(){document.querySelectorAll('#f .later').forEach(d=>{if(innerWidth>=980||[...d.querySelectorAll('input,select')].some(e=>e.value!==(e.defaultValue||'')))d.open=true})}
+// текст ошибки встаёт сразу под полем: внизу карточки его закрывала нижняя полоса с кнопкой
+function badAt(e,msgId,text){e.after($(msgId));$(msgId).textContent=text}
+function bad(id,msgId,text){$(id).classList.add('err');$(id).setAttribute('aria-describedby',msgId);badAt($(id),msgId,text);goField(id);return false}
+function errOff(){document.querySelectorAll('.err').forEach(e=>e.classList.remove('err'));document.querySelectorAll('.msg').forEach(e=>e.textContent='')}
+$('f').addEventListener('input',e=>{if(e.target.matches('.err,.dsel select'))errOff()});
 function check(){
-  document.querySelectorAll('.err').forEach(e=>e.classList.remove('err'));document.querySelectorAll('.msg').forEach(e=>e.textContent='');
+  errOff();
   if(s===2){
     const onlyVac=vacOn()&&!selM().length&&!(num('exact')>0);
     if(!onlyVac){
       if(!(num('per')>0)&&!(num('exact')>0))return bad('per','m2',L('Впишите зарплату в месяц или точную сумму долга.'));
-      if(!selM().length){$('m2').textContent=val('status')==='fired'?L('Отметьте хотя бы один месяц, за который не заплатили (или впишите только сумму при увольнении).'):L('Отметьте хотя бы один месяц, за который не заплатили.');return false}
+      if(!selM().length){badAt(document.querySelector('#f .mp'),'m2',val('status')==='fired'?L('Отметьте хотя бы один месяц, за который не заплатили (или впишите только сумму при увольнении).'):L('Отметьте хотя бы один месяц, за который не заплатили.'));$('m2').scrollIntoView({block:'center',behavior:SM()});return false}
     }
   }
   if(s===3&&!$('emp').value.trim())return bad('emp','m3',L('Без названия работодателя претензия недействительна.'));
   if(s===3&&$('bin').value&&!/^\d{12}$/.test($('bin').value))return bad('bin','m3',L('БИН — ровно 12 цифр (или оставьте пустым).'));
-  if(s===1&&val('status')==='fired'&&!$('firedD').value){$('m1').textContent=L('Выберите день, месяц и год увольнения.');$('fdD').focus();return false}
+  if(s===1&&val('status')==='fired'&&!$('firedD').value){$('m1').textContent=L('Выберите день, месяц и год увольнения.');goField('fdD');return false}
   if(s===5){
     if(!$('me').value.trim())return bad('me','m5',L('Впишите ФИО: претензия без подписи не принимается.'));
     if($('iin').value&&!/^\d{12}$/.test($('iin').value))return bad('iin','m5',L('ИИН — ровно 12 цифр (или оставьте пустым).'));
@@ -1201,13 +1299,17 @@ function result(quiet){setTimeout(()=>{if(typeof payDemoRender==='function')payD
   all.forEach(r=>{r.days=Math.max(0,Math.floor((today-r.due)/864e5));r.p=r.amt*kf*1.25*rate/100/365*r.days;pen+=r.p});
 
   $('total').textContent=fmt(debt+pen);
-  $('calc').innerHTML=L('Пеня: доплата за каждый день задержки.')+'<br>'+(paidS?L`Было ${fmt(debt0)}, заплатили ${fmt(paidS)}. `:'')+L`Долг ${fmt(debt)} + пеня ≈ ${fmt(pen)} на ${dstr(today)}.<br>`+
+  const how=$('calc').querySelector('details'),open=how&&how.open;
+  $('calc').innerHTML='<p>'+((paidS?L`Было ${fmt(debt0)}, заплатили ${fmt(paidS)}. `:'')+L`Долг ${fmt(debt)} + пеня ≈ ${fmt(pen)} на ${dstr(today)}.<br>`).replaceAll(' ₸','\u00a0₸')+L('Пеня: доплата за каждый день задержки.')+'</p>'+
+    `<details class="opt2"${open?' open':''}><summary>${L('Как посчитали')}</summary><p>`+
     (rate?L`Пеня = долг × 1,25 × ${String(rate).replace('.',',')}% ÷ 365 × дни просрочки (ТК РК ст. 113 п. 3). Расчёт примерный: суд считает по ставке на день выплаты.`:L`Пеню не посчитал: впишите базовую ставку Нацбанка в шаге 5.`)+
     (exact>0&&cnt>1?L` Сумма разделена поровну на ${cnt} мес.`:'')+
     (vac?L` Включая ${fmt(vac)} при увольнении (компенсация за отпуск и др.).`:'')+
-    (by?L` Срок по договору: ${payDay(by)}. Если это выходной или праздник, срок — накануне.`:L` Если 10-е число — выходной или праздник, срок — накануне.`);
+    (by?L` Срок по договору: ${payDay(by)}. Если это выходной или праздник, срок — накануне.`:L` Если 10-е число — выходной или праздник, срок — накануне.`)+'</p></details>';
   $('tbl').innerHTML=L`<tr><th>За что</th><th>Сумма</th><th>Срок был</th><th>Дней</th><th>Пеня</th></tr>`+
     all.map(r=>`<tr><td>${rowUI(r)}</td><td>${fmt(r.amt*kf)}</td><td>${dstr(r.due)}</td><td>${r.days}</td><td>${fmt(r.p)}</td></tr>`).join('');
+  // на телефоне таблица становится списком: подписи берём из шапки, роли оставляем для чтения с экрана
+  const rows2=[...$('tbl').rows];$('tbl').setAttribute('role','table');rows2.forEach((tr,i)=>{tr.setAttribute('role','row');[...tr.cells].forEach((c,j)=>{c.setAttribute('role',i?'cell':'columnheader');if(i)c.dataset.l=rows2[0].cells[j].textContent})});
 
   const oldest=all[0].due, limit=addMon(oldest,36);
   const YEAR1=addMon(oldest,12);
@@ -1543,7 +1645,7 @@ function drawM(){
   const l=selM();
   $('mSel').textContent=l.length?L`Отмечено: ${l.map(k=>{const [y,m]=k.split('-');return msUI(m-1)+' '+y}).join(', ')} (${l.length} мес.)`:L('Пока ничего не отмечено');
 }
-$('mGrid').onclick=e=>{const b=e.target.closest('.mb');if(!b||b.disabled)return;
+$('mGrid').onclick=e=>{const b=e.target.closest('.mb');if(!b||b.disabled)return;$('m2').textContent='';
   const s2=new Set(selM());s2.has(b.dataset.k)?s2.delete(b.dataset.k):s2.add(b.dataset.k);
   $('months').value=[...s2].join(',');save();drawM();$('m2').textContent=''};
 $('yPrev').onclick=()=>{yView--;drawM()}; $('yNext').onclick=()=>{yView++;drawM()};
@@ -1602,7 +1704,7 @@ function renderCase(){
     ?L`<b>Дело закрыто: деньги получены${CASE.doneDate?' '+esc(dstr(pd(CASE.doneDate))):''}.</b> Если пеню не доплатили, её можно требовать отдельно (в пределах 3 лет).`
     :L`Сейчас вам должны: <b>${fmt(CTX.debt+CTX.pen)}</b> (долг ${fmt(CTX.debt)} + пеня ${fmt(CTX.pen)}). Пеня растёт каждый день.`;
   const S=[];
-  const st=(state,icon,title,body)=>S.push(`<div class="st ${state}"><h3>${icon} ${title}</h3>${body}</div>`);
+  const st=(state,icon,title,body)=>S.push(`<div class="st ${state}"><h3>${icon} ${title}</h3><div class="stb">${body}</div></div>`);
   // 1. претензия
   if(!CASE.claimDate) st('now','',L('Вручить претензию'),
     L`<div>Скачайте претензию (шаг 2, вкладка «Претензия»), распечатайте 2 экземпляра и вручите руководителю. Когда вручите, отметьте дату:</div>${dsel('cdx')}<div class="row"><button type="button" data-a="claim">Претензию вручили</button></div>`);
@@ -2451,7 +2553,7 @@ function decBox(k,c){if(!back2(k)||c.komEx||c.courtDate)return '';
   if(!c.decDate)return '<div class="hint" style="margin-top:8px">'+L('Когда вам вручили решение комиссии? С этого дня на иск о восстановлении есть 2 месяца (ТК ст. 160). Решения не дали — срок ещё не начался, но не тяните.')+'</div>'+dsel('tdc')+'<div class="row"><button type="button" class="sec" data-ta="dec">'+L('Посчитать срок')+'</button></div>';
   const t=monTerm(pd(c.decDate),2);return '<div class="dl" style="margin-top:8px">'+(t.over?L`Два месяца после решения комиссии истекли ${dstr(t.last)}. Подавайте иск сразу, попросите восстановить срок и покажите дело юристу.`:L`Решение вручили ${dstr(pd(c.decDate))}. Подайте иск до <b class="when">${dstr(t.left>=0?t.e:t.last)}</b> — осталось ${daysTo(t.left>=0?t.e:t.last)} дн. Жалоба в инспекцию этот срок не останавливает.`)+'</div><div class="row"><button type="button" class="sec" data-ta="decUndo">'+L('Изменить')+'</button></div>'}
 function trCaseRender(){const c=TC(),S=[],due=tDue(c);
-  const st=(state,icon,title,body)=>S.push(`<div class="st ${state}"><h3>${icon} ${title}</h3>${body}</div>`);
+  const st=(state,icon,title,body)=>S.push(`<div class="st ${state}"><h3>${icon} ${title}</h3><div class="stb">${body}</div></div>`);
   if(c.done){$('trSteps').innerHTML=`<div class="tip">${L`<b>Вопрос решён${c.doneDate?' '+esc(dstr(pd(c.doneDate))):''}.</b> Если что-то не доплатили — требуйте отдельно.`}</div>`;$('trDone').classList.add('hide');return}
   $('trDone').classList.remove('hide');
   const fr=tcK()==='fire';
@@ -2537,6 +2639,8 @@ $('trNextBtns').onclick=e=>{const b=e.target.closest('[data-tna]');if(!b)return;
 // большая сумма
 function trBig(){const k=tcK(),c=TR[k].calc,v=c?trCalcVals():{},s=k==='night'?v.extra:k==='fine'?v.a:k==='mom'?v.pay:v.sum;
   const q=k!=='mom'&&c?trPenRu(k,v):null;
+  // сумма уже крупно сверху, поэтому подробности по нажатию; без суммы здесь подсказка, у декрета вторая выплата, они видны всегда
+  const how=$('trHow'),bare=!s||k==='mom';if(bare||how.classList.contains('bare'))how.open=bare||innerWidth>=980;how.classList.toggle('bare',bare);
   $('trBigBox').classList.toggle('hide',!s);if(s){$('trBig').textContent=fmt(q?q.total:s);$('trBigL').textContent=k==='mom'?L('Выплата ГФСС за декрет (примерно)'):q?L`Вам должны с пеней: ${fmt(s)} + пеня ${fmt(q.pen)}`+'. '+L('Пеня: доплата за каждый день задержки.'):L('Вам должны по расчёту')}}
 // сводка юристу
 function trSummary(){const k=tcK(),o=trF(),c=TC(),ev=c.ev||{},v=trCalcVals();
@@ -2821,15 +2925,14 @@ function trFaqRender(){const k=tcK(),F=(TFAQ[k]||[]).concat(k==='fire'?[]:KOMFAQ
   $('trFaq').innerHTML=F.map(([q,a])=>`<details><summary>${esc(L(q))}</summary>${faqP(a,' class="hint" style="margin:6px 0 10px"')}</details>`).join('')}
 // дополнения внутри блока расчёта
 function trExtraRender(){const k=tcK(),box=$('trExtra');let h='';
-  if(k==='fire'){const R=trFireChk(),q=TC().fq||{};
-    h+='<h3 style="margin:12px 0 4px">'+L('Законно ли уволили? Быстрая проверка')+'</h3>'+FQ.map(([id,t])=>`<div class="fq"><span>${esc(L(t))}</span><span class="fqb"><button type="button" class="sec${q[id]==='y'?' on':''}" data-fq="${id}" data-v="y">${L('Да')}</button><button type="button" class="sec${q[id]==='n'?' on':''}" data-fq="${id}" data-v="n">${L('Нет')}</button></span></div>`).join('')+
-      (R.length?'<div class="tip" style="margin-top:8px"><b>'+L('Что говорит в вашу пользу:')+'</b><ul class="trl">'+R.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'');
+  if(k==='fire'){const R=trFireChk(),q=TC().fq||{},was=box.querySelector('.more');
+    h+=`<details class="more"${(was?was.open:innerWidth>=980||Object.values(q).some(Boolean))?' open':''}><summary>`+L('Законно ли уволили? Быстрая проверка')+'</summary>'+FQ.map(([id,t])=>`<div class="fq"><span>${esc(L(t))}</span><span class="fqb"><button type="button" class="sec${q[id]==='y'?' on':''}" data-fq="${id}" data-v="y">${L('Да')}</button><button type="button" class="sec${q[id]==='n'?' on':''}" data-fq="${id}" data-v="n">${L('Нет')}</button></span></div>`).join('')+
+      (R.length?'<div class="tip" style="margin-top:8px"><b>'+L('Что говорит в вашу пользу:')+'</b><ul class="trl">'+R.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+'</details>';
   }
   if(k==='vac'){const d=trVacDays();h+='<label>'+L('Сколько месяцев вы отработали в текущем рабочем году?')+'</label><input id="trVacM" inputmode="numeric" value="'+esc($('trVacM')?$('trVacM').value:'')+'" placeholder="12">'+
     '<p class="hint" id="trVacR">'+(d?L`Положено не меньше ${d} календарных дней отпуска (24 дня за полный год, за неполный — пропорционально). В договоре может быть больше.`:L('24 календарных дня за полный рабочий год; за неполный — пропорционально (например, за 10 месяцев — 20 дней).'))+'</p>'}
   if(k==='mom'){const m=trMomDates();h+='<div class="dl" style="margin-top:10px">'+(m?L`Декретный отпуск начнётся ${dstr(m.s)} (за ${m.pre} дн. до родов) и продлится по ${dstr(m.e)} — всего ${m.T} дн. Подать на декретную выплату можно в течение 12 месяцев с начала отпуска, на пособие по уходу — 18 месяцев с рождения.`:L('Укажите предполагаемую дату родов (ПДР), и мы посчитаем даты декрета.'))+'</div>'}
   if(k==='injury')h+='<div class="tip" style="margin-top:10px"><b>'+L('Первые 24 часа')+'</b><ol class="trl">'+[L('Получите медпомощь и скажите врачу, что травма на работе.'),L('Сообщите руководителю — сразу устно, потом письменно (текст в шаге 2).'),L('Сфотографируйте место, запишите имена и телефоны свидетелей.'),L('Не подписывайте объяснений «сам виноват» или «травма бытовая».'),L('Возьмите копию медзаключения или выписку.'),L('Работодатель молчит — жалоба в инспекцию труда через eotinish.kz.')].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>';
-  h+='<p class="hint" style="margin-top:10px">'+L('Проверьте работодателя по БИН на kgd.gov.kz (банкротство, ликвидация, долги). Если компания закрывается — срочно к юристу: сроки для требований короткие.')+'</p>';
   box.innerHTML=h}
 $('trExtra').addEventListener('click',e=>{const b=e.target.closest('[data-fq]');if(!b)return;const fq=Object.assign({},TC().fq||{});fq[b.dataset.fq]=fq[b.dataset.fq]===b.dataset.v?'':b.dataset.v;setTC({fq})});
 $('trExtra').addEventListener('input',e=>{if(e.target.id==='trVacM'){const n=n0('trVacM');e.target.value=n?String(Math.min(12,n)):'';const d=trVacDays();
@@ -2961,7 +3064,7 @@ function trRender(){const t=val('trouble')||'pay',k=trKind();
   const was={};$('trBody').querySelectorAll('details').forEach(d=>was[d.dataset.k]=d.open);
   const det=(n,t,b,open)=>`<details class="more" data-k="${k+n}"${(was[k+n]??open)?' open':''}><summary>${t}</summary>${b}</details>`;
   $('trBody').innerHTML=(dl?'<div class="dl" id="trDl">'+dl+'</div>':'')+(back2(k)?'':'<div class="dl" id="trLim"></div>')+
-    det('r',L(c.calc?'Ваши права по закону':'Что говорит закон'),'<ul class="trl">'+rl+'</ul>',!c.calc)+det('s',L('Что делать по порядку'),'<ol class="trl">'+st+'</ol>')+
+    det('r',L(c.calc?'Ваши права по закону':'Что говорит закон'),'<ul class="trl">'+rl+'</ul>',!c.calc&&(k!=='injury'||innerWidth>=980))+det('s',L('Что делать по порядку'),'<ol class="trl">'+st+'</ol>')+
     (k==='final'||k==='fire'?'<div class="row"><button type="button" class="sec" id="trCalc">'+L('Посчитать долг с пеней')+'</button></div>':'');
   if($('trCalc'))$('trCalc').onclick=trToPay;
   limRender();$('trDateBox').classList.toggle('hide',!c.date);$('trDL').textContent=c.date?L(c.date):'';trCalcRender();
@@ -3020,11 +3123,14 @@ const rowParts=p=>{const r=rowOf(p);return r?{band:r.closest('.grp'),name:r.quer
 const topParts=()=>({band:document.querySelector('.apptop'),name:$('appT')});
 function leave(step){const inApp=!$('app').classList.contains('hide'),p=val('trouble')||'pay';
   go(()=>{goHome(step);if(step===2&&inApp)scrollTo(0,homeY)},inApp&&scrollY<200?topParts():{},()=>step===2&&inApp?rowParts(p):{})}
+// на телефоне главная показывает одну группу, остальные открываются кнопками над списком
+function gtSet(g){document.documentElement.dataset.gt=g;document.querySelectorAll('#gTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g))}
+$('gTabs').onclick=e=>{const b=e.target.closest('button');if(b)gtSet(b.dataset.g)};
 function renderCrumbs(){const c=$('crumbs');c.textContent='';
   const a=(t,step)=>{const e=document.createElement('a');e.href='#';e.textContent=t;e.onclick=ev=>{ev.preventDefault();leave(step)};return e};
   const sep=()=>document.createTextNode('›');
   const p=val('trouble')||'pay';$('appT').textContent=nb(L(PTITLE[p]));
-  document.documentElement.dataset.grp=(rowOf(p)||{closest:()=>({id:'g1'})}).closest('.grp').id;
+  gtSet(document.documentElement.dataset.grp=(rowOf(p)||{closest:()=>({id:'g1'})}).closest('.grp').id);
   const b=a('',2),x=document.createElement('span');x.textContent=L('Все проблемы');b.append(x);b.title=x.textContent;c.append(b)}
 function openProblem(p){navKeep();const e=document.querySelector(`input[name="trouble"][value="${p}"]`);
   if(!e.checked){e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))}else trRender();
@@ -3196,7 +3302,7 @@ $('lawDlg').addEventListener('click',e=>{if(e.target===$('lawDlg'))$('lawDlg').c
 function lawsOn(){pack('laws').then(()=>{lawLink(document.body);
   new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.isConnected)lawLink(n)}))).observe(document.body,{childList:true,subtree:true})})
   .catch(()=>addEventListener('online',lawsOn,{once:true}))}
-footRender();foldInit();
+footRender();foldInit();laterOpen();
 $('langBtn').onclick=()=>{const b=$('langBtn');b.disabled=true;
   pickLang(LANG==='kk'?'ru':'kk').catch(()=>toast('Қазақ тілі жүктелмеді. Интернетті тексеріңіз. · Казахский язык не загрузился, проверьте интернет.')).then(()=>{b.disabled=false})};
 if(LANG0==='kk'){const kk=()=>pickLang('kk').catch(()=>addEventListener('online',kk,{once:true})).then(()=>document.documentElement.classList.remove('boot-kk'));kk()}
@@ -3227,7 +3333,7 @@ navInit();
     const x=document.createElement('a');x.href='#';x.className='all';x.textContent=L('Все проблемы');x.onclick=e=>{e.preventDefault();leave(2)};toc.append(x);
     if(f>=0&&toc.children[f])toc.children[f].focus({preventScroll:true});size()}
   // высота закреплённой шапки: под неё не должны уезжать поля и заголовки
-  function size(){const st=innerWidth<980,a=st?document.querySelector('.apptop').offsetHeight:0,h=a+(st?toc.offsetHeight:0),l=document.querySelector('.flow').getBoundingClientRect().top+scrollY;
+  function size(){const st=innerWidth<980,a=0,h=a+(st?toc.offsetHeight:0),l=document.querySelector('.flow').getBoundingClientRect().top+scrollY;
     [['--ah',a],['--hh',h],['--lt',st&&scrollY<2?Math.round(l):null]].forEach(([n,v])=>{if(v!==null&&R.style.getPropertyValue(n)!==v+'px')R.style.setProperty(n,v+'px')})}
   const later=()=>{raf=raf||requestAnimationFrame(build)};
   new MutationObserver(later).observe($('app'),{subtree:true,childList:true,attributes:true,attributeFilter:['class','data-pane']});
@@ -3245,7 +3351,7 @@ navInit();
   if(LANG==='ru')document.querySelectorAll('#hProb .grp b,#hProb h3,#hProb h2').forEach(e=>{e.firstChild.nodeValue=nb(e.firstChild.nodeValue)});
   // тема: как на устройстве, светлая или тёмная
   const sel=$('themeSel'),own=R.dataset.theme||'',KEYT='zashchitnik_theme';let saved='';try{saved=localStorage.getItem(KEYT)||''}catch(e){}
-  const bar=v=>document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>{m.content=v==='light'||v==='auto'&&!i?'#f1f3f2':'#121415'});
+  const bar=v=>document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>{m.content=v==='light'||v==='auto'&&!i?'#e5eae8':'#0b0d0e'});
   const paint=v=>{if(v==='auto'){if(own&&own!==saved)R.dataset.theme=own;else delete R.dataset.theme}else R.dataset.theme=v;bar(v)};
   sel.value=saved||'auto';bar(sel.value);
   sel.onchange=()=>{const v=sel.value;try{v==='auto'?localStorage.removeItem(KEYT):localStorage.setItem(KEYT,v)}catch(e){}go(()=>paint(v))};
