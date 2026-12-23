@@ -8,7 +8,7 @@ const ROOT=path.resolve(__dirname,'../..'),HERE=f=>path.join(__dirname,f);
 const SITE='https://nikita50752-rgb.github.io/zashchitnik/'; // адрес сайта; сменится домен — поправить здесь и в index.html
 const DAY='2026-12-23'; // на этот день посчитаны примеры, он назван в текстах
 const DIR=['otvety','zhauaptar'],LANG=['ru','kk'],HASH=[['','#shagi','#zakon','#voprosy'],['','#qadamdar','#zan','#suraqtar']];
-const TEXTS=['teksty-dengi.js','teksty-dogovor.js','teksty-zdorove.js'];
+const TEXTS=['teksty-dengi.js','teksty-dogovor.js','teksty-zdorove.js','teksty-temy.js'];
 const W={ // общие слова страниц
  toc:[['Ответ','Жауап'],['Что делать','Не істеу керек'],['По закону','Заң бойынша'],['Вопросы','Сұрақтар']],
  short:['Коротко','Қысқаша'],time:['Сколько есть времени','Қанша уақыт бар'],ex:['Пример','Мысал'],steps:['Что делать по шагам','Не істеу керек: қадамдар'],
@@ -74,7 +74,7 @@ function inApp({i,DIR,HASH,W,LAW_PLUS}){
 }
 // считает примеры самим приложением
 function calcAll(){
-  const $=x=>document.getElementById(x),set=(k,v,vm)=>{TRF.forEach(f=>{if($(f)&&$(f).tagName!=='SELECT')$(f).value=''});if(vm)document.querySelector(`input[name=trVm][value=${vm}]`).checked=true;openProblem(k);for(const x in v)$(x).value=v[x];return trCalcVals()};
+  const $=x=>document.getElementById(x),set=(k,v,vm)=>{TRF.forEach(f=>{if($(f)&&$(f).tagName!=='SELECT')$(f).value=''});if(vm)document.querySelector(`input[name=trVm][value=${vm}]`).checked=true;KPAR[k]?openProblem(KPAR[k],k):openProblem(k);for(const x in v)$(x).value=v[x];return trCalcVals()};
   const M={ru:MG,kk:MONKK};
   window.AX={fmt,rate:($('rate').value||String(15.75)).replace('.',','),mrp:y=>MRPY[y],calc:set,env:trEnvLoss,addWork:(d,n)=>iso(addWork(pd(d),n)),
     day:(s,l)=>{const d=pd(s);return l==='kk'?d.getFullYear()+' жылғы '+d.getDate()+' '+M.kk[d.getMonth()]:d.getDate()+' '+M.ru[d.getMonth()]+' '+d.getFullYear()+' года'},
@@ -193,6 +193,7 @@ async function build(chromium){
     g.on('pageerror',e=>errs.push(e.message));await g.clock.setFixedTime(new Date(DAY+'T12:00:00+05:00'));
     await g.goto(`http://localhost:${srv.address().port}/?lang=ru`);
     await g.waitForFunction(()=>typeof navOn!=='undefined'&&navOn&&typeof LAWDB!=='undefined'&&LAWDB&&document.querySelector('.lawa'));
+    await g.evaluate(()=>pack('temy')); // тексты новых тем приложение загружает отдельно
     for(const f of TEXTS)await g.addScriptTag({content:fs.readFileSync(HERE(f),'utf8')});
     await g.evaluate(calcAll);
     const o=[await g.evaluate(inApp,{i:0,DIR,HASH,W,LAW_PLUS})];
