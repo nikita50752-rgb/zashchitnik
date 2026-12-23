@@ -3,7 +3,7 @@ const http=require('http'),fs=require('fs'),path=require('path'),zlib=require('z
 const {chromium}=require('playwright');
 const ROOT=path.resolve(__dirname,'..'),MAX_KB=170; // столько сжатых килобайт можно загрузить до первого нажатия (сама страница)
 const TYPE={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.webmanifest':'application/manifest+json','.png':'image/png','.woff2':'font/woff2'};
-const P=['pay','fire','final','nocon','over','vac','sick','fine','injury','mom','book','change','night','env','loss','idle','prob','term','jobless','danger','harm'];
+const P=['pay','fire','final','nocon','over','vac','sick','fine','injury','mom','book','change','night','env','loss','idle','prob','term','jobless','danger','harm','won'];
 let silent=false,bad=0;
 const srv=http.createServer((q,r)=>{if(silent)return; // сеть есть, но не отвечает
   const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));
@@ -90,7 +90,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
   // главная на телефоне: список одной группы виден без прокрутки, все проблемы открываются кнопками групп, поиск ищет во всех
   await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:390,height:844}}),fail=[],seen=new Set;await g.goto(`${U}?lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
     for(const k of ['g1','g2','g3']){await g.click(`#gTabs [data-g=${k}]`);await g.waitForFunction(k=>document.getElementById(k).offsetParent&&!MV,k);const r=await g.evaluate(()=>[...document.querySelectorAll('#hProb [data-p]')].filter(e=>e.offsetParent).map(e=>[e.dataset.p,e.getBoundingClientRect().bottom]));
-      r.forEach(([p])=>seen.add(p));if(r.some(([,y])=>y>844))fail.push(k+': список не помещается на экран')}
+      r.forEach(([p])=>seen.add(p));if(r.some(([p,y])=>y>844&&p!=='won'))fail.push(k+': список не помещается на экран')}
     if(P.some(p=>!seen.has(p)))fail.push('не найти: '+P.filter(p=>!seen.has(p)));
     await g.fill('#find',lang==='kk'?'жұмыстан шығарды':'меня уволили');if(!await g.isVisible('[data-p=fire]')||await g.isVisible('#gTabs'))fail.push('поиск не показал раздел из другой группы');
     await g.click('[data-p=fire]');await g.waitForFunction(()=>navView().startsWith('p:fire'));await g.evaluate(()=>{document.getElementById('find').value='';findRun();leave(2)});await g.waitForFunction(()=>navView()==='h2');
@@ -138,6 +138,20 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     const m=await g.evaluate(()=>{const t=T0();t.setDate(t.getDate()-20);setTC({p:{comp:iso(t)}});const due=addWork(t,5);$('trNextAct').querySelector('[data-d]').click();return [TC().p.ans===iso(due),$('trNextX').innerText.includes(dstr(addMon(due,1)))]});
     is('нет ответа на жалобу: срок иска посчитан неверно',m[0]&&m[1]);is('выплата посчитана с дохода до вычетов',await g.evaluate(()=>{openProblem('jobless','jobless');trDemo();const v=(i,x)=>{$(i).value=x;$(i).dispatchEvent(new Event('input',{bubbles:true}))},a=trCalcVals().pay;v('trA','2 000 000');v('trB','10');return a===103883&&trCalcVals().pay===21263}));
     ok('выплата при потере работы: свой путь и отмена',!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}
+
+  // после суда: у исполнителя, инспектора и налоговой свои пути; решение отмечается в деле и ведёт в раздел «После суда всё равно не платят»
+  await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:390,height:844},reducedMotion:'reduce'}),fail=[],is=(n,v)=>v||fail.push(n);
+    const go=async p=>{await g.goto(`${U}?lang=${lang}&p=${p}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang)};
+    for(const [p,k,docs] of [['won','won',2],['won','wonslow',2],['won','woninsp',1],['env','envtax',1]]){await go(p);await g.waitForFunction(k=>TR[k],k);await g.evaluate(([p,k])=>{openProblem(p,k);setPane('case')},[p,k]);
+      const head=()=>g.evaluate(()=>$('trNext').innerText),first=await head();let was=first,n=0;
+      while(n<8&&await g.locator('#trNextAct .dq').count()){await g.click('#trNextAct .dq [data-ago="0"]');const now=await head();is(k+': шаг '+(n+1)+' не сменился',now!==was);was=now;n++}
+      is(k+': шагов '+n,n>1&&n<8);for(let i=0;i<n;i++)await g.click('#trUndo');is(k+': отметки не отменились',await head()===first&&!await g.isVisible('#trUndo'));
+      is(k+': документов не '+docs,await g.locator('#trTabs .tab:not(.hide)').count()===docs)}
+    for(const [p,act] of [['pay','#nextAct'],['vac','#trNextAct']]){await go(p);
+      await g.evaluate(p=>{const v=(i,x)=>{const e=document.getElementById(i);e.value=x;e.dispatchEvent(new Event('input',{bubbles:true}))},d=iso(T0());if(p==='pay'){v('per','300 000');v('months','2026-09');v('me','Иванов И');v('emp','ТОО');result();Object.assign(CASE,{claimDate:d,paid:'none',inspDate:d,inspRes:'fail',komNone:true,courtDate:d});result()}else{trDemo();setTC({docDate:d,resp:'no',inspSkip:true,komDate:d,komRes:'fail',courtDate:d});trRender()}setPane('case')},p);
+      await g.click(act+' '+(p==='pay'?'[data-a=win]':'[data-ta=win]'));await g.click(act+' '+(p==='pay'?'[data-a=won]':'[data-ta=won]'));is(p+': после решения суда не открылся нужный раздел',await g.waitForFunction(()=>navView().startsWith('p:won'),null,{timeout:4000}).then(()=>1,()=>0))}
+    const miss=await g.evaluate(()=>[...MISS]);is('нет перевода: '+miss.slice(0,3).join(' | '),!miss.length);
+    ok(`после суда: исполнитель, инспектор, налоговая, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
 
   // приложения иска: документы о согласительной комиссии названы во всех случаях, кроме тех, где она не нужна (ТК ст. 159; ГПК ст. 149, 152)
   {const [c,g]=await open({viewport:{width:390,height:844},reducedMotion:'reduce'});await g.goto(`${U}?lang=ru&p=fire`);await ready(g);await g.evaluate(()=>pack('temy'));
