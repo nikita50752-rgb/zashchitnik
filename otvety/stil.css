@@ -220,6 +220,7 @@ input[type=radio]::before{width:8px;height:8px;border-radius:50%}
 input[type=checkbox]::before{-webkit-mask:var(--check) center/contain no-repeat;mask:var(--check) center/contain no-repeat}
 input[type=radio]:checked,input[type=checkbox]:checked{background:var(--acc);border-color:var(--acc)}
 input:checked::before{transform:none}
+select{height:auto;white-space:normal;text-overflow:ellipsis}.dsel select{white-space:nowrap}
 .dsel{display:flex;flex-wrap:wrap;gap:8px}.dsel select{flex:1 1 0;width:auto;min-width:min-content}.dsel select:nth-of-type(2){flex-grow:1.4}
 .dsel select{padding:13px 22px 13px 11px;background-position:right 13px center,right 8px center}
 @media (min-width:700px){.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}

@@ -3,7 +3,7 @@ const http=require('http'),fs=require('fs'),path=require('path'),zlib=require('z
 const {chromium}=require('playwright');
 const ROOT=path.resolve(__dirname,'..'),MAX_KB=170; // столько сжатых килобайт можно загрузить до первого нажатия (сама страница)
 const TYPE={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.webmanifest':'application/manifest+json','.png':'image/png','.woff2':'font/woff2'};
-const P=['pay','fire','final','nocon','over','vac','sick','fine','injury','mom','book','change','night','env','loss','idle','prob','term','jobless','danger','harm','won','insno'];
+const P=['pay','fire','final','nocon','over','vac','sick','fine','injury','mom','book','change','night','env','loss','idle','prob','term','jobless','danger','harm','trip','hire','spec','won','insno'];
 let silent=false,bad=0;
 const srv=http.createServer((q,r)=>{if(silent)return; // сеть есть, но не отвечает
   const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));
@@ -156,6 +156,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
   // приложения иска: документы о согласительной комиссии названы во всех случаях, кроме тех, где она не нужна (ТК ст. 159; ГПК ст. 149, 152)
   {const [c,g]=await open({viewport:{width:390,height:844},reducedMotion:'reduce'});await g.goto(`${U}?lang=ru&p=fire`);await ready(g);await g.evaluate(()=>pack('temy'));
     const r=await g.evaluate(()=>{const bad=[];let n=0;Object.keys(TR).filter(k=>!TR[k].solo).forEach(k=>{openProblem(KPAR[k]||k,k);trDemo();
+      if(TR[k].noKom&&/комисси/.test($('trLim').textContent))bad.push(k+': комиссии нет, а срок назван и для неё');
       [[{},TR[k].noKom?null:/заявления в согласительную комиссию/],[{komNone:true},TR[k].noKom?null:/документ об отсутствии согласительной комиссии/],[{komEx:'micro'},null]].forEach(([x,w])=>{Object.assign(TC(),{komNone:false,komEx:''},x);n++;
         const t=trCourt(trF()).match(/Приложения:.*/)[0];if(w?!w.test(t)||x.komNone&&/решение/.test(t):/согласительн/.test(t))bad.push(k+' '+JSON.stringify(x)+': '+t.slice(0,300))})});return {bad,n}});
     ok('иск: приложения о согласительной комиссии',r.n>100&&!r.bad.length&&!g.bad.length,[r.n,...r.bad.slice(0,6),...g.bad].join('\n   '));await c.close()}
