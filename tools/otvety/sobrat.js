@@ -73,7 +73,7 @@ function inApp({i,DIR,HASH,W,LAW_PLUS}){
   lawOpen(['tk113']);const lawNote=$('lawNote').textContent,lawGo=document.querySelector('.lawgo').textContent,close=$('lawClose').textContent;dlg.close();
   const day=dayT(DATES.laws),names=['Деньги','Увольнение и договор','Здоровье и семья'].map(x=>L(x));
   return {D,bad:[...bad,...[...(window.MISS||[])].map(x=>'нет перевода: '+x)],T:{info,theme,themeNote,done,lawNote,lawGo,close,back:L('Назад')},
-    W:{groups:names,ver:$('fVer').textContent,own:$('fOwn').textContent,theme:L('Тема'),small:L('Помощь работникам в Казахстане'),faq:L('Частые вопросы'),home:L('Все проблемы'),site:L('О сайте'),
+    W:{groups:names,ver:$('fVer').textContent,own:$('fOwn').textContent,theme:L('Тема'),small:L('Ваши права в Казахстане'),faq:L('Частые вопросы'),home:L('Все проблемы'),site:L('О сайте'),
       note:kk?`Заңдар ${day} күні салыстырылды. Бұл мәтінді заңгер тексерген жоқ: сот алдында құжаттарды заңгерге көрсетіңіз.`:`Законы сверены ${day}. Юрист этот текст не проверял: перед судом покажите документы юристу.`},
     LIST:OTVETY.map(p=>({k:p.k,g:p.g,app:[p.app,p.app2].find(k=>k&&(PTITLE[k]||typeof KPAR!=='undefined'&&KPAR[k]))||'',slug:p.slug,h:p.h,t:p.t,d:p.d,s:p.s,btn:p.btn}))};
 }
@@ -174,7 +174,7 @@ const page=(p,i,o)=>{const W2=o.W,up='../../',app=`${up}?${p.app?`p=${p.app}&amp
 </main>`})};
 const list=(i,o)=>{const W2=o.W,up='../',G=['g1','g2','g3'];
   return html({i,up,W2,url:DIR[i]+'/',alt:DIR[1-i]+'/',title:W.title[i]+' | '+W.brand[i],desc:W.desc[i],crumbs:[[W.brand[i],''],[W.all[i],DIR[i]+'/']],
-    body:`<main id="home"><div class="hstep" id="hProb">
+    body:`<main id="home"><div class="hstep" id="hProb" data-v="menu">
 <div class="hero"><h1>${W.h1[i]}</h1><p>${W.sub[i]}</p></div>
 <div class="cont"><a class="go1" data-app href="${up}?lang=${LANG[i]}"><span><b>${W.app[i]}</b><small>${W.appS[i]}</small></span></a></div>
 <div class="gtabs" id="gTabs">${G.map((g,n)=>`<button type="button" class="${g}" data-g="${g}" aria-pressed="${!n}">${W2.groups[n]}</button>`).join('')}</div>
