@@ -45,8 +45,24 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
 
   // удаление данных
   {const [c,g]=await open();await g.goto(U+'?p=over');await ready(g);await g.click('#toc [data-w0=doc]');await g.fill('#trMe','Иванов Иван');await g.click('#wipeBtn');
+    await g.click('#wipeBtn');const kept=await g.evaluate(()=>/Иванов/.test(JSON.stringify(localStorage)));await g.waitForTimeout(800); // случайное двойное нажатие ничего не стирает
     await Promise.all([g.waitForEvent('load'),g.click('#wipeBtn')]);await ready(g);
-    ok('«Удалить мои данные» стирает всё',await g.evaluate(()=>!/Иванов/.test(JSON.stringify(localStorage))&&!document.getElementById('trMe').value));await c.close()}
+    ok('«Удалить мои данные» стирает всё, но не с двойного нажатия',kept&&await g.evaluate(()=>!/Иванов/.test(JSON.stringify(localStorage))&&!document.getElementById('trMe').value));await c.close()}
+
+  // то, на чём споткнулись тестировщики 24.12.2026
+  {const [c,g]=await open(),fail=[],is=(n,v)=>v||fail.push(n);await g.goto(U+'?p=over');await ready(g);
+    for(const [x,want] of [['300000,50',300001],['300 000,00',300000],['300.000',300000],['1 250 000',1250000]]){await g.fill('#trSal','');await g.type('#trSal',x);const n=await g.evaluate(()=>n0('trSal'));is('сумма «'+x+'» прочитана как '+n,n===want)}
+    // ответ в списке выбирает только человек: до этого документа нет
+    await g.evaluate(()=>pack('temy'));const R=await g.evaluate(()=>{const out=[];for(const k of Object.keys(TR)){openProblem(KPAR[k]||k,k);if(!TR[k].calc||!TR[k].calc.show().opt)continue;setPane('doc');out.push([k,$('trOptS').value===''&&!$('trNeed').classList.contains('hide')&&!$('trDoc').offsetParent])}return out});
+    is('выбрано за человека: '+R.filter(x=>!x[1]).map(x=>x[0]),R.length>20&&R.every(x=>x[1]));
+    // конец раньше начала: ни дат, ни мусора в документах
+    const B=await g.evaluate(()=>{const out=[];for(const k of Object.keys(TR)){openProblem(KPAR[k]||k,k);trDemo();const p=TR[k].calc&&TR[k].calc.show().per;if(!p||!p[1])continue;$('trP1').value='2026-12-20';$('trP2').value='2026-12-01';trRender();document.querySelectorAll('#trTabs .tab:not(.hide)').forEach(t=>{t.click();if(/undefined|NaN|\(-|с 20\.12\.2026 по 01\.12\.2026/.test($('trDoc').textContent))out.push(k+' '+t.dataset.k)})}return out});
+    is('даты наоборот попали в документ: '+B,!B.length);
+    // праздники в отпуск не входят (ТК ст. 90): 1, 7 и 9 мая
+    is('праздники в отпуске',await g.evaluate(()=>{openProblem('vac','vac');trDemo();$('trP1').value='2027-05-01';$('trP2').value='2027-05-14';return trCalcVals().cal})===11);
+    // поиск открывает найденный случай
+    await g.evaluate(()=>leave(2));await g.waitForSelector('#find',{state:'visible'});for(const [q,k] of [['няня','nanny'],['начальник орёт','mobb'],['не берут на работу','hire'],['курьер','nocapp'],['работаю за двоих','overtwo'],['дистанция','']]){await g.fill('#find',q);const x=await g.evaluate(()=>[...document.querySelectorAll('#hProb.q .tile:not(.hide)')].map(e=>e.dataset.k||e.dataset.p));is('поиск «'+q+'»: '+x,k?x.length===1&&x[0]===k:!x.length)}
+    ok('суммы, даты, списки и поиск после проверки людьми',!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}
 
   // адреса инспекций труда: все регионы, на двух языках, регион берётся из того, что вписано о работодателе
   await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open(),fail=[],is=(n,v)=>v||fail.push(n);await g.goto(`${U}?p=vac&lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
@@ -124,7 +140,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
       await g.click(undo);is(p+': отметка не отменилась',!await mark());
       await g.click(act+' .dq [data-ago=""]');is(p+': «Другой день» не открыл списки',await g.isVisible(act+' .dsel'));await g.click(act+' .dq [data-ago="0"]');is(p+': «Сегодня» не отметило день',await mark());
       await g.click('#crumbs a');await g.waitForFunction(()=>navView()==='h2');is(p+': на главной нет дела',await g.isVisible(`#contL [data-p0=${p}]`));await g.click(`#contL [data-p0=${p}]`);await g.waitForFunction(()=>PANE==='case');
-      await g.click(again);is(p+': дело стёрлось с первого нажатия',await mark());await g.click(again);is(p+': дело не стёрлось',!await mark()&&!await g.evaluate(p=>CASES[p],p));is(p+': пропало имя',await g.evaluate(()=>document.getElementById('me').value||document.getElementById('trMe').value))}
+      await g.click(again);is(p+': дело стёрлось с первого нажатия',await mark());await g.waitForTimeout(800);await g.click(again);is(p+': дело не стёрлось',!await mark()&&!await g.evaluate(p=>CASES[p],p));is(p+': пропало имя',await g.evaluate(()=>document.getElementById('me').value||document.getElementById('trMe').value))}
     const miss=await g.evaluate(()=>[...MISS]);is('нет перевода: '+miss.slice(0,3).join(' | '),!miss.length);
     ok(`путь дела и «Мои дела», ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
 
@@ -202,9 +218,9 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
       is(p+': в папке не то: '+names.join(', '),names.length===4&&names[0]==='Опись доказательств.docx'&&names.some(n=>/^1\. .*\.pdf$/.test(n))&&names.some(n=>/^1\. .*\.txt$/.test(n))&&names.some(n=>/^Оригиналы фото\/1\. .*\.png$/.test(n)));
       is(p+': шире экрана',await g.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))}
     const count=()=>g.evaluate(()=>[evN('pay'),evN('over')].join());
-    await g.evaluate(()=>setPane('case'));await g.click('#trReset');await g.click('#trReset');is('«Начать заново» не стёрло файлы дела или стёрло чужие: '+await count(),await g.waitForFunction(()=>evN('over')===0&&evN('pay')===2,null,{timeout:3000}).then(()=>1,()=>0));
+    await g.evaluate(()=>setPane('case'));await g.click('#trReset');await g.waitForTimeout(800);await g.click('#trReset');is('«Начать заново» не стёрло файлы дела или стёрло чужие: '+await count(),await g.waitForFunction(()=>evN('over')===0&&evN('pay')===2,null,{timeout:3000}).then(()=>1,()=>0));
     const miss=await g.evaluate(()=>[...MISS]);is('нет перевода: '+miss.slice(0,3).join(' | '),!miss.length);
-    await g.click('#wipeBtn');await Promise.all([g.waitForEvent('load'),g.click('#wipeBtn')]);await ready(g);await go('pay');is('«Удалить мои данные» оставило файлы',await count()==='0,0'&&await g.evaluate(()=>new Promise(d=>{const r=indexedDB.open('zashchitnik');r.onsuccess=()=>{const q=r.result.transaction('data').objectStore('data').count();q.onsuccess=()=>d(!q.result)}})));
+    await g.click('#wipeBtn');await g.waitForTimeout(800);await Promise.all([g.waitForEvent('load'),g.click('#wipeBtn')]);await ready(g);await go('pay');is('«Удалить мои данные» оставило файлы',await count()==='0,0'&&await g.evaluate(()=>new Promise(d=>{const r=indexedDB.open('zashchitnik');r.onsuccess=()=>{const q=r.result.transaction('data').objectStore('data').count();q.onsuccess=()=>d(!q.result)}})));
     ok(`доказательства: файлы, папка, удаление, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
 
   // доказательства во всех разделах и случаях: у каждого пункта есть пояснение и перевод, статьи нажимаются, самое нужное открыто

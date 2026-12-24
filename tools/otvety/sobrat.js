@@ -74,7 +74,7 @@ function inApp({i,DIR,HASH,W,LAW_PLUS}){
   const day=dayT(DATES.laws),names=['Деньги','Увольнение и договор','Здоровье и семья'].map(x=>L(x));
   return {D,bad:[...bad,...[...(window.MISS||[])].map(x=>'нет перевода: '+x)],T:{info,theme,themeNote,done,lawNote,lawGo,close,back:L('Назад')},
     W:{groups:names,ver:$('fVer').textContent,own:$('fOwn').textContent,theme:L('Тема'),small:L('Помощь работникам в Казахстане'),faq:L('Частые вопросы'),home:L('Все проблемы'),site:L('О сайте'),
-      note:kk?`Заңдар ${day} салыстырылды. Бұл мәтінді заңгер тексерген жоқ: сот алдында құжаттарды заңгерге көрсетіңіз.`:`Законы сверены ${day}. Юрист этот текст не проверял: перед судом покажите документы юристу.`},
+      note:kk?`Заңдар ${day} күні салыстырылды. Бұл мәтінді заңгер тексерген жоқ: сот алдында құжаттарды заңгерге көрсетіңіз.`:`Законы сверены ${day}. Юрист этот текст не проверял: перед судом покажите документы юристу.`},
     LIST:OTVETY.map(p=>({k:p.k,g:p.g,app:[p.app,p.app2].find(k=>k&&(PTITLE[k]||typeof KPAR!=='undefined'&&KPAR[k]))||'',slug:p.slug,h:p.h,t:p.t,d:p.d,s:p.s,btn:p.btn}))};
 }
 // считает примеры самим приложением
@@ -99,7 +99,7 @@ function css(parts){
   .card>p{margin:0 0 12px}.card>p:last-child{margin-bottom:0}.card h2+p.hint{margin-top:0}
   .dl p{margin:4px 0 0}.sum .hint{margin-top:4px}.st .stb{line-height:1.5}
   [data-pane]>.note{display:block}
-  .near{margin-bottom:14px}.near h2{font-size:17px;letter-spacing:0;margin:8px 4px 8px}.near .go1{margin-bottom:8px}
+  .near{margin-bottom:14px}.near h2{font-size:1.0625rem;letter-spacing:0;margin:8px 4px 8px}.near .go1{margin-bottom:8px}
   #trFlow:not([data-pane])~.dock{position:static}
   @media (max-width:699px){.hero p:last-child{margin-bottom:14px}}
   @media (max-width:979px){a.cta:active,a.go1:active{transform:scale(.985)}}`;
