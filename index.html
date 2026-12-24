@@ -3333,8 +3333,8 @@ const ALLFAQ=[['Мне нет 18. Права те же?','Да, и защита 
 const faqP=(a,x)=>(typeof a==='function'?a():L(a)).split('\n').map(t=>`<p${x||''}>${esc(t)}</p>`).join('');
 function trFaqRender(){const k=tcK(),F=(TFAQ[k]||[]).concat(isFire(k)||TR[k].solo||TR[k].noKom?[]:KOMFAQ,isDebt(k)?[]:ALLFAQ);$('trFaqCard').classList.toggle('hide',!F.length);
   $('trFaq').innerHTML=F.map(([q,a])=>`<details><summary>${esc(L(q))}</summary>${faqP(a,' class="hint" style="margin:6px 0 10px"')}</details>`).join('')}
-// быстрая проверка в новых случаях: chk — [ключ, вопрос, ответ в пользу работника, что это значит, фраза для документов, для каких вариантов не спрашивать]
-const chkList=k=>(TR[k].chk||[]).filter(x=>!(x[5]&&x[5].includes(optV())));
+// быстрая проверка в новых случаях: chk — [ключ, вопрос, ответ в пользу работника, что это значит, фраза для документов, для каких вариантов не спрашивать, когда засчитывать ответ, когда показывать вопрос]
+const chkList=k=>(TR[k].chk||[]).filter(x=>!(x[5]&&x[5].includes(optV()))&&(!x[7]||x[7]()));
 const chkHit=k=>{const q=TC().fq||{};return chkList(k).filter(x=>x[2]!=='-'&&q[x[0]]===x[2]&&(!x[6]||x[6]()))};
 // фраза может быть функцией: w — 'insp' для жалобы, 'court' для иска
 const chkDoc=(k,w)=>chkHit(k).map(x=>typeof x[4]==='function'?x[4](w):x[4]).filter(Boolean);
