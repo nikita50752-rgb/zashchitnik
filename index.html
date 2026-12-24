@@ -438,7 +438,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
 
   /* подвал: ссылки ровной сеткой, под ними мелкие сведения о сайте */
   .foot{margin:40px 0 0;padding:20px var(--g) max(30px,env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:14px;color:var(--muted);line-height:1.5}
-  .flinks{display:flex;flex-wrap:wrap;gap:4px 28px}@media (min-width:980px){#fMore{display:none}#wipeBtn{order:1}}
+  .flinks{display:flex;flex-wrap:wrap;gap:4px 28px}
   .flinks button,.flinks a{flex:none;display:flex;align-items:center;min-height:44px;max-width:100%;padding:0;border:0;border-radius:0;background:none;color:var(--ink);font:500 15px/1.3 var(--body);text-align:left}
   .flinks button:hover,.flinks a:hover{background:none;color:var(--acc);text-decoration:none}.flinks button[data-sure="1"]{color:var(--bad)}
   .fsmall{margin-top:10px;font-size:13.5px}.fsmall p{margin:0 0 2px;max-width:none}
@@ -459,6 +459,8 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   #lawDlg h4{margin:16px 0 4px;font-size:16px;font-weight:600}
   #lawDlg .lawgo{display:inline-block;font-weight:600;padding:8px 0;margin-bottom:14px}
   #lawDlg .lawgo+h3{border-top:1px solid var(--line);padding-top:18px}
+  .fqs{margin-top:-4px}.fqs details{border-bottom:1px solid var(--line);padding:5px 0}.fqs summary{font-weight:600}#lawDlg .fqs p{margin:2px 0 10px}
+  .fql{display:grid;margin:14px 0 18px}.fql button,.fql a{display:flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--acc);font:500 15.5px/1.3 var(--body);text-align:left}.fql button:hover{background:none;text-decoration:underline;text-underline-offset:3px}
   #lawDlg #lawNote{font-size:14px;color:var(--muted)}
   #lawDlg .adrT a{display:flex;align-items:center;min-height:44px;font-weight:600}#lawDlg .adrT span{display:block;font-size:14.5px;color:var(--muted)}#lawDlg #adrB{margin-top:18px}#lawDlg #adrB .lawgo{margin-bottom:4px}
   /* выбор темы: у каждой свой образец */
@@ -524,10 +526,9 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
     .flinks,.inapp .head::before,.tabs:has(>.oth){border:1px solid var(--line);border-radius:18px;background:var(--surface)}
     .flinks,.tabs:has(>.oth){display:block;overflow:hidden}
     .flinks button,.flinks a,.inapp .head #themeBtn,.inapp .head #langBtn,.tabs:has(>.oth)>button{display:flex;align-items:center;gap:10px;width:100%;max-width:none;min-height:50px;margin:-1px 0 0;padding:9px 16px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font:500 15.5px/1.3 var(--body);text-align:left;overflow-wrap:anywhere}
-    .flinks>.hide,.flinks:not(.open)>.fm{display:none}
-    .flinks>.fm{padding-left:30px;font-weight:400}
+    .flinks>.hide,.flinks>#fOtv{display:none}
     .flinks>*::after,.inapp .head #langBtn::after,.tabs:has(>.oth)>.oth::after,.tabs:has(>.oth)>.on::after{content:"";flex:none;width:15px;height:15px;margin-left:auto;background:var(--muted);-webkit-mask:var(--chev) center/contain no-repeat;mask:var(--chev) center/contain no-repeat;transform:rotate(-90deg)}
-    .flinks>#fMore::after,.tabs:has(>.oth)>.oth::after{transform:none}.flinks.open>#fMore::after{transform:rotate(180deg)}
+    .tabs:has(>.oth)>.oth::after{transform:none}
     .flinks>#instBtn::after,.flinks>#wipeBtn::after{display:none}
     .tabs:has(>.oth)>.on{background:var(--acc-soft);font-weight:600}
     .tabs:has(>.oth)>.on::after{width:18px;height:18px;background:var(--acc);-webkit-mask-image:var(--check);mask-image:var(--check);transform:none}
@@ -1116,14 +1117,11 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
 <footer class="foot">
   <nav class="flinks" aria-label="О сайте">
     <button type="button" class="hide" id="instBtn">Установить на телефон</button>
-    <a id="fOtv" href="otvety/">Ответы на вопросы</a>
+    <button type="button" data-info="faq">Частые вопросы</button>
+    <a id="fOtv" href="otvety/">Ответы о работе</a>
     <button type="button" data-info="adr">Адреса инспекций труда</button>
+    <a class="hide" id="fMail">Написать</a>
     <button type="button" id="wipeBtn">Удалить мои данные</button>
-    <button type="button" id="fMore" aria-expanded="false">Условия и источники</button>
-    <button type="button" class="fm" data-info="terms">Условия использования</button>
-    <button type="button" class="fm" data-info="data">О ваших данных</button>
-    <button type="button" class="fm" data-info="src">Источники и методика</button>
-    <a class="fm hide" id="fMail">Написать</a>
   </nav>
   <p class="tip hide" id="instTip"></p>
   <div class="fsmall">
@@ -3080,7 +3078,6 @@ function navFocus(){const h=[...document.querySelectorAll('#home h2,#app h2')].f
 /* ---------- установка на телефон и удаление своих данных ---------- */
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent),APPED=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
 function instShow(){$('instBtn').classList.toggle('hide',APPED||!(window.BIP||IOS||matchMedia('(pointer:coarse)').matches))}
-$('fMore').onclick=()=>{const b=$('fMore'),o=b.parentNode.classList.toggle('open');b.setAttribute('aria-expanded',o)};
 $('instBtn').onclick=async()=>{const p=window.BIP;if(!p){$('instTip').textContent=L(IOS?'В Safari нажмите «Поделиться», потом «На экран „Домой“». Данные дела вписывайте уже там: сам Safari стирает их, если не открывать сайт 7 дней.':'Откройте меню браузера и выберите «Добавить на главный экран» или «Установить приложение». Защитник работает и без интернета.');$('instTip').classList.toggle('hide');return}
   window.BIP=null;try{await p.prompt()}catch(e){}instShow()};
 addEventListener('appinstalled',()=>{window.BIP=null;$('instBtn').classList.add('hide')});
@@ -3669,10 +3666,25 @@ const INFO={
   [L('Законы и правила'),['Трудовой кодекс РК от 23.11.2015 № 414-V (редакция на 07.09.2026).','Нормативные постановления Конституционного Суда № 81-НП от 08.06.2026 и № 88-НП от 12.06.2026.','КоАП РК (ст. 86, 87, 91, 92, 93, 94, 98, 230, 279, 462, 669), ГПК РК (ст. 148, 239, 241, 242, 243, 403), АППК РК (ст. 63, 65, 73, 76, 80, 91, 92, 93, 99, 100, 136), Налоговый кодекс РК 2025 г. (ст. 361, 440, 668).','Гражданский кодекс РК (ст. 187, 935, 937, 938, 940, 941, 946, 951), Закон РК «Об обязательном страховании работника от несчастных случаев» (ст. 19, 20): вред здоровью и гибель на работе.','Социальный кодекс РК (ст. 78, 82, 85, 99, 109, 113, 115, 116, 118, 245, 246, 248, 256, 262): выплата при потере работы, декрет, взносы.','Закон РК «О государственных и социально ответственных услугах» (ст. 25), Правила № 237 от 22.06.2023 (п. 33, 35, 58) и № 214 от 09.06.2023 (п. 53): выплата при потере работы, жалобы.','Нормативное постановление Верховного Суда РК № 1 от 28 ноября 2024 года: трудовые споры.','Закон РК «Об исполнительном производстве и статусе судебных исполнителей» от 02.04.2010 № 261-IV, приказ № 652 от 29.12.2015, Уголовный кодекс РК (ст. 430): исполнение решений суда и предписаний.','Приказ № 1033 от 28.12.2015 (редакция на 06.11.2026): болезни, при которых место работы сохраняют дольше двух месяцев.','Приказ № 1053 от 28.12.2015: список вредных производств. Приказ № ҚР ДСМ-15 от 16.02.2022: нормы температуры на рабочем месте.','Единые правила исчисления средней заработной платы (приказ МЗСР РК № 908 от 30.11.2015) — отпускные, больничный, прогул.','Закон РК «О Национальном архивном фонде и архивах» (ст. 8): справки о работе в закрывшейся компании.','Правила ЕСУТД (приказ № 353 от 03.09.2020), Закон «О реабилитации и банкротстве», Закон «Об адвокатской деятельности и квалифицированной юридической помощи», Договор о ЕАЭС.'].map(x=>L(x))],
   [L('Суммы и ставки'),['МРП: 2026 год — 4 325 ₸, 2027 год — 4 693 ₸. Минимальная зарплата: 2026 год — 85 000 ₸, 2027 год — 110 000 ₸ (законы о республиканском бюджете).','Пособия семьям с детьми в 2027 году считают по прежнему МРП, 4 325 ₸ (ст. 11 Закона о республиканском бюджете на 2027–2029 годы).','Базовая ставка Национального Банка — 15,75% (решение от 04.12.2026).','Выплаты ГФСС (декрет, уход за ребёнком) — по формулам с gov.kz; точную сумму назначает фонд.'].map(x=>L(x))],
   [L('Как считаем'),L('Расчёты примерные: точные суммы зависят от ваших документов. Если норму не удалось подтвердить, номер статьи не указан.')]]]};
-function infoOpen(k){const d=$('lawDlg'),b=$('lawBody'),[t,P]=INFO[k](),add=(n,x)=>{const e=document.createElement(n);e.textContent=x;b.append(e)};
+// частые вопросы о сайте: ответы свёрнуты, под ними полные тексты
+INFO.faq=()=>[L('Частые вопросы о сайте'),[
+  [L('Это бесплатно?'),L('Да. Регистрации, оплаты и рекламы нет.')],
+  [L('Кто увидит мои данные?'),L('Никто, кроме вас. Всё, что вы вписываете, и файлы хранятся только в браузере на вашем устройстве. Данные уйдут, только если вы сами отправите документ или файл.')],
+  [L('Сохранится ли моё дело?'),L('Да, на этом же устройстве и в этом же браузере. На другом телефоне его не будет. Браузер может стереть данные, если мало места, а Safari стирает, если не открывать сайт 7 дней. Скачивайте документы и храните оригиналы.')],
+  [L('Как удалить мои данные?'),L('В самом низу страницы нажмите «Удалить мои данные». Сделайте это, если телефон чужой или общий. Восстановить удалённое нельзя.')],
+  [L('Сайт заменяет юриста?'),L('Нет. Он помогает разобраться, посчитать и составить документ. Если спор об увольнении, травме или большой сумме, покажите документы юристу.')],
+  [L('Можно ли верить суммам и статьям?'),L`Статьи сверены с adilet.zan.kz ${dayT(DATES.laws)}, но законы меняются: перед подачей откройте статью на сайте закона. Суммы примерные. Юрист тексты не проверял.`],
+  [L('Кто сделал сайт?'),L('Код, тексты и дизайн созданы с помощью ИИ под управлением владельца. Во время работы сайт ИИ не использует: ответы написаны заранее и одинаковы для всех.')],
+  [L('Работает ли он без интернета?'),L('Да, если вы уже открывали его на этом устройстве. Ссылки на другие сайты без интернета не откроются.')],
+  [L('Выбрана светлая тема, а страница тёмная. Почему?'),L('Её затемняет сам браузер телефона, например браузер Samsung. В меню браузера откройте «Настройки» и выключите тёмный режим. Или откройте сайт в Chrome.')]]];
+function faqOpen(){const d=$('lawDlg'),b=$('lawBody'),[t,P]=INFO.faq();
+  b.innerHTML='<h3>'+t+'</h3><div class="fqs">'+P.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')+'</div><div class="fql"><a href="'+$('fOtv').getAttribute('href')+'">'+L('Ответы о зарплате, увольнении и отпуске')+'</a>'+[['terms','Условия использования'],['data','О ваших данных'],['src','Источники и методика']].map(([k,x])=>`<button type="button" data-info="${k}" data-from="faq">${L(x)}</button>`).join('')+'</div>';
+  $('lawNote').textContent='';$('lawClose').textContent=L('Закрыть');if(!d.open)d.showModal();d.scrollTop=0}
+let infoFrom='';
+function infoOpen(k,from){if(k==='faq')return faqOpen();const d=$('lawDlg'),b=$('lawBody'),[t,P]=INFO[k](),add=(n,x)=>{const e=document.createElement(n);e.textContent=x;b.append(e)};
   b.textContent='';add('h3',t);P.forEach(([h,x])=>{add('h4',h);if(!Array.isArray(x))return add('p',x);const u=document.createElement('ul');x.forEach(t=>u.append(Object.assign(document.createElement('li'),{textContent:t})));b.append(u)});
-  $('lawNote').textContent='';$('lawClose').textContent=LANG==='kk'?'Жабу':'Закрыть';d.showModal();d.scrollTop=0}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-info]');if(b&&$('lawDlg').showModal){e.preventDefault();b.dataset.info==='adr'?adrOpen():infoOpen(b.dataset.info)}});
+  infoFrom=from||'';$('lawNote').textContent='';$('lawClose').textContent=L(from?'Назад':'Закрыть');if(!d.open)d.showModal();d.scrollTop=0}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-info]');if(b&&$('lawDlg').showModal){e.preventDefault();b.dataset.info==='adr'?adrOpen():infoOpen(b.dataset.info,b.dataset.from)}});
 /* ---------- адреса инспекций труда: kz/adresa.js, в том же окошке ---------- */
 let ADR=null,adrK='';
 function addAdr(o){ADR=o}
@@ -3700,7 +3712,7 @@ function lawOpen(ids){const d=$('lawDlg'),kk=LANG==='kk',b=$('lawBody');b.textCo
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.lawa');
   if(!a)return;e.preventDefault();const ids=a.dataset.law.split(' ');if($('lawDlg').showModal)lawOpen(ids);else open(lawItem(ids[0]).u,'_blank','noopener')});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('a.lawa')){e.preventDefault();e.target.click()}});
-$('lawClose').onclick=()=>$('lawDlg').close();
+$('lawClose').onclick=()=>infoFrom?infoOpen(infoFrom,infoFrom=''):$('lawDlg').close();$('lawDlg').addEventListener('close',()=>{infoFrom=''});
 $('lawDlg').addEventListener('click',e=>{if(e.target===$('lawDlg'))$('lawDlg').close()});
 // ссылки на законы ставятся, когда загрузился файл законов; без сети — когда она появится
 function lawsOn(){pack('laws').then(()=>{lawLink(document.body);

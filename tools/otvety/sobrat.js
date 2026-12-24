@@ -19,7 +19,7 @@ const W={ // общие слова страниц
  title:['Ответы на вопросы о работе в Казахстане','Қазақстандағы жұмыс туралы сұрақтарға жауаптар'],
  desc:['Не платят зарплату, уволили, не дают отпуск, штрафуют, не оплатили больничный: короткие ответы по Трудовому кодексу Казахстана и шаги, что делать.','Жалақы бермейді, жұмыстан шығарды, демалыс бермейді, айыппұл салады: Қазақстанның Еңбек кодексі бойынша қысқа жауаптар және не істеу керегі.'],
  app:['Посчитать сумму и составить документ','Соманы есептеу және құжат жасау'],appS:['В приложении «Защитник», бесплатно','«Қорғаушы» қосымшасында, тегін'],
- wipe:['Откройте главную страницу «Защитника» и нажмите внизу «Удалить мои данные». Сделайте это на чужом или общем телефоне. Восстановить удалённое нельзя.','«Қорғаушының» басты бетін ашып, төменде «Менің деректерімді жою» батырмасын басыңыз. Мұны бөтен немесе ортақ телефонда жасаңыз. Жойылғанды қайтару мүмкін емес.']};
+ wipe:['Откройте главную страницу «Защитника» и нажмите внизу «Удалить мои данные». Сделайте это на чужом или общем телефоне. Восстановить удалённое нельзя.','«Қорғаушының» басты бетін ашып, төменде «Деректерімді жою» түймесін басыңыз. Мұны бөтен немесе ортақ телефонда жасаңыз. Жойылғанды қайтару мүмкін емес.']};
 
 // статьи, которых ещё нет в kz/laws.js; появится там — возьмётся оттуда
 const LAW_PLUS={tk:{97:["Отпуск без сохранения заработной платы", "Отпуск «без содержания» дают по заявлению работника и по соглашению с работодателем. Заставить взять его нельзя. До 5 календарных дней обязаны дать на свадьбу, рождение ребёнка, при смерти супруга или близких и в случаях из договора.", "Жалақы сақталмайтын демалыс", "Жалақысы сақталмайтын демалыс жұмыскердің өтінішімен және жұмыс берушімен келісім бойынша беріледі. Оны алуға мәжбүрлеуге болмайды. Үйлену, бала туу, жұбайының немесе жақындарының қайтыс болуы кезінде және шартта көрсетілген жағдайларда күнтізбелік 5 күнге дейін беруге міндетті.", ["z97", "z97"]]}};
@@ -65,14 +65,15 @@ function inApp({i,DIR,HASH,W,LAW_PLUS}){
     const w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(!n.parentElement.closest('a')&&/(^|[^а-яё])ст\. ?\d|\d-ба[пб]|№ ?\d+-Н|№ ?\d+ от |қарашадағы № ?\d/i.test(n.nodeValue))bad.push(p.k+': закон не стал ссылкой: '+n.nodeValue.trim().slice(0,90));
     D[p.k]={html:box.innerHTML,law:Object.fromEntries([...used].sort().map(x=>{const a=lawItem(x);return [x,[a.t,a.d,a.u]]}))}});
   // общее: окошки, подвал
-  const dlg=$('lawDlg'),info={};['terms','data','src'].forEach(k=>{infoOpen(k);info[k]=$('lawBody').innerHTML;dlg.close()});
-  const was=[...document.createRange().createContextualFragment(info.data).querySelectorAll('p')].map(x=>x.textContent).find(x=>x.includes(L('Удалить мои данные')));
-  if(!was)bad.push('в тексте о данных нет строки про «Удалить мои данные»');else info.data=info.data.replace(esc(was),()=>esc(W.wipe[i])).replace(was,()=>esc(W.wipe[i]));
+  const dlg=$('lawDlg'),info={};['terms','data','src','faq'].forEach(k=>{infoOpen(k);info[k]=$('lawBody').innerHTML;dlg.close()});
+  ['data','faq'].forEach(k=>{const was=[...document.createRange().createContextualFragment(info[k]).querySelectorAll('p')].map(x=>x.textContent).find(x=>x.includes(L('Удалить мои данные')));
+    if(!was)bad.push('нет строки про «Удалить мои данные»: '+k);else info[k]=info[k].replace(esc(was),()=>esc(W.wipe[i])).replace(was,()=>esc(W.wipe[i]))});
+  info.faq=info.faq.replace(/(<div class="fql">)<a .*?<\/a>/,'$1'); // мы уже на странице ответов
   $('themeBtn').click();const theme=$('lawBody').innerHTML.replace(/ checked=""| autofocus=""/g,''),themeNote=$('lawNote').textContent,done=$('lawClose').textContent;dlg.close();
   lawOpen(['tk113']);const lawNote=$('lawNote').textContent,lawGo=document.querySelector('.lawgo').textContent,close=$('lawClose').textContent;dlg.close();
   const day=dayT(DATES.laws),names=['Деньги','Увольнение и договор','Здоровье и семья'].map(x=>L(x));
-  return {D,bad:[...bad,...[...(window.MISS||[])].map(x=>'нет перевода: '+x)],T:{info,theme,themeNote,done,lawNote,lawGo,close},
-    W:{groups:names,ver:$('fVer').textContent,own:$('fOwn').textContent,theme:L('Тема'),small:L('Помощь работникам в Казахстане'),terms:L('Условия использования'),data:L('О ваших данных'),src:L('Источники и методика'),home:L('Все проблемы'),site:L('О сайте'),
+  return {D,bad:[...bad,...[...(window.MISS||[])].map(x=>'нет перевода: '+x)],T:{info,theme,themeNote,done,lawNote,lawGo,close,back:L('Назад')},
+    W:{groups:names,ver:$('fVer').textContent,own:$('fOwn').textContent,theme:L('Тема'),small:L('Помощь работникам в Казахстане'),faq:L('Частые вопросы'),home:L('Все проблемы'),site:L('О сайте'),
       note:kk?`Заңдар ${day} салыстырылды. Бұл мәтінді заңгер тексерген жоқ: сот алдында құжаттарды заңгерге көрсетіңіз.`:`Законы сверены ${day}. Юрист этот текст не проверял: перед судом покажите документы юристу.`},
     LIST:OTVETY.map(p=>({k:p.k,g:p.g,app:[p.app,p.app2].find(k=>k&&(PTITLE[k]||typeof KPAR!=='undefined'&&KPAR[k]))||'',slug:p.slug,h:p.h,t:p.t,d:p.d,s:p.s,btn:p.btn}))};
 }
@@ -147,10 +148,8 @@ function html({i,up,url,alt,title,desc,crumbs,body,law,inapp,W2}){
 ${body}
 <footer class="foot">
 <nav class="flinks" aria-label="${attr(W2.site)}">
+<button type="button" data-info="faq">${W2.faq}</button>
 <a href="${up+DIR[i]}/">${W.all[i]}</a>
-<button type="button" data-info="terms">${W2.terms}</button>
-<button type="button" data-info="data">${W2.data}</button>
-<button type="button" data-info="src">${W2.src}</button>
 <a data-app href="${up}?lang=${LANG[i]}">${W2.home}</a>
 </nav>
 <div class="fsmall"><p>${W2.ver}</p><p>${W2.own}</p></div>

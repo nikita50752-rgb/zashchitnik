@@ -34,9 +34,11 @@ if(S.length){const size=()=>{const st=innerWidth<980,f=document.querySelector('.
 
 /* окошко: закон, условия, тема */
 const dlg=$('lawDlg'),body=$('lawBody'),LAW=JSON.parse(($('law')||{textContent:'{}'}).textContent);
-const open=(html,note,close)=>{body.innerHTML=html;$('lawNote').textContent=note;$('lawClose').textContent=close;dlg.showModal();dlg.scrollTop=0};
+const open=(html,note,close)=>{body.innerHTML=html;$('lawNote').textContent=note;$('lawClose').textContent=close;if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
 const add=(n,t,o)=>Object.assign(document.createElement(n),{textContent:t},o);
-$('lawClose').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+// из частых вопросов открыли условия или источники: кнопка возвращает к вопросам
+let from='';const info=(k,f='')=>{open(T.info[k],'',f?T.back:T.close);from=f};
+$('lawClose').onclick=()=>from?info(from):dlg.close();dlg.addEventListener('close',()=>{from=''});dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
 // статья сначала открывает окошко, на adilet.zan.kz ведёт только кнопка в нём; адрес в странице нужен, когда скриптов нет
 if(dlg.showModal)document.querySelectorAll('a.lawa').forEach(a=>{['href','target','rel'].forEach(n=>a.removeAttribute(n));a.tabIndex=0;a.setAttribute('role','button')});
@@ -53,7 +55,7 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.clos
   if((e.ctrlKey||e.metaKey||e.shiftKey)&&!q('a.lawa'))return;
   if((a=q('a.lawa'))&&dlg.showModal){e.preventDefault();open('',T.lawNote,T.close);
     a.dataset.law.split(' ').forEach(k=>{const [t,d,u]=LAW[k];body.append(add('h3',t),add('p',d),add('a',T.lawGo,{className:'lawgo',href:u,target:'_blank',rel:'noopener noreferrer'}))})}
-  else if((a=q('[data-info]'))&&dlg.showModal)open(T.info[a.dataset.info],'',T.close);
+  else if((a=q('[data-info]'))&&dlg.showModal)info(a.dataset.info,a.dataset.from);
   else if((a=q('a[href^="#"]'))){const i=S.findIndex(s=>s.hash===a.hash);if(i<0)return;e.preventDefault();
     if(i===now())return scrollTo({top:0,behavior:RM.matches?'auto':'smooth'});
     history.pushState(null,'',a.hash);const f=!a.matches('.s');show(i,0,()=>f&&S[i].focus({preventScroll:true}))}
