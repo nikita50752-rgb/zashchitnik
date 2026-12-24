@@ -281,5 +281,13 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     {const [c,g]=await open({serviceWorkers:'allow'});await g.goto(U);await ready(g);await g.evaluate(()=>navigator.serviceWorker.ready);await g.waitForFunction(()=>navigator.serviceWorker.controller);await g.goto(U+ru);await g.waitForFunction(async u=>!!await caches.match(u),U+ru);
       await c.setOffline(true);await g.goto(U+ru);const seen=await g.isVisible('#appT');await g.goto(U+kk);ok('страницы для поиска без интернета',seen&&g.url()===U&&await g.evaluate(()=>typeof LANG==='string'));await c.close()}}
 
+  // после Нового года: суммы, календарь и пособия нового года, выбор месяца открыт на прошлом году
+  for(const lang of ['ru','kk']){const [c,g]=await open();await c.clock.setFixedTime(new Date('2027-01-05T12:00:00+05:00'));await g.goto(`${U}?lang=${lang}`);await ready(g);
+    const r=await g.evaluate(async()=>{await pack('temy');const n=[];for(let m=0;m<12;m++){let k=0;for(const d=new Date(2027,m,1);d.getMonth()===m;d.setDate(d.getDate()+1))k+=isWork(d);n.push(k)}
+      const law=k=>TR[k].rights().map(x=>x[0]).join(' ').replace(/\s/g,' ');
+      return {year:$('yTxt').textContent,days:n.join(),fine:Object.keys(TR).filter(k=>TR[k].rights&&law(k).includes('703 950')).length>1,sick:law('sick').includes('117 325'),kids:[mrpKids(2026),mrpKids(2027),mrpOf(2027)].join(),rate:$('rateOld').classList.contains('hide'),miss:[...(window.MISS||[])].slice(0,3).join()}});
+    const want={year:'2026',days:'18,20,18,22,18,22,21,22,22,20,22,22',fine:true,sick:true,kids:'4325,4325,4693',rate:true,miss:''};
+    ok('январь 2027 года, '+(lang==='ru'?'русский':'казахский'),JSON.stringify(r)===JSON.stringify(want)&&!g.bad.length,JSON.stringify(r)+g.bad.join());await c.close()}
+
   await b.close();srv.close();srv.closeAllConnections();console.log(bad?`\nНе прошло: ${bad}`:'\nВсё в порядке');process.exit(bad?1:0)
 })().catch(e=>{console.error('✗',e.message);process.exit(1)});

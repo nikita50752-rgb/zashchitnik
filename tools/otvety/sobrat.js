@@ -6,7 +6,7 @@
 const http=require('http'),fs=require('fs'),path=require('path');
 const ROOT=path.resolve(__dirname,'../..'),HERE=f=>path.join(__dirname,f);
 const SITE='https://nikita50752-rgb.github.io/zashchitnik/'; // адрес сайта; сменится домен — поправить здесь и в index.html
-const DAY='2026-12-23'; // на этот день посчитаны примеры, он назван в текстах
+const DAY='2027-01-15'; // на этот день посчитаны примеры, он назван в текстах
 const DIR=['otvety','zhauaptar'],LANG=['ru','kk'],HASH=[['','#shagi','#zakon','#voprosy'],['','#qadamdar','#zan','#suraqtar']];
 const TEXTS=['teksty-dengi.js','teksty-dogovor.js','teksty-zdorove.js','teksty-temy.js'];
 const W={ // общие слова страниц
