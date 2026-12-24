@@ -323,6 +323,29 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     {const [c,g]=await open({serviceWorkers:'allow'});await g.goto(U);await ready(g);await g.evaluate(()=>navigator.serviceWorker.ready);await g.waitForFunction(()=>navigator.serviceWorker.controller);await g.goto(U+ru);await g.waitForFunction(async u=>!!await caches.match(u),U+ru);
       await c.setOffline(true);await g.goto(U+ru);const seen=await g.isVisible('#appT');await g.goto(U+kk);ok('страницы для поиска без интернета',seen&&g.url()===U&&await g.evaluate(()=>typeof LANG==='string'));await c.close()}}
 
+  // вкладка «Кредиты и долги»: расчёты и сроки на дату после Нового года, шаги отмечаются и отменяются, адресат у каждого случая свой
+  await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:390,height:844},reducedMotion:'reduce'}),fail=[],is=(n,v)=>v||fail.push(n);await c.clock.setFixedTime(new Date('2027-01-20T12:00:00+05:00'));await g.goto(`${U}?lang=${lang}&t=debt`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
+    const R=await g.evaluate(async()=>{await packAll();const n=t=>t.replace(/\s/g,' '),S=(k,o,v,fq)=>{openProblem(KPAR[k],k);TRF.forEach(f=>{if($(f)&&$(f).tagName!=='SELECT')$(f).value=''});if(o){$('trOptS').value=o;$('trOptS').dispatchEvent(new Event('change',{bubbles:true}))}for(const x in v)$(x).value=v[x];TC().fq=fq||{};trRender();return trCalcVals()},res=()=>n($('trRes').textContent);
+      const pick=(a,b)=>[a,b],o=[];
+      let v=S('debtpen','bank',{trA:'100 000',trB:'70 000',trP1:'2026-11-01',trP2:'2026-12-31'});o.push(pick('пеня: 61 день по 0,5%',v.max===30500&&v.sum===39500));
+      v=S('debtpen','mfo',{trA:'100 000',trB:'70 000',trP1:'2026-08-01',trP2:'2026-12-31'});o.push(pick('пеня после 90 дней не растёт',v.max===45000&&v.stop&&/29/.test(res())));
+      v=S('took','sal',{trD:'2027-01-11',trA:'150 000',trB:'100 000'});o.push(pick('списание: остаются 2 прожиточных минимума',v.max===150000-2*55173&&v.sum===100000-v.max));
+      v=S('took','sal',{trD:'2027-01-11',trA:'400 000',trB:'300 000'});o.push(pick('списание: не больше половины',v.max===200000));
+      v=S('took','sal',{trD:'2026-12-30',trA:'150 000',trB:'100 000'});o.push(pick('списание в 2026 году: минимум 2026 года',v.max===150000-2*50851));
+      v=S('arrest','sal',{trD:'2027-01-11',trA:'90 000',trB:'45 000'});o.push(pick('исполнитель: остаётся прожиточный минимум',v.max===90000-55173));
+      v=S('notar','',{trP1:'2027-01-05'});o.push(pick('возражение: 10 рабочих дней, 7 января выходной',iso(v.end)==='2027-01-20'));
+      v=S('debt','bank',{trD:'2027-01-11',trA:'100 000',trB:'160 000'},{v0:'y'});o.push(pick('обязательная отсрочка',v.must&&iso(v.end)==='2027-02-10'));
+      v=S('debt','bank',{trD:'2027-01-11',trA:'120 000',trB:'160 000'},{v0:'y'});o.push(pick('доход упал меньше чем на 30%: отсрочка не обязательна',!v.must));
+      return o.concat([[ 'расчёт: '+res().slice(0,80),1]]).filter(x=>!x[1]).map(x=>x[0])});is('расчёты: '+R.join('; '),!R.length);
+    for(const p of PD)for(const k of await g.evaluate(p=>SUBS[p].map(x=>x[0]),p)){await g.evaluate(([p,k])=>{openProblem(p,k);if(TR[k].calc&&TR[k].calc.show().opt){$('trOptS').selectedIndex=1;$('trOptS').dispatchEvent(new Event('change',{bubbles:true}))}setPane('case')},[p,k]);
+      const head=()=>g.evaluate(()=>$('trNext').innerText),first=await head();let was=first,n=0;
+      while(n<8&&await g.locator('#trNextAct .dq').count()){await g.click('#trNextAct .dq [data-ago="0"]');const now=await head();is(k+': шаг '+(n+1)+' не сменился',now!==was);was=now;n++}
+      is(k+': шагов '+n,n>1&&n<8);for(let i=0;i<n;i++)await g.click('#trUndo');is(k+': отметки не отменились',await head()===first&&!await g.isVisible('#trUndo'))}
+    // банк из одного случая не попадает в другой и не становится работодателем
+    is('адресат смешался',await g.evaluate(()=>{const put=(k,x)=>{openProblem(KPAR[k],k);$('trEmp').value=x;$('trEmp').dispatchEvent(new Event('input',{bubbles:true}))};put('debt','Банк А');put('coll','Агентство Б');openProblem('vac','vac');const w=$('trEmp').value;openProblem('debt','debt');return !/Банк|Агентство/.test(w)&&$('trEmp').value==='Банк А'}));
+    const miss=await g.evaluate(()=>[...MISS]);is('нет перевода: '+miss.slice(0,3).join(' | '),!miss.length);
+    ok(`«Кредиты и долги»: расчёты, шаги, адресат, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
+
   // после Нового года: суммы, календарь и пособия нового года, выбор месяца открыт на прошлом году
   for(const lang of ['ru','kk']){const [c,g]=await open();await c.clock.setFixedTime(new Date('2027-01-05T12:00:00+05:00'));await g.goto(`${U}?lang=${lang}`);await ready(g);
     const r=await g.evaluate(async()=>{await pack('temy');const n=[];for(let m=0;m<12;m++){let k=0;for(const d=new Date(2027,m,1);d.getMonth()===m;d.setDate(d.getDate()+1))k+=isWork(d);n.push(k)}
