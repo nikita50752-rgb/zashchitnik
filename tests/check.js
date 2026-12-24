@@ -60,6 +60,12 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     is('даты наоборот попали в документ: '+B,!B.length);
     // праздники в отпуск не входят (ТК ст. 90): 1, 7 и 9 мая
     is('праздники в отпуске',await g.evaluate(()=>{openProblem('vac','vac');trDemo();$('trP1').value='2027-05-01';$('trP2').value='2027-05-14';return trCalcVals().cal})===11);
+    // замечания сверки с законом: без права на отказ нет жалобы и иска; доплата без договорённости объяснена и не названа долгом; расчёт по месяцам в иске
+    const Z=await g.evaluate(()=>{const o=[],pk=(k,v,fq)=>{openProblem(KPAR[k]||k,k);trDemo();if(v){$('trOptS').value=v;$('trOptS').dispatchEvent(new Event('change'))}TC().fq=fq||{};trRender()},doc=t=>{trTab=t;trDocShow();return $('trDoc').textContent};
+      pk('tripno','none');if(document.querySelectorAll('#trTabs .tab:not(.hide)').length!==1||/жалоб|отказ/i.test(doc('main')))o.push('командировка без права на отказ');pk('tripno','kid');if(document.querySelectorAll('#trTabs .tab:not(.hide)').length<4)o.push('у отказа от командировки пропали жалоба и иск');
+      pk('overtwo','pay',{w0:'n'});const c=doc('court');if($('trBigL').textContent!=='Можно просить'||!/Определить размер доплаты/.test(c)||!/Исходя из объёма работы/.test(c))o.push('доплата без договорённости');pk('overtwo','pay');if(!/Вам должны/.test($('trBigL').textContent)||/Определить размер/.test(doc('court')))o.push('доплата по договорённости');
+      pk('change');if(!/Недоплата: .+ из .+ рабочих дней\) — /.test(doc('court')))o.push('нет расчёта по месяцам');
+      pk('nocgph','offer',{c1:'n',c2:'n',c3:'n'});$('trD').value='2026-01-12';trRender();if(/отпуска/.test($('trRes').textContent))o.push('отпуск при законном договоре услуг');return o});is('сверка с законом: '+Z,!Z.length);
     // поиск открывает найденный случай
     await g.evaluate(()=>leave(2));await g.waitForSelector('#find',{state:'visible'});for(const [q,k] of [['няня','nanny'],['начальник орёт','mobb'],['не берут на работу','hire'],['курьер','nocapp'],['работаю за двоих','overtwo'],['дистанция','']]){await g.fill('#find',q);const x=await g.evaluate(()=>[...document.querySelectorAll('#hProb.q .tile:not(.hide)')].map(e=>e.dataset.k||e.dataset.p));is('поиск «'+q+'»: '+x,k?x.length===1&&x[0]===k:!x.length)}
     ok('суммы, даты, списки и поиск после проверки людьми',!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}

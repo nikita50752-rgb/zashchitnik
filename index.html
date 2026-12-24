@@ -1418,6 +1418,8 @@ const CALY=2027; // переносы 2027 года (3 на 5 июля, 11 на 1
 // МРП и минимальная зарплата по годам (законы о республиканском бюджете). На 2027 год: закон от 30.11.2026 № 14-I, ст. 8 и 11
 const MRPY={2022:3063,2023:3450,2024:3692,2025:3932,2026:4325,2027:4693};
 const mrpOf=y=>MRPY[y]||MRPY[2027];
+// с 1 апреля 2022 года МРП для пособий был другой (Закон о бюджете на 2022–2024 годы, ст. 9)
+const mrpSick=(y,m)=>y===2022&&m>2?3180:mrpOf(y);
 // пособия семьям с детьми в 2027 году считают по старому МРП (тот же закон, ст. 11 подп. 1)
 const mrpKids=y=>y>2026?4325:mrpOf(y);
 // штрафы считают по МРП того года, когда заводят дело (КоАП ст. 44); FY: год, который называем рядом с суммой
@@ -1440,7 +1442,10 @@ function addMon(d,n){const t=new Date(d.getFullYear(),d.getMonth()+n,1);t.setDat
 // месячный срок: e — последний день, last — он же с переносом на рабочий день, если выпал на нерабочий (ТК ст. 13 п. 5)
 function monTerm(d,n){const e=addMon(d,n||1),last=new Date(e);while(!isWork(last))last.setDate(last.getDate()+1);
   return {e,last,left:daysTo(e),ext:last>e,over:daysTo(last)<0}}
-const monNote=m=>m.ext?' '+L`Это нерабочий день, поэтому по закону срок продлевается до ${dstr(m.last)}. Но надёжнее успеть раньше.`:'';
+// срок кончается в обычную субботу: при шестидневной неделе она рабочая и срок не переносится
+const monSat=m=>m.ext&&m.e.getDay()===6&&!isHol(m.e);
+const monExtRu=m=>m.ext?'; '+dstr(m.e)+' нерабочий день, срок продлён, ТК ст. 13 п. 5'+(monSat(m)?'; при шестидневной неделе суббота рабочая, тогда срок не продлевается':''):'';
+const monNote=m=>m.ext?' '+L`Это нерабочий день, поэтому по закону срок продлевается до ${dstr(m.last)}. Но надёжнее успеть раньше.`+(monSat(m)?' '+L('При шестидневной неделе суббота рабочая, тогда срок не продлевается.'):''):'';
 function plus3work(d){return addWork(d,3)}
 // срок зарплаты за месяц m: 10-е число следующего месяца или день из договора (см. PAYD); если выходной/праздник — накануне (ст. 113 п. 1)
 function payDue(y,m,by){const d=by?+by.slice(1):10,t=by&&by[0]==='s'?new Date(y,m,Math.min(d,new Date(y,m+1,0).getDate())):new Date(y,m+1,d);while(!isWork(t))t.setDate(t.getDate()-1);return t}
@@ -2432,13 +2437,13 @@ function calcVals(){const sal=n0('trSal'),a=n0('trA'),b=n0('trB'),k=trKind();
   if(isHours(k))return hoursVals(k);if(TR[k].vals)return TR[k].vals({sal,a,b,opt:optV()});
   if(k==='vac'){const comp=val('trVm')==='comp',p1=ymd($('trP1').value),p2=ymd($('trP2').value);
     if(comp){if(!p1||!a)return {comp,a,p1};const s=addWork(p1,1);const e=new Date(s);e.setDate(e.getDate()+a-1);
-      const days=wcount(s,e),av=avgOf(p1);return {comp,a,p1,s,days,...av,sum:Math.round(av.avg*days)}}
+      const days=wcount(s,e),av=avgOf(p1);return {comp,a,p1,s,e,days,...av,sum:Math.round(av.avg*days)}}
     if(!p1||!p2)return {comp,p1,p2};
     const days=wcount(p1,p2),hol=holN(p1,p2),cal=Math.round((p2-p1)/864e5)+1-hol,av=avgOf(p1);return {comp,p1,p2,days,hol,cal,...av,sum:Math.round(av.avg*days)}}
   if(k==='sick'){const p1=ymd($('trP1').value),p2=ymd($('trP2').value);if(!p1||!p2)return {p1,p2};
     const av=avgOf(p1),parts=[];let raw=0,sum=0,days=0;
     for(let t=new Date(p1.getFullYear(),p1.getMonth(),1);t<=p2;t=new Date(t.getFullYear(),t.getMonth()+1,1)){
-      const s=t<p1?p1:t,e0=new Date(t.getFullYear(),t.getMonth()+1,0),e=e0>p2?p2:e0,d=wcount(s,e),r=av.avg*d,cap=25*mrpOf(t.getFullYear()),pay=Math.min(r,cap);
+      const s=t<p1?p1:t,e0=new Date(t.getFullYear(),t.getMonth()+1,0),e=e0>p2?p2:e0,d=wcount(s,e),r=av.avg*d,cap=25*mrpSick(t.getFullYear(),t.getMonth()),pay=Math.min(r,cap);
       parts.push({m:t.getMonth(),y:t.getFullYear(),d,r,cap,pay,capped:r>cap,est:!MRPY[t.getFullYear()]});raw+=r;sum+=pay;days+=d}
     return {p1,p2,...av,parts,days,raw:Math.round(raw),sum:Math.round(sum),capped:parts.some(x=>x.capped),est:parts.some(x=>x.est)}}
   if(k==='fine')return {sal,a,sum:a,half:sal/2};
@@ -2446,10 +2451,16 @@ function calcVals(){const sal=n0('trSal'),a=n0('trA'),b=n0('trB'),k=trKind();
   if(k==='env')return {a,b};
   if(k==='mom')return momCalc(a,b);
   if(k==='change'){const d=$('trD').value?pd($('trD').value):null,x=Math.max(0,a-b),list=[];
-    if(d&&x)for(let t=new Date(d.getFullYear(),d.getMonth(),1);list.length<60&&payDue(t.getFullYear(),t.getMonth())<=T0();t=new Date(t.getFullYear(),t.getMonth()+1,1)){
-      const e=new Date(t.getFullYear(),t.getMonth()+1,0),n=wcount(t,e),w=wcount(t<d?d:t,e);if(w)list.push({y:t.getFullYear(),m:t.getMonth(),amt:x*w/n,part:w<n})}
+    if(d&&x)for(let t=new Date(d.getFullYear(),d.getMonth(),1);list.length<60&&payDue(t.getFullYear(),t.getMonth())<T0();t=new Date(t.getFullYear(),t.getMonth()+1,1)){
+      const e=new Date(t.getFullYear(),t.getMonth()+1,0),n=wcount(t,e),w=wcount(t<d?d:t,e);if(w)list.push({y:t.getFullYear(),m:t.getMonth(),amt:x*w/n,part:w<n,w,n})}
     return {a,b,d,list,mon:list.length,part:list.some(z=>z.part),sum:Math.round(list.reduce((q,z)=>q+z.amt,0))}}
   return {}}
+// недоплата по месяцам для документов: неполный месяц отдельно, длинный ряд одинаковых месяцев одной строкой
+function chgRu(v,part){const l=v.list||[],f=l.filter(x=>!x.part),mo=x=>MON[x.m]+' '+x.y+' года';if(!l.length)return '';
+  const one=x=>mo(x)+(x.part?' ('+x.w+' из '+x.n+' рабочих дней)':'')+' — '+nn(Math.round(x.amt))+' тенге';
+  return ' Недоплата: '+(f.length>6?l.filter(x=>x.part).map(one).concat('с '+MG[f[0].m]+' '+f[0].y+' года по '+mo(f[f.length-1])+' — по '+nn(Math.round(f[0].amt))+' тенге в месяц, месяцев — '+f.length):l.map(one)).join('; ')+(part?'.':'. Всего — '+nn(v.sum)+' тенге.')}
+// праздник попал в дни, по которым считают компенсацию за отпуск: прямого ответа в Правилах № 908 нет
+const compHol=(s,e)=>{const n=holN(s,e);return n?' '+L`Праздничных дней в этом периоде: ${n}. По статье 90 ТК они в отпуск не входят, поэтому можно просить посчитать на столько же дней больше. Прямого ответа в правилах нет.`:''};
 function avgLine(v){return v.byEarn?L`Средний дневной заработок: ${fmt(v.earn)} ÷ ${v.wd} раб. дн. = ${fmt2(v.avg)}.`:L`Средний дневной заработок: ${fmt(v.earn)} (зарплата × 12) ÷ ${v.wd} раб. дн. = ${fmt2(v.avg)}. Точнее, впишите сумму начислений из расчётных листов.`}
 const fmt2=n=>n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₸';
 Object.assign(TR,{
@@ -2473,7 +2484,7 @@ Object.assign(TR,{
    res:v=>{if(v.bad)return L('Последний день раньше первого. Проверьте даты.');
     if(v.comp){if(!v.p1||!v.a)return L('Укажите дату увольнения и число неиспользованных дней.');
      if(!v.avg)return L('Впишите зарплату или сумму начислений за 12 месяцев.');
-     return avgLine(v)+'<br>'+L`По правилам берут ${v.a} календ. дн. подряд с ${dstr(v.s)}, первого рабочего дня после увольнения. В них ${v.days} раб. дн. Компенсация: <b class="when">${fmt(v.sum)}</b> (до вычета налогов).`}
+     return avgLine(v)+'<br>'+L`Берут ${v.a} календ. дн. подряд с ${dstr(v.s)}, первого рабочего дня после увольнения. В них ${v.days} раб. дн. Компенсация: <b class="when">${fmt(v.sum)}</b> (до вычета налогов).`+compHol(v.s,v.e)}
     if(!v.p1||!v.p2)return L('Укажите первый и последний день отпуска.');
     if(!v.avg)return L('Впишите зарплату или сумму начислений за 12 месяцев.');
     return avgLine(v)+'<br>'+L`Отпуск ${v.cal} календ. дн., из них рабочих — ${v.days}. Отпускные: <b class="when">${fmt(v.sum)}</b> (до вычета налогов).`+(v.hol?' '+L`Праздничных дней в этих датах: ${v.hol}. Они в отпуск не входят, поэтому дни за них остаются у вас (ТК ст. 90).`:'')}},
@@ -2707,7 +2718,7 @@ Object.assign(TRDOC,{
   'Мне предложено (без моего согласия установлено) изменение условий трудового договора'+(o.trD?' с '+dstr(pd(o.trD)):'')+': '+'_'.repeat(36)+' (перевод на другую должность / снижение заработной платы / иное).\n\n'+
   'С изменением условий не согласен (не согласна). По статье 33 Трудового кодекса Республики Казахстан условия трудового договора изменяются по соглашению сторон в письменной форме; перевод на другую работу допускается с согласия работника (статья 38 ТК РК).\n\n'+
   'От продолжения работы не отказываюсь. Готов(а) работать на условиях действующего трудового договора. Это заявление не является отказом от продолжения работы по подпункту 2) пункта 1 статьи 58 Трудового кодекса Республики Казахстан. Прошу письменно сообщить причину изменения условий и дату, с которой вы его вводите.\n\n'+
-  'Прошу:\n1. Сохранить условия трудового договора, включая должность и размер заработной платы '+(v.a?nn(v.a)+' тенге':'_'.repeat(10)+' тенге')+'.\n2. Выплатить недоплаченную заработную плату'+(v.sum?' — '+nn(v.sum)+' тенге':'')+' и пеню за задержку (пункт 3 статьи 113 ТК РК).\n\n'+
+  'Прошу:\n1. Сохранить условия трудового договора, включая должность и размер заработной платы '+(v.a?nn(v.a)+' тенге':'_'.repeat(10)+' тенге')+'.\n2. Выплатить недоплаченную заработную плату'+(v.sum?' — '+nn(v.sum)+' тенге':'')+' и пеню за задержку (пункт 3 статьи 113 ТК РК).'+(v.sum?chgRu(v,1):'')+'\n\n'+
   'Если требование не будет исполнено, я обращусь в инспекцию труда и в суд.'+trSign(o)}],
  night:['Требование оплатить ночные часы','Отдайте работодателю (2 экземпляра, на втором — отметка о приёме) или отправьте заказным письмом с уведомлением.',
   o=>{const v=trCalcVals();return trHead(o)+'\n\nТРЕБОВАНИЕ\nоб оплате работы в ночное время\n\n'+
@@ -3336,7 +3347,7 @@ function trFacts(k,w){const o=trF(),v=trCalcVals(),D=x=>x?dstr(pd(x)):'',c=TC(),
   if(k==='fine'&&v.a)F.push((o.trD?D(o.trD)+' из':'Из')+' моей заработной платы удержано '+nn(v.a)+' тенге в качестве «штрафа».');
   if(k==='injury')F.push((o.trD?D(o.trD)+' при':'При')+' исполнении трудовых обязанностей я получил(а) травму; расследование несчастного случая работодателем не проведено.');
   if(k==='book')F.push('Сведения о моём трудовом договоре в Единой системе учёта трудовых договоров отсутствуют (или внесены с ошибками).');
-  if(k==='change'&&v.a&&v.b)F.push('С '+(o.trD?D(o.trD):'«___» ________ 20__ г.')+' без моего согласия изменены условия трудового договора: заработная плата снижена с '+nn(v.a)+' до '+nn(v.b)+' тенге в месяц.');
+  if(k==='change'&&v.a&&v.b)F.push('С '+(o.trD?D(o.trD):'«___» ________ 20__ г.')+' без моего согласия изменены условия трудового договора: заработная плата снижена с '+nn(v.a)+' до '+nn(v.b)+' тенге в месяц.'+chgRu(v));
   if(k==='env'&&n0('trA')&&n0('trB'))F.push('Фактически мне выплачивается '+nn(n0('trA'))+' тенге в месяц, официально по договору — '+nn(n0('trB'))+' тенге.');
   if(TR[k].facts)F.push(TR[k].facts(o,v,D),...chkDoc(k,w).map(x=>x+'.'));
   if(o.trStory)F.push(o.trStory.replace(/\s+/g,' ').slice(0,1500));
@@ -3361,7 +3372,7 @@ function limText(f){const w=LAWS(L('ТК ст. 160')),s=noKm();
 function limRender(){const e=$('trLim'),k=tcK();if(!e)return;e.innerHTML=limHtml(k);e.classList.toggle('hide',!TR[k].limT&&(!!TR[k].calc||k==='final')&&!limFrom(k))}
 // сроки по беде
 function trDeadlines(k){const o=trF(),R=[];
-  if(isFire(k)&&o.trD){const c=TC(),m=monTerm(pd(o.trD));R.push(c.komEx?'иск о восстановлении в суд — до '+dstr(addMon(pd(o.trD),12))+' (комиссия не обязательна; по НП КС № 88-НП от 12.06.2026 применяется 1 год)':c.komNone?'комиссия у работодателя не создана — месячный срок приостановлен до её создания (ТК ст. 160)':'заявление в согласительную комиссию — до '+dstr(m.last)+' (1 месяц со дня вручения приказа'+(m.ext?'; '+dstr(m.e)+' нерабочий день, срок продлён, ТК ст. 13 п. 5':'')+', ТК ст. 160)')}
+  if(isFire(k)&&o.trD){const c=TC(),m=monTerm(pd(o.trD));R.push(c.komEx?'иск о восстановлении в суд — до '+dstr(addMon(pd(o.trD),12))+' (комиссия не обязательна; по НП КС № 88-НП от 12.06.2026 применяется 1 год)':c.komNone?'комиссия у работодателя не создана — месячный срок приостановлен до её создания (ТК ст. 160)':'заявление в согласительную комиссию — до '+dstr(m.last)+' (1 месяц со дня вручения приказа'+monExtRu(m)+', ТК ст. 160)')}
   if(k==='press'&&o.trD){const e=addMon(pd(o.trD),1);R.push('отозвать заявление «по собственному» — до '+dstr(e)+' (в течение срока уведомления, ТК ст. 56 п. 4)')}
   if(TR[k].dls)R.push(...TR[k].dls(o,trCalcVals()));if(TR[k].solo)return R;
   if(k==='final'&&o.trD)R.push('окончательный расчёт должен был быть выплачен до '+dstr(addWork(pd(o.trD),3))+' (ТК ст. 113 п. 4)');
@@ -3371,7 +3382,7 @@ function trDeadlines(k){const o=trF(),R=[];
   const q=TR[k].calc?trPenRu(k,trCalcVals()):null;if(q)R.push('просрочка выплаты — с '+dstr(q.first)+', пеня растёт каждый день');
   if(TR[k].limR){R.push(TR[k].limR);return R}
   const lf=limFrom(k);
-  if(back2(k)){const c=TC();if(c.decDate&&!c.komEx){const m=monTerm(pd(c.decDate),2);R.push('иск о восстановлении — до '+dstr(m.last)+' (2 месяца со дня вручения решения комиссии '+dstr(pd(c.decDate))+(m.ext?'; '+dstr(m.e)+' нерабочий день, срок продлён, ТК ст. 13 п. 5':'')+', ТК ст. 160)')}}
+  if(back2(k)){const c=TC();if(c.decDate&&!c.komEx){const m=monTerm(pd(c.decDate),2);R.push('иск о восстановлении — до '+dstr(m.last)+' (2 месяца со дня вручения решения комиссии '+dstr(pd(c.decDate))+monExtRu(m)+', ТК ст. 160)')}}
   else R.push('обращение в согласительную комиссию и суд — '+(lf?'до '+dstr(addMon(lf,12))+' (1 год с '+dstr(lf)+', ТК ст. 160)':'1 год с того дня, когда узнали о нарушении (ТК ст. 160)')+(MONEY.includes(k)||TR[k].wage?'; оплату труда, включая сверхурочные, по НП КС № 81-НП от 08.06.2026 можно взыскать в пределах 3 лет'+(lf?' (до '+dstr(addMon(lf,36))+')':''):''));
   return R}
 // слабые места
