@@ -81,14 +81,17 @@ const img=blob=>new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(bl
 const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);return [c,x]};
 async function thumb(blob){const [i,off]=await img(blob),S=220,k=S/Math.min(i.naturalWidth,i.naturalHeight),[c,x]=canvas(S,S);
   x.drawImage(i,(S-i.naturalWidth*k)/2,0,i.naturalWidth*k,i.naturalHeight*k);off();return c.toDataURL('image/jpeg',.72)}
-async function add(id,F){const k=key(),sect=()=>key()===k;let n=0,big=0,full=0;addErr='';if(navigator.storage&&navigator.storage.persist&&!/Firefox/.test(navigator.userAgent))navigator.storage.persist().catch(()=>{});
+async function add(id,F){const k=key(),sect=()=>key()===k;let n=0,big=0,full=0,none=0,dead=0,heic=0;addErr='';if(navigator.storage&&navigator.storage.persist&&!/Firefox/.test(navigator.userAgent))navigator.storage.persist().catch(()=>{});
   for(const f of F){busy=L`Сохраняю ${++n} из ${F.length}`;if(sect())draw();
     if(META.some(m=>m.c===k&&m.e===id&&m.n===f.name&&m.s===f.size&&m.m===f.lastModified))continue;
     if(f.size>MAXF){big++;continue}
+    if(!f.size){none++;continue}
     try{const m={c:k,e:id,n:f.name||'файл',t:f.type||'',s:f.size,m:f.lastModified,d:iso(T0()),note:''};
-      if(/^image\//.test(m.t)||/\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i.test(m.n))try{m.th=await thumb(f);m.im=1}catch(e){}
+      if(/^image\//.test(m.t)||/\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i.test(m.n))try{m.th=await thumb(f);m.im=1}catch(e){
+        // снимки HEIC открывает не каждый браузер: файл сохраняем, но в PDF он не попадёт. Другое фото, которое не открылось, испорчено
+        if(/hei[cf]/i.test(m.t+m.n))heic++;else{dead++;continue}}
       META.push(await put(m,await f.arrayBuffer()))}catch(e){full++}}
-  busy='';addErr=[big&&L('Файл больше 100 МБ не поместится. Обрежьте запись или храните её отдельно.'),full&&L('Не удалось сохранить: на устройстве не хватает места.')].filter(Boolean).join(' ');
+  busy='';addErr=[none&&L('Файл пустой. Выберите или снимите его заново.'),dead&&L('Фото не открывается: файл испорчен. Снимите его заново.'),heic&&L('Фото HEIC этот браузер не показывает. Файл сохранён, но в PDF не попадёт. Лучше добавьте его ещё раз как JPG.'),big&&L('Файл больше 100 МБ не поместится. Обрежьте запись или храните её отдельно.'),full&&L('Не удалось сохранить: на устройстве не хватает места.')].filter(Boolean).join(' ');
   if(!sect())return;openE=id;
   if(filesOf(id).length)patch(Object.assign(mark('ev',id,true),mark('evq',id,false)));else draw()}
 
@@ -194,7 +197,7 @@ async function build(){const k=key(),H=have(),tot=H.reduce((n,h)=>n+h.F.length,0
 const canSend=()=>{try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:built.share}))}catch(e){return false}};
 function packDraw(msg){const p=part('pack'),H=have(),c=kase(),any=H.length||(c.wit||[]).length;if(built&&built.k!==key())built=null;const send=built&&canSend();
   p.innerHTML=`<h2>${L(caseOf().solo?'Папка с документами':'Папка для юриста и суда')}</h2>`+(!any?`<p class="hint">${L(pays()?'Добавьте хотя бы один документ, и здесь можно будет собрать папку: опись и все файлы по номерам.':'Добавьте хотя бы одно доказательство, и здесь можно будет собрать папку: опись и все файлы по номерам.')}</p>`:
-   built?`<p><b class="ok">${L('Папка готова')}</b><br>${L`Внутри опись и ${nFiles(built.n)}, всего ${size(built.zip.size)}.`}${built.bad?' '+L`Не открылось файлов: ${built.bad}.`:''}</p><div class="row">${send?`<button type="button" data-x="send">${L('Отправить')}</button>`:''}<button type="button" class="${send?'sec':''}" data-x="zip">${L('Скачать папку')}</button><button type="button" class="sec" data-x="pdf">${L('Одним файлом PDF')}</button></div>`:
+   built?`<p><b class="ok">${L('Папка готова')}</b><br>${L`Внутри опись и ${nFiles(built.n)}, всего ${size(built.zip.size)}.`}${built.bad?' '+L`Не открылось файлов: ${built.bad}.`:''}</p><div class="row">${send?`<button type="button" data-x="send">${L('Отправить')}</button>`:''}<button type="button" class="${send?'sec':''}" data-x="zip">${L('Скачать папку')}</button><button type="button" class="sec" data-x="pdf">${L(built.share.length>1?'Опись и фото в PDF':'Одним файлом PDF')}</button></div>${built.share.length>1?`<p class="hint">${L('В этот PDF не войдут другие файлы. Приложите их отдельно, они лежат в папке:')} ${built.share.slice(1).map(f=>esc(f.name)).join('; ')}.</p>`:''}`:
    `<p>${L('Сайт пронумерует файлы, сложит фото в PDF и напишет опись: что это за документ и что он подтверждает.')}</p><div class="row"><button type="button" data-x="build">${L('Собрать папку')}</button></div>`)+
    `<div class="msg" data-evp aria-live="polite">${msg||''}</div>`+
    (built&&!caseOf().solo?`<p class="hint">${L('Отдайте суду всё сразу: что не показали в первой инстанции, потом могут не принять (ГПК ст. 73).')}</p>`:'')+
@@ -202,7 +205,7 @@ function packDraw(msg){const p=part('pack'),H=have(),c=kase(),any=H.length||(c.w
 async function packAct(x){const say=t=>{part('pack').querySelector('[data-evp]').textContent=t};
   if(x==='build'){part('pack').querySelector('[data-x=build]').disabled=true;try{built=await build();packDraw();const b=part('pack').querySelector('.row button');if(b)b.focus({preventScroll:true})}catch(e){built=null;packDraw(L('Не получилось собрать папку. Освободите место на устройстве и попробуйте ещё раз.'))}}
   else if(x==='zip'){saveFile(built.base+'.zip',built.zip);say(L('Папка в загрузках. Нажмите на неё, чтобы открыть.'))}
-  else if(x==='pdf'){saveFile(built.base+'.pdf',built.pdf);say(built.share.length>1?L('В PDF опись и фото. Другие файлы лежат в папке.'):L('Файл в загрузках. Его можно распечатать.'))}
+  else if(x==='pdf'){saveFile(built.base+'.pdf',built.pdf);say(built.share.length>1?L('В PDF опись и фото. Другие файлы приложите отдельно, они лежат в папке.'):L('Файл в загрузках. Его можно распечатать.'))}
   else if(x==='send'){try{await navigator.share({files:built.share,title:built.base})}catch(e){if(!e||e.name!=='AbortError')say(L('Не получилось отправить. Скачайте папку и приложите её к письму.'))}}
   else if(x==='sum'){const a=$(inPay()?'sumCopy':'trSumCopy');openCard(a)}}
 
