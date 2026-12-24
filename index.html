@@ -3548,7 +3548,7 @@ function lawLink(root){
 function lawNode(n){const t=n.nodeValue,R=lawScan(t);if(!R.length)return;
   const box=document.createElement('span');box.className='lw';let p=0;
   R.forEach(([s,e,ids])=>{if(s<p)return;box.append(t.slice(p,s));
-    const a=document.createElement('a');a.className='lawa';a.dataset.law=ids.join(' ');a.href=lawItem(ids[0]).u;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-haspopup','dialog');a.textContent=t.slice(s,e);box.append(a);p=e});
+    const a=document.createElement('a');a.className='lawa';a.dataset.law=ids.join(' ');a.tabIndex=0;a.setAttribute('role','button');a.setAttribute('aria-haspopup','dialog');a.textContent=t.slice(s,e);box.append(a);p=e});
   box.append(t.slice(p));box._src=n;n.replaceWith(box)}
 // перед сменой языка возвращаем исходные узлы: stApply меняет текст именно в них
 function lawUnlink(){document.querySelectorAll('.lw').forEach(b=>b.replaceWith(b._src||b.textContent))}
@@ -3603,8 +3603,10 @@ function lawOpen(ids){const d=$('lawDlg'),kk=LANG==='kk',b=$('lawBody');b.textCo
     h.textContent=x.t;p.textContent=x.d;a.className='lawgo';a.href=x.u;a.target='_blank';a.rel='noopener noreferrer';a.textContent=kk?'Ресми мәтінді оқу ↗':'Читать официальный текст ↗';b.append(h,p,a)});
   $('lawNote').textContent=kk?'Бұл — қысқаша түсіндірме, заңның толық мәтіні емес. Дәл тұжырымдар ресми сайтта (интернет керек).':'Это краткий пересказ, а не полный текст закона. Точные формулировки — на официальном сайте (нужен интернет).';
   $('lawClose').textContent=kk?'Жабу':'Закрыть';d.showModal();d.scrollTop=0}
+// у статьи нет адреса: сначала окошко с пересказом, на adilet.zan.kz ведёт только кнопка в нём
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.lawa');
-  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!$('lawDlg').showModal)return;e.preventDefault();lawOpen(a.dataset.law.split(' '))});
+  if(!a)return;e.preventDefault();const ids=a.dataset.law.split(' ');if($('lawDlg').showModal)lawOpen(ids);else open(lawItem(ids[0]).u,'_blank','noopener')});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('a.lawa')){e.preventDefault();e.target.click()}});
 $('lawClose').onclick=()=>$('lawDlg').close();
 $('lawDlg').addEventListener('click',e=>{if(e.target===$('lawDlg'))$('lawDlg').close()});
 // ссылки на законы ставятся, когда загрузился файл законов; без сети — когда она появится

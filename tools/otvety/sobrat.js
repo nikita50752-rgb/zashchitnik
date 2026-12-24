@@ -58,6 +58,8 @@ function inApp({i,DIR,HASH,W,LAW_PLUS}){
     H+=card('more',W.faq[i],'<div id="trFaq">'+p.faq.map(faq).map(([q,a])=>`<details><summary>${esc(q)}</summary>${a}</details>`).join('')+'</div>',HASH[i][3].slice(1));
     H+=`<section class="near" data-w="more"><h2>${esc(W.see[i])}</h2>${p.see.map(link).join('')}<a class="go1" href="../"><span><b>${esc(W.all[i])}</b></span></a></section>`;
     const box=document.createElement('div');box.innerHTML=H;lawLink(box);
+    // без скриптов окошка нет, поэтому в готовой странице у статьи остаётся адрес; stranica.js его убирает
+    box.querySelectorAll('a.lawa').forEach(a=>{a.removeAttribute('role');a.removeAttribute('tabindex');a.removeAttribute('aria-haspopup');a.href=lawItem(a.dataset.law.split(' ')[0]).u;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-haspopup','dialog')});
     box.querySelectorAll('a.lawa').forEach(a=>a.dataset.law.split(' ').forEach(x=>used.add(x)));
     // номер статьи или постановления, который не стал ссылкой: такого закона нет в kz/laws.js
     const w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(!n.parentElement.closest('a')&&/(^|[^а-яё])ст\. ?\d|\d-ба[пб]|№ ?\d+-Н|№ ?\d+ от |қарашадағы № ?\d/i.test(n.nodeValue))bad.push(p.k+': закон не стал ссылкой: '+n.nodeValue.trim().slice(0,90));

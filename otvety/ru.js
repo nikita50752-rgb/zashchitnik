@@ -38,13 +38,17 @@ const open=(html,note,close)=>{body.innerHTML=html;$('lawNote').textContent=note
 const add=(n,t,o)=>Object.assign(document.createElement(n),{textContent:t},o);
 $('lawClose').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
+// статья сначала открывает окошко, на adilet.zan.kz ведёт только кнопка в нём; адрес в странице нужен, когда скриптов нет
+if(dlg.showModal)document.querySelectorAll('a.lawa').forEach(a=>{['href','target','rel'].forEach(n=>a.removeAttribute(n));a.tabIndex=0;a.setAttribute('role','button')});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('a.lawa:not([href])')){e.preventDefault();e.target.click()}});
+
 const KEYT='zashchitnik_theme',BAR=T.bar;let cur=read(KEYT);if(!BAR[cur])cur='auto';
 const bar=()=>document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>{m.content=BAR[cur]||BAR[i?'dark':'light']});bar();
 function pick(v){cur=v;keep(KEYT,v==='auto'?null:v);go(()=>{document.querySelector('meta[name=color-scheme]').content=v==='auto'?'light dark':v==='dark'?'dark':'only light';if(v==='auto')delete R.dataset.theme;else R.dataset.theme=v;bar()},'plain')}
 $('themeBtn').onclick=()=>{open(T.theme,T.themeNote,T.done);body.querySelectorAll('input').forEach(e=>{e.checked=e.value===cur;if(e.checked)e.focus();e.onchange=()=>pick(e.value)})};
 
 document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.closest(s);let a;
-  if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+  if((e.ctrlKey||e.metaKey||e.shiftKey)&&!q('a.lawa'))return;
   if((a=q('a.lawa'))&&dlg.showModal){e.preventDefault();open('',T.lawNote,T.close);
     a.dataset.law.split(' ').forEach(k=>{const [t,d,u]=LAW[k];body.append(add('h3',t),add('p',d),add('a',T.lawGo,{className:'lawgo',href:u,target:'_blank',rel:'noopener noreferrer'}))})}
   else if((a=q('[data-info]'))&&dlg.showModal)open(T.info[a.dataset.info],'',T.close);
