@@ -3678,7 +3678,8 @@ INFO.faq=()=>[L('Частые вопросы о сайте'),[
   [L('Работает ли он без интернета?'),L('Да, если вы уже открывали его на этом устройстве. Ссылки на другие сайты без интернета не откроются.')],
   [L('Выбрана светлая тема, а страница тёмная. Почему?'),L('Её затемняет сам браузер телефона, например браузер Samsung. В меню браузера откройте «Настройки» и выключите тёмный режим. Или откройте сайт в Chrome.')]]];
 function faqOpen(){const d=$('lawDlg'),b=$('lawBody'),[t,P]=INFO.faq();
-  b.innerHTML='<h3>'+t+'</h3><div class="fqs">'+P.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')+'</div><div class="fql"><a href="'+$('fOtv').getAttribute('href')+'">'+L('Ответы о зарплате, увольнении и отпуске')+'</a>'+[['terms','Условия использования'],['data','О ваших данных'],['src','Источники и методика']].map(([k,x])=>`<button type="button" data-info="${k}" data-from="faq">${L(x)}</button>`).join('')+'</div>';
+  b.innerHTML='<h3>'+t+'</h3><div class="fqs">'+P.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')+'</div><div class="fql">'+[['terms','Условия использования'],['data','О ваших данных'],['src','Источники и методика']].map(([k,x])=>`<button type="button" data-info="${k}" data-from="faq">${L(x)}</button>`).join('')+'</div>';
+  const o=$('fOtv').cloneNode();o.removeAttribute('id');o.textContent=L('Ответы о зарплате, увольнении и отпуске');b.querySelector('.fql').prepend(o);
   $('lawNote').textContent='';$('lawClose').textContent=L('Закрыть');if(!d.open)d.showModal();d.scrollTop=0}
 let infoFrom='';
 function infoOpen(k,from){if(k==='faq')return faqOpen();const d=$('lawDlg'),b=$('lawBody'),[t,P]=INFO[k](),add=(n,x)=>{const e=document.createElement(n);e.textContent=x;b.append(e)};
