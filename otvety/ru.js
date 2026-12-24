@@ -44,7 +44,9 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 
 const KEYT='zashchitnik_theme',BAR=T.bar;let cur=read(KEYT);if(!BAR[cur])cur='auto';
 const bar=()=>document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>{m.content=BAR[cur]||BAR[i?'dark':'light']});bar();
-function pick(v){cur=v;keep(KEYT,v==='auto'?null:v);go(()=>{document.querySelector('meta[name=color-scheme]').content=v==='auto'?'light dark':v==='dark'?'dark':'only light';if(v==='auto')delete R.dataset.theme;else R.dataset.theme=v;bar()},'plain')}
+// выбранная тема подписана в строке внизу телефона
+const themeV=()=>{const b=document.createElement('div');b.innerHTML=T.theme;const s=b.querySelector(`[data-v=${cur}] span`);if(s)$('themeBtn').dataset.v=s.firstChild.textContent};themeV();
+function pick(v){cur=v;keep(KEYT,v==='auto'?null:v);go(()=>{document.querySelector('meta[name=color-scheme]').content=v==='auto'?'light dark':v==='dark'?'dark':'only light';if(v==='auto')delete R.dataset.theme;else R.dataset.theme=v;bar();themeV()},'plain')}
 $('themeBtn').onclick=()=>{open(T.theme,T.themeNote,T.done);body.querySelectorAll('input').forEach(e=>{e.checked=e.value===cur;if(e.checked)e.focus();e.onchange=()=>pick(e.value)})};
 
 document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.closest(s);let a;

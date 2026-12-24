@@ -27,7 +27,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     for(const p of P){await g.goto(`${U}?p=${p}&lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
       const R=await g.evaluate(async p=>{await pack('temy');const out=[];
         for(const [k] of SUBS[p]||[[p]]){if(SUBS[p])openProblem(p,k);if(p==='pay')payDemo();else trDemo();let doc='',short=0;
-          [...document.querySelectorAll(p==='pay'?'.tab:not(#trTabs .tab)':'#trTabs .tab:not(.hide)')].forEach(t=>{t.click();const d=document.getElementById(p==='pay'?'doc':'trDoc').textContent;doc+=d;if(d.length<200)short++});
+          [...document.querySelectorAll(p==='pay'?'.tab:not(#trTabs .tab)':'#trTabs .tab:not(.hide)')].forEach(t=>{t.click();const d=document.getElementById(p==='pay'?'doc':'trDoc').textContent;doc+=d;if(d.length<200||!d.split('\n').some(l=>DOCT.test(l.trim())))short++});
           out.push({k,view:navView(),wide:document.documentElement.scrollWidth-innerWidth,short,junk:(doc.match(/.{0,30}(undefined|NaN|\[object).{0,20}/)||[''])[0],miss:[...MISS]});MISS.clear()}
         return out},p);
       for(const r of R){cases++;const n=r.k===p?p:p+'/'+r.k;if(!r.view.startsWith('p:'+p))fail.push(n+': открылся другой экран');if(r.wide>0)fail.push(n+': прокрутка вбок '+r.wide);
@@ -69,6 +69,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     is('моложе 18: нет подсказки',await g.isVisible('#trAge'));
     let got=0;g.on('download',()=>got++);await g.click('#trWord');await g.waitForTimeout(600);
     is('ИИН из 3 цифр: документ всё равно скачался',!got);is('ИИН из 3 цифр: нет сообщения',(await g.textContent('#trIinE')).trim());
+    if(await g.isVisible('#fMore'))await g.click('#fMore');
     for(const [k,n] of [['terms',9],['data',4]]){await g.click(`.foot [data-info=${k}]`);is(k+': мало пунктов',await g.locator('#lawBody h4').count()>=n);await g.click('#lawClose')}
     // день зарплаты из договора: пеня считается раньше, и это видно в документе
     await g.goto(`${U}?p=pay&lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
@@ -159,6 +160,19 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
       [[{},TR[k].noKom?null:/заявления в согласительную комиссию/],[{komNone:true},TR[k].noKom?null:/документ об отсутствии согласительной комиссии/],[{komEx:'micro'},null]].forEach(([x,w])=>{Object.assign(TC(),{komNone:false,komEx:''},x);n++;
         const t=trCourt(trF()).match(/Приложения:.*/)[0];if(w?!w.test(t)||x.komNone&&/решение/.test(t):/согласительн/.test(t))bad.push(k+' '+JSON.stringify(x)+': '+t.slice(0,300))})});return {bad,n}});
     ok('иск: приложения о согласительной комиссии',r.n>100&&!r.bad.length&&!g.bad.length,[r.n,...r.bad.slice(0,6),...g.bad].join('\n   '));await c.close()}
+
+  // телефон: документ на весь экран, пустые места подписаны и заполняются прямо в нём; кнопки ровным списком, полоса у нижнего края
+  await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:360,height:700},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),fail=[],is=(n,v)=>v||fail.push(n);await g.goto(`${U}?lang=${lang}&p=book`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
+    await g.evaluate(()=>scrollTo(0,1e6));await g.waitForTimeout(100);is('полоса не у нижнего края',await g.evaluate(()=>{const R=e=>document.querySelector(e).getBoundingClientRect(),d=R('#dock');return Math.abs(d.bottom-innerHeight)<2&&R('.fsmall').bottom<=d.top}));
+    await g.evaluate(()=>setPane('doc'));await g.tap('#trTabs .oth');const T=await g.evaluate(()=>[...document.querySelectorAll('#trTabs>button')].filter(e=>e.offsetParent).map(e=>{const r=e.getBoundingClientRect();return Math.round(r.left)+'-'+Math.round(r.right)+(r.height<44?' низкая':'')}));is('список документов неровный: '+T,T.length===4&&new Set(T).size===1);
+    await g.tap('#trTabs [data-k=court]');is('список документов не свернулся',await g.isVisible('#trTabs .oth')&&!await g.isVisible('#trTabs [data-k=kom]'));
+    await g.tap('#trDocCard .fopen');const V=()=>g.evaluate(()=>{const d=document.getElementById('docDlg'),r=d.getBoundingClientRect(),p=document.getElementById('dvP');return {full:d.open&&r.width===innerWidth&&r.height===innerHeight,same:p.textContent===document.getElementById('trDoc').textContent&&p.textContent===trDocText(),wide:p.scrollWidth>p.clientWidth,gaps:p.querySelectorAll('.dgp').length}});
+    let v=await V();is('документ не на весь экран',v.full);is('в просмотре другой текст',v.same);is('текст шире листа',!v.wide);is('пустые места не подписаны',v.gaps>5);
+    await g.tap('#dvP .dgp');for(let i=0;i<14&&await g.isVisible('#dvI');i++){const f=await g.evaluate(()=>dvF);await g.fill('#dvV',/Iin|Bin/.test(f)?'990101300123':f==='trBirth'?'01.01.1990':'Проба');const n=(await V()).gaps;if(n>=v.gaps)fail.push('поле не заполнило место: '+f);v.gaps=n;await g.keyboard.press('Enter')}
+    v=await V();is('остались пустые места: '+v.gaps,!v.gaps);is('после заполнения другой текст',v.same&&await g.inputValue('#trMe')==='Проба');const z=()=>g.evaluate(()=>getComputedStyle(document.querySelector('#dvP')).fontSize),a=await z();await g.tap('#dvL');is('крупнее не стало',parseFloat(await z())>parseFloat(a));
+    await g.tap('#dvP .lawa');is('в просмотре не открылось окошко закона',await g.evaluate(()=>document.getElementById('lawDlg').open));await g.tap('#lawClose');is('окошко закона закрыло и документ',(await V()).full);
+    await g.tap('#dvX');is('просмотр не закрылся',!await g.evaluate(()=>document.getElementById('docDlg').open));
+    ok(`документ на телефоне, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
 
   // документ: пустые места посчитаны и заполняются, на печать уходит только он
   {const [c,g]=await open({viewport:{width:390,height:844},reducedMotion:'reduce'}),fail=[],is=(n,v)=>v||fail.push(n);await g.goto(`${U}?lang=ru&p=vac`);await ready(g);
@@ -269,7 +283,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     const direct=()=>g.evaluate(()=>[...document.querySelectorAll('.lawa')].filter(a=>a.hasAttribute('href')).length);let tabs=0;c.on('page',()=>tabs++);
     is('статья ведёт на сайт закона мимо окошка',!await direct());await g.focus('.lawa');await g.keyboard.press('Enter');is('с клавиатуры окошко закона не открылось',await g.evaluate(()=>document.getElementById('lawDlg').open));await g.tap('#lawClose');
     await g.tap('.lawa');is('окошко закона пустое',await g.evaluate(()=>document.getElementById('lawDlg').open&&document.querySelectorAll('#lawBody h3,#lawBody .lawgo').length>1));await g.tap('#lawClose');
-    for(const k of ['terms','data','src']){await g.click(`[data-info=${k}]`);is('окошко пустое: '+k,await g.evaluate(()=>document.getElementById('lawDlg').open&&document.getElementById('lawBody').textContent.length>200));await g.click('#lawClose')}
+    if(await g.isVisible('#fMore'))await g.click('#fMore');for(const k of ['terms','data','src']){await g.click(`.foot [data-info=${k}]`);is('окошко пустое: '+k,await g.evaluate(()=>document.getElementById('lawDlg').open&&document.getElementById('lawBody').textContent.length>200));await g.click('#lawClose')}
     await theme(g,'dark');is('тема не сменилась',await g.evaluate(()=>document.documentElement.dataset.theme==='dark'));
     await g.click('#toc .s:nth-child(4)');await pane('more');await g.click('#langBtn');await g.waitForURL(U+'zhauaptar/**');is('другой язык открылся не на том же шаге',await pane('more'));is('тема не перешла на другую страницу',await g.evaluate(()=>document.documentElement.dataset.theme==='dark'));
     await g.click('#dock a');await ready(g);is('в приложении статья ведёт на сайт закона мимо окошка',!await direct());await g.evaluate(async()=>{await pack('temy');openProblem('over','over');trDemo();setPane('more');document.querySelectorAll('#trFlow details').forEach(d=>d.open=true)});await g.waitForTimeout(400);await g.locator('.lawa:visible').first().tap();is('в приложении окошко закона не открылось',await g.evaluate(()=>document.querySelector('#lawDlg[open] .lawgo[href^="https://adilet.zan.kz"]')));await g.tap('#lawClose');is('нажатие на статью открыло новую вкладку',!tabs);is('приложение открылось не на языке страницы',await g.evaluate(()=>LANG==='kk'&&navView().startsWith('p:')));is('тема не перешла в приложение',await g.evaluate(()=>document.documentElement.dataset.theme==='dark'));

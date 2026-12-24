@@ -315,7 +315,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .tab.on{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
 
   .oth{flex:none;padding:9px 10px;background:none;border:0;color:var(--acc);font-weight:500;font-size:15px}.oth:hover{background:none;text-decoration:underline;text-underline-offset:3px}
-  .tabs:has(>.oth):not(.all)>.tab:not(.need):not(.on),.tabs.all>.oth{display:none}
+  .tabs:has(>.oth):not(.all)>.tab:not(.need):not(.on),.tabs.all>.oth,.tabs:not(:has(>.tab:not(.hide,.need,.on)))>.oth{display:none!important}
   .opt2{margin-top:14px}.opt2>summary{color:var(--acc);font-weight:500;width:fit-content}.opt2>summary::after{background:var(--acc)}
 
   /* месяцы */
@@ -389,6 +389,25 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .full{display:block;background:none;border:0;padding:9px 0;color:var(--acc);font-weight:500;font-size:15px}.full:hover{background:none;text-decoration:underline;text-underline-offset:3px}.full+.row{margin-top:8px}
   .row.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.row.four button{padding-inline:8px;overflow-wrap:anywhere}
   @media (min-width:700px){.row.four{grid-template-columns:repeat(4,1fr)}}
+  /* лист: строки стоят как на бумаге; пустые места подписаны, а в тексте остаются линиями для ручки */
+  .dln{display:block}.dln.r{text-align:right}.dln.c{text-align:center}.dln.b{font-weight:700}.dln.no{height:.9em;overflow:hidden}
+  .dgp{display:inline;width:auto;min-height:0;margin:0;padding:.1em .5em;border:0;border-bottom:1.5px solid var(--sheet-a);border-radius:5px 5px 0 0;background:var(--acc-soft);color:var(--sheet-a);font-size:0;box-shadow:none}
+  .dgp:hover{background:var(--acc-soft)}.dgp::before{content:attr(data-l);font:500 var(--dz,15px)/1.3 var(--body)}
+  .dgl,.dsp{display:inline-block;max-width:100%;border-bottom:1px solid;vertical-align:baseline}.dgl i,.dsp i{font-size:0}.dgq{white-space:nowrap}.dsp{width:1.6em;border:0}.dgl{height:1em}
+  .fopen{display:none}
+  #docDlg{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--page);color:var(--ink)}
+  #docDlg[open]{display:flex;flex-direction:column}
+  .dvh{flex:none;display:flex;align-items:center;gap:4px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 8px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+  .dvh b{flex:1 1 0;min-width:0;font-size:16px;line-height:1.25}
+  .dvh button{flex:none;width:46px;height:46px;padding:0;border:0;background:none;color:var(--ink);font-size:17px;font-weight:600}.dvh button:disabled{opacity:.35}
+  #dvX::before{content:"";display:block;width:18px;height:18px;margin:auto;background:linear-gradient(45deg,transparent 46%,currentColor 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,currentColor 46% 54%,transparent 54%)}
+  .dvi{flex:none;padding:10px 16px 14px;background:var(--surface);border-bottom:1px solid var(--line)}.dvi label{display:block;margin:0 0 6px;font-weight:600}.dvi label::first-letter{text-transform:uppercase}
+  .dvi>div{display:flex;gap:8px}.dvi .msg{margin:6px 0 0}.dvi .msg:empty{display:none}.dvi input{flex:1 1 0;min-width:0}.dvi button{flex:none;width:auto;min-height:50px;padding-inline:18px}
+  .dvb{flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 8px 20px}.dvb:focus-visible{outline:none}.dvb .hint{margin:2px 8px 10px}
+  .paper{max-width:760px;margin:auto;padding:26px 18px 34px;border:1px solid var(--line);border-radius:6px;background:var(--sheet);color:var(--sheet-ink);white-space:pre-wrap;overflow-wrap:anywhere;font:var(--dz,17px)/1.5 "Times New Roman",Times,serif}
+  .paper .dln:not(.no,.r){margin-bottom:.2em}.paper .now{outline:2px solid var(--sheet-a);outline-offset:1px}
+  .dvf{flex:none;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line)}.dvf button{flex:1 1 0;min-height:52px;margin:0;padding-inline:8px}
+  @media (max-height:480px){.dvi:not(.hide)~.dvf{display:none}}
   .blk{margin:14px 0 0;font-size:15px;line-height:1.45}.blk .lnk{font-weight:600;padding:6px 0}
   #printDoc{display:none}
   @media print{
@@ -419,7 +438,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
 
   /* подвал: ссылки ровной сеткой, под ними мелкие сведения о сайте */
   .foot{margin:40px 0 0;padding:20px var(--g) max(30px,env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:14px;color:var(--muted);line-height:1.5}
-  .flinks{display:flex;flex-wrap:wrap;gap:4px 28px}
+  .flinks{display:flex;flex-wrap:wrap;gap:4px 28px}@media (min-width:980px){#fMore{display:none}#wipeBtn{order:1}}
   .flinks button,.flinks a{flex:none;display:flex;align-items:center;min-height:44px;max-width:100%;padding:0;border:0;border-radius:0;background:none;color:var(--ink);font:500 15px/1.3 var(--body);text-align:left}
   .flinks button:hover,.flinks a:hover{background:none;color:var(--acc);text-decoration:none}.flinks button[data-sure="1"]{color:var(--bad)}
   .fsmall{margin-top:10px;font-size:13.5px}.fsmall p{margin:0 0 2px;max-width:none}
@@ -497,17 +516,29 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
     /* закрытый шаг дела: только название; тело появится, когда до него дойдёт очередь */
     .st.lock .stb,#trDocT{display:none}
     #caseSteps .st.lock,#trSteps .st.lock{padding-bottom:16px}
-    pre{max-height:230px}
+    /* документ: виден верх листа, целиком он открывается на весь экран */
+    pre{max-height:250px;overflow:hidden;padding-bottom:0;border-bottom:0;border-radius:14px 14px 0 0;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent);cursor:pointer}
+    .full{display:none}.fopen{display:block;width:100%;min-height:52px;margin:0}.fopen+.row{margin-top:10px}
     .note{margin-bottom:12px}
-    /* на телефоне ссылки подвала стоят в два столбца, как строки одной таблички */
-    .foot{padding-top:16px}
-    .flinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--line)}
-    .flinks button,.flinks a{min-width:0;min-height:52px;padding:8px 14px;background:var(--surface);font-size:14.5px;overflow-wrap:anywhere}
-    .flinks button:hover{background:var(--surface)}
-    .flinks>:nth-child(1 of :not(.hide)):nth-last-child(odd of :not(.hide)){grid-column:1/-1}
-    .fsmall{margin-top:14px;padding-inline:2px}
-    .inapp #brand{display:none}.inapp .head{gap:10px}
-    .inapp .head #themeBtn,.inapp .head #langBtn{flex:1 1 0;justify-content:center;min-height:48px;margin:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);text-align:center}
+    /* списки кнопок: ровные строки одна под другой. Фон у всего списка общий, у строк его нет: браузеры, которые сами затемняют сайты, красят кнопки и ссылки по-разному */
+    .flinks,.inapp .head::before,.tabs:has(>.oth){border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+    .flinks,.tabs:has(>.oth){display:block;overflow:hidden}
+    .flinks button,.flinks a,.inapp .head #themeBtn,.inapp .head #langBtn,.tabs:has(>.oth)>button{display:flex;align-items:center;gap:10px;width:100%;max-width:none;min-height:50px;margin:-1px 0 0;padding:9px 16px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font:500 15.5px/1.3 var(--body);text-align:left;overflow-wrap:anywhere}
+    .flinks>.hide,.flinks:not(.open)>.fm{display:none}
+    .flinks>.fm{padding-left:30px;font-weight:400}
+    .flinks>*::after,.inapp .head #langBtn::after,.tabs:has(>.oth)>.oth::after,.tabs:has(>.oth)>.on::after{content:"";flex:none;width:15px;height:15px;margin-left:auto;background:var(--muted);-webkit-mask:var(--chev) center/contain no-repeat;mask:var(--chev) center/contain no-repeat;transform:rotate(-90deg)}
+    .flinks>#fMore::after,.tabs:has(>.oth)>.oth::after{transform:none}.flinks.open>#fMore::after{transform:rotate(180deg)}
+    .flinks>#instBtn::after,.flinks>#wipeBtn::after{display:none}
+    .tabs:has(>.oth)>.on{background:var(--acc-soft);font-weight:600}
+    .tabs:has(>.oth)>.on::after{width:18px;height:18px;background:var(--acc);-webkit-mask-image:var(--check);mask-image:var(--check);transform:none}
+    .flinks>:focus-visible,.tabs:has(>.oth)>button:focus-visible,.inapp .head>:focus-visible{outline-offset:-4px;border-radius:14px}
+    .foot{padding-top:16px}.fsmall{margin-top:14px;padding-inline:2px}
+    .inapp #brand,.inapp #instBtn{display:none}html.inapp .head{position:relative;display:block;border-top:0;overflow:hidden}
+    .inapp .head::before{content:"";position:absolute;inset:16px var(--g) 0;pointer-events:none}.inapp .head>:is(button,a){position:relative}.inapp .head #themeBtn{margin-top:0;border-top-color:transparent}
+    .inapp .head #themeBtn::after{content:attr(data-v);margin-left:auto;color:var(--muted);font-weight:400}
+    /* полоса с кнопкой всегда у нижнего края, а не посреди страницы */
+    .dock,#f>.row{position:fixed;inset:auto 0 0;margin:0}
+    html.inapp:has(#dock:not(.hide),#payFlow:not(.hide) #f:not(.hide)) .foot{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
     button:active{transform:scale(.985)}
   }
   .gtabs{display:none}
@@ -821,7 +852,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <p class="hint" id="trDocHint"></p>
       <p class="blk hide" id="trDocB"></p>
       <pre id="trDoc"></pre>
-      <button type="button" class="full">Показать весь текст</button>
+      <button type="button" class="full">Показать весь текст</button><button type="button" class="sec fopen">Открыть документ</button>
       <div class="row four"><button type="button" class="sec" id="trWord">Скачать в Word</button><button type="button" class="sec" id="trPrint">Печать или PDF</button><button type="button" class="sec" id="trCopy">Скопировать</button><button type="button" class="sec" id="trShare">Поделиться</button></div>
       <div class="share hide" id="trShareBox"></div>
       <div class="msg" id="trE" style="color:var(--muted)"></div>
@@ -982,7 +1013,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <p class="hint" id="docHint"></p>
       <p class="blk hide" id="docB"></p>
       <pre id="doc"></pre>
-      <button type="button" class="full">Показать весь текст</button>
+      <button type="button" class="full">Показать весь текст</button><button type="button" class="sec fopen">Открыть документ</button>
       <div class="row four"><button type="button" class="sec" id="word">Скачать в Word</button><button type="button" class="sec" id="print">Печать или PDF</button><button type="button" class="sec" id="copy">Скопировать</button><button type="button" class="sec" id="share">Поделиться</button></div>
       <div class="share hide" id="shareBox"></div>
       <div class="msg" id="mw" style="color:var(--muted)"></div>
@@ -1086,12 +1117,13 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   <nav class="flinks" aria-label="О сайте">
     <button type="button" class="hide" id="instBtn">Установить на телефон</button>
     <a id="fOtv" href="otvety/">Ответы на вопросы</a>
-    <button type="button" data-info="terms">Условия использования</button>
-    <button type="button" data-info="data">О ваших данных</button>
-    <button type="button" data-info="src">Источники и методика</button>
     <button type="button" data-info="adr">Адреса инспекций труда</button>
-    <a class="hide" id="fMail">Написать</a>
     <button type="button" id="wipeBtn">Удалить мои данные</button>
+    <button type="button" id="fMore" aria-expanded="false">Условия и источники</button>
+    <button type="button" class="fm" data-info="terms">Условия использования</button>
+    <button type="button" class="fm" data-info="data">О ваших данных</button>
+    <button type="button" class="fm" data-info="src">Источники и методика</button>
+    <a class="fm hide" id="fMail">Написать</a>
   </nav>
   <p class="tip hide" id="instTip"></p>
   <div class="fsmall">
@@ -1103,6 +1135,12 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
 </div>
 <dialog id="lawDlg" aria-labelledby="lawBody"><div id="lawBody"></div><p id="lawNote"></p><button type="button" class="sec" id="lawClose">Закрыть</button></dialog>
 <div id="printDoc" aria-hidden="true"></div>
+<dialog id="docDlg" aria-labelledby="docDlgT">
+  <div class="dvh"><b id="docDlgT"></b><button type="button" id="dvS">A−</button><button type="button" id="dvL">A+</button><button type="button" id="dvX"></button></div>
+  <form class="dvi hide" id="dvI"><label for="dvV" id="dvN"></label><div><input id="dvV" autocomplete="off"><button id="dvGo"></button></div><p class="msg" id="dvE"></p></form>
+  <div class="dvb" id="dvB" tabindex="0" autofocus><p class="hint" id="dvH">Нажмите на выделенное место, чтобы вписать.</p><div class="paper" id="dvP"></div></div>
+  <div class="dvf"><button type="button" class="sec" id="dvPr">Печать или PDF</button><button type="button" id="dvW">Скачать в Word</button></div>
+</dialog>
 <div id="errToast" class="hide" role="alert" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#b42318;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.3)"></div>
 
 <script>
@@ -1192,11 +1230,11 @@ const mgUI=i=>LANG==='kk'?MONKK[i]:MG[i];
 const rowUI=r=>r.vac?L('при увольнении'):LANG==='kk'?r.y+' ж. '+MONKK[r.m]:r.name;
 /* статичный текст страницы */
 const ST=[];
-(function stInit(){const w=document.querySelector('.wrap');
+(function stInit(){[document.querySelector('.wrap'),$('docDlg')].forEach(w=>{
   w.querySelectorAll('[data-t]').forEach(e=>ST.push([e,e.innerHTML,'h']));
   const tw=document.createTreeWalker(w,NodeFilter.SHOW_TEXT);let n;
   while(n=tw.nextNode()){if(!/[А-Яа-яЁё]/.test(n.nodeValue)||n.parentElement.closest('[data-t],#doc,#langBtn,.kkOnly'))continue;ST.push([n,n.nodeValue,'t'])}
-  w.querySelectorAll('[placeholder]').forEach(e=>{if(/[А-Яа-яЁё]/.test(e.placeholder))ST.push([e,e.placeholder,'p'])})})();
+  w.querySelectorAll('[placeholder]').forEach(e=>{if(/[А-Яа-яЁё]/.test(e.placeholder))ST.push([e,e.placeholder,'p'])})})})();
 function stApply(){
   lawUnlink();
   const tr=x=>{const m=x.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+L(m[2])+m[3]};
@@ -1205,7 +1243,7 @@ function stApply(){
     else if(k==='t')n.nodeValue=nb(LANG==='kk'?tr(ru):ru);
     else n.placeholder=LANG==='kk'?L(ru):ru});
   document.documentElement.lang=LANG==='kk'?'kk':'ru';document.title=L('Защитник — помощь работникам');
-  $('langBtn').textContent=LANG==='kk'?'Русский':'Қазақша';
+  $('langBtn').textContent=LANG==='kk'?'Русский':'Қазақша';if(window.themeV)themeV();
   document.querySelectorAll('.kkOnly').forEach(e=>e.classList.toggle('hide',LANG!=='kk'));footRender();
 }
 function setLang(l){LANG=l;try{localStorage.setItem('zashchitnik_lang',l)}catch(e){}
@@ -1665,7 +1703,7 @@ ${dstr(today)}                    ____________ / ${me}`;
 }
 let DOCS={},cur='claim';
 function addWork(d,n){const t=new Date(d);let k=0;while(k<n){t.setDate(t.getDate()+1);if(isWork(t))k++}return t}
-function setDoc(k){cur=k;if($('shareBox')){$('shareBox').classList.add('hide');$('shareBox').textContent=''}$('doc').textContent=DOCS[k][0];$('docHint').textContent=L(DOCS[k][1]);blankShow('docB',DOCS[k][0]);$('howEo').classList.toggle('hide',k!=='insp'&&k!=='team');dockRender();
+function setDoc(k){cur=k;if($('shareBox')){$('shareBox').classList.add('hide');$('shareBox').textContent=''}docShow('doc',DOCS[k][0]);$('docHint').textContent=L(DOCS[k][1]);blankShow('docB',DOCS[k][0]);$('howEo').classList.toggle('hide',k!=='insp'&&k!=='team');dockRender();
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.d===k));$('copy').textContent=L('Скопировать');}
 $('tabs').onclick=e=>{const b=e.target.closest('.tab');if(b)go(()=>setDoc(b.dataset.d))};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('doc').textContent);$('copy').textContent=L('Скопировано ✓')}catch(e){
@@ -1684,6 +1722,52 @@ function blankTr(n){const t=['trMe','trEmp','trPos','trBoss','trIin','trBirth','
 function blankShow(id,t){const n=blanks(t),e=$(id),f=n&&(id==='docB'?blankPay():blankTr(n));e.classList.toggle('hide',!n);e.dataset.n=n;
   if(n)e.innerHTML='<b>'+L('Пустых мест в документе:')+' '+n+'.</b> '+(f?`<button type="button" class="lnk" data-f="${f}">${L('Заполнить')}</button> `+L('или дописать от руки.'):L('Допишите их от руки, когда распечатаете.'))}
 ['docB','trDocB'].forEach(i=>$(i).onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const w=paneOf($(b.dataset.f));if(w&&w!==PANE)setPane(w);goField(b.dataset.f)});
+/* ---------- лист на экране: пустые места подписаны и заполняются нажатием. Сам текст тот же: его берут копирование, Word и печать ---------- */
+const GAPN={me:'ваши ФИО',pos:'должность',emp:'работодатель',boss:'руководитель',iin:'ИИН',bin:'БИН',tel:'телефон',mail:'e-mail',addr:'ваш адрес',empAddr:'адрес работодателя',city:'город или область',birth:'дата рождения'};
+const gapKey=f=>f.replace(/^tr(.)/,(_,c)=>c.toLowerCase()),runs=t=>t.split(/(_{3,})/);
+// зарплата: что вписать, видно по словам перед линией
+function gapsPay(t){const R=runs(t),out=[];let was='';
+  for(let i=0;i<R.length;i+=2){was+=R[i];if(i+1<R.length){const n=R[i+1].length,at=x=>Math.max(...x.map(y=>was.lastIndexOf(y)));
+    const f=/ИИН $/.test(was)?'iin':/тел\. $/.test(was)?'tel':/адрес: $/.test(was)?(at(['Ответчик','Работодатель','комиссию','управляющему'])>at(['Истец','От ','От: ','кредитора'])?'empAddr':'addr'):n===18?'me':n===24?'emp':'';
+    out.push(f&&!$(f).value.trim()&&!/^ \(из/.test(R[i+2])?f:'');was+=R[i+1]}}return out}
+// остальные разделы: подставляем слово в одно пустое поле и смотрим, какая линия исчезла
+function gapsTr(t){const R=runs(t),out=R.filter((x,i)=>i%2).map(()=>'');
+  ['trMe','trEmp','trPos','trBoss','trIin','trBirth','trTel','trMail','trAddr','trEmpAddr','trCity','trBin'].forEach(f=>{const e=$(f);if(e.value.trim()||e.closest('.empf')&&e.closest('.empf').classList.contains('hide'))return;
+    const w=f==='trBirth'?'31.12.1901':f==='trIin'?'111111111111':f==='trBin'?'222222222222':'Ъъъ';let x;e.value=w;try{x=trDocText()}finally{e.value=''}
+    let p=0;for(let i=0;i<R.length;i+=2){if(!x.startsWith(R[i],p))return;p+=R[i].length;if(i+1<R.length){if(x.startsWith(R[i+1],p))p+=R[i+1].length;else if(x.startsWith(w,p)){p+=w.length;R[i+1]=R[i+1]+'|'+f}else return}}
+    R.forEach((q,i)=>{if(i%2){const [u,g]=q.split('|');R[i]=u;if(g)out[(i-1)/2]=g}})});return out}
+function docShow(id,t){const P=$(id),A=t.split('\n'),ti=A.findIndex(l=>DOCT.test(l.trim())),G=id==='doc'?gapsPay(t):gapsTr(t);let n=0;P.textContent='';
+  const el=(q,c,x)=>{const e=document.createElement(q);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+  A.forEach((l,i)=>{const s=l.trim(),e=el('span','dln'+(!s?' no':i<ti?' r':i===ti?' c b':ti>=0&&i===ti+1?' c':/^(ТРЕБУЮ|ПРОШУ|ПРОСИМ)/.test(s)?' b':''));
+    l.split(/(«_{3,}»|_{3,}| {4,})/).forEach((p,j)=>{if(!(j%2))return p&&e.append(p);
+      if(p[0]==='«'){const w=el('span','dgq','«'),u=el('span','dgl');u.style.width='1.6em';u.append(el('i','',p.slice(1,-1)));w.append(u,'»');n++;return e.append(w)}
+      if(p[0]===' '){const w=el('span','dsp');w.append(el('i','',p));return e.append(w)}
+      const f=G[n++];if(f){const b=el('button','dgp',p);b.type='button';b.dataset.f=f;b.dataset.l=L(GAPN[gapKey(f)]);b.setAttribute('aria-label',L('Вписать')+': '+b.dataset.l);return e.append(b)}
+      const w=el('span','dgl');w.style.width=p.length>=30?'100%':p.length*.48+'em';w.append(el('i','',p));e.append(w)});
+    if(i<A.length-1)e.append('\n');P.append(e)})}
+/* ---------- документ на весь экран: читать с телефона и вписывать прямо в текст ---------- */
+const PH=matchMedia('(max-width:979px)');let DZ=17,dvSrc=null,dvF='',dvWas=new Set;
+function dvFill(){const q=$('dvP');q.textContent='';q.append(...[...dvSrc.childNodes].map(n=>n.cloneNode(true)));q.style.setProperty('--dz',DZ+'px');
+  $('dvS').disabled=DZ<=13;$('dvL').disabled=DZ>=25;$('dvH').classList.toggle('hide',!q.querySelector('.dgp'));q.querySelectorAll('.dgp').forEach(b=>b.classList.toggle('now',b.dataset.f===dvF))}
+function docOpen(p,f){const d=$('docDlg');if(!d.showModal)return;dvSrc=p;dvWas=new Set;dvField('');[['dvS','Мельче'],['dvL','Крупнее'],['dvX','Закрыть']].forEach(([i,x])=>$(i).setAttribute('aria-label',L(x)));$('docDlgT').textContent=p.id==='doc'?$('tabs').querySelector('.tab.on').textContent:$('trDocT').textContent;
+  dvFill();d.showModal();$('dvB').scrollTop=0;if(f)dvField(f)}
+function dvField(f){dvF=f;$('dvI').classList.toggle('hide',!f);if(dvSrc)dvFill();if(!f)return;const s=$(f),i=$('dvV');dvWas.add(f);$('dvE').textContent='';$('dvN').textContent=L(GAPN[gapKey(f)])+(LANG==='kk'&&!/iin|bin|tel|mail|birth|^me$/i.test(gapKey(f))?' (орысша)':'');
+  ['inputmode','maxlength','placeholder'].forEach(a=>s.hasAttribute(a)?i.setAttribute(a,s.getAttribute(a)):i.removeAttribute(a));i.value=s.value;i.focus({preventScroll:true});
+  $('dvGo').textContent=L(dvNext()?'Дальше':'Готово');const b=$('dvP').querySelector('.now');if(b)b.scrollIntoView({block:'center'})}
+const dvNext=()=>[...$('dvP').querySelectorAll('.dgp')].map(x=>x.dataset.f).find(f=>!dvWas.has(f))||'';
+$('dvV').oninput=()=>{const s=$(dvF),i=$('dvV');s.value=i.value;s.dispatchEvent(new Event('input',{bubbles:true}));if(s.value!==i.value)i.value=s.value;dvFill()};
+$('dvI').onsubmit=e=>{e.preventDefault();$(dvF).dispatchEvent(new Event('change',{bubbles:true}));$(dvF).dispatchEvent(new Event('blur'));
+  if(idBad()===dvF){idMark(dvF,true);$('dvE').textContent=$(dvF+'E').textContent;return}
+  const f=dvNext();dvField(f);if(!f)$('dvB').focus()};
+$('dvP').onclick=e=>{const b=e.target.closest('.dgp');if(b)dvField(b.dataset.f)};
+[['dvS',-2],['dvL',2]].forEach(([i,n])=>$(i).onclick=()=>{DZ+=n;dvFill()});
+$('dvX').onclick=()=>$('docDlg').close();
+$('dvW').onclick=()=>$(dvSrc.id==='doc'?'word':'trWord').click();$('dvPr').onclick=()=>$(dvSrc.id==='doc'?'print':'trPrint').click();
+['doc','trDoc'].forEach(id=>{const p=$(id);p.onclick=e=>{const b=e.target.closest('.dgp');if(b)return PH.matches?docOpen(p,b.dataset.f):goField(b.dataset.f);if(PH.matches&&!e.target.closest('a')&&getSelection().isCollapsed)docOpen(p)};
+  p.parentNode.querySelector('.fopen').onclick=()=>docOpen(p);
+  new MutationObserver(()=>{if($('docDlg').open&&dvSrc===p)dvFill()}).observe(p,{childList:true,subtree:true})});
+// список документов на телефоне после выбора сворачивается
+['tabs','trTabs'].forEach(i=>$(i).addEventListener('click',e=>{if(PH.matches&&e.target.closest('.tab')){const b=$(i);b.classList.remove('all');b.querySelector('.oth').classList.remove('hide')}}));
 /* ---------- Word (.docx) ---------- */
 const FN={claim:'Претензия о выплате зарплаты',insp:'Жалоба в инспекцию труда',kom:'Заявление в согласительную комиссию',court:'Исковое заявление в суд',req:'Запрос документов у работодателя',team:'Коллективная жалоба',cred:'Требование кредитора'};
 const xe=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -1691,8 +1775,10 @@ function para(text,{align='both',ind=0,bold=false,before=0,after=0}={}){
   return `<w:p><w:pPr><w:spacing w:before="${before}" w:after="${after}" w:line="276" w:lineRule="auto"/>${ind?`<w:ind w:firstLine="${ind}"/>`:''}<w:jc w:val="${align}"/></w:pPr>`+
     (text?`<w:r><w:rPr>${bold?'<w:b/>':''}</w:rPr><w:t xml:space="preserve">${xe(text)}</w:t></w:r>`:'')+`</w:p>`;
 }
+// название документа: над ним адресат справа, под ним суть по центру
+const DOCT=/^(ПРЕТЕНЗИЯ|ЖАЛОБА|ЗАЯВЛЕНИЕ|ИСКОВОЕ ЗАЯВЛЕНИЕ|КОЛЛЕКТИВНАЯ ЖАЛОБА|ТРЕБОВАНИЕ(?: КРЕДИТОРА)?|ЗАПРОС|ОТВЕТ|УВЕДОМЛЕНИЕ|ОБРАЩЕНИЕ|ВОЗРАЖЕНИЕ|ИЗВЕЩЕНИЕ|СВОДКА ПО ДЕЛУ|ОПИСЬ ДОК(?:АЗАТЕЛЬСТВ|УМЕНТОВ))$/;
 function docBody(text){
-  const L=text.split('\n'), ti=L.findIndex(l=>/^(ПРЕТЕНЗИЯ|ЖАЛОБА|ЗАЯВЛЕНИЕ|ИСКОВОЕ ЗАЯВЛЕНИЕ|КОЛЛЕКТИВНАЯ ЖАЛОБА|ТРЕБОВАНИЕ КРЕДИТОРА|СВОДКА ПО ДЕЛУ|ОПИСЬ ДОК(?:АЗАТЕЛЬСТВ|УМЕНТОВ))$/.test(l.trim()));
+  const L=text.split('\n'), ti=L.findIndex(l=>DOCT.test(l.trim()));
   let out='';
   L.forEach((l,i)=>{
     const t=l.trim();
@@ -2740,7 +2826,7 @@ function trDocTitle(){return moreDoc()?moreDoc()[0]:fireNone()?'Требован
 function trDocText(){const k=tcK(),o=trF();
   return gfix(moreDoc()?moreDoc()[2](o):trTab==='insp'?trInsp(o):trTab==='kom'?trKom(o):trTab==='court'?trCourt(o):fireNone()?trKom(o):TRDOC[k][2](o),k).replace(/г\.\./g,'г.').replace(/ +\./g,'.')}
 function trDocShow(){const k=tcK(),solo=!!TR[k].solo;if(solo&&!moreDoc()||TR[k].noKom&&trTab==='kom')trTab='main';
-  $('trDoc').textContent=trDocText();blankShow('trDocB',$('trDoc').textContent);$('trHowEo').classList.toggle('hide',trTab!=='insp');
+  docShow('trDoc',trDocText());blankShow('trDocB',$('trDoc').textContent);$('trHowEo').classList.toggle('hide',trTab!=='insp');
   $('trDocT').textContent=L(trDocTitle());
   $('trDocHint').textContent=moreDoc()?L(moreDoc()[1]):fireNone()?L('Отдайте руководителю (2 экземпляра, на втором — отметка о приёме) или отправьте заказным письмом с уведомлением. Сохраните свой экземпляр — это доказательство.'):trTab==='insp'?L('Подайте онлайн на eotinish.kz — инструкция в шаге 2. Регион — где находится работодатель.'):trTab==='kom'?(TC().komNone?L('Отдайте руководителю (2 экземпляра, на втором — отметка о приёме) или отправьте заказным письмом с уведомлением. Сохраните свой экземпляр — это доказательство.'):L('Отдайте в согласительную комиссию работодателя (2 экземпляра, на втором — отметка о приёме) или отправьте заказным письмом с уведомлением.')):trTab==='court'?L('Проверьте и допишите пустые места. Подать можно онлайн через «Судебный кабинет» office.sud.kz. По трудовым искам госпошлина не нужна. Иск лучше показать юристу.'):L(TRDOC[k][1]);
   document.querySelectorAll('#trTabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.k===trTab));
@@ -2846,7 +2932,7 @@ document.querySelectorAll('.full').forEach(b=>b.onclick=()=>go(()=>{const p=b.pr
 function tabsFit(box,b){const d=(b.find(x=>x[1].startsWith('doc:'))||['',''])[1].slice(4),T=[...box.querySelectorAll('.tab:not(.hide)')];
   T.forEach((t,i)=>t.classList.toggle('need',(t.dataset.k||t.dataset.d)===d||!d&&!i||['team','cred'].includes(t.dataset.d)));
   box.querySelector('.oth').classList.toggle('hide',!T.some(t=>!t.matches('.need,.on')))}
-document.querySelectorAll('.oth').forEach(b=>b.onclick=e=>{e.stopPropagation();go(()=>{b.parentNode.classList.add('all');b.parentNode.querySelector('.tab:not(.hide):not(.need):not(.on)').focus()})});
+document.querySelectorAll('.oth').forEach(b=>b.onclick=e=>{e.stopPropagation();go(()=>{b.parentNode.classList.add('all');const t=b.parentNode.querySelector('.tab:not(.hide):not(.need):not(.on)');if(t)t.focus()})});
 function trNextRender(){trCaseRender();const n=trNextStep();tabsFit($('trTabs'),n.b);dockRender();$('trNextT').textContent=n.t;$('trNextX').textContent=n.x;
   $('trNextBtns').innerHTML=stepBtns(n.b,'tna');$('trIcs').classList.toggle('hide',!trReminders().length)}
 $('trDocCard').addEventListener('change',()=>{trDemoRender();trNextRender()});
@@ -2994,6 +3080,7 @@ function navFocus(){const h=[...document.querySelectorAll('#home h2,#app h2')].f
 /* ---------- установка на телефон и удаление своих данных ---------- */
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent),APPED=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
 function instShow(){$('instBtn').classList.toggle('hide',APPED||!(window.BIP||IOS||matchMedia('(pointer:coarse)').matches))}
+$('fMore').onclick=()=>{const b=$('fMore'),o=b.parentNode.classList.toggle('open');b.setAttribute('aria-expanded',o)};
 $('instBtn').onclick=async()=>{const p=window.BIP;if(!p){$('instTip').textContent=L(IOS?'В Safari нажмите «Поделиться», потом «На экран „Домой“». Данные дела вписывайте уже там: сам Safari стирает их, если не открывать сайт 7 дней.':'Откройте меню браузера и выберите «Добавить на главный экран» или «Установить приложение». Защитник работает и без интернета.');$('instTip').classList.toggle('hide');return}
   window.BIP=null;try{await p.prompt()}catch(e){}instShow()};
 addEventListener('appinstalled',()=>{window.BIP=null;$('instBtn').classList.add('hide')});
@@ -3667,16 +3754,18 @@ navInit();
   if(LANG==='ru')document.querySelectorAll('#hProb .grp b,#hProb h3,#hProb h2').forEach(e=>{e.firstChild.nodeValue=nb(e.firstChild.nodeValue)});
   // тема: как на устройстве, светлая, тёплая или тёмная
   const own=R.dataset.theme||'',KEYT='zashchitnik_theme',THEMES={auto:['Как на устройстве','Светлая или тёмная, по настройкам телефона'],light:['Светлая','Для дня и яркого света'],warm:['Тёплая','Мягкий фон, глаза устают меньше'],dark:['Тёмная','Для вечера и темноты']},BAR={light:'#e5eae8',warm:'#e9dfcb',dark:'#181b1c'};
+  const SAMS=/SamsungBrowser/i.test(navigator.userAgent); // его тёмный режим меняет цвета любой страницы и не слушает color-scheme
   let cur='auto';try{const t=localStorage.getItem(KEYT);if(BAR[t])cur=t}catch(e){}
   const host=own!==cur?own:''; // тему мог задать сайт, внутри которого открыта страница
   const bar=v=>document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>{m.content=BAR[v]||BAR[i?'dark':'light']});
   const paint=v=>{const cs=document.querySelector('meta[name=color-scheme]');if(cs)cs.content=v==='auto'?'light dark':v==='dark'?'dark':'only light';if(v!=='auto'||host)R.dataset.theme=v==='auto'?host:v;else delete R.dataset.theme;bar(v)};
-  const pick=v=>{cur=v;try{v==='auto'?localStorage.removeItem(KEYT):localStorage.setItem(KEYT,v)}catch(e){}go(()=>paint(v),'plain')};
-  bar(cur);
+  const pick=v=>{cur=v;try{v==='auto'?localStorage.removeItem(KEYT):localStorage.setItem(KEYT,v)}catch(e){}go(()=>{paint(v);themeV()},'plain')};
+  bar(cur);window.themeV=()=>{$('themeBtn').dataset.v=L(THEMES[cur][0])};themeV();
   $('themeBtn').onclick=()=>{const d=$('lawDlg'),K=Object.keys(THEMES);if(!d.showModal)return pick(K[(K.indexOf(cur)+1)%K.length]);
     $('lawBody').innerHTML='<h3>'+L('Тема')+'</h3><div class="ths" role="radiogroup" aria-label="'+L('Тема')+'">'+K.map(v=>`<label class="opt th" data-v="${v}"><input type="radio" name="theme" value="${v}"${v===cur?' checked autofocus':''}><span>${L(THEMES[v][0])}<small>${L(THEMES[v][1])}</small></span><i></i></label>`).join('')+'</div>';
     $('lawBody').querySelectorAll('input').forEach(e=>e.onchange=()=>pick(e.value));
-    $('lawNote').textContent=L('Если светлая тема всё равно тёмная, выключите затемнение сайтов в настройках браузера.');$('lawClose').textContent=L('Готово');d.showModal();d.scrollTop=0};
+    $('lawNote').textContent=SAMS?'':L('Если светлая тема всё равно тёмная, выключите затемнение сайтов в настройках браузера.');
+    if(SAMS)$('lawBody').querySelector(cur==='light'||cur==='warm'?'h3':'.ths').insertAdjacentHTML('afterend','<div class="tip"><b>'+L('Выбрали светлую, а страница тёмная?')+'</b> '+L('Её затемняет браузер Samsung, сайт это отключить не может. В меню браузера откройте «Настройки» и выключите тёмный режим. Или откройте сайт в Chrome.')+'</div>');$('lawClose').textContent=L('Готово');d.showModal();d.scrollTop=0};
 })();
 </script>
 <script src="papka.js"></script>
