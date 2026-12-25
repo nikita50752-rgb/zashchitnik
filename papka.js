@@ -22,7 +22,7 @@ const caseOf=()=>inPay()?{}:TR[tcK()]||{},pays=()=>!!caseOf().solo||tcK()==='inj
 // свой путь, но не выплата (налоговая, исполнение решения): [название, зачем собирать, что проверить]
 const pap=()=>caseOf().pap;
 const kase=()=>inPay()?CASE:TC(),key=()=>inPay()?'pay':tcK(),items=()=>inPay()?payL():tevL(tcK());
-const info=id=>(DOK[key()]||{})[id]||DOK.all[id]||{},filesOf=id=>META.filter(m=>m.c===key()&&m.e===id);
+const info=id=>(DOK[key()]||{})[id]||(DOK[inPay()?'':tabOf(key())]||{})[id]||DOK.all[id]||{},filesOf=id=>META.filter(m=>m.c===key()&&m.e===id);
 const box=()=>inPay()?$('res'):$('trFlow'),part=n=>box().querySelector(`[data-evb=${n}]`),own=id=>/^x/.test(id);
 const demo=()=>(inPay()?$('emp'):$('trEmp')).value===DEMO_EMP;
 function patch(o){built=null;if(!demo()){CASES[val('trouble')||'pay']=Date.now();casesSave()}inPay()?setCase(o):setTC(o)}
@@ -71,8 +71,8 @@ function files(id,x,F,on,q){const cam=!x.d&&matchMedia('(pointer:coarse)').match
     (own(id)?`<button type="button" class="lnk evreq" data-x="unown">${L('Убрать этот пункт')}</button>`:'')}
 function wits(W){const f=(i,l,p,a='')=>`<label for="${i}">${l}</label><input id="${i}" placeholder="${p}" ${a}>`;
   return W.map((w,i)=>`<div class="evw"><span><b>${esc(w.n)}</b><small>${esc([w.a,w.t].filter(Boolean).join(', ')||L('Адрес или место работы не вписаны'))}</small>${w.w?`<small>${esc(w.w)}</small>`:''}</span><button type="button" class="lnk" data-x="wd${i}" data-wd="${i}">${L('Убрать')}</button></div>`).join('')+
-    `<div class="evwf">${f('evwN',L('ФИО свидетеля'),L('Петров Пётр Петрович'),'maxlength="120" autocomplete="off"')}<div class="msg" id="evwE" aria-live="polite"></div>${f('evwA',L('Адрес или место работы'),L('ТОО «Ромашка», кассир'),'maxlength="160" autocomplete="off"')}${f('evwT',L('Телефон'),'','inputmode="tel" maxlength="30" autocomplete="off"')}<label for="evwW">${L('Что он видел')}</label><textarea id="evwW" rows="2" maxlength="300" placeholder="${L('Например: работали в одной смене с марта по август')}"></textarea></div>`+
-    `<div class="row"><button type="button" data-x="wit">${W.length?L('Добавить ещё одного'):L('Добавить свидетеля')}</button></div><p class="hint">${L('Спросите согласие человека. Свидетели сами появятся в тексте иска.')}</p>`}
+    `<div class="evwf">${f('evwN',L('ФИО свидетеля'),L('Петров Пётр Петрович'),'maxlength="120" autocomplete="off"')}<div class="msg" id="evwE" aria-live="polite"></div>${f('evwA',L('Адрес или место работы'),L(notWork(key())?'г. Алматы, ул. Примерная, 5':'ТОО «Ромашка», кассир'),'maxlength="160" autocomplete="off"')}${f('evwT',L('Телефон'),'','inputmode="tel" maxlength="30" autocomplete="off"')}<label for="evwW">${L('Что он видел')}</label><textarea id="evwW" rows="2" maxlength="300" placeholder="${L(notWork(key())?'Например: был рядом, когда это случилось':'Например: работали в одной смене с марта по август')}"></textarea></div>`+
+    `<div class="row"><button type="button" data-x="wit">${W.length?L('Добавить ещё одного'):L('Добавить свидетеля')}</button></div><p class="hint">${L(caseOf().solo?'Спросите согласие человека. Свидетели появятся в описи документов, а если в деле есть иск, то и в нём.':'Спросите согласие человека. Свидетели сами появятся в тексте иска.')}</p>`}
 
 /* ---------- добавить файлы ---------- */
 const picker=(o)=>{const i=Object.assign(document.createElement('input'),{type:'file',className:'evin',tabIndex:-1},o);i.setAttribute('aria-hidden','true');i.onchange=()=>{const F=[...i.files];i.value='';if(F.length)add(target,F)};document.body.append(i);return i};

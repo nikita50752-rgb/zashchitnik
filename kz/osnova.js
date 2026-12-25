@@ -22,9 +22,11 @@ const hits=(k,no)=>{const a=chkHit(k||tcK()).filter(x=>x[0]!==no).map(x=>typeof 
 const paper=(o,to,kind,about,body,asks,apx,noS)=>to+'\nОт: '+WHO(o)+'\n\n'+kind+'\n'+about+'\n\n'+body+tale(o,body,noS)+'\n\nПрошу:\n'+num(asks)+(apx?'\n\nПриложения: '+apx+'.':'')+trSign(o);
 // иск: p.sud, p.me и p.he (как названы стороны), p.bare (вторая сторона без адреса: умерший), p.price, p.fee, p.kind, p.about, p.body, p.asks, p.apx (ГПК ст. 148, 149)
 const SUDT=(n)=>'В '+J(22)+' '+(n||'районный (городской) суд'),SPEC='специализированный межрайонный суд по делам несовершеннолетних';
+// свидетели, записанные на экране «Доказательства»: суд вызывает их по просьбе в иске (ГПК ст. 80)
+const wits=()=>{const W=TC().wit||[];return W.length?'\n\nПрошу вызвать свидетелей (статья 80 ГПК РК):\n'+num(W.map(w=>w.n+', адрес: '+(w.a||J(20))+(w.t?', тел. '+w.t:'')+'; подтвердит: '+low(w.w||J(20)).replace(/([^.!?…])$/,'$1.'))):''};
 const isk=(o,p)=>(p.sud||SUDT())+'\n\n'+(p.me||'Истец')+': '+ln(o.trMe,24)+', дата рождения: '+(o.trBirth||J(10))+', ИИН '+(o.trIin||J(12))+'\nадрес: '+(o.trAddr||J(26))+', тел. '+(o.trTel||J(12))+', e-mail: '+(o.trMail||J(12))+
  '\n'+(p.he||'Ответчик')+': '+(p.hen||ORG(o))+(p.bare?'':', адрес: '+(o.trEmpAddr||J(26))+', тел. '+J(12))+(p.third?'\n'+p.third:'')+(p.price?'\nЦена иска: '+p.price:'')+(p.fee?'\nГосударственная пошлина: '+p.fee:'')+
- '\n\n'+(p.kind||'ИСКОВОЕ ЗАЯВЛЕНИЕ')+'\n'+p.about+'\n\n'+p.body+tale(o,p.body,p.noS)+'\n\n'+(p.law?'На основании '+p.law+' прошу:':'Прошу:')+'\n'+num(p.asks)+'\n\nПриложения: '+p.apx+'.'+trSign(o);
+ '\n\n'+(p.kind||'ИСКОВОЕ ЗАЯВЛЕНИЕ')+'\n'+p.about+'\n\n'+p.body+tale(o,p.body,p.noS)+'\n\n'+(p.law?'На основании '+p.law+' прошу:':'Прошу:')+'\n'+num(p.asks)+(p.kind&&!p.third?'':wits())+'\n\nПриложения: '+p.apx+'.'+trSign(o);
 const GIVE='Отдайте 2 экземпляра, на втором пусть поставят дату и подпись о приёме. Или отправьте заказным письмом с уведомлением.';
 const GIVEP='Отдайте лично: на втором экземпляре пусть распишется и поставит дату. Не берёт? Отправьте заказным письмом с уведомлением.';
 const SUDW='Подайте через office.sud.kz с ЭЦП или отдайте в канцелярию суда.';
