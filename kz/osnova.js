@@ -19,10 +19,10 @@ const tale=(o,body,no)=>o.trStory&&!no&&!body.includes(story(o))?'\n\nОбсто
 const hits=k=>{const a=chkDoc(k||tcK());return a.length?a.join('. ')+'.':''},hitP=k=>{const h=hits(k);return h?'\n\n'+h:''};
 // письмо, заявление, жалоба. noS: рассказ человека здесь ни к чему
 const paper=(o,to,kind,about,body,asks,apx,noS)=>to+'\nОт: '+WHO(o)+'\n\n'+kind+'\n'+about+'\n\n'+body+tale(o,body,noS)+'\n\nПрошу:\n'+num(asks)+(apx?'\n\nПриложения: '+apx+'.':'')+trSign(o);
-// иск: p.sud, p.me и p.he (как названы стороны), p.price, p.fee, p.kind, p.about, p.body, p.asks, p.apx (ГПК ст. 148, 149)
+// иск: p.sud, p.me и p.he (как названы стороны), p.bare (вторая сторона без адреса: умерший), p.price, p.fee, p.kind, p.about, p.body, p.asks, p.apx (ГПК ст. 148, 149)
 const SUDT=(n)=>'В '+J(22)+' '+(n||'районный (городской) суд'),SPEC='специализированный межрайонный суд по делам несовершеннолетних';
 const isk=(o,p)=>(p.sud||SUDT())+'\n\n'+(p.me||'Истец')+': '+ln(o.trMe,24)+', дата рождения: '+(o.trBirth||J(10))+', ИИН '+(o.trIin||J(12))+'\nадрес: '+(o.trAddr||J(26))+', тел. '+(o.trTel||J(12))+', e-mail: '+(o.trMail||J(12))+
- '\n'+(p.he||'Ответчик')+': '+(p.hen||ORG(o))+', адрес: '+(o.trEmpAddr||J(26))+', тел. '+J(12)+(p.third?'\n'+p.third:'')+(p.price?'\nЦена иска: '+p.price:'')+(p.fee?'\nГосударственная пошлина: '+p.fee:'')+
+ '\n'+(p.he||'Ответчик')+': '+(p.hen||ORG(o))+(p.bare?'':', адрес: '+(o.trEmpAddr||J(26))+', тел. '+J(12))+(p.third?'\n'+p.third:'')+(p.price?'\nЦена иска: '+p.price:'')+(p.fee?'\nГосударственная пошлина: '+p.fee:'')+
  '\n\n'+(p.kind||'ИСКОВОЕ ЗАЯВЛЕНИЕ')+'\n'+p.about+'\n\n'+p.body+tale(o,p.body,p.noS)+'\n\n'+(p.law?'На основании '+p.law+' прошу:':'Прошу:')+'\n'+num(p.asks)+'\n\nПриложения: '+p.apx+'.'+trSign(o);
 const GIVE='Отдайте 2 экземпляра, на втором пусть поставят дату и подпись о приёме. Или отправьте заказным письмом с уведомлением.';
 const GIVEP='Отдайте лично: на втором экземпляре пусть распишется и поставит дату. Не берёт? Отправьте заказным письмом с уведомлением.';
