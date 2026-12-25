@@ -1,14 +1,11 @@
 // Официальные тексты для окошка закона. Запуск: node tools/zakony/sobrat.js <папка для скачанных документов>
-// Список статей берётся из kz/laws.js, список пунктов правил ниже. Чего нет в папке, скачивается с adilet.zan.kz на двух языках.
+// Список статей и пунктов правил берётся из kz/laws.js (у закона a — статьи, p — пункты, pr — какие по счёту правила в приказе). Чего нет в папке, скачивается с adilet.zan.kz на двух языках.
 // Пишет kz/st/<закон>-<ru|kk>.js. Запускать заново, когда законы изменились: удалить старые документы из папки, запустить, потом node tests/check.js.
 // Правки, которые вступают в силу позже, adilet показывает примечанием. Те, что нужны раньше, описаны в pravki.js: текст берётся из закона о поправках.
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const ROOT=path.resolve(__dirname,'../..'),DIR=process.argv[2]&&path.resolve(process.argv[2]),OUT=ROOT+'/kz/st';
 if(!DIR){console.log('Укажите папку для скачанных документов');process.exit(1)}
 let L;global.addLaws=o=>{L=o};eval(fs.readFileSync(ROOT+'/kz/laws.js','utf8'));
-// пункты правил, на которые ссылается сайт; проверка сайта скажет, если какого-то не хватает
-const PUNKTY={o267:'6',o249:'15 16 20 21 24 26 31-13',o143:'51 52',o96:'62 63',o340:'40 42',o211:'46 47 74 76 77 78',o345:'28',o169:'20 24 40-1 41 41-1 41-3 42-1 44 45',p931:'3 6 8 9 10 11',
- o227:'6 15',o181:'4',jilp:'3 4 4-1 5 13 18 24',mse:'54 57 58',p523:'8 12 19',o256:'4 7 20',o232:'19',o248:'24',o257:'24',o215:'16 17',o165:'3 5 7 9 16 38 39 40 41 42 43 44',o54:'24 25 26 27',o237:'58'};
 const WHEN={}; // день, когда скачан документ
 
 function raw(doc,l){const f=path.join(DIR,doc+'.'+l+'.json');
@@ -28,9 +25,12 @@ function art(doc,l,n){const t=text(doc,l),head=l==='ru'?`Статья\\s+${esc(n
   const a=lines(m[0]),h=a[0].replace(/^Статья\s+[\d-]+\.?\s*|^[\d-]+[- ]бап\.?\s*/,'');// примечание перед заголовком тоже относится к этой статье
   const b=t.slice(Math.max(0,m.index-2000),m.index).split('\n').map(x=>x.trim()).filter(Boolean).slice(-2),pre=b.length>1&&NOTE.test(b[0])&&!NOTE.test(b[1])?b:[];
   return [...pre,.../:$/.test(h)||a.length<2?[h,...a.slice(1)]:a.slice(1)]} // у закона о бюджете заголовок и есть текст
-// пункт правил: ищем после начала самих правил, а не в приказе, который их утвердил
-function point(doc,l,n){const t=text(doc,l),i=Math.max(0,t.search(l==='ru'?/^\s*Глава 1[.\s]/m:/^\s*1[- ]тарау/m)),s=t.slice(i);
-  const m=new RegExp(`^\\s*${esc(n)}\\.\\s[\\s\\S]*?(?=^\\s*\\d+(?:-\\d+)?\\.\\s|^\\s*(?:Глава|ГЛАВА|Параграф|§|Приложение|\\d+-тарау|\\d+-параграф)|$(?![\\s\\S]))`,'m').exec(s);return m&&lines(m[0])}
+// пункт правил: ищем после начала самих правил, а не в приказе, который их утвердил. В одном приказе бывает несколько правил: pr — какие по счёту нужны, их название встанет над текстом
+function point(doc,l,n,pr){const t=text(doc,l),H=[...t.matchAll(l==='ru'?/^\s*Глава 1[.\s]/mg:/^\s*1[- ]тарау/mg)].map(m=>m.index),out=[];
+  for(const k of String(pr||1).split(' ')){const i=H[k-1]||0,s=t.slice(i,pr?H[k]:undefined);
+    const m=new RegExp(`^\\s*${esc(n)}\\.\\s[\\s\\S]*?(?=^\\s*\\d+(?:-\\d+)?\\.\\s|^\\s*(?:Глава|ГЛАВА|Параграф|§|Приложение|\\d+-тарау|\\d+-параграф)|$(?![\\s\\S]))`,'m').exec(s);if(!m)return null;
+    if(pr)out.push('~'+lines(t.slice(Math.max(0,i-3000),i)).pop());out.push(...lines(m[0]))}
+  return out}
 const NOTE=/(?:Примечание (?:ИЗПИ|РЦПИ)|(?:ЗҚАИ|РҚАО)-ның ескертпесі)!?/;
 function lines(s){return s.split('\n').map(x=>x.trim()).filter(x=>x&&!/^(Сноска|Ескерту)[.\s]/.test(x))}
 // примечания о будущих изменениях остаются в тексте и помечены «~»; примечания о соседней статье не нужны
@@ -62,7 +62,7 @@ for(const z in L.db)for(const l of ['ru','kk']){const c=L.db[z],A={};let day='';
   const add=(doc,n,a)=>{if(!a){lost.push(`${z} ${n} ${l}`);return}a=notes(patch(z,n,l,a),l,n).join('\n').trim();if(!a){lost.push(`${z} ${n} ${l}: пусто`);return}A[n]=a;if(WHEN[doc]>day)day=WHEN[doc];
     a.split('\n').forEach(x=>{if(/^~.*01\.01\.2027/.test(x))left.push(`${z} ${n} ${l}: ${x.slice(1,110)}`)})};
   for(const n in c.a)add(c.a[n][5]||c.doc,n,art(c.a[n][5]||c.doc,l,n));
-  if(PUNKTY[z])PUNKTY[z].split(' ').forEach(n=>{const o=PR.find(p=>p.z===z&&p.n===n&&p[l]&&p[l][0].all);add(c.doc,n,o?[]:point(c.doc,l,n))});
+  if(c.p)c.p.split(' ').forEach(n=>{const o=PR.find(p=>p.z===z&&p.n===n&&p[l]&&p[l][0].all);add(c.doc,n,o?[]:point(c.doc,l,n,c.pr))});
   if(!Object.keys(A).length)continue;
   const s=`addSt('${z}-${l}','${day}',${JSON.stringify(A)});\n`;fs.writeFileSync(`${OUT}/${z}-${l}.js`,s);files++;size+=Buffer.byteLength(s)}
 console.log(`файлов ${files}, ${Math.round(size/1024)} КБ, правок ${done.length}`);if(lost.length)console.log('нет текста: '+lost.join('; '));
