@@ -3946,7 +3946,7 @@ function lawText(w,x,o,all){const T=x.T(o),z=q=>/^\d+(-\d+)?\. /.test(q);let i=x
   w.textContent='';w.append(el('h4',L('Текст закона')),b);const cut=!all&&b.textContent.length>1500;if(cut)b.className='cut';
   if(!all&&(cut||part)){const g=el('button',L(part?'Показать всю статью':'Показать весь текст'),'lnk');g.type='button';g.onclick=()=>{lawText(w,x,o,1);const e=w.querySelector('.on');if(e)e.scrollIntoView({block:'center'})};w.append(g)}}
 function lawOpen(ids){const d=$('lawDlg'),b=$('lawBody');b.textContent='';$('lawNote').textContent=L('Это краткий пересказ, а не полный текст закона. Точные формулировки на официальном сайте, нужен интернет.');
-  ids.forEach(id=>{const x=lawItem(id),w=el('div','','lawt'),f=x.k+'-'+LANG;b.append(el('h3',x.t),el('p',x.d));
+  ids.forEach(id=>{const x=lawItem(id),w=el('div','','lawt'),f=x.k+'-'+LANG;b.append(el('h3',x.t.replace(/№ /g,'№\xa0')),el('p',x.d));
     if(x.k){w.append(el('p',L('Загружаем текст закона…'),'m'));b.append(w);
       pack('st/'+f).then(()=>{lawText(w,x,LAWT[f][1]);$('lawNote').textContent=L`Сверху коротко своими словами, ниже текст закона с adilet.zan.kz на ${dayT(LAWT[f][0])}. Поправки, которые действуют с 1 января 2027 года, внесены. Перед подачей документов откройте закон на официальном сайте.`})
         .catch(()=>{w.textContent='';w.append(el('p',L('Текст закона не загрузился. Проверьте интернет и откройте статью ещё раз.'),'m'))})}
