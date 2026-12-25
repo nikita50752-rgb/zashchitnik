@@ -364,6 +364,34 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
       S('notar','bank',{trP1:'2027-01-11'},{n4:'y'});o.push(pick('пеня в надписи по кредиту банка',/не взыскивают по исполнительной надписи/.test(doc())));
       S('notarno','late',{trP1:'2027-01-15'},{z4:'y'});o.push(pick('срок не пропущен: восстанавливать нечего',!/Восстановить срок/.test(doc())));
       v=S('notarno','late',{trP1:'2026-12-30'});o.push(pick('срок пропущен: просим восстановить',v.over&&!v.late&&/Восстановить срок/.test(doc())&&iso(v.back)==='2027-01-30'));
+      // общий график, банкротство, жильё в залоге, чужой и старый долг, выезд, кредитная история, суд
+      const next=()=>{setPane('case');return n($('trNext').innerText)};
+      for(const [a,re] of [['600 000','703 950'],['3 000 000',''],['9 000 000','7 508 800']]){S('debtmany','',{trA:a},{});o.push(pick('общий график, долг '+a,re?res().includes(re):!/703 950|7 508 800/.test(res())))}
+      v=S('bankr','none',{trA:'3 000 000',trP1:'2026-10-01'},{b2:'n',b1:'n'});o.push(pick('банкротство: 12 месяцев без платежей',v.way==='out'&&/01\.10\.2027/.test(res())&&/ЗАПРОС/.test(doc())));
+      v=S('bankr','none',{trA:'3 000 000',trP1:'2026-10-01'},{b2:'y'});o.push(pick('долг старше 5 лет: ждать не нужно',v.way==='out'&&!/2027/.test(res())));
+      v=S('bankr','none',{trA:'9 000 000',trP1:'2025-10-01'},{b2:'n'});o.push(pick('долг больше 1600 МРП: через суд',v.way!=='out'&&/судебного банкротства/.test(doc())));
+      v=S('bankr','inc',{trA:'3 000 000',trP1:'2026-12-01'},{b7:'n'});o.push(pick('есть доход: план выплат',/восстановления платежеспособности/.test(doc())));
+      v=S('debthome','note/bank',{trD:'2026-10-01',trA:'900 000',trB:'18 000 000',trP1:'2027-01-11'});o.push(pick('письмо о продаже жилья: 30 дней',iso(v.end)==='2027-02-10'&&v.small&&/ХОДАТАЙСТВО/.test(doc())));
+      v=S('debthome','court/bank',{trD:'2026-10-01',trA:'2 700 000',trB:'18 000 000',trP1:'2027-01-11'});o.push(pick('ровно 15% цены жилья: нарушение уже значительное',!v.small&&iso(v.end)==='2027-01-25'&&!/статьи 317/.test(doc())));
+      v=S('debthome','court/bank',{trD:'2026-07-20',trA:'900 000',trB:'18 000 000',trP1:'2027-01-11'});o.push(pick('6 месяцев просрочки: нарушение уже значительное',!v.small));
+      S('debthome','court/bank',{trD:'2026-10-01',trA:'900 000',trB:'18 000 000',trP1:'2027-01-11'});TC().p={app:'2027-01-12'};o.push(pick('дата отзыва не выдаётся за дату просьбы',!/12\.01\.2027/.test(doc('insp'))));TC().p={};
+      S('collwrong','rel/koll',{},{w0:'y'});o.push(pick('подписал договор: просим документы, а не прекратить звонки',/ЗАПРОС/.test(doc())&&!TR.collwrong.more.insp));
+      S('collwrong','rel/koll',{},{w0:'n'});o.push(pick('нарушение не названо, если его не отметили',!/Нарушена статья|211-1/.test(doc('insp'))));
+      S('collwrong','rel/koll',{},{w0:'n',w1:'y'});o.push(pick('звонят после отказа: нарушение названо',/Нарушена статья 5/.test(doc('insp'))&&/211-1/.test(doc('insp'))));
+      v=S('collwrong','dead/bank',{trA:'500 000',trB:'900 000'},{w7:'y'});o.push(pick('долг наследодателя: не больше наследства',/500 000/.test(res())&&/500 000 тенге/.test(doc())));
+      v=S('collwrong','dead/bank',{trA:'500 000',trB:'900 000'},{w7:'n'});o.push(pick('наследство не принято: по долгам не платят',v.no&&/не отвечаю/.test(doc())&&!/500 000/.test(doc())));
+      v=S('collold','old/koll',{trP1:'2020-06-01',trP2:'2021-03-01'},{o1:'n',o2:'n'});o.push(pick('давность: 5 лет от последнего платежа',iso(v.end)==='2026-03-01'&&v.over&&/истёк 01\.03\.2026/.test(doc())&&!!TR.collold.more.insp));
+      v=S('collold','old/bank',{trP1:'2023-06-01',trP2:'2026-06-01'},{o1:'n',o2:'n'});o.push(pick('срок не вышел: заявления в суд нет, лишнего не пишем',!v.over&&!TR.collold.more.insp&&!/не платил\(а\)|исковой давности/.test(doc())));
+      v=S('collold','old/bank',{trP1:'2020-06-01'},{o1:'y'});o.push(pick('есть решение суда: о давности не пишем',!TR.collold.more.insp&&!/исковой давности/.test(doc())));
+      v=S('exitban','ban/chsi',{trA:'187 000'},{x2:'n'});o.push(pick('выезд: долг меньше 40 МРП 2027 года',v.lim===187720&&v.low&&/меньше сорока/.test(doc())));
+      v=S('exitban','ban/chsi',{trA:'100 000'},{x2:'y',x3:'y'});o.push(pick('алименты: порог 40 МРП не действует',!v.low&&!/меньше сорока/.test(doc())));
+      v=S('exitban','paid/gsi',{trP1:'2027-01-18'});o.push(pick('долг оплачен: когда проверить выезд',iso(v.due)==='2027-01-21'&&/21\.01\.2027/.test(res())&&/В департамент юстиции/.test(doc('insp'))));
+      for(const w of ['closed','late','alien','oth']){S('credhist',w,{});o.push(pick('кредитная история: '+w,/ЗАЯВЛЕНИЕ/.test(doc())&&/В кредитное бюро/.test(doc('kom'))&&/ЖАЛОБА/.test(doc('insp'))))}
+      v=S('courtdebt','isk/bank',{trP1:'2027-01-11'},{c4:'y'});o.push(pick('иск: 10 и 15 рабочих дней, давность в отзыве',iso(v.end)==='2027-01-25'&&iso(v.end2)==='2027-02-01'&&/статья 179/.test(doc())&&/Отказать в иске полностью/.test(doc())));
+      v=S('courtdebt','resh/bank',{trP1:'2027-01-15'},{c8:'n'});o.push(pick('решение без вас: 5 рабочих дней',iso(v.end)==='2027-01-22'&&/об отмене решения/.test(doc())&&!/Восстановить срок/.test(doc())));
+      v=S('courtdebt','resh/bank',{trP1:'2027-01-15'},{c8:'y'});o.push(pick('о деле знали: просим полное решение, а не отмену',!v.end&&/мотивировочной частью/.test(doc())&&!/Отменить решение/.test(doc())));
+      v=S('courtdebt','prik/mfo',{trP1:'2026-12-20'},{c1:'n'});o.push(pick('приказ: срок вышел, просим восстановить',v.over&&/Восстановить срок/.test(doc())&&/копии документов для взыскателя/.test(doc())));
+      v=S('courtdebt','sogl/bank',{trA:'1 000 000',trB:'300 000'});o.push(pick('рассрочка: число месяцев с запасом',v.n===4&&/на 4 мес/.test(doc())));
       return o.concat([[ 'расчёт: '+res().slice(0,80),1]]).filter(x=>!x[1]).map(x=>x[0])});is('расчёты: '+R.join('; '),!R.length);
     for(const p of PD)for(const k of await g.evaluate(p=>SUBS[p].map(x=>x[0]),p)){await g.evaluate(([p,k])=>{openProblem(p,k);['opt','opt2'].forEach((x,i)=>{const e=$(i?'trOpt2S':'trOptS');if(TR[k].calc&&TR[k].calc.show()[x]){e.selectedIndex=1;e.dispatchEvent(new Event('change',{bubbles:true}))}});setPane('case')},[p,k]);
       const head=()=>g.evaluate(()=>$('trNext').innerText),first=await head();let was=first,n=0;
