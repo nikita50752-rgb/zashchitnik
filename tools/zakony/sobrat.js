@@ -1,5 +1,5 @@
 // Официальные тексты для окошка закона. Запуск: node tools/zakony/sobrat.js <папка для скачанных документов>
-// Список статей и пунктов правил берётся из kz/laws.js (у закона a — статьи, p — пункты и приложения: 24, a3; pr — какие по счёту правила в приказе). Чего нет в папке, скачивается с adilet.zan.kz на двух языках.
+// Список статей и пунктов правил берётся из kz/laws.js (у закона a — статьи, p — пункты и приложения: 24, a3; pr — какие по счёту правила в приказе; у кого есть r, там пересказ пунктов вместо текста). Чего нет в папке, скачивается с adilet.zan.kz на двух языках.
 // Пишет kz/st/<закон>-<ru|kk>.js. Запускать заново, когда законы изменились: удалить старые документы из папки, запустить, потом node tests/check.js.
 // Правки, которые вступают в силу позже, adilet показывает примечанием. Те, что нужны раньше, описаны в pravki.js: текст берётся из закона о поправках.
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
@@ -39,7 +39,7 @@ function point(doc,l,n,pr){const t=text(doc,l),H=[...t.matchAll(l==='ru'?/^\s*Г
   return out}
 // приложение к правилам: его название и одна нужная строка (срок услуги в таблице или пункт). Ключ в kz/laws.js: a3, номер строки здесь
 const PRIL={'o169 a3':5,'o169 a7':5,'o169 a10':5,'o92 a5':3};
-function annex(doc,l,n,k){const t=text(doc,l),h=new RegExp(l==='ru'?`^\\s*Приложение ${n}\\s*$`:`^\\s*${n}-қосымша\\s*\\|?\\s*$`,'m').exec(t);if(!h)return null;
+function annex(doc,l,n,k){const t=text(doc,l),h=new RegExp(l==='ru'?`^\\s*Приложение ${n}\\s*$`:`^\\s*(?:талаптарға\\s+)?${n}-қосымша\\s*\\|?\\s*$`,'m').exec(t);if(!h)return null;
   const A=lines(t.slice(h.index,h.index+40000)),b=A.slice(A.findIndex(x=>x.includes('|'))+1),at=(q,f)=>b.findIndex((x,i)=>i>=f&&new RegExp(`^${q}(?:\\.\\s|\\.?$)`).test(x)),i=at(k,0);if(i<0)return null;
   return ['~'+(l==='ru'?'Приложение '+n:n+'-қосымша')+'. '+b.slice(0,at(1,0)).join(' '),...b.slice(i,at(k+1,i)).map(x=>x.replace(/^\|\s*/,'')).filter(x=>x&&!/^\d+\.?$/.test(x))]}
 const NOTE=/(?:Примечание (?:ИЗПИ|РЦПИ)|(?:ЗҚАИ|РҚАО)-ның ескертпесі)!?/;
@@ -47,7 +47,7 @@ function lines(s){return s.split('\n').map(x=>x.trim()).filter(x=>x&&!/^(Сно�
 // примечания о будущих изменениях остаются в тексте и помечены «~»; примечания о соседней статье не нужны
 function notes(a,l,n,pt){const out=[];for(let i=0;i<a.length;i++){if(!NOTE.test(a[i])){out.push(a[i]);continue}
     const own=a[i].replace(NOTE,'').trim(),x=a[++i];if(x===undefined)break;
-    const other=l==='ru'?/^(?:В )?[Сс]тать[юяи] (\d+(?:-\d+)?)|^Главу/.exec(x)||pt&&/^(?:Часть [а-я]+ пункта|Пункт|Заголовок|Приложение) (\d+(?:-\d+)?)|^Правил/.exec(x):/^(\d+(?:-\d+)?)-бап/.exec(x)||pt&&/^(\d+(?:-\d+)?)-(?:тармақ|қосымша)|^Қағида/.exec(x);
+    const other=l==='ru'?/^(?:В )?[Сс]тать[юяи] (\d+(?:-\d+)?)|^Главу/.exec(x)||pt&&/^(?:Часть [а-я]+ пункта|Пункт|Заголовок|Приложение) (\d+(?:-\d+)?)|^Правил/.exec(x):/^(\d+(?:-\d+)?)-бап/.exec(x)||pt&&/^(\d+(?:-\d+)?)-(?:тармақ|қосымша)|^Қағида|^\d+-тарау/.exec(x);
     if(other&&other[1]!==n||/^\d+(?:-\d+)?-баппен толықтыру/.test(x))continue;out.push('~'+(own?own+' ':'')+x)}
   return out}
 // кусок закона о поправках: от слов a до слов b
@@ -74,7 +74,7 @@ for(const z in L.db)for(const l of ['ru','kk']){const c=L.db[z],A={};let day='';
   const add=(doc,n,a)=>{if(!a){lost.push(`${z} ${n} ${l}`);return}a=notes(patch(z,n,l,a),l,n,!(c.a||{})[n]).join('\n').trim();if(!a){lost.push(`${z} ${n} ${l}: пусто`);return}A[n]=a;if(WHEN[doc]>day)day=WHEN[doc];
     a.split('\n').forEach(x=>{if(/^~.*01\.01\.2027/.test(x))left.push(`${z} ${n} ${l}: ${x.slice(1,110)}`)})};
   for(const n in c.a)add(c.a[n][5]||c.doc,n,art(c.a[n][5]||c.doc,l,n));
-  if(c.p)c.p.split(' ').forEach(n=>{const o=PR.find(p=>p.z===z&&p.n===n&&p[l]&&p[l][0].all);add(c.doc,n,o?[]:n[0]==='a'?annex(c.doc,l,n.slice(1),PRIL[z+' '+n]):point(c.doc,l,n,ODNI[z+' '+n]||c.pr))});
+  if(c.p&&!c.r)c.p.split(' ').forEach(n=>{const o=PR.find(p=>p.z===z&&p.n===n&&p[l]&&p[l][0].all);add(c.doc,n,o?[]:n[0]==='a'?annex(c.doc,l,n.slice(1),PRIL[z+' '+n]):point(c.doc,l,n,ODNI[z+' '+n]||c.pr))});
   if(!Object.keys(A).length)continue;
   const s=`addSt('${z}-${l}','${day}',${JSON.stringify(A)});\n`;fs.writeFileSync(`${OUT}/${z}-${l}.js`,s);files++;size+=Buffer.byteLength(s)}
 console.log(`файлов ${files}, ${Math.round(size/1024)} КБ, правок ${done.length}`);if(lost.length)console.log('нет текста: '+lost.join('; '));

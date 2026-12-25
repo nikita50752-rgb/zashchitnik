@@ -2992,7 +2992,7 @@ function decBox(k,c){if(!back2(k)||c.komEx||c.courtDate)return '';
 // спор не с работодателем (выплата из фонда): свои шаги вместо «работодатель, инспекция, комиссия, суд»
 // path: [ключ, название, пояснение, вопрос о дне, кнопка, что сказать после отметки, кнопки карточки шага]
 // законы каждого шага. Слова шага бывают связаны с днём предыдущего, поэтому шаги впереди на это время считаем сделанными сегодня
-const pathL=()=>{const T=TC(),P=TR[tcK()].path,was=T.p;T.p=Object.assign(Object.fromEntries(P.map(x=>[x[0],iso(T0())])),was);try{return P.map(x=>zkT(x[2]()).l)}finally{if(was)T.p=was;else delete T.p}};
+const pathL=a=>{const T=TC(),P=TR[tcK()].path,was=T.p;T.p=Object.assign(Object.fromEntries(P.map(x=>[x[0],iso(T0())])),was);try{return P.map(x=>[...zkT(x[2]()).l,...(a&&x[5]?zkT(x[5](T0())).l:[])])}finally{if(was)T.p=was;else delete T.p}};
 function soloCase(k,c,st){let now=true;const W=pathL();TR[k].path.forEach(([id,t,,ask,btn,end,,skip],i)=>{const d=(c.p||{})[id],l=W[i];let z;
   // шаг не понадобился (ps): вместо срока ответа пишем причину
   if(d)st('done','',L(t),esc(dstr(pd(d)))+'.'+((c.ps||{})[id]?skip&&(z=skip())?' '+z[0]+'.':'':end?' '+zkT(end(pd(d))).t:''),lawLn(end&&!(c.ps||{})[id]?l.concat(zkT(end(pd(d))).l):l));
@@ -3580,7 +3580,7 @@ function trRender(){const t=val('trouble')||'pay',k=trKind(),X=TABX[tabOf(t)];
   $('trTerm').innerHTML=(dl?'<div class="dl" id="trDl">'+dl+'</div>':'')+(back2(k)||c.solo?'':'<div class="dl" id="trLim"></div>');$('trExtra')[k==='injury'?'after':'before']($('trTerm'),$('trLawTop'));
   $('trBody').innerHTML=(k==='final'||isFire(k)?'<div class="row"><button type="button" class="sec" id="trCalc">'+L('Посчитать долг с пеней')+'</button></div>':'')+
     (c.calc?'':det('r',L('Что говорит закон'),'<ul class="trl">'+rl+'</ul>',k!=='injury'||innerWidth>=980));
-  $('trRightsCard').classList.toggle('hide',!c.calc);$('trChkCard').classList.toggle('hide',!!c.solo);$('trDocCard').classList.toggle('noemp',!!c.noEmp);$('trRights').innerHTML='<ul class="trl">'+rl+'</ul>';$('trOrd').innerHTML='<ol class="trl">'+st+'</ol>'+(c.path?lawLn(pathL().flat()):'');
+  $('trRightsCard').classList.toggle('hide',!c.calc);$('trChkCard').classList.toggle('hide',!!c.solo);$('trDocCard').classList.toggle('noemp',!!c.noEmp);$('trRights').innerHTML='<ul class="trl">'+rl+'</ul>';$('trOrd').innerHTML='<ol class="trl">'+st+'</ol>'+(c.path?lawLn(pathL(1).flat()):'');
   if($('trCalc'))$('trCalc').onclick=trToPay;
   limRender();$('trDateBox').classList.toggle('hide',!c.date);$('trDL').textContent=c.date?L(c.date):'';trCalcRender();lawTop(k,c,RL);
   trFull();
@@ -3815,9 +3815,9 @@ function lawScan(t,main=LAWS_OF.main){
     out.push(n.length?[c.s,c.e+m[0].length,[c.id+':'+n]]:[c.s,c.e,[c.id]])});
   return out.sort((a,b)=>a[0]-b[0]);
 }
-// k — из какого файла текст, T — его строки, p — пункт, который назван в ссылке
+// k — из какого файла текст, T — его строки, p — пункт, который назван в ссылке; R — пересказ пунктов, если официального текста на adilet.zan.kz нет
 function lawItem(id){const kk=LANG==='kk',[i,p]=id.split(':'),m=LAWDB[i]?[i,i]:i.match(/^([a-z]+)(\d+(?:-\d+)?)$/),c=LAWDB[m[1]],n=m[2];
-  if(!n)return{t:kk?c.kk:c.ru,d:kk?c.dkk:c.dru,u:LAWS_OF.link(c.doc,'',kk),k:p&&i,T:o=>p.split(',').flatMap(x=>o[x].split('\n'))};
+  if(!n)return{t:kk?c.kk:c.ru,d:kk?c.dkk:c.dru,u:LAWS_OF.link(c.doc,'',kk),k:p&&!c.r&&i,R:p&&c.r&&p.split(',').map(x=>(kk?x+'-тармақ. ':'П. '+x+'. ')+c.r[x][+kk]),T:o=>p.split(',').flatMap(x=>o[x].split('\n'))};
   const a=c.a[n];return{t:(kk?c.skk+', '+n+'-бап. '+a[2]:c.sru+', статья '+n+'. '+a[0]),d:kk?a[3]:a[1],u:LAWS_OF.link(a[5]||c.doc,a[4]&&a[4][kk?1:0],kk),k:m[1],p,T:o=>o[n].split('\n')}}
 const LAW_SKIP='a,button,textarea,select,script,style,.lw,#lawDlg,#printDoc,#errToast';
 function lawLink(root){
@@ -3946,11 +3946,11 @@ function lawText(w,x,o,all){const T=x.T(o),z=q=>/^\d+(-\d+)?\. /.test(q);let i=x
   w.textContent='';w.append(el('h4',L('Текст закона')),b);const cut=!all&&b.textContent.length>1500;if(cut)b.className='cut';
   if(!all&&(cut||part)){const g=el('button',L(part?'Показать всю статью':'Показать весь текст'),'lnk');g.type='button';g.onclick=()=>{lawText(w,x,o,1);const e=w.querySelector('.on');if(e)e.scrollIntoView({block:'center'})};w.append(g)}}
 function lawOpen(ids){const d=$('lawDlg'),b=$('lawBody');b.textContent='';$('lawNote').textContent=L('Это краткий пересказ, а не полный текст закона. Точные формулировки на официальном сайте, нужен интернет.');
-  ids.forEach(id=>{const x=lawItem(id),w=el('div','','lawt'),f=x.k+'-'+LANG;b.append(el('h3',x.t.replace(/№ /g,'№\xa0')),el('p',x.d));
+  ids.forEach(id=>{const x=lawItem(id),w=el('div','','lawt'),f=x.k+'-'+LANG;b.append(el('h3',x.t.replace(/№ /g,'№\xa0')),el('p',x.d),...(x.R||[]).map(q=>el('p',q)));
     if(x.k){w.append(el('p',L('Загружаем текст закона…'),'m'));b.append(w);
       pack('st/'+f).then(()=>{lawText(w,x,LAWT[f][1]);$('lawNote').textContent=L`Сверху коротко своими словами, ниже текст закона с adilet.zan.kz на ${dayT(LAWT[f][0])}. Поправки, которые действуют с 1 января 2027 года, внесены. Перед подачей документов откройте закон на официальном сайте.`})
         .catch(()=>{w.textContent='';w.append(el('p',L('Текст закона не загрузился. Проверьте интернет и откройте статью ещё раз.'),'m'))})}
-    b.append(Object.assign(el('a',L('Открыть на adilet.zan.kz')+' ↗','lawgo'),{href:x.u,target:'_blank',rel:'noopener noreferrer'}))});
+    b.append(Object.assign(el('a',L(/adilet/.test(x.u)?'Открыть на adilet.zan.kz':'Открыть на online.zakon.kz')+' ↗','lawgo'),{href:x.u,target:'_blank',rel:'noopener noreferrer'}))});
   $('lawClose').textContent=L('Закрыть');d.showModal();d.scrollTop=0}
 // у статьи нет адреса: сначала окошко с пересказом, на adilet.zan.kz ведёт только кнопка в нём
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.lawa');
