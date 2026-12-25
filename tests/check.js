@@ -5,6 +5,7 @@ const ROOT=path.resolve(__dirname,'..'),MAX_KB=170; // столько сжаты
 const TYPE={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.webmanifest':'application/manifest+json','.png':'image/png','.woff2':'font/woff2'};
 const P=['pay','fire','final','nocon','over','vac','sick','fine','injury','mom','book','change','night','env','loss','idle','prob','term','jobless','danger','harm','trip','hire','spec','won','insno'],PD=['debt','coll','took','fraud','notar'],PF=['ali','div','split','kid','viol'],PH=['rent','lord','neig','util','newh'],PB=['kidb','poor','inv','bread','bno'];
 const TAB={debt:PD,fam:PF,hous:PH,ben:PB},ALLP=[...P,...PD,...PF,...PH,...PB]; // разделы по вкладкам, кроме «Работы»: там группы
+const KZ=fs.readdirSync(ROOT+'/kz').filter(f=>f.endsWith('.js')).map(f=>'kz/'+f),ST=fs.readdirSync(ROOT+'/kz/st').map(f=>'kz/st/'+f); // ST — тексты статей: грузятся по одному, когда открыли окошко
 const CORE=JSON.parse(fs.readFileSync(ROOT+'/sw.js','utf8').match(/CORE=(\[.*?\])/)[1].replace(/'/g,'"'));
 let silent=false,bad=0;
 const srv=http.createServer((q,r)=>{if(silent)return; // сеть есть, но не отвечает
@@ -22,7 +23,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
 
   const kb=Math.round(zlib.gzipSync(fs.readFileSync(ROOT+'/index.html')).length/1024);
   ok(`index.html сжатый — ${kb} КБ, предел ${MAX_KB}`,kb<=MAX_KB,'вынесите большие тексты в отдельный файл');
-  ok('нет ничего, что работает только через Claude',!['index.html','papka.js','sw.js',...fs.readdirSync(ROOT+'/kz').map(f=>'kz/'+f)].some(f=>/claude/i.test(fs.readFileSync(path.join(ROOT,f),'utf8'))),'решение владельца 22.12.2026: такие части из приложения убраны');
+  ok('нет ничего, что работает только через Claude',!['index.html','papka.js','sw.js',...KZ,...ST].some(f=>/claude/i.test(fs.readFileSync(path.join(ROOT,f),'utf8'))),'решение владельца 22.12.2026: такие части из приложения убраны');
 
   // все разделы и случаи внутри них на двух языках: без ошибок, без прокрутки вбок, всё переведено
   await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open();const fail=[];let cases=0;
@@ -37,7 +38,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     ok(`${ALLP.length} разделов, ${cases} случаев, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].slice(0,8).join('\n   '));await c.close()}));
 
   // каждый файл сайта лежит в копии для работы без интернета
-  {const lost=fs.readdirSync(ROOT+'/kz').map(f=>'kz/'+f).filter(f=>!CORE.includes(f)),none=CORE.filter(f=>f!=='./'&&!fs.existsSync(path.join(ROOT,f)));ok('список файлов для работы без интернета',!lost.length&&!none.length,'нет в списке: '+lost+'; нет файла: '+none)}
+  {const lost=KZ.filter(f=>!CORE.includes(f)),none=CORE.filter(f=>f!=='./'&&!fs.existsSync(path.join(ROOT,f)));ok('список файлов для работы без интернета',!lost.length&&!none.length&&!ST.some(f=>CORE.includes(f)),'нет в списке: '+lost+'; нет файла: '+none+'; тексты статей в список не входят, это лишние 6 МБ при первом заходе')}
 
   // без интернета после первого захода
   {const [c,g]=await open({serviceWorkers:'allow'});await g.goto(U);await ready(g);await g.evaluate(()=>navigator.serviceWorker.ready);
@@ -365,7 +366,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
       for(const [k,q] of [['fraud',{g6:'y',g7:'n'}],['fraudpay',{h5:'y',h7:'n'}]]){S(k,k==='fraud'?'bank':'post/bank',{trA:'5 000 000',trP1:'2027-01-11'},q);const t=doc();o.push(pick(k+': товар из магазина не получал(а)',/Товар я не получал/.test(t)&&/документ о получении товара/.test(t)))}
       S('fraud','bank',{trA:'5 000 000',trP1:'2027-01-11'},{g7:'n'});o.push(pick('не покупка: о товаре не пишем',!/Товар я не получал/.test(doc())&&chkList('fraud').every(x=>x[0]!=='g7')));
       v=S('fraudpay','post/bank',{trA:'50 000',trP1:'2027-01-04',trP2:'2027-01-11'},{h2:'y',h4:'y'});o.push(pick('маленький кредит: правила о пороге не действуют',!v.hard&&!/двадцать четыре часа|личного присутствия/.test(doc())&&iso(v.due)==='2027-01-14'));
-      v=S('fraudpay','post/bank',{trA:'800 000',trP1:'2027-01-11'},{h2:'y',h4:'y'});o.push(pick('визит обязателен, пауза нет',v.hard&&/личного присутствия/.test(doc())&&!/двадцать четыре часа/.test(doc())&&TR.fraudpay.chkW()===L('Пауза 24 часа для такой суммы не обязательна, на этот довод не ссылайтесь.')));
+      v=S('fraudpay','post/bank',{trA:'800 000',trP1:'2027-01-11'},{h2:'y',h4:'y'});o.push(pick('визит обязателен, пауза нет',v.hard&&/личного присутствия/.test(doc())&&!/двадцать четыре часа/.test(doc())&&TR.fraudpay.chkW().split('\u0001')[0]===L('Пауза 24 часа для такой суммы не обязательна, на этот довод не ссылайтесь.')));
       const asks=L('Эта просьба уже есть в документе в шаге 2.');for(const [w,q] of [['none/bank',{}],['sud/bank',{}],['post/bank',{}],['post/bank',{h3:'y'}]]){S('fraudpay',w,{trA:'5 000 000',trP1:'2027-01-11'},{h5:'y',h7:'n',...q});o.push(pick('просьба о товаре: подсказка и документ '+w,TR.fraudpay.chkW().includes(asks)===/документ о получении товара/.test(doc())))}
       v=S('fraudpay','post/mfo',{trA:'50 000',trP1:'2027-01-04',trP2:'2027-01-11'},{h3:'y'});o.push(pick('чужое лицо: списание при любой сумме',v.hard));
       S('notar','bank',{trP1:'2027-01-11'},{n4:'y'});o.push(pick('пеня в надписи по кредиту банка',/не взыскивают по исполнительной надписи/.test(doc())));
@@ -376,7 +377,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
       for(const [a,re] of [['600 000','703 950'],['3 000 000',''],['9 000 000','7 508 800']]){S('debtmany','',{trA:a},{});o.push(pick('общий график, долг '+a,re?res().includes(re):!/703 950|7 508 800/.test(res())))}
       v=S('bankr','none',{trA:'3 000 000',trP1:'2026-10-01'},{b2:'n',b1:'n'});o.push(pick('банкротство: 12 месяцев без платежей',v.way==='out'&&/01\.10\.2027/.test(res())&&/ЗАПРОС/.test(doc())));
       v=S('bankr','none',{trA:'3 000 000',trP1:'2020-10-01'},{b2:'y'});o.push(pick('долг старше 5 лет: ждать не нужно',v.way==='out'&&!/2027/.test(res())&&!TR.bankr.chkW()));
-      v=S('bankr','none',{trA:'3 000 000',trP1:'2026-10-01'},{b2:'y'});o.push(pick('ответ про 5 лет спорит с датой платежа',/01\.10\.2027/.test(res())&&TR.bankr.chkW()===L('Вы вписали платёж за последние 5 лет, а ответили, что не платите больше 5 лет. Проверьте дату или ответ.')));
+      v=S('bankr','none',{trA:'3 000 000',trP1:'2026-10-01'},{b2:'y'});o.push(pick('ответ про 5 лет спорит с датой платежа',/01\.10\.2027/.test(res())&&TR.bankr.chkW().split('\u0001')[0]===L('Вы вписали платёж за последние 5 лет, а ответили, что не платите больше 5 лет. Проверьте дату или ответ.')));
       v=S('bankr','none',{trA:'3 000 000',trP1:'2025-10-01'},{b7:'y'});o.push(pick('ИП открыто: сначала закрыть',v.no&&next().includes(L('Закройте ИП'))));
       v=S('bankr','none',{trA:'9 000 000',trP1:'2025-10-01'},{b2:'n'});o.push(pick('долг больше 1600 МРП: через суд',v.way!=='out'&&/судебного банкротства/.test(doc())));
       v=S('bankr','inc',{trA:'3 000 000',trP1:'2026-12-01'},{b7:'n'});o.push(pick('есть доход: план выплат',/восстановления платежеспособности/.test(doc())));
@@ -538,6 +539,33 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
       res:()=>n1($('trRes').textContent),doc:(t='main')=>{setPane('doc');trTab=t;trDocShow();const x=n1($('trDoc').textContent);trTab='main';return x}}});
     const fail=await g.evaluate(NEW[tab]);fail.push(...await g.evaluate(WALK,await g.evaluate(ps=>ps.flatMap(p=>SUBS[p].map(x=>[p,x[0]])),tab==='rest'?[]:TAB[tab]).then(x=>tab==='rest'?[['debt','insur'],['notar','iou'],['fire','quit'],['nocon','consign'],['spec','foreign']]:x)));
     ok(`${tab==='rest'?'новые случаи «Работы» и «Долгов»':{fam:'«Семья»',hous:'«Жильё»',ben:'«Пособия»'}[tab]}: суммы и сроки по закону 2027 года, шаги всех вариантов, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail.slice(0,40),...g.bad].join('\n   '));await c.close()})))}
+
+  // закон рядом с каждым утверждением: в расчёте, шагах, проверке, вопросах и правах новых вкладок стоит статья или честно сказано, что это совет; каждая статья открывается с официальным текстом на двух языках, у постановления № 870 вместо него пересказ (на adilet.zan.kz его нет)
+  {const X={};new Function('addSt','addLaws',[...ST,'kz/laws.js'].map(f=>fs.readFileSync(path.join(ROOT,f),'utf8')).join('\n'))((k,d,o)=>X[k]=o,o=>X.db=o.db);
+    const lost=[];let n=0;for(const [k,c] of Object.entries(X.db))for(const l of ['ru','kk'])for(const x of [...Object.keys(c.a||{}),...(c.p?c.p.split(' '):[])]){n++;const s=c.r&&!(c.a||{})[x]?(c.r[x]||[])[l==='kk'?1:0]:(X[k+'-'+l]||{})[x];if(!s||s.length<20)lost.push(k+' '+x+' '+l)}
+    ok(`у каждой статьи есть текст, ${n}`,n>1400&&!lost.length,lost.slice(0,12).join(', ')+' — запустите tools/zakony/sobrat.js');
+    const WALK=([ps,all])=>{const E=new Set(),ids=new Set(),law=t=>t.includes('\u0001'),ASK=['Впишите дату, посчитаем срок.','Укажите день, и мы посчитаем срок.','Ваш телефон могут проверить? После работы сотрите всё кнопкой «Удалить мои данные» внизу страницы.'].map(x=>L(x)),pick=(id,v)=>{const e=$(id);e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))};
+      const see=w=>{lawLink($('trFlow'));document.querySelectorAll('#trFlow a.lawa').forEach(a=>a.dataset.law.split(' ').forEach(x=>ids.add(x)));document.querySelectorAll('#trFlow .lawl:not(.sov)').forEach(e=>{const c=e.cloneNode(true);c.querySelectorAll('.lawa').forEach(a=>a.remove());if(c.textContent.replace(/[\s;,.]/g,''))E.add(w+': статья не открывается: '+e.textContent)})};
+      for(const [p,k] of ps){openProblem(p,k);const T=TR[k],sh=()=>T.calc&&T.calc.show?T.calc.show():{},V=[];for(const o of sh().opt?sh().opt[1].map(x=>x[0]):['']){if(o)pick('trOptS',o);(sh().opt2?sh().opt2[1]:[['']]).forEach(x=>V.push([o,x[0]]))}
+        for(const [o1,o2] of V)for(const full of [1,0]){const w=k+'/'+o1+(o2?'/'+o2:''),no=(q,s)=>E.add(w+': '+q+' без закона: '+String(s).slice(0,90));openProblem(p,k);if(full)trDemo();if(o1)pick('trOptS',o1);if(o2)pick('trOpt2S',o2);
+          for(const a of full?all?['','y','n']:['y','n']:['']){TC().fq=a?Object.fromEntries((T.chk||[]).map(x=>[x[0],a])):{};trRender();setPane('calc');see(w);if(!$('trRights').textContent.trim())E.add(w+': пустой блок «Что говорит закон»');
+            if(T.calc&&T.calc.res&&!optMiss()&&!perBad())T.calc.res(trCalcVals()).split('<br>').forEach(x=>{const s=x.replace(/<[^>]+>/g,'').trim();if(s&&!law(x)&&!ASK.includes(s))no('расчёт',s)});
+            const cw=T.chkW&&T.chkW();if(cw&&!law(cw))no('предупреждение',cw);chkList(k).forEach(x=>x[2]!=='-'&&!(T.chkL||{})[x[0]]&&no('подсказка',x[1]));
+            const P=T.path||[],was=TC().p;P.forEach(x=>{TC().p=Object.assign(Object.fromEntries(P.map(y=>[y[0],iso(T0())])),was);const s=x[2](),e=x[5]&&x[5](new Date());TC().p=was;if(!law(s))no('шаг',s);if(e&&!law(e))no('шаг',e)});
+            (typeof T.rights==='function'?T.rights():T.rights||[]).forEach(x=>x[1]||no('право',x[0]))}
+          if(!full)continue;(typeof T.faq==='function'?T.faq():T.faq||[]).forEach(x=>{const s=String(typeof x[1]==='function'?x[1]():x[1]);x[2]||law(s)||/ст\. \d/.test(s)||no('ответ',x[0])});TC().fq={};TC().p={};TC().ps={};trRender();setPane('case');see(w);for(let i=0,b;i<8&&(b=document.querySelector('#trNextAct .dq [data-ago="0"]'));i++){b.click();see(w)}setPane('more');see(w)}}
+      return {E:[...E],ids:[...ids],miss:[...MISS]}};
+    const seen=new Set();await Promise.all(['ru','kk'].flatMap(lang=>['debt','fam','hous','ben','work'].map(async tab=>{const [c,g]=await open({viewport:{width:390,height:844},reducedMotion:'reduce'});await g.goto(`${U}?lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);await g.evaluate(()=>packAll());
+      const ps=tab==='work'?[['fire','quit'],['nocon','consign'],['spec','foreign']]:await g.evaluate(P=>P.flatMap(p=>SUBS[p].map(x=>[p,x[0]])),TAB[tab]),r=await g.evaluate(WALK,[ps,lang==='ru']);r.ids.forEach(x=>seen.add(x));const F=[...r.E,...r.miss.map(x=>'нет перевода: '+x),...g.bad];
+      ok(`закон рядом с каждым утверждением: ${({debt:'«Кредиты и долги»',fam:'«Семья»',hous:'«Жильё»',ben:'«Пособия»',work:'новые случаи «Работы»'})[tab]}, ${lang==='kk'?'казахский':'русский'}`,!F.length&&r.ids.length>10,r.ids.length+' статей; '+F.slice(0,12).join('\n   '));await c.close()})));
+    const none=[...seen].filter(x=>{const [i,p]=x.split(':'),c=X.db[i],m=c?0:/^([a-z]+)(\d+(?:-\d+)?)$/.exec(i);return c?p&&p.split(',').some(y=>!c.p.split(' ').includes(y)):!m||!X.db[m[1]].a[m[2]]});ok(`названные статьи открываются, ${seen.size}`,seen.size>300&&!none.length,none.join(', '));
+    // само окошко: сверху коротко, ниже официальный текст; без интернета остаётся пересказ, а не пустое место
+    for(const lang of ['ru','kk']){const [c,g]=await open(),f=[],is=(n,v)=>v||f.push(n),T=()=>g.evaluate(()=>$('lawBody').innerText);await g.goto(`${U}?p=ali&lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);await g.evaluate(()=>{trDemo();lawLink($('trFlow'))});
+      await g.tap('#trRes .lawl .lawa').catch(()=>g.click('#trRes .lawl .lawa'));await g.waitForSelector('#lawBody .lawt h4');is('в окошке нет текста закона',await g.evaluate(()=>document.querySelector('.lawt div').textContent.length>150));is('окошко шире экрана',await g.evaluate(()=>$('lawDlg').scrollWidth<=$('lawDlg').clientWidth));await g.click('#lawClose');
+      const o=async id=>{await g.evaluate(x=>lawOpen([x]),id);await g.waitForTimeout(250);const t=await T();return t};const H=()=>g.evaluate(()=>$('lawBody').scrollHeight);let t=await o('sk10');const all=g.locator('#lawBody .lawt .lnk');if(await all.count()){const h=await H();await all.click();is('«Показать весь текст» ничего не открыла',await H()>h+100)}else f.push('у длинной статьи нет кнопки');await g.click('#lawClose');
+      t=await o('p870:2,5');is('№ 870: нет пересказа пунктов',lang==='ru'?/П\. 2\. .{40}/.test(t)&&/П\. 5\. /.test(t):/2-тармақ\. .{40}/.test(t)&&/5-тармақ\. /.test(t));is('№ 870: обещан официальный текст',!(await g.locator('#lawBody .lawt').count())&&/online\.zakon\.kz/.test(t));await g.click('#lawClose');
+      await g.route('**/kz/st/**',r=>r.abort());t=await o('gk960');is('без сети пустое окошко',t.length>120&&!/undefined/.test(t)&&await g.locator('#lawBody .lawt .m').count()===1);await g.click('#lawClose');await g.unroute('**/kz/st/**');g.bad=g.bad.filter(x=>!/ERR_FAILED/.test(x));t=await o('gk960');is('сеть вернулась, а текста нет',await g.locator('#lawBody .lawt h4').count()===1);
+      is('нет перевода: '+await g.evaluate(()=>[...MISS].join(' | ')),!await g.evaluate(()=>MISS.size));ok(`окошко статьи: текст, пересказ и работа без сети, ${lang==='kk'?'казахский':'русский'}`,!f.length&&!g.bad.length,[...f,...g.bad].join('; '));await c.close()}}
 
   // после Нового года: суммы, календарь и пособия нового года, выбор месяца открыт на прошлом году
   for(const lang of ['ru','kk']){const [c,g]=await open();await c.clock.setFixedTime(new Date('2027-01-05T12:00:00+05:00'));await g.goto(`${U}?lang=${lang}`);await ready(g);
