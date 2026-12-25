@@ -7,7 +7,7 @@ const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),ago=n=>pl
 // ответ в списке прямо из поля: внутри show() нельзя звать optV, она сама читает show()
 const RAW=(...k)=>k.includes($('trOpt').value),RAW2=(...k)=>k.includes($('trOpt2').value),Q=id=>(TC().fq||{})[id],PT=()=>TC().p||{};
 // то же у случая k, даже когда на экране другой: «Мои дела» читают шаги всех случаев
-const OPT=(k,...v)=>v.includes(trKind()===k?$('trOpt').value:((TCALL[k]||{}).f||{}).trOpt),QO=(k,id)=>((TCALL[k]||{}).fq||{})[id],SKO=(k,id)=>!!((TCALL[k]||{}).ps||{})[id];
+const OPT=(k,...v)=>v.includes(trKind()===k?$('trOpt').value:((TCALL[k]||{}).f||{}).trOpt),OPT2=(k,...v)=>v.includes(trKind()===k?$('trOpt2').value:((TCALL[k]||{}).f||{}).trOpt2),QO=(k,id)=>((TCALL[k]||{}).fq||{})[id],SKO=(k,id)=>!!((TCALL[k]||{}).ps||{})[id];
 const D1=()=>ymd($('trP1').value),D2=()=>ymd($('trP2').value);
 // закон о республиканском бюджете на 2027–2029 годы, ст. 8 и 11: прожиточный минимум вырос до 55 173, но пособия по инвалидности, уходу и потере кормильца считают от прежних 50 851, а детские, специальное и погребение от прежнего МРП 4 325
 const PMY={2026:50851,2027:55173},pmOf=y=>PMY[y]||PMY[2027],PMB=50851,MRPK=4325,YN=()=>T0().getFullYear();
@@ -40,5 +40,5 @@ const lawsOf=R=>{const m=new Map;R.forEach(([,l])=>(l||'').split('; ').forEach(x
  return [...m].map(([k,a])=>k+' '+a.sort((x,y)=>parseFloat(x)-parseFloat(y)).join(', ')).join('; ')};
 // случай не о работе: общее для всех. Копируем с геттерами, Object.assign их бы посчитал сразу
 const C=o=>{const R=Array.isArray(o.rights)?o.rights:[];return Object.defineProperties({solo:true,nosum:true,noBin:true,big:()=>0,sumL:()=>'',rem:()=>[],kom:()=>J(40),claim:{subj:'о защите прав',ask:()=>J(40)},lawX:lawsOf(R)},Object.getOwnPropertyDescriptors(o))};
-return {J,S,DD,DT,num,low,two,plus,ago,RAW,RAW2,Q,PT,OPT,QO,SKO,D1,D2,pmOf,PMB,MRPK,YN,WHO,ORG,TO,KOMU,story,hits,hitP,paper,SUDT,SPEC,isk,witR,witP,GIVE,GIVEP,SUDW,EOT,EGV,OFS,ENB,FEE,C};
+return {J,S,DD,DT,num,low,two,plus,ago,RAW,RAW2,Q,PT,OPT,OPT2,QO,SKO,D1,D2,pmOf,PMB,MRPK,YN,WHO,ORG,TO,KOMU,story,hits,hitP,paper,SUDT,SPEC,isk,witR,witP,GIVE,GIVEP,SUDW,EOT,EGV,OFS,ENB,FEE,C};
 })();

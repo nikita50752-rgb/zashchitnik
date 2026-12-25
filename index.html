@@ -3029,7 +3029,9 @@ function trNextStep(){const k=tcK(),c=TC(),ev=c.ev||{},n=tevL(k).filter(e=>ev[e[
   const toDoc=t=>[L('Открыть документ'),'doc:'+t],evB=[L('Доказательства'),'ev'];
   if(c.done)return {t:L('Вопрос решён'),x:L(notWork(k)?'Знакомым с той же бедой можно дать ссылку на Защитник.':'Коллегам с той же бедой можно дать ссылку на Защитник.'),b:[[L('Сводка для юриста'),'sum']]};
   if(TR[k].solo){const s=TR[k].path.find(x=>!(c.p||{})[x[0]]);if(!s)return {t:L('Все шаги пройдены'),x:L(TR[k].doneX||(notWork(k)?'Всё получилось? Отметьте «Вопрос решён».':'Получили деньги? Отметьте «Вопрос решён».')),b:[]};
-    return {t:TR[k].nextT&&TR[k].nextT(s[0])||L(s[1]),x:s[2](),b:s[6]?s[6](toDoc):[],k:'p:'+s[0]}}
+    // кнопки ведут только на документы, которые есть у выбранного ответа. Документов несколько? На кнопках их названия, иначе подписи одинаковые
+    const m=TR[k].more||{},nm=x=>x[1]==='doc:main'?TRDOC[k][0]:x[1].startsWith('doc:')?(m[x[1].slice(4)]||[''])[0]:0,b=(s[6]?s[6](toDoc):[]).filter(x=>nm(x)!==''),ds=b.filter(nm);if(ds.length>1)ds.forEach(x=>x[0]=esc(L(nm(x))));
+    return {t:TR[k].nextT&&TR[k].nextT(s[0])||L(s[1]),x:s[2](),b,k:'p:'+s[0]}}
   if(TR[k].paid&&!c.docDate&&TR[k].paid(trCalcVals()))return {t:L('По этим суммам долга нет'),x:L('Проверьте, всё ли учли: ответьте на вопросы в шаге 1. Нашли то, что не заплатили? Документ готов в шаге 2.'),b:[[L('К расчёту'),'calc']]};
   const fr=isFire(k),dec=back2(k)&&!c.komEx&&c.decDate?' '+L`Иск о восстановлении — до ${dstr(addMon(pd(c.decDate),2))}.`:'';
   if(!c.docDate&&!noKom(c)){const demo=$('trDemoBtn').classList.contains('hide')?[]:[[L('Посмотреть на примере'),'demo']];
