@@ -3577,7 +3577,7 @@ FS.td=[0,1,2,3].map(i=>NOW.getFullYear()-i);fillSel('td',FS.td);
 // годы в списках дат: в долгах бывают старые (кредит 2015 года), а будущих нет. yrs: сколько лет назад показывать, fut: дата может быть впереди (поездка)
 const FS0={td:FS.td,p1:FS.p1,p2:FS.p2};let yrsK='';
 function yrsFill(k){const c=TR[k],n=notWork(k)?c.yrs||4:0,u=!!n&&!!c.fut,y=NOW.getFullYear();if(yrsK===n+'|'+u)return;yrsK=n+'|'+u;
-  const a=u?[y+1,y]:Array.from({length:n+1},(_,i)=>y-i);Object.assign(FS,n?{td:a,p1:a,p2:a}:FS0);fillSel('td',FS.td);pFill();trSyncD();pSync()}
+  const a=(u?[y+1]:[]).concat(Array.from({length:(u?c.yrs||1:n)+1},(_,i)=>y-i));Object.assign(FS,n?{td:a,p1:a,p2:a}:FS0);fillSel('td',FS.td);pFill();trSyncD();pSync()}
 // у вариантов одного случая бывают разные шаги и разные даты: отметки храним отдельно для каждой группы (поле vg), даты отдельно для каждой подписи
 const VGK=['p','ps','done','doneDate'];
 function trVary(k){const X=TR[k];if(!notWork(k)||optMiss())return;const c=TC(),l=X.calc&&(X.calc.show().per||[])[0];let ch=0;
