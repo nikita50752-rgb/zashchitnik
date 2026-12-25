@@ -24,6 +24,8 @@ const paper=(o,to,kind,about,body,asks,apx,noS)=>to+'\nОт: '+WHO(o)+'\n\n'+kin
 const SUDT=(n)=>'В '+J(22)+' '+(n||'районный (городской) суд'),SPEC='специализированный межрайонный суд по делам несовершеннолетних';
 // свидетели, записанные на экране «Доказательства»: суд вызывает их по просьбе в иске (ГПК ст. 80)
 const wits=()=>{const W=TC().wit||[];return W.length?'\n\nПрошу вызвать свидетелей (статья 80 ГПК РК):\n'+num(W.map(w=>w.n+', адрес: '+(w.a||J(20))+(w.t?', тел. '+w.t:'')+'; подтвердит: '+low(w.w||J(20)).replace(/([^.!?…])$/,'$1.'))):''};
+// они же в заявлении в полицию или инспекцию: witR одной строкой, witP отдельным абзацем
+const witR=()=>(TC().wit||[]).map(w=>w.n+(w.a||w.t?' ('+[w.a,w.t&&'тел. '+w.t].filter(Boolean).join(', ')+')':'')).join('; '),witP=()=>{const w=witR();return w?'\n\nСвидетели: '+w+'.':''};
 const isk=(o,p)=>(p.sud||SUDT())+'\n\n'+(p.me||'Истец')+': '+ln(o.trMe,24)+', дата рождения: '+(o.trBirth||J(10))+', ИИН '+(o.trIin||J(12))+'\nадрес: '+(o.trAddr||J(26))+', тел. '+(o.trTel||J(12))+', e-mail: '+(o.trMail||J(12))+
  '\n'+(p.he||'Ответчик')+': '+(p.hen||ORG(o))+(p.bare?'':', адрес: '+(o.trEmpAddr||J(26))+', тел. '+J(12))+(p.third?'\n'+p.third:'')+(p.price?'\nЦена иска: '+p.price:'')+(p.fee?'\nГосударственная пошлина: '+p.fee:'')+
  '\n\n'+(p.kind||'ИСКОВОЕ ЗАЯВЛЕНИЕ')+'\n'+p.about+'\n\n'+p.body+tale(o,p.body,p.noS)+'\n\n'+(p.law?'На основании '+p.law+' прошу:':'Прошу:')+'\n'+num(p.asks)+(p.kind&&!p.third?'':wits())+'\n\nПриложения: '+p.apx+'.'+trSign(o);
@@ -38,5 +40,5 @@ const lawsOf=R=>{const m=new Map;R.forEach(([,l])=>(l||'').split('; ').forEach(x
  return [...m].map(([k,a])=>k+' '+a.sort((x,y)=>parseFloat(x)-parseFloat(y)).join(', ')).join('; ')};
 // случай не о работе: общее для всех. Копируем с геттерами, Object.assign их бы посчитал сразу
 const C=o=>{const R=Array.isArray(o.rights)?o.rights:[];return Object.defineProperties({solo:true,nosum:true,noBin:true,big:()=>0,sumL:()=>'',rem:()=>[],kom:()=>J(40),claim:{subj:'о защите прав',ask:()=>J(40)},lawX:lawsOf(R)},Object.getOwnPropertyDescriptors(o))};
-return {J,S,DD,DT,num,low,two,plus,ago,RAW,RAW2,Q,PT,OPT,QO,SKO,D1,D2,pmOf,PMB,MRPK,YN,WHO,ORG,TO,KOMU,story,hits,hitP,paper,SUDT,SPEC,isk,GIVE,GIVEP,SUDW,EOT,EGV,OFS,ENB,FEE,C};
+return {J,S,DD,DT,num,low,two,plus,ago,RAW,RAW2,Q,PT,OPT,QO,SKO,D1,D2,pmOf,PMB,MRPK,YN,WHO,ORG,TO,KOMU,story,hits,hitP,paper,SUDT,SPEC,isk,witR,witP,GIVE,GIVEP,SUDW,EOT,EGV,OFS,ENB,FEE,C};
 })();
