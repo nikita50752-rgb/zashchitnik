@@ -16,7 +16,8 @@ const ORG=o=>ln(o.trEmp,24),TO=o=>'В '+ORG(o)+(o.trEmpAddr?'\nадрес: '+o.t
 const story=(o,n)=>{const t=(o.trStory||'').replace(/\s+/g,' ').replace(/[. ]+$/,'');return !t?J(n||60)+'.':/[?!…]$/.test(t)?t:t+'.'};
 const tale=(o,body,no)=>o.trStory&&!no&&!body.includes(story(o))?'\n\nОбстоятельства: '+story(o):'';
 // отмеченное в быстрой проверке: одной строкой или списком
-const hits=k=>{const a=chkDoc(k||tcK());return a.length?a.join('. ')+'.':''},hitP=k=>{const h=hits(k);return h?'\n\n'+h:''};
+// no: какие вопросы сюда не писать
+const hits=(k,no)=>{const a=chkHit(k||tcK()).filter(x=>x[0]!==no).map(x=>typeof x[4]==='function'?x[4]():x[4]).filter(Boolean);return a.length?a.join('. ')+'.':''},hitP=(k,no)=>{const h=hits(k,no);return h?'\n\n'+h:''};
 // письмо, заявление, жалоба. noS: рассказ человека здесь ни к чему
 const paper=(o,to,kind,about,body,asks,apx,noS)=>to+'\nОт: '+WHO(o)+'\n\n'+kind+'\n'+about+'\n\n'+body+tale(o,body,noS)+'\n\nПрошу:\n'+num(asks)+(apx?'\n\nПриложения: '+apx+'.':'')+trSign(o);
 // иск: p.sud, p.me и p.he (как названы стороны), p.bare (вторая сторона без адреса: умерший), p.price, p.fee, p.kind, p.about, p.body, p.asks, p.apx (ГПК ст. 148, 149)
