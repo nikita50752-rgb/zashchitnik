@@ -3743,18 +3743,21 @@ const LAW_PT='(?:\\s*(?:п\\.|ч\\.|подп\\.)\\s*\\d+)*';
 const LAW_RU=new RegExp('(?:(?:под)?пункт[а-я]*\\s+\\d+\\s+(?:пункта\\s+\\d+\\s+)?)?(?:ст\\.|стат(?:ь[а-яё]+|ей))\\s*('+LAW_NUM+LAW_PT+'(?:(?:,\\s*|\\s+и\\s+)'+LAW_NUM+LAW_PT+')*)','gi');
 const LAW_KK=new RegExp('('+LAW_NUM+'(?:(?:,\\s*|\\s+және\\s+)'+LAW_NUM+')*)-ба[пб][а-яәғқңөұүһі]*(?:\\s\\d+-(?:т\\.|тарма[а-яәғқңөұүһі]*|бөлі[а-яәғқңөұүһі]*))*','g');
 const lawLetter=c=>!!c&&/[0-9A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі]/.test(c);
-// находит упоминания в строке: [начало, конец, [ключи]]
-function lawScan(t){
+// находит упоминания в строке: [начало, конец, [ключи]]; main — какой кодекс иметь в виду, если он не назван
+function lawScan(t,main=LAWS_OF.main){
   const codes=[],lists=[],out=[];let m;
   LAWS_OF.codes.forEach(([id,re])=>{re.lastIndex=0;while(m=re.exec(t)){const e=m.index+m[0].length;
     if(!lawLetter(t[m.index-1])&&!lawLetter(t[e]))codes.push({id,s:m.index,e})}});
   codes.sort((a,b)=>a.s-b.s);
   [LAW_RU,LAW_KK].forEach(re=>{re.lastIndex=0;while(m=re.exec(t))if(lawLetter(t[m.index-1]))re.lastIndex=m.index+1;else lists.push({s:m.index,e:m.index+m[0].length,n:m[1],ns:m.index+m[0].indexOf(m[1],/^[а-яё]/i.test(m[0])?m[0].search(/(?:ст\.|стат[ье])/i):0)})});
   lists.sort((a,b)=>a.s-b.s);
-  lists.forEach(l=>{
-    const aft=codes.find(c=>c.s>=l.e&&/^\s*$/.test(t.slice(l.e,c.s))),bef=codes.filter(c=>c.e<=l.s&&LAWDB[c.id]&&LAWDB[c.id].a).pop();
-    const near=bef&&/^(?:[^.;\n]|ст\.|п\.|ч\.|подп\.|г\.|ж\.)*$/.test(t.slice(bef.e,l.s))?bef:null;
-    let code=(aft||near||{}).id||LAWS_OF.main;
+  lists.forEach((l,i)=>{
+    // «пункт 3 статьи 38 и пункт 2 статьи 44 Кодекса»: закон назван после последней статьи перечня
+    let q=l;while(lists[++i]&&/^\s*(?:,|и|және)\s*$/.test(t.slice(q.e,lists[i].s)))q=lists[i];
+    const bef=codes.filter(c=>c.e<=l.s&&LAWDB[c.id]&&LAWDB[c.id].a).pop(),next=x=>codes.find(c=>c.s>=x.e&&/^\s*$/.test(t.slice(x.e,c.s)));
+    const near=bef&&/^(?:[^.;\n]|ст\.|п\.|ч\.|подп\.|г\.|ж\.)*$/.test(t.slice(bef.e,l.s))?bef:null,own=near&&/^,?\s*$/.test(t.slice(near.e,l.s));
+    const aft=next(l)||!own&&next(q);
+    const code=(aft||near||{}).id||main;if(!code||!LAWDB[code].a)return;
     const nums=[],arts=l.n.replace(/(?:п\.|ч\.|подп\.)\s*\d+/g,x=>' '.repeat(x.length)); // номера пунктов — не статьи
     const re=new RegExp(LAW_NUM,'g');while(m=re.exec(arts)){const p=m[0].split(/\s?[–-]\s?/).map(Number),ids=[],one=LAWDB[code].a[m[0]]; // «92-6» — номер статьи, если такая есть, иначе статьи с 92 по 6
       if(one)ids.push(code+m[0]);else for(let i=p[0];i<=(p[1]||p[0])&&ids.length<12;i++)if(LAWDB[code].a[i])ids.push(code+i);
@@ -3762,8 +3765,8 @@ function lawScan(t){
     if(!nums.length)return;
     nums[0].s=l.s;nums[nums.length-1].e=l.e;
     if(nums.length===1&&nums[0].ids.length){
-      if(aft){nums[0].e=aft.e;aft.used=1}
-      else if(near&&/^,?\s*$/.test(t.slice(near.e,l.s))){nums[0].s=near.s;near.used=1}}
+      if(aft&&aft===next(l)){nums[0].e=aft.e;aft.used=1}
+      else if(own){nums[0].s=near.s;near.used=1}}
     nums.forEach(x=>{if(x.ids.length)out.push([x.s,x.e,x.ids])})});
   codes.forEach(c=>{if(!c.used)out.push([c.s,c.e,[c.id]])});
   return out.sort((a,b)=>a[0]-b[0]);
@@ -3778,7 +3781,8 @@ function lawLink(root){
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L0=[];let n;
   while(n=w.nextNode())if(n.nodeValue.length>3&&!n.parentElement.closest(LAW_SKIP))L0.push(n);
   L0.forEach(lawNode)}
-function lawNode(n){const t=n.nodeValue,R=lawScan(t);if(!R.length)return;
+// в делах не о работе статья без названия закона ссылкой не становится: Трудовой кодекс там ни при чём
+function lawNode(n){const t=n.nodeValue,R=lawScan(t,notWork(trKind())&&n.parentElement&&n.parentElement.closest('#trFlow')?'':LAWS_OF.main);if(!R.length)return;
   const box=document.createElement('span');box.className='lw';let p=0;
   R.forEach(([s,e,ids])=>{if(s<p)return;box.append(t.slice(p,s));
     const a=document.createElement('a');a.className='lawa';a.dataset.law=ids.join(' ');a.tabIndex=0;a.setAttribute('role','button');a.setAttribute('aria-haspopup','dialog');a.textContent=t.slice(s,e);box.append(a);p=e});
