@@ -157,7 +157,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   .menu{display:grid;gap:12px;padding:0 var(--g)}
   button.topic{display:flex;align-items:center;gap:16px;width:100%;min-height:96px;padding:16px 20px;border:0;border-radius:var(--R);background:var(--tint);color:var(--ink);text-align:left;font-weight:400}
   .topic svg{flex:none;box-sizing:content-box;width:26px;height:26px;padding:13px;border-radius:50%;background:var(--surface);fill:none;stroke:var(--tone);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  .topic span{flex:1;min-width:0}.topic b{display:block;font-size:1.3125rem;font-weight:var(--hw);letter-spacing:-.015em;line-height:1.2;color:var(--tone)}
+  .topic span{flex:1;min-width:0}.topic b{display:block;overflow-wrap:anywhere;font-size:1.3125rem;font-weight:var(--hw);letter-spacing:-.015em;line-height:1.2;color:var(--tone)}
   .topic small{display:block;margin-top:4px;font-size:.9375rem;line-height:1.4;color:color-mix(in srgb,var(--ink) 78%,var(--tint))}
   .topic::after{content:"";flex:none;width:18px;height:18px;background:var(--tone);opacity:.6;-webkit-mask:var(--chev) center/contain no-repeat;mask:var(--chev) center/contain no-repeat;transform:rotate(-90deg);transition:transform .2s var(--ease)}
   button.topic:hover{background:color-mix(in srgb,var(--ink) 6%,var(--tint))}button.topic:hover::after{transform:translateX(4px) rotate(-90deg)}
@@ -3952,6 +3952,8 @@ navInit();
   // новый «следующий шаг» заметен
   ['nextT','trNextT'].forEach(id=>{let was=$(id).textContent;new MutationObserver(()=>{const n=$(id).textContent;if(n===was)return;was=n;pop($(id),10)}).observe($(id),{childList:true,characterData:true,subtree:true})});
   if(LANG==='ru')document.querySelectorAll('#hProb :is(.grp,.topic) b,#hProb h3,#hProb h2').forEach(e=>{e.firstChild.nodeValue=nb(e.firstChild.nodeValue)});
+  // самое длинное слово меню при крупном шрифте переносится по слогам, а не вылезает за край
+  else document.querySelectorAll('.topic b').forEach(e=>{e.textContent=e.textContent.replace('Жәрдемақылар','Жәрдем\u00ADақылар')});
   // тема: как на устройстве, светлая, тёплая или тёмная
   const own=R.dataset.theme||'',KEYT='zashchitnik_theme',THEMES={auto:['Как на устройстве','Светлая или тёмная, по настройкам телефона'],light:['Светлая','Для дня и яркого света'],warm:['Тёплая','Мягкий фон, глаза устают меньше'],dark:['Тёмная','Для вечера и темноты']},BAR={light:'#e5eae8',warm:'#e9dfcb',dark:'#181b1c'};
   const SAMS=/SamsungBrowser/i.test(navigator.userAgent); // его тёмный режим меняет цвета любой страницы и не слушает color-scheme

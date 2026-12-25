@@ -3,7 +3,9 @@ const http=require('http'),fs=require('fs'),path=require('path'),zlib=require('z
 const {chromium}=require('playwright');
 const ROOT=path.resolve(__dirname,'..'),MAX_KB=170; // столько сжатых килобайт можно загрузить до первого нажатия (сама страница)
 const TYPE={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.webmanifest':'application/manifest+json','.png':'image/png','.woff2':'font/woff2'};
-const P=['pay','fire','final','nocon','over','vac','sick','fine','injury','mom','book','change','night','env','loss','idle','prob','term','jobless','danger','harm','trip','hire','spec','won','insno'],PD=['debt','coll','took','fraud','notar'];
+const P=['pay','fire','final','nocon','over','vac','sick','fine','injury','mom','book','change','night','env','loss','idle','prob','term','jobless','danger','harm','trip','hire','spec','won','insno'],PD=['debt','coll','took','fraud','notar'],PF=['ali','div','split','kid','viol'],PH=['rent','lord','neig','util','newh'],PB=['kidb','poor','inv','bread','bno'];
+const TAB={debt:PD,fam:PF,hous:PH,ben:PB},ALLP=[...P,...PD,...PF,...PH,...PB]; // разделы по вкладкам, кроме «Работы»: там группы
+const CORE=JSON.parse(fs.readFileSync(ROOT+'/sw.js','utf8').match(/CORE=(\[.*?\])/)[1].replace(/'/g,'"'));
 let silent=false,bad=0;
 const srv=http.createServer((q,r)=>{if(silent)return; // сеть есть, но не отвечает
   const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));
@@ -16,15 +18,15 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     g.bad=[];g.on('pageerror',e=>g.bad.push(e.message));g.on('console',m=>{if(m.type()==='error')g.bad.push(m.text())});
     g.on('request',r=>{if(/^http/.test(r.url())&&!r.url().startsWith(U))g.bad.push('чужой сервер: '+r.url())});return [c,g]};
   const theme=async(g,v)=>{await g.click('#themeBtn');await g.click(`#lawDlg .th[data-v=${v}]`);await g.click('#lawClose');await g.waitForTimeout(500)};
-  const ready=async g=>{await g.waitForFunction(()=>typeof navOn!=='undefined'&&navOn);await g.waitForFunction(()=>document.querySelector('.lawa'))};
+  const ready=async g=>{await g.waitForFunction(()=>typeof navOn!=='undefined'&&navOn);await g.waitForFunction(()=>document.querySelector('.lawa')&&Object.keys(FINDW).length)};
 
   const kb=Math.round(zlib.gzipSync(fs.readFileSync(ROOT+'/index.html')).length/1024);
   ok(`index.html сжатый — ${kb} КБ, предел ${MAX_KB}`,kb<=MAX_KB,'вынесите большие тексты в отдельный файл');
-  ok('нет ничего, что работает только через Claude',!['index.html','papka.js','kz/kk.js','kz/laws.js','kz/dokaz.js','kz/temy.js','kz/dolgi.js','kz/adresa.js','sw.js'].some(f=>/claude/i.test(fs.readFileSync(path.join(ROOT,f),'utf8'))),'решение владельца 22.12.2026: такие части из приложения убраны');
+  ok('нет ничего, что работает только через Claude',!['index.html','papka.js','sw.js',...fs.readdirSync(ROOT+'/kz').map(f=>'kz/'+f)].some(f=>/claude/i.test(fs.readFileSync(path.join(ROOT,f),'utf8'))),'решение владельца 22.12.2026: такие части из приложения убраны');
 
   // все разделы и случаи внутри них на двух языках: без ошибок, без прокрутки вбок, всё переведено
   await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open();const fail=[];let cases=0;
-    for(const p of [...P,...PD]){await g.goto(`${U}?p=${p}&lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
+    for(const p of ALLP){await g.goto(`${U}?p=${p}&lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
       const R=await g.evaluate(async p=>{await packAll();const out=[];
         for(const [k] of SUBS[p]||[[p]]){if(SUBS[p])openProblem(p,k);if(p==='pay')payDemo();else trDemo();let doc='',short=0;
           [...document.querySelectorAll(p==='pay'?'.tab:not(#trTabs .tab)':'#trTabs .tab:not(.hide)')].forEach(t=>{t.click();const d=document.getElementById(p==='pay'?'doc':'trDoc').textContent;doc+=d;if(d.length<200||!d.split('\n').some(l=>DOCT.test(l.trim())))short++});
@@ -32,13 +34,17 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
         return out},p);
       for(const r of R){cases++;const n=r.k===p?p:p+'/'+r.k;if(!r.view.startsWith('p:'+p))fail.push(n+': открылся другой экран');if(r.wide>0)fail.push(n+': прокрутка вбок '+r.wide);
         if(r.short)fail.push(n+': документ пустой');if(r.junk)fail.push(n+': мусор в документе: '+r.junk);if(r.miss.length)fail.push(n+': нет перевода: '+r.miss.slice(0,3).join(' | '))}}
-    ok(`${P.length+PD.length} разделов, ${cases} случаев, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].slice(0,8).join('\n   '));await c.close()}));
+    ok(`${ALLP.length} разделов, ${cases} случаев, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].slice(0,8).join('\n   '));await c.close()}));
+
+  // каждый файл сайта лежит в копии для работы без интернета
+  {const lost=fs.readdirSync(ROOT+'/kz').map(f=>'kz/'+f).filter(f=>!CORE.includes(f)),none=CORE.filter(f=>f!=='./'&&!fs.existsSync(path.join(ROOT,f)));ok('список файлов для работы без интернета',!lost.length&&!none.length,'нет в списке: '+lost+'; нет файла: '+none)}
 
   // без интернета после первого захода
   {const [c,g]=await open({serviceWorkers:'allow'});await g.goto(U);await ready(g);await g.evaluate(()=>navigator.serviceWorker.ready);
-    await g.waitForFunction(async()=>(await (await caches.open((await caches.keys())[0])).keys()).length>=14);
+    await g.waitForFunction(async n=>(await (await caches.open((await caches.keys())[0])).keys()).length>=n,CORE.length);
     await c.setOffline(true);await g.goto(U+'?p=over');await ready(g);await g.click('#langBtn');await g.waitForFunction(()=>LANG==='kk');
-    await g.evaluate(()=>trDemo());await g.goto(U+'?p=loss');await g.waitForFunction(()=>TR.loss&&trKind()==='loss');await g.goto(U+'?p=notar');await g.waitForFunction(()=>TR.notar&&trKind()==='notar');await g.goto(U+'?p=loss');await g.waitForFunction(()=>TR.loss&&trKind()==='loss');await g.evaluate(()=>trDemo());await g.click('#toc [data-w0=doc]');const [d]=await Promise.all([g.waitForEvent('download'),g.click('#dockB')]);
+    await g.evaluate(()=>trDemo());await g.goto(U+'?p=loss');await g.waitForFunction(()=>TR.loss&&trKind()==='loss');await g.goto(U+'?p=notar');await g.waitForFunction(()=>TR.notar&&trKind()==='notar');for(const p of ['viol','neig','kidb']){await g.goto(U+'?p='+p);await g.waitForFunction(()=>LANG==='kk'&&TR[trKind()]&&$('trRights').textContent);if(await g.evaluate(()=>MISS.size))g.bad.push(p+': нет перевода без интернета')}
+    await g.goto(U+'?p=loss');await g.waitForFunction(()=>TR.loss&&trKind()==='loss');await g.evaluate(()=>trDemo());await g.click('#toc [data-w0=doc]');const [d]=await Promise.all([g.waitForEvent('download'),g.click('#dockB')]);
     const z=fs.readFileSync(await d.path());ok('без интернета: разделы, законы, казахский и Word',z.readUInt32LE(0)===0x04034b50&&z.includes('word/document.xml')&&!g.bad.length,g.bad.join(' | '));
     await c.setOffline(false);silent=true;const t=Date.now(),g2=await c.newPage();await g2.goto(U,{waitUntil:'domcontentloaded',timeout:15000}).catch(()=>{});
     ok('сеть молчит: открывается из копии',Date.now()-t<5000,(Date.now()-t)+' мс');silent=false;await c.close()}
@@ -113,10 +119,11 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
   await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:390,height:844}}),fail=[],seen=new Set;await g.goto(`${U}?lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
     // сначала меню вкладок, потом разделы; поиск общий; «Все темы» и кнопка «Назад» телефона возвращают в меню
     const vis=()=>g.evaluate(()=>[...document.querySelectorAll('#hProb [data-p]')].filter(e=>e.offsetParent).map(e=>e.dataset.p)),at=v=>g.waitForFunction(v=>navView()===v&&!MV,v);
-    if((await vis()).length||await g.locator('#menu .topic').count()!==2)fail.push('первый экран не меню');
+    if((await vis()).length||await g.locator('#menu .topic').count()!==5)fail.push('первый экран не меню');if(await g.evaluate(()=>[...document.querySelectorAll('#menu .topic')].some(e=>e.getBoundingClientRect().bottom>innerHeight)))fail.push('меню не помещается на экран');
     await g.fill('#find',lang==='kk'?'ақша':'деньги');const both=await vis();if(!both.some(p=>P.includes(p))||!both.some(p=>PD.includes(p)))fail.push('поиск в меню не общий: '+both);await g.fill('#find','');
-    await g.click('#menu [data-tab=debt]');await at('h3');const D=await vis();if(D.join()!==PD.join())fail.push('вкладка «Кредиты и долги»: '+D);if(await g.evaluate(()=>[...document.querySelectorAll('#gD .tile')].some(e=>e.getBoundingClientRect().bottom>844)))fail.push('долги: список не помещается на экран');
-    await g.click('#gD [data-p=coll]');await g.waitForFunction(()=>navView().startsWith('p:coll'));await g.goBack();await at('h3');await g.click('#toMenu');await at('h1');await g.click('#menu [data-tab=work]');await at('h2');
+    for(const t in TAB){const h='h'+await g.evaluate(t=>TABS.lastIndexOf(t),t),p=TAB[t][1];await g.click(`#menu [data-tab=${t}]`);await at(h);const D=await vis();if(D.join()!==TAB[t].join())fail.push('вкладка '+t+': '+D);if(await g.evaluate(()=>[...document.querySelectorAll('#hProb .tile')].some(e=>e.offsetParent&&e.getBoundingClientRect().bottom>innerHeight)))fail.push(t+': список не помещается на экран');
+      await g.click(`#hProb .one [data-p=${p}]`);await g.waitForFunction(p=>navView().startsWith('p:'+p),p);await g.goBack();await at(h);await g.click('#toMenu');await at('h1')}
+    await g.click('#menu [data-tab=work]');await at('h2');
     for(const k of ['g1','g2','g3']){await g.click(`#gTabs [data-g=${k}]`);await g.waitForFunction(k=>document.getElementById(k).offsetParent&&!MV,k);const r=await g.evaluate(()=>[...document.querySelectorAll('#hProb [data-p]')].filter(e=>e.offsetParent).map(e=>[e.dataset.p,e.getBoundingClientRect().bottom]));
       r.forEach(([p])=>seen.add(p));if(r.some(([p,y])=>y>844&&!['won','insno'].includes(p)))fail.push(k+': список не помещается на экран')}
     if(P.some(p=>!seen.has(p)))fail.push('не найти: '+P.filter(p=>!seen.has(p)));
@@ -240,8 +247,8 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     for(const k in D)for(const i in D[k])if(D[k][i].own&&!D[k][i].s)fail.push(`${k}.${i}: нет названия документа для просьбы к суду`);
     ok('доказательства: у документов работодателя есть название для иска',!fail.length,fail.join('\n   '))}
   await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:320,height:640},reducedMotion:'reduce'}),fail=[];let cases=0;
-    for(const p of P){await g.goto(`${U}?p=${p}&lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l&&window.evDraw,lang);
-      const R=await g.evaluate(async p=>{await pack('temy');const out=[];
+    for(const p of ALLP){await g.goto(`${U}?p=${p}&lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l&&window.evDraw,lang);
+      const R=await g.evaluate(async p=>{await packAll();const out=[];
         for(const [k] of SUBS[p]||[[p]]){if(SUBS[p])openProblem(p,k);if(p==='pay')payDemo();else trDemo();setPane('ev');await new Promise(r=>setTimeout(r));
           const w=document.getElementById(p==='pay'?'res':'trFlow').querySelector('[data-evb=list]'),I=[...w.querySelectorAll('.evi:not([data-e="+"])')],ids=t=>I.filter(t).map(e=>e.dataset.e);
           out.push({k,n:I.length,open:I.filter(e=>e.open).length,no:ids(e=>!e.querySelector('summary small')||!e.querySelector('.evb p')),law:ids(e=>[...e.querySelectorAll('.evb p')].some(t=>/ст\. \d|\d-бап/.test(t.textContent)&&!t.querySelector('.lawa'))),
