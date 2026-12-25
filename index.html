@@ -155,7 +155,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   /* главный экран: сначала тема, потом её разделы. data-v говорит, что показано: menu или тема */
   #hProb:not([data-v=menu]) [data-in=menu],#hProb:not([data-v=work]) [data-in=work],#hProb:not([data-v=debt]) [data-in=debt],#hProb:not([data-v=fam]) [data-in=fam],#hProb:not([data-v=hous]) [data-in=hous],#hProb:not([data-v=ben]) [data-in=ben],#hProb:is([data-v=menu],[data-v=work],[data-v=ben]) [data-in=other],#hProb[data-v=menu] .back,#hProb:not([data-v=menu]) :is(.menu,.cont),.q .menu{display:none}
   .menu{display:grid;gap:12px;padding:0 var(--g)}
-  button.topic{display:flex;align-items:center;gap:16px;width:100%;min-height:96px;padding:18px 20px;border:0;border-radius:var(--R);background:var(--tint);color:var(--ink);text-align:left;font-weight:400}
+  button.topic{display:flex;align-items:center;gap:16px;width:100%;min-height:96px;padding:16px 20px;border:0;border-radius:var(--R);background:var(--tint);color:var(--ink);text-align:left;font-weight:400}
   .topic svg{flex:none;box-sizing:content-box;width:26px;height:26px;padding:13px;border-radius:50%;background:var(--surface);fill:none;stroke:var(--tone);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .topic span{flex:1;min-width:0}.topic b{display:block;font-size:1.3125rem;font-weight:var(--hw);letter-spacing:-.015em;line-height:1.2;color:var(--tone)}
   .topic small{display:block;margin-top:4px;font-size:.9375rem;line-height:1.4;color:color-mix(in srgb,var(--ink) 78%,var(--tint))}
@@ -678,7 +678,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
         <div class="menu" id="menu">
           <button type="button" class="topic g1" data-tab="work"><svg aria-hidden="true"><use href="#i-brief"/></svg><span><b>Работа</b><small>Зарплата, увольнение, отпуск, больничный, травма</small></span></button>
           <button type="button" class="topic g2" data-tab="debt"><svg aria-hidden="true"><use href="#i-wallet"/></svg><span><b>Кредиты и долги</b><small>Нечем платить, коллекторы, арест счёта, мошенники</small></span></button>
-          <button type="button" class="topic g3" data-tab="fam"><svg aria-hidden="true"><use href="#i-users"/></svg><span><b>Семья</b><small>Алименты, развод, раздел имущества, дети, насилие дома</small></span></button>
+          <button type="button" class="topic g3" data-tab="fam"><svg aria-hidden="true"><use href="#i-users"/></svg><span><b>Семья</b><small>Алименты, развод, дети, раздел имущества, насилие</small></span></button>
           <button type="button" class="topic g4" data-tab="hous"><svg aria-hidden="true"><use href="#i-house"/></svg><span><b>Жильё</b><small>Аренда, соседи, коммунальные, новостройка</small></span></button>
           <button type="button" class="topic g5" data-tab="ben"><svg aria-hidden="true"><use href="#i-baby"/></svg><span><b>Пособия</b><small>На детей, по инвалидности, адресная помощь, отказ</small></span></button>
         </div>
@@ -3668,7 +3668,7 @@ document.querySelectorAll('input[name="trouble"]').forEach(e=>e.addEventListener
   if(p==='kz/work'){document.documentElement.classList.add('inapp');renderCrumbs();startPane()}else goHome(START)})();
 /* ---------- поиск проблемы своими словами ---------- */
 const findN=t=>t.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-яәғқңөұүһі0-9 ]/g,' ');
-const FINDX=/^(на|не|а|но|или|уже|все|я|и|в|с|у|по|за|из|от|до|меня|мне|мой|моя|мои|дали|дают|дает|дал|нет|что|как|это|он|они|работе|работа|работы|работу|мен|мені|маған|жұмыс|жұмыста|және)$/;
+const FINDX=/^(на|не|а|но|или|хочу|хотим|келеді|уже|все|я|и|в|с|у|по|за|из|от|до|меня|мне|мой|моя|мои|дали|дают|дает|дал|нет|что|как|это|он|они|работе|работа|работы|работу|мен|мені|маған|жұмыс|жұмыста|және)$/;
 // слово сравниваем без окончания: «отпуска», «отпуском» и «отпуск» находят одно и то же
 const findS=w=>w.length>7?w.slice(0,6):w.length>4?w.slice(0,w.length-(w.length>5?2:1)):w;
 // «берут» не должно находить казахское «беруші»: у слов без казахских букв и начало, и конец русские
