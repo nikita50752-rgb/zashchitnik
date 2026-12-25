@@ -3781,8 +3781,8 @@ const LAW_NUM='\\d{1,4}(?:\\s?[–-]\\s?\\d{1,3})?(?!\\d)';
 const LAW_P='\\d+(?:-\\d+)?',LAW_PT='(?:\\s*(?:п\\.|ч\\.|подп\\.)\\s*'+LAW_P+')*';
 const LAW_RU=new RegExp('(?:(?:под)?пункт[а-я]*\\s+\\d+\\s+(?:пункта\\s+\\d+\\s+)?)?(?:ст\\.|стат(?:ь[а-яё]+|ей))\\s*('+LAW_NUM+LAW_PT+'(?:(?:,\\s*|\\s+и\\s+)'+LAW_NUM+LAW_PT+')*)','gi');
 const LAW_KK=new RegExp('('+LAW_NUM+'(?:(?:,\\s*|\\s+және\\s+)'+LAW_NUM+')*)-ба[пб][а-яәғқңөұүһі]*(?:\\s'+LAW_P+'-(?:т\\.|тарма[а-яәғқңөұүһі]*|бөлі[а-яәғқңөұүһі]*))*','g');
-// пункты правил сразу после их названия: «Правила № 169, п. 40-1, 41»
-const LAW_R=[['(?:п\\.|пункт)\\s*','','и'],['','-(?:т\\.|тарма[а-яәғқңөұүһі]*)','және']].map(([a,b,i])=>new RegExp(`^,?\\s*${a}(${LAW_P}(?:(?:,\\s*|\\s+${i}\\s+)${LAW_P})*)(?![\\d–])${b}`));
+// пункты правил сразу после их названия: «Правила № 169, п. 40-1, 41»; приложение к правилам лежит под ключом «a3»
+const LAW_R=[['(?:п\\.|пункт)\\s*','','и',''],['','-(?:т\\.|тарма[а-яәғқңөұүһі]*)','және',''],['приложени[ея]\\s*','','и','a'],['','-қосымша[а-яәғқңөұүһі]*','және','a']].map(([a,b,i,z])=>[new RegExp(`^,?\\s*${a}(${LAW_P}(?:(?:,\\s*|\\s+${i}\\s+)${LAW_P})*)(?![\\d–])${b}`),z]);
 const lawLetter=c=>!!c&&/[0-9A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі]/.test(c);
 // находит упоминания в строке: [начало, конец, [ключи]]; main — какой кодекс иметь в виду, если он не назван
 function lawScan(t,main=LAWS_OF.main){
@@ -3811,7 +3811,7 @@ function lawScan(t,main=LAWS_OF.main){
       if(aft&&aft===next(l)){nums[0].e=aft.e;aft.used=1}
       else if(own){nums[0].s=near.s;near.used=1}}
     nums.forEach(x=>{if(x.ids.length)out.push([x.s,x.e,x.ids])})});
-  codes.forEach(c=>{if(c.used)return;const p=LAWDB[c.id].p,m=p&&LAW_R.map(x=>x.exec(t.slice(c.e))).find(Boolean),n=m?m[1].match(/[\d-]+/g).filter(x=>p.split(' ').includes(x)):[];
+  codes.forEach(c=>{if(c.used)return;let m,z;const p=LAWDB[c.id].p,n=p&&LAW_R.some(([r,y])=>(z=y,m=r.exec(t.slice(c.e))))?m[1].match(/[\d-]+/g).map(x=>z+x).filter(x=>p.split(' ').includes(x)):[];
     out.push(n.length?[c.s,c.e+m[0].length,[c.id+':'+n]]:[c.s,c.e,[c.id]])});
   return out.sort((a,b)=>a[0]-b[0]);
 }
