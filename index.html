@@ -19,8 +19,8 @@ d.addEventListener('click',tap);
 d.addEventListener('DOMContentLoaded',function(){c.remove('boot-app','boot-home');d.removeEventListener('click',tap);if(window.TAP){TAP.removeAttribute('aria-busy');TAP.click()}});
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP=e;if(window.instShow)instShow()})})(document)</script>
 <script>try{const t=localStorage.getItem('zashchitnik_theme');if(t==='light'||t==='warm'||t==='dark'){document.documentElement.dataset.theme=t;document.querySelector('meta[name=color-scheme]').content=t==='dark'?'dark':'only light'}}catch(e){}</script>
-<title>Защитник: работа, кредиты и долги</title>
-<meta name="description" content="Помощь по законам Казахстана: споры на работе, кредиты и долги. Посчитать сумму и сроки, составить претензию, жалобу или иск. Бесплатно, на русском и казахском.">
+<title>Защитник: работа, долги, семья, жильё, пособия</title>
+<meta name="description" content="Помощь по законам Казахстана: работа, кредиты и долги, семья, жильё, пособия. Посчитать сумму и сроки, составить претензию, жалобу или иск. Бесплатно, на русском и казахском.">
 <!-- подтверждение сайта в Google Search Console: не удалять, иначе доступ пропадёт -->
 <meta name="google-site-verification" content="SBweWaG_sTgZIRsu-m6UVp6El_hCrzwR56qv1mE0HKs">
 <link rel="manifest" href="manifest.webmanifest">
@@ -31,8 +31,8 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
 <link rel="canonical" href="https://nikita50752-rgb.github.io/zashchitnik/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_KZ">
-<meta property="og:title" content="Защитник: работа, кредиты и долги">
-<meta property="og:description" content="Помощь по законам Казахстана: споры на работе, кредиты и долги. Посчитать сумму и сроки, составить претензию, жалобу или иск. Бесплатно, на русском и казахском.">
+<meta property="og:title" content="Защитник: работа, долги, семья, жильё, пособия">
+<meta property="og:description" content="Помощь по законам Казахстана: работа, кредиты и долги, семья, жильё, пособия. Посчитать сумму и сроки, составить претензию, жалобу или иск. Бесплатно, на русском и казахском.">
 <meta property="og:image" content="https://nikita50752-rgb.github.io/zashchitnik/thumb.png">
 <meta property="og:url" content="https://nikita50752-rgb.github.io/zashchitnik/">
 <meta name="twitter:card" content="summary_large_image">
@@ -46,7 +46,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
     --bg:#ffffff; --surface:#ffffff; --sunk:#f2f4f3; --ink:#1f2324; --muted:#586062; --line:#d8dcdb; --edge:#8d9594;
     --acc:#2c4f8f; --acc-ink:#ffffff; --acc-soft:#e7edf7; --btn:#2c4f8f; --btn-ink:#ffffff; --btn-h:#213d72;
     --gold-soft:#f3edda; --sheet:#fff; --sheet-ink:#141414; --sheet-a:#2c4f8f; --hw:700; --ok:#2f6b4a; --warn:#7d5a12; --bad:#a5322f;
-    --t1:#d3dfce; --t2:#d2dce7; --t3:#ead6d2; --tint:var(--t1); --c1:var(--ink); --c2:var(--ink); --c3:var(--ink); --tone:var(--c1);
+    --t1:#d3dfce; --t2:#d2dce7; --t3:#ead6d2; --t4:#e9dfc3; --t5:#dfd6e8; --tint:var(--t1); --c1:var(--ink); --c2:var(--ink); --c3:var(--ink); --c4:var(--ink); --c5:var(--ink); --tone:var(--c1);
     --body:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     --g:max(16px,calc((100% - 1120px)/2)); --r:13px; --R:22px; --page:#f1f3f2; --ease:cubic-bezier(.3,.7,.2,1);
     --check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.3 3.3L13 5' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -61,21 +61,21 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
     --bg:#181b1c; --surface:#212526; --sunk:#2b3032; --ink:#cfd3d1; --muted:#a4abac; --line:#363c3e; --edge:#6e7779;
     --acc:#9fb5d8; --acc-ink:#1a2233; --acc-soft:#2a3342; --btn:#46669d; --btn-ink:#eaeff7; --btn-h:#3c5988;
     --gold-soft:#2c2a23; --page:#181b1c; --ok:#86b398; --warn:#c9ab68; --bad:#dc9a94;
-    --t1:#242b28; --t2:#242a33; --t3:#2e2928; --c1:#a9c6af; --c2:#a6bddd; --c3:#dcb3ab; --tilemix:94%; --tilebase:#fff; --lift:none;
+    --t1:#242b28; --t2:#242a33; --t3:#2e2928; --t4:#2c2a23; --t5:#2a2832; --c1:#a9c6af; --c2:#a6bddd; --c3:#dcb3ab; --c4:#d6c48f; --c5:#c6b4de; --tilemix:94%; --tilebase:#fff; --lift:none;
     --sheet:#2b3032; --sheet-ink:#cfd3d1; --sheet-a:#9fb5d8; --hw:600; color-scheme:dark}}
   :root[data-theme="dark"]{
     --bg:#181b1c; --surface:#212526; --sunk:#2b3032; --ink:#cfd3d1; --muted:#a4abac; --line:#363c3e; --edge:#6e7779;
     --acc:#9fb5d8; --acc-ink:#1a2233; --acc-soft:#2a3342; --btn:#46669d; --btn-ink:#eaeff7; --btn-h:#3c5988;
     --gold-soft:#2c2a23; --page:#181b1c; --ok:#86b398; --warn:#c9ab68; --bad:#dc9a94;
-    --t1:#242b28; --t2:#242a33; --t3:#2e2928; --c1:#a9c6af; --c2:#a6bddd; --c3:#dcb3ab; --tilemix:94%; --tilebase:#fff; --lift:none;
+    --t1:#242b28; --t2:#242a33; --t3:#2e2928; --t4:#2c2a23; --t5:#2a2832; --c1:#a9c6af; --c2:#a6bddd; --c3:#dcb3ab; --c4:#d6c48f; --c5:#c6b4de; --tilemix:94%; --tilebase:#fff; --lift:none;
     --sheet:#2b3032; --sheet-ink:#cfd3d1; --sheet-a:#9fb5d8; --hw:600; color-scheme:dark}
   /* тёплая тема, как страница книги: не яркая и не тёмная */
   :root[data-theme="warm"]{
     --bg:#f8f2e6; --surface:#f8f2e6; --sunk:#eee5d3; --ink:#38322a; --muted:#645b4d; --line:#d8cdb8; --edge:#8f8471;
     --acc:#3b5682; --acc-ink:#fbf6ec; --acc-soft:#e6e2d9; --btn:#3f5b88; --btn-ink:#fbf6ec; --btn-h:#314a71;
     --gold-soft:#ecdfba; --page:#e9dfcb; --ok:#3a6546; --warn:#74520f; --bad:#97382e;
-    --t1:#d0d5b4; --t2:#cbd2d3; --t3:#e3c8b6; --sheet:#fbf6ec; --sheet-ink:#2d2822; --sheet-a:#3b5682}
-  [data-grp=g2]{--tint:var(--t2);--tone:var(--c2)}[data-grp=g3]{--tint:var(--t3);--tone:var(--c3)}
+    --t1:#d0d5b4; --t2:#cbd2d3; --t3:#e3c8b6; --t4:#e6d49f; --t5:#d7cad3; --sheet:#fbf6ec; --sheet-ink:#2d2822; --sheet-a:#3b5682}
+  [data-grp=g2]{--tint:var(--t2);--tone:var(--c2)}[data-grp=g3]{--tint:var(--t3);--tone:var(--c3)}[data-grp=g4]{--tint:var(--t4);--tone:var(--c4)}[data-grp=g5]{--tint:var(--t5);--tone:var(--c5)}
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;interpolate-size:allow-keywords;scroll-padding:calc(var(--hh,0px) + 12px) 0 96px}
   body{margin:0;font:1rem/1.55 var(--body);background:var(--page);color:var(--ink);overflow-x:clip}
@@ -88,7 +88,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   .hide{display:none!important}
   /* тексты, которые нужны только одной теме */
-  [data-tab=debt] .workOnly,html:not([data-tab=debt]) .debtOnly{display:none!important}
+  html:not([data-tab=work],[data-tab=menu]) .workOnly,:is([data-tab=work],[data-tab=menu]) .outOnly{display:none!important}
   .hint{color:var(--muted);font-size:.90625rem;font-weight:400}
 
   /* шапка */
@@ -129,7 +129,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   #hProb{container-type:inline-size}
   .cols{display:grid;gap:12px;padding-inline:var(--g)}
   .grp{--tint:var(--t1);background:var(--tint);--line:color-mix(in srgb,var(--ink) 13%,transparent);padding:20px 18px 8px;border-radius:var(--R)}
-  .g1{--tint:var(--t1);--tone:var(--c1)}.g2{--tint:var(--t2);--tone:var(--c2)}.g3{--tint:var(--t3);--tone:var(--c3)}
+  .g1{--tint:var(--t1);--tone:var(--c1)}.g2{--tint:var(--t2);--tone:var(--c2)}.g3{--tint:var(--t3);--tone:var(--c3)}.g4{--tint:var(--t4);--tone:var(--c4)}.g5{--tint:var(--t5);--tone:var(--c5)}
   .tgrp{color:var(--tone);font-size:1.4375rem;letter-spacing:-.02em;margin:0 0 4px}
   .tiles{display:grid}
   button.tile{display:block;position:relative;width:100%;text-align:left;padding:15px 30px 15px 0;background:none;color:var(--ink);border:0;border-top:1px solid var(--line);border-radius:0;font-weight:400;font-size:1.0625rem;min-height:54px;line-height:1.3;transition:background-color .15s,box-shadow .15s}
@@ -150,14 +150,14 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   #gW{margin:16px var(--g) 8px;padding-block:6px}
   .after{max-width:none;padding:22px var(--g) 0;margin:0;font-size:.9375rem;color:var(--muted)}
   .after span{display:inline}
-  #gD{margin:0 var(--g);padding-block:6px}#gD .tile small{display:block}
-  @media (min-width:700px){#gD .tiles{grid-template-columns:1fr 1fr;column-gap:40px}#gD .tile:nth-child(2){border-top-color:transparent}}
-  /* главный экран: сначала тема, потом её разделы. data-v говорит, что показано: menu, work или debt */
-  #hProb:not([data-v=menu]) [data-in=menu],#hProb:not([data-v=work]) [data-in=work],#hProb:not([data-v=debt]) [data-in=debt],#hProb[data-v=menu] .back,#hProb:not([data-v=menu]) :is(.menu,.cont),.q .menu{display:none}
+  .one{margin:0 var(--g);padding-block:6px}.one .tile small{display:block}
+  @media (min-width:700px){.one .tiles{grid-template-columns:1fr 1fr;column-gap:40px}.one .tile:nth-child(2){border-top-color:transparent}}
+  /* главный экран: сначала тема, потом её разделы. data-v говорит, что показано: menu или тема */
+  #hProb:not([data-v=menu]) [data-in=menu],#hProb:not([data-v=work]) [data-in=work],#hProb:not([data-v=debt]) [data-in=debt],#hProb:not([data-v=fam]) [data-in=fam],#hProb:not([data-v=hous]) [data-in=hous],#hProb:not([data-v=ben]) [data-in=ben],#hProb:is([data-v=menu],[data-v=work],[data-v=ben]) [data-in=other],#hProb[data-v=menu] .back,#hProb:not([data-v=menu]) :is(.menu,.cont),.q .menu{display:none}
   .menu{display:grid;gap:12px;padding:0 var(--g)}
-  button.topic{display:flex;align-items:center;gap:16px;width:100%;min-height:96px;padding:18px 20px;border:0;border-radius:var(--R);background:var(--tint);color:var(--ink);text-align:left;font-weight:400}
+  button.topic{display:flex;align-items:center;gap:16px;width:100%;min-height:96px;padding:16px 20px;border:0;border-radius:var(--R);background:var(--tint);color:var(--ink);text-align:left;font-weight:400}
   .topic svg{flex:none;box-sizing:content-box;width:26px;height:26px;padding:13px;border-radius:50%;background:var(--surface);fill:none;stroke:var(--tone);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  .topic span{flex:1;min-width:0}.topic b{display:block;font-size:1.3125rem;font-weight:var(--hw);letter-spacing:-.015em;line-height:1.2;color:var(--tone)}
+  .topic span{flex:1;min-width:0}.topic b{display:block;overflow-wrap:anywhere;font-size:1.3125rem;font-weight:var(--hw);letter-spacing:-.015em;line-height:1.2;color:var(--tone)}
   .topic small{display:block;margin-top:4px;font-size:.9375rem;line-height:1.4;color:color-mix(in srgb,var(--ink) 78%,var(--tint))}
   .topic::after{content:"";flex:none;width:18px;height:18px;background:var(--tone);opacity:.6;-webkit-mask:var(--chev) center/contain no-repeat;mask:var(--chev) center/contain no-repeat;transform:rotate(-90deg);transition:transform .2s var(--ease)}
   button.topic:hover{background:color-mix(in srgb,var(--ink) 6%,var(--tint))}button.topic:hover::after{transform:translateX(4px) rotate(-90deg)}
@@ -281,7 +281,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   input.err{border-color:var(--bad)}
   .msg{color:var(--bad);font-size:.90625rem;margin-top:8px;min-height:1em}#f .msg:empty{min-height:0;margin:0}#trBinE:empty,#trIinE:empty,#binE:empty,#iinE:empty,#mi:empty,#trMi:empty{display:none}
   .opts{display:grid;gap:8px}
-  .two,.trq{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two{grid-template-columns:repeat(2,minmax(0,1fr))}
   .opt{position:relative;min-width:0;overflow-wrap:break-word}
   .opt{display:flex;gap:11px;align-items:center;padding:13px 14px;border:1px solid var(--edge);border-radius:var(--r);cursor:pointer;font-weight:400;line-height:1.35;margin:0;transition:border-color .15s,background-color .15s}
   .opt:hover{border-color:var(--ink)}
@@ -494,11 +494,11 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
     @starting-style{#lawDlg[open]{transform:translateY(100%);opacity:1}}
   }
 
-  @media (max-width:420px){pre{padding:22px 18px}.trq{grid-template-columns:1fr}}
+  @media (max-width:420px){pre{padding:22px 18px}}
 
   /* телефон: каждый блок отделён от соседнего, чтобы на ярком солнце и слабом экране ничего не сливалось */
   @media (max-width:979px){
-    :root{--page:#e5eae8;--line:#cbd3d0;--muted:#4c5557;--t1:#c4d8bc;--t2:#c1d1e5;--t3:#ecccc5;--tilemix:0%;--tilebase:var(--surface);--lift:0 1px 2px rgba(25,35,35,.1)}
+    :root{--page:#e5eae8;--line:#cbd3d0;--muted:#4c5557;--t1:#c4d8bc;--t2:#c1d1e5;--t3:#ecccc5;--t4:#e7d8aa;--t5:#d6c9e6;--tilemix:0%;--tilebase:var(--surface);--lift:0 1px 2px rgba(25,35,35,.1)}
     /* на главной каждая проблема своя кнопка; в тёмной теме она берёт оттенок своей группы */
     .grp{--tile:color-mix(in srgb,var(--tint) var(--tilemix),var(--tilebase))}
     .grp{padding:18px 10px 10px}
@@ -575,8 +575,8 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
     .gtabs button[aria-pressed=true]{margin-bottom:0;padding-bottom:12px;border-radius:16px 16px 0 0;font-weight:700;color:var(--tone)}
     .q .gtabs{display:none}
     #hProb:not(.q) .grp{display:none;padding-top:10px}
-    html:not([data-gt]) #hProb #g1,[data-gt=g1] #hProb #g1,[data-gt=g2] #hProb #g2,[data-gt=g3] #hProb #g3,#hProb:not(.q) :is(#gW,#gD){display:block}
-    #hProb:not(.q) #gD{padding-block:10px}
+    html:not([data-gt]) #hProb #g1,[data-gt=g1] #hProb #g1,[data-gt=g2] #hProb #g2,[data-gt=g3] #hProb #g3,#hProb:not(.q) :is(#gW,.one){display:block}
+    #hProb:not(.q) .one{padding-block:10px}
     #hProb:not(.q) #g1{border-top-left-radius:0}#hProb:not(.q) #g3{border-top-right-radius:0}
     #hProb:not(.q) .tgrp{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
     .grp .tiles{gap:6px}
@@ -669,15 +669,18 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <div class="hstep" id="hProb" data-v="menu">
         <div class="hero">
           <button type="button" class="back" id="toMenu">← Все темы</button>
-          <h2 data-in="menu">С чем нужна помощь?</h2><h2 data-in="work">Что случилось на работе?</h2><h2 data-in="debt">Что случилось с кредитом или долгом?</h2>
-          <p data-in="menu">Выберите тему или найдите свой случай. Объясним по законам Казахстана, что делать, и подготовим документ.</p><p data-in="work">Выберите случай. Посчитаем долг по законам Казахстана и подготовим заявление.</p><p data-in="debt">Выберите случай. Подскажем, что делать и в какие сроки, и подготовим заявление.</p>
-          <div class="find"><input type="search" id="find" placeholder="Например: уволили, коллекторы" aria-label="Найти свою проблему" autocomplete="off" enterkeyhint="go"></div>
+          <h2 data-in="menu">С чем нужна помощь?</h2><h2 data-in="work">Что случилось на работе?</h2><h2 data-in="debt">Что случилось с кредитом или долгом?</h2><h2 data-in="fam">Что случилось в семье?</h2><h2 data-in="hous">Что случилось с жильём?</h2><h2 data-in="ben">Какая нужна помощь от государства?</h2>
+          <p data-in="menu">Выберите тему или найдите свой случай. Объясним по законам Казахстана, что делать, и подготовим документ.</p><p data-in="work">Выберите случай. Посчитаем долг по законам Казахстана и подготовим заявление.</p><p data-in="other">Выберите случай. Подскажем, что делать и в какие сроки, и подготовим заявление.</p><p data-in="ben">Выберите случай. Подскажем, сколько положено в 2027 году, куда подать и что делать, если отказали.</p>
+          <div class="find"><input type="search" id="find" placeholder="Например: уволили, алименты" aria-label="Найти свою проблему" autocomplete="off" enterkeyhint="go"></div>
         </div>
         <section class="cont hide" id="cont" aria-labelledby="contH"><h3 id="contH">Мои дела</h3><div id="contL"></div><button type="button" class="lnk hide" id="contAll"></button></section>
         <p class="none hide" id="none" role="status">Такого случая не нашли. Попробуйте другие слова или посмотрите список ниже. Бесплатная справка: 1414.</p>
         <div class="menu" id="menu">
           <button type="button" class="topic g1" data-tab="work"><svg aria-hidden="true"><use href="#i-brief"/></svg><span><b>Работа</b><small>Зарплата, увольнение, отпуск, больничный, травма</small></span></button>
           <button type="button" class="topic g2" data-tab="debt"><svg aria-hidden="true"><use href="#i-wallet"/></svg><span><b>Кредиты и долги</b><small>Нечем платить, коллекторы, арест счёта, мошенники</small></span></button>
+          <button type="button" class="topic g3" data-tab="fam"><svg aria-hidden="true"><use href="#i-users"/></svg><span><b>Семья</b><small>Алименты, развод, дети, раздел имущества, насилие</small></span></button>
+          <button type="button" class="topic g4" data-tab="hous"><svg aria-hidden="true"><use href="#i-house"/></svg><span><b>Жильё</b><small>Аренда, соседи, коммунальные, новостройка</small></span></button>
+          <button type="button" class="topic g5" data-tab="ben"><svg aria-hidden="true"><use href="#i-baby"/></svg><span><b>Пособия</b><small>На детей, по инвалидности, адресная помощь, отказ</small></span></button>
         </div>
         <section class="sect" data-in="work"><h3 class="sh">Работа</h3>
         <div class="gtabs" id="gTabs"><button type="button" class="g1" data-g="g1" aria-pressed="true">Деньги</button><button type="button" class="g2" data-g="g2" aria-pressed="false">Увольнение и договор</button><button type="button" class="g3" data-g="g3" aria-pressed="false">Здоровье и другое</button></div>
@@ -710,18 +713,45 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
           <button type="button" class="tile" data-p="danger"><b>Опасно работать: нет защиты, холод, жара</b><small>Как отказаться без наказания</small></button>
           <button type="button" class="tile" data-p="harm"><b>Вредные условия без доплаты</b><small>Доплата, отпуск, короткий день</small></button>
           <button type="button" class="tile" data-p="hire"><b>Не взяли на работу, дискриминация, травля</b><small>Запрос, жалоба и суд</small></button>
-          <button type="button" class="tile" data-p="spec"><b>Подросток, няня, сезонный работник, агентство</b><small>Особые правила для этих работников</small></button>
+          <button type="button" class="tile" data-p="spec"><b>Подросток, няня, иностранец, сезон, агентство</b><small>Особые правила для этих работников</small></button>
         </div></section>
         </div>
         <div class="grp g1" id="gW"><div class="tiles"><button type="button" class="tile" data-p="won"><b>После суда всё равно не платят</b><small>Как получить деньги по решению</small></button><button type="button" class="tile" data-p="insno"><b>Инспекция труда отказала или молчит</b><small>Готовая жалоба на её ответ</small></button></div></div>
         </section>
         <section class="sect" data-in="debt"><h3 class="sh">Кредиты и долги</h3>
-        <div class="grp g2" id="gD"><div class="tiles">
+        <div class="grp one g2"><div class="tiles">
           <button type="button" class="tile" data-p="debt"><b>Нечем платить кредит</b><small>Отсрочка, пеня, общий график, ипотека, банкротство</small></button>
           <button type="button" class="tile" data-p="coll"><b>Коллекторы</b><small>Угрозы, продажа долга, чужой или старый долг</small></button>
           <button type="button" class="tile" data-p="took"><b>Списали деньги или заблокировали карту</b><small>Банк, исполнитель, кража с карты, запрет на выезд</small></button>
           <button type="button" class="tile" data-p="fraud"><b>Кредит оформили мошенники</b><small>Списать чужой долг, исправить кредитную историю</small></button>
           <button type="button" class="tile" data-p="notar"><b>Нотариус или суд взыскивает долг</b><small>Исполнительная надпись, иск банка, судебный приказ</small></button>
+        </div></div>
+        </section>
+        <section class="sect" data-in="fam"><h3 class="sh">Семья</h3>
+        <div class="grp one g3"><div class="tiles">
+          <button type="button" class="tile" data-p="ali"><b>Алименты</b><small>Взыскать, посчитать долг, изменить сумму</small></button>
+          <button type="button" class="tile" data-p="div"><b>Развод</b><small>Через ЦОН или суд, сроки и документы</small></button>
+          <button type="button" class="tile" data-p="split"><b>Делим имущество и долги</b><small>Квартира, кредиты, брачный договор</small></button>
+          <button type="button" class="tile" data-p="kid"><b>Дети после расставания</b><small>С кем живут, встречи, отцовство, лишение прав</small></button>
+          <button type="button" class="tile" data-p="viol"><b>Бьют или угрожают дома</b><small>Что делать сейчас, защитное предписание</small></button>
+        </div></div>
+        </section>
+        <section class="sect" data-in="hous"><h3 class="sh">Жильё</h3>
+        <div class="grp one g4"><div class="tiles">
+          <button type="button" class="tile" data-p="rent"><b>Снимаю жильё</b><small>Залог, выселение, цена, ремонт</small></button>
+          <button type="button" class="tile" data-p="lord"><b>Сдаю жильё</b><small>Не платит, не съезжает, испортил, прописка</small></button>
+          <button type="button" class="tile" data-p="neig"><b>Соседи и дом</b><small>Затопили, шумят, ОСИ не чинит</small></button>
+          <button type="button" class="tile" data-p="util"><b>Коммунальные услуги</b><small>Неверный счёт, отключили, холодно</small></button>
+          <button type="button" class="tile" data-p="newh"><b>Покупка и новостройка</b><small>Дом не сдают, брак, задаток</small></button>
+        </div></div>
+        </section>
+        <section class="sect" data-in="ben"><h3 class="sh">Пособия</h3>
+        <div class="grp one g5"><div class="tiles">
+          <button type="button" class="tile" data-p="kidb"><b>Пособия на детей</b><small>Рождение, уход, многодетная семья</small></button>
+          <button type="button" class="tile" data-p="poor"><b>Не хватает денег</b><small>Адресная помощь, помощь на коммунальные</small></button>
+          <button type="button" class="tile" data-p="inv"><b>Инвалидность и уход</b><small>Пособие, группа, ребёнок с инвалидностью</small></button>
+          <button type="button" class="tile" data-p="bread"><b>Потеря близкого и пенсия</b><small>Потеря кормильца, погребение, пенсия</small></button>
+          <button type="button" class="tile" data-p="bno"><b>Отказали, остановили, требуют вернуть</b><small>Жалоба и ошибка в уровне семьи</small></button>
         </div></div>
         </section>
         <p class="after">Бесплатно. Всё, что вы вводите, остаётся на вашем устройстве. Защитник не заменяет адвоката: перед судом покажите документы юристу.</p>
@@ -732,42 +762,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   <div class="apptop"><nav id="crumbs"></nav><h2 id="appT"></h2></div>
   <div class="lay"><nav id="toc"></nav><div class="flow">
 
-  <div class="card hide" id="trPick">
-    <h2><span class="ico"><svg><use href="#i-flag"/></svg></span>Что случилось?</h2>
-    <div class="opts trq">
-      <label class="opt"><input type="radio" name="trouble" value="pay" checked> Не платят зарплату</label>
-      <label class="opt"><input type="radio" name="trouble" value="fire"> Уволили или заставляют уволиться</label>
-      <label class="opt"><input type="radio" name="trouble" value="final"> При увольнении не дали расчёт или документы</label>
-      <label class="opt"><input type="radio" name="trouble" value="nocon"> Работаю без трудового договора</label>
-      <label class="opt"><input type="radio" name="trouble" value="over"> Не оплачивают переработки, выходные и праздники</label>
-      <label class="opt"><input type="radio" name="trouble" value="vac"> Не дают отпуск или не платят отпускные</label>
-      <label class="opt"><input type="radio" name="trouble" value="sick"> Не оплачивают больничный</label>
-      <label class="opt"><input type="radio" name="trouble" value="fine"> Штрафуют или удерживают из зарплаты</label>
-      <label class="opt"><input type="radio" name="trouble" value="injury"> Травма на работе</label>
-      <label class="opt"><input type="radio" name="trouble" value="mom"> Беременность и декрет</label>
-      <label class="opt"><input type="radio" name="trouble" value="book"> Не вносят договор в ЕСУТД или не отдают трудовую</label>
-      <label class="opt"><input type="radio" name="trouble" value="change"> Перевели или урезали зарплату без согласия</label>
-      <label class="opt"><input type="radio" name="trouble" value="night"> Ночные смены и вахта: не доплачивают</label>
-      <label class="opt"><input type="radio" name="trouble" value="env"> Зарплата «в конверте»</label>
-      <label class="opt"><input type="radio" name="trouble" value="loss"> Повесили недостачу или ущерб</label>
-      <label class="opt"><input type="radio" name="trouble" value="idle"> Отправили домой без денег</label>
-      <label class="opt"><input type="radio" name="trouble" value="prob"> Уволили на испытательном сроке</label>
-      <label class="opt"><input type="radio" name="trouble" value="term"> Закончился срочный договор</label>
-      <label class="opt"><input type="radio" name="trouble" value="jobless"> Выплата от государства при потере работы</label>
-      <label class="opt"><input type="radio" name="trouble" value="danger"> Опасно работать: нет защиты, холод, жара</label>
-      <label class="opt"><input type="radio" name="trouble" value="harm"> Вредные условия без доплаты</label>
-      <label class="opt"><input type="radio" name="trouble" value="won"> После суда всё равно не платят</label>
-      <label class="opt"><input type="radio" name="trouble" value="insno"> Инспекция труда отказала или молчит</label>
-      <label class="opt"><input type="radio" name="trouble" value="trip"> Не оплатили командировку</label>
-      <label class="opt"><input type="radio" name="trouble" value="hire"> Не взяли на работу, дискриминация, травля</label>
-      <label class="opt"><input type="radio" name="trouble" value="spec"> Подросток, няня, сезонный работник, агентство</label>
-      <label class="opt"><input type="radio" name="trouble" value="debt"> Нечем платить кредит</label>
-      <label class="opt"><input type="radio" name="trouble" value="coll"> Коллекторы</label>
-      <label class="opt"><input type="radio" name="trouble" value="took"> Списали деньги или заблокировали карту</label>
-      <label class="opt"><input type="radio" name="trouble" value="fraud"> Кредит оформили мошенники</label>
-      <label class="opt"><input type="radio" name="trouble" value="notar"> Нотариус или суд взыскивает долг</label>
-    </div>
-  </div>
+  <div class="hide" id="trPick"></div>
 
   <div class="tip hide" id="trWait" role="status"></div>
   <div id="trFlow" class="hide">
@@ -917,7 +912,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <div class="share hide" id="trSumShareBox"></div>
       <div class="msg" id="trSumE" style="color:var(--muted)"></div>
       <p class="hint workOnly">Где спросить бесплатно: юридические клиники вузов, профсоюз, контакт-центр 1414. Бесплатная консультация адвоката за счёт государства положена, например, при травме на работе, смерти кормильца, инвалидности 1 или 2 группы, многодетным и малообеспеченным семьям (Закон «Об адвокатской деятельности и квалифицированной юридической помощи», ст. 26).</p>
-      <p class="hint debtOnly">Где спросить бесплатно: юридические клиники вузов, контакт-центр 1414. Бесплатная консультация адвоката за счёт государства положена, например, людям с инвалидностью 1 или 2 группы, многодетным и малообеспеченным семьям (Закон «Об адвокатской деятельности и квалифицированной юридической помощи», ст. 26).</p>
+      <p class="hint outOnly">Где спросить бесплатно: юридические клиники вузов, контакт-центр 1414. Бесплатная консультация адвоката за счёт государства положена, например, людям с инвалидностью 1 или 2 группы, многодетным и малообеспеченным семьям (Закон «Об адвокатской деятельности и квалифицированной юридической помощи», ст. 26).</p>
     </div>
     <div class="card" id="trOrdCard" data-w="more">
       <h2><span class="ico"><svg><use href="#i-steps"/></svg></span>Что делать по порядку</h2>
@@ -927,9 +922,9 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
       <h2><span class="ico"><svg><use href="#i-bank"/></svg></span>Проверьте работодателя</h2>
       <p class="hint" style="margin:0">Проверьте работодателя по БИН на kgd.gov.kz (банкротство, ликвидация, долги). Если компания закрывается — срочно к юристу: сроки для требований короткие.</p>
     </div>
-    <p class="note debtOnly">Защитник не заменяет адвоката. Долг большой, есть залог или дело уже в суде? Покажите документы бесплатному юристу (юридические клиники вузов) или позвоните на бесплатный номер 1414.</p>
+    <p class="note outOnly" id="outNote"></p>
     <p class="note workOnly">Защитник не заменяет адвоката. В спорах об увольнении сроки короткие — по возможности покажите документ бесплатному юристу (юридические клиники вузов) или позвоните на бесплатный номер 1414.</p>
-    <details class="src debtOnly" data-w="more"><summary>По каким законам проверено</summary><p>Раздел сверен с законами о банках, микрофинансовой и коллекторской деятельности, платежах, нотариате, ипотеке, кредитных бюро, банкротстве граждан и исполнительном производстве, с Гражданским кодексом, ГПК и УПК РК на декабрь 2026 г., изменения с 1 января 2027 г. учтены. Статья указана рядом с каждым правом. Все законы перечислены внизу страницы: «Частые вопросы», затем «Источники и методика».</p></details>
+    <details class="src outOnly" data-w="more"><summary>По каким законам проверено</summary><p id="outSrc"></p></details>
     <details class="src workOnly" data-w="more"><summary>По каким законам проверено</summary><p>Раздел сверен с Трудовым кодексом РК, нормативным постановлением Конституционного Суда № 88-НП от 12.06.2026 и другими законами на декабрь 2026 г., изменения с 1 января 2027 г. учтены. Статья указана рядом с каждым правом. Все законы перечислены внизу страницы: «Частые вопросы», затем «Источники и методика».</p></details>
   </div>
 
@@ -1191,7 +1186,7 @@ let MV=null,mvIn=false,mvEls=[],tocNow=()=>{};
 function mvName(o){mvEls.forEach(e=>e.style.viewTransitionName=e.style.viewTransitionClass='');mvEls=[];for(const k in o||{})if(o[k]){const e=o[k];e.style.viewTransitionName=k;if(k!=='band'&&e.matches('.card,.grp,.topic'))e.style.viewTransitionClass='card';mvEls.push(e)}}
 function mvParts(){const o={},put=(k,e)=>{if(!e||o[k]||!e.checkVisibility())return;const r=e.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight)o[k]=e},all=q=>document.querySelectorAll(q);
   if($('gTabs').checkVisibility()){put('gt',$('gTabs'));all('.grp').forEach(e=>put('grp',e))}
-  all('.topic').forEach((e,i)=>put('m'+i,e));put('gd',$('gD'));put('cont',$('cont'));
+  all('.topic').forEach((e,i)=>put('m'+i,e));all('.one').forEach(e=>put('gd',e));put('cont',$('cont'));
   all('#hProb .after').forEach(e=>put('after',e));
   put('top',document.querySelector('.apptop'));put('toc',$('toc'));
   all('[data-pane]>*,#f>.step,#payDemoBtn').forEach((e,i)=>put('c'+i,e));
@@ -1231,22 +1226,35 @@ const COUNTRY='kz';
 // Владелец сайта. Пока пусто, имя и почта нигде не показаны; впишите их здесь, и они появятся в подвале, условиях и тексте о данных
 const OWNER={name:'',mail:''};
 // Даты в подвале и условиях: сайт обновлён, законы сверены, условия действуют с
-const DATES={site:'2026-12-25',laws:'2026-12-24',terms:'2026-12-25'};
+const DATES={site:'2026-12-25',laws:'2026-12-25',terms:'2026-12-25'};
 let KK={},KKH={},LAWDB=null,LAWS_OF=null;
 const PACKS={};
 // pack('laws') загружает kz/laws.js, файл сам вызывает addLaws или addLang. Не загрузился — следующий вызов попробует снова
 function pack(n){return PACKS[n]||(PACKS[n]=new Promise((ok,no)=>{const t=document.createElement('script');t.src=COUNTRY+'/'+n+'.js';t.onload=ok;
   t.onerror=()=>{delete PACKS[n];t.remove();no(Object.assign(new Error('pack '+n),{code:'offline'}))};document.head.append(t)}))}
-const packAll=()=>Promise.all([pack('temy'),pack('dolgi')]);
-function addLang(text,html){KK=text;KKH=html}
+// темы главного экрана и файлы с их текстами. Раздел относится к той теме, где стоит его кнопка
+const TABS=['menu','menu','work','debt','fam','hous','ben'],TABT={work:'Работа',debt:'Кредиты и долги',fam:'Семья',hous:'Жильё',ben:'Пособия'},TABF={work:'temy',debt:'dolgi',fam:'semya',hous:'zhilye',ben:'posobiya'};
+const TABP={},PTITLE={},TABX={}; // раздел → тема, раздел → название, тема → пояснения внизу страницы (их задаёт файл темы)
+document.querySelectorAll('#hProb .tile').forEach(e=>{const p=e.dataset.p,i=document.createElement('input');TABP[p]=e.closest('.sect').dataset.in;PTITLE[p]=e.querySelector('b').textContent;
+  Object.assign(i,{type:'radio',name:'trouble',value:p,checked:p==='pay'});document.getElementById('trPick').append(i)});
+// у новых тем общая основа (kz/osnova.js) и свой казахский словарь (kz/semya-kk.js): его берём, только если выбран казахский
+const SPLIT=['semya','zhilye','posobiya'],ASKED=new Set();
+const packT=n=>{if(!SPLIT.includes(n))return pack(n);ASKED.add(n);return pack('osnova').then(()=>Promise.all([pack(n),WANT==='kk'?pack(n+'-kk'):0]))};
+const packAll=()=>Promise.all(Object.values(TABF).map(packT));
+function addLang(text,html){KK=Object.assign(text,KK);KKH=html}
+function addKK(o){Object.assign(KK,o)}
+// слова для поиска: kz/slova.js
+let FINDW={},FINDC={};
+function addSlova(w,c){FINDW=w;FINDC=c;if($('find').value)findRun()}
 function addLaws(o){LAWS_OF=o;LAWDB=o.db}
 // ссылки вида ?p=fire открывают раздел, ?lang=kk — казахский язык
 const QS=new URLSearchParams(location.search);
 /* ---------- язык: русский / казахский ---------- */
 let LANG='ru';
 const LANG0=(()=>{const q=QS.get('lang');if(q)return q==='kk'?'kk':'ru';try{return localStorage.getItem('zashchitnik_lang')==='kk'?'kk':'ru'}catch(e){return 'ru'}})();
+let WANT=LANG0; // язык, который выбрал человек: словарь ещё может загружаться
 // казахский включается, когда загрузился словарь
-function pickLang(l,soft){const set=()=>soft?go(()=>setLang(l),'plain'):setLang(l);return l==='kk'?pack('kk').then(set):Promise.resolve(set())}
+function pickLang(l,soft){const set=()=>soft?go(()=>setLang(l),'plain'):setLang(l);WANT=l;return l==='kk'?pack('kk').then(()=>Promise.all([...ASKED].map(n=>pack(n+'-kk')))).then(set):Promise.resolve(set())}
 const MISS=new Set();
 function kkGet(k){if(KK[k]!=null)return KK[k];const m=k.match(/^(\s*)([\s\S]*?)(\s*)$/);const t=KK[m[2]];return t!=null?m[1]+t+m[3]:null}
 function L(a,...v){
@@ -1278,7 +1286,7 @@ function stApply(){
     if(k==='h')n.innerHTML=LANG==='kk'&&KKH[n.dataset.t]!=null?KKH[n.dataset.t]:ru;
     else if(k==='t')n.nodeValue=nb(LANG==='kk'?tr(ru):ru);
     else n.setAttribute(k==='p'?'placeholder':k,LANG==='kk'?L(ru):ru)});
-  document.documentElement.lang=LANG==='kk'?'kk':'ru';document.title=L('Защитник: работа, кредиты и долги');
+  document.documentElement.lang=LANG==='kk'?'kk':'ru';document.title=L('Защитник: работа, долги, семья, жильё, пособия');
   $('langBtn').textContent=LANG==='kk'?'Русский':'Қазақша';if(window.themeV)themeV();
   document.querySelectorAll('.kkOnly').forEach(e=>e.classList.toggle('hide',LANG!=='kk'));footRender();
 }
@@ -1769,7 +1777,7 @@ function blankShow(id,t){const n=blanks(t),e=$(id),f=n&&(id==='docB'?blankPay():
 ['docB','trDocB','trNeed'].forEach(i=>$(i).onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const w=paneOf($(b.dataset.f));if(w&&w!==PANE)setPane(w);goField(b.dataset.f)});
 /* ---------- лист на экране: пустые места подписаны и заполняются нажатием. Сам текст тот же: его берут копирование, Word и печать ---------- */
 const GAPN={me:'ваши ФИО',pos:'должность',emp:'работодатель',boss:'руководитель',iin:'ИИН',bin:'БИН',tel:'телефон',mail:'e-mail',addr:'ваш адрес',empAddr:'адрес работодателя',city:'город или область',birth:'дата рождения',story:'ваши обстоятельства'};
-const gapN=f=>{const k=gapKey(f),t=/^tr/.test(f)&&TR[tcK()]||{};return L(k==='bin'&&t.fiz?'ИИН работодателя':k==='emp'&&t.empL?t.empL:k==='pos'&&t.posL&&isDebt(tcK())?t.posL:k==='empAddr'&&isDebt(tcK())?'адрес получателя':GAPN[k])};
+const gapN=f=>{const k=gapKey(f),t=/^tr/.test(f)&&TR[tcK()]||{};return L(k==='bin'&&t.fiz?'ИИН работодателя':k==='emp'&&t.empL?t.empL:k==='pos'&&t.posL&&notWork(tcK())?t.posL:k==='empAddr'&&notWork(tcK())?'адрес получателя':GAPN[k])};
 const gapKey=f=>f.replace(/^tr(.)/,(_,c)=>c.toLowerCase()),runs=t=>t.split(/(_{3,})/);
 // зарплата: что вписать, видно по словам перед линией
 function gapsPay(t){const R=runs(t),out=[];let was='';
@@ -1778,7 +1786,7 @@ function gapsPay(t){const R=runs(t),out=[];let was='';
     out.push(f&&!$(f).value.trim()&&!/^ \(из/.test(R[i+2])?f:'');was+=R[i+1]}}return out}
 // остальные разделы: подставляем слово в одно пустое поле и смотрим, какая линия исчезла
 function gapsTr(t){const R=runs(t),out=R.filter((x,i)=>i%2).map(()=>'');
-  ['trMe','trEmp','trPos','trBoss','trIin','trBirth','trTel','trMail','trAddr','trEmpAddr','trCity','trBin',...(isDebt(tcK())?['trStory']:[])].forEach(f=>{const e=$(f);if(e.value.trim()||e.closest('.empf')&&e.closest('.empf').classList.contains('hide'))return;
+  ['trMe','trEmp','trPos','trBoss','trIin','trBirth','trTel','trMail','trAddr','trEmpAddr','trCity','trBin',...(notWork(tcK())?['trStory']:[])].forEach(f=>{const e=$(f);if(e.value.trim()||e.closest('.empf')&&e.closest('.empf').classList.contains('hide'))return;
     const w=f==='trBirth'?'31.12.1901':f==='trIin'?'111111111111':f==='trBin'?'222222222222':'Ъъъ';let x;e.value=w;try{x=trDocText()}finally{e.value=''}
     let p=0;for(let i=0;i<R.length;i+=2){if(!x.startsWith(R[i],p))return;p+=R[i].length;if(i+1<R.length){if(x.startsWith(R[i+1],p))p+=R[i+1].length;else if(x.startsWith(w,p)){p+=w.length;R[i+1]=R[i+1]+'|'+f}else return}}
     R.forEach((q,i)=>{if(i%2){const [u,g]=q.split('|');R[i]=u;if(g)out[(i-1)/2]=g}})});return out}
@@ -1822,7 +1830,7 @@ function para(text,{align='both',ind=0,bold=false,before=0,after=0}={}){
     (text?`<w:r><w:rPr>${bold?'<w:b/>':''}</w:rPr><w:t xml:space="preserve">${xe(text)}</w:t></w:r>`:'')+`</w:p>`;
 }
 // название документа: над ним адресат справа, под ним суть по центру
-const DOCT=/^(ПРЕТЕНЗИЯ|ЖАЛОБА|ЗАЯВЛЕНИЕ|ИСКОВОЕ ЗАЯВЛЕНИЕ|КОЛЛЕКТИВНАЯ ЖАЛОБА|ТРЕБОВАНИЕ(?: КРЕДИТОРА)?|ЗАПРОС|ОТВЕТ|ОТЗЫВ|ХОДАТАЙСТВО|УВЕДОМЛЕНИЕ|ОБРАЩЕНИЕ|ВОЗРАЖЕНИЕ|ИЗВЕЩЕНИЕ|СВОДКА ПО ДЕЛУ|ОПИСЬ ДОК(?:АЗАТЕЛЬСТВ|УМЕНТОВ))$/;
+const DOCT=/^(ПРЕТЕНЗИЯ|ЖАЛОБА|ЗАЯВЛЕНИЕ|ИСКОВОЕ ЗАЯВЛЕНИЕ|КОЛЛЕКТИВНАЯ ЖАЛОБА|ТРЕБОВАНИЕ(?: КРЕДИТОРА)?|ПРЕДУПРЕЖДЕНИЕ|ЗАПРОС|ОТВЕТ|ОТЗЫВ|ХОДАТАЙСТВО|УВЕДОМЛЕНИЕ|ОБРАЩЕНИЕ|ВОЗРАЖЕНИЕ|ИЗВЕЩЕНИЕ|СВОДКА ПО ДЕЛУ|АКТ|СОГЛАШЕНИЕ|БРАЧНЫЙ ДОГОВОР|ДОГОВОР НАЙМА|ПРЕДЛОЖЕНИЕ|ПРОТОКОЛ|РАСПИСКА|ОПИСЬ ДОК(?:АЗАТЕЛЬСТВ|УМЕНТОВ))$/;
 function docBody(text){
   const L=text.split('\n'), ti=L.findIndex(l=>DOCT.test(l.trim()));
   let out='';
@@ -2296,7 +2304,7 @@ $('sumShare').onclick=()=>doShare({box:$('sumShareBox'),msg:$('sumE'),text:summa
 const TRKEY='zashchitnik_tr', TRF=['trMe','trPos','trEmp','trBin','trBoss','trD'];
 // случаи внутри раздела: [ключ, подпись], первый открывается сам. Тексты новых случаев и тем лежат в kz/temy.js
 const SUBS={
- fire:[['fire','Уже уволили'],['absent','Уволили за прогул'],['cut','Сокращают или стало мало работы'],['press','Давят: «пишите по собственному»'],['agree','Дают подписать соглашение сторон']],
+ fire:[['fire','Уже уволили'],['absent','Уволили за прогул'],['cut','Сокращают или стало мало работы'],['press','Давят: «пишите по собственному»'],['agree','Дают подписать соглашение сторон'],['quit','Хочу уволиться']],
  change:[['change','Перевели или урезали зарплату'],['chtemp','Перевели временно, «по нужде»'],['chpart','Вручили уведомление о новых условиях']],
  night:[['night','Ночные смены'],['watch','Вахта']],
  injury:[['injury','Травму не расследуют или скрывают'],['injact','Спор с актом о травме'],['injpay','Возместить вред здоровью'],['injfam','Погиб близкий человек'],['injocc','Болезнь из-за работы']],
@@ -2308,23 +2316,38 @@ const SUBS={
  fine:[['fine','Оштрафовали или удержали деньги'],['finerep','Объявили выговор или замечание'],['finedu','Требуют деньги за обучение']],
  vac:[['vac','Не дают отпуск или не платят'],['vacback','Вызывают из отпуска'],['vacstudy','Учебный отпуск'],['vacfam','Свадьба, рождение, похороны']],
  over:[['over','Не оплатили'],['overno','Просят работать сверх нормы'],['overtwo','Работаю за двоих']],
- nocon:[['nocon','Договора нет совсем'],['nocgph','Дали договор услуг или самозанятость'],['nocapp','Курьер или такси через приложение']],
+ nocon:[['nocon','Договора нет совсем'],['nocgph','Дали договор услуг или самозанятость'],['nocapp','Курьер или такси через приложение'],['consign','Дали договор на подпись']],
  trip:[['trip','Не оплатили поездку'],['tripno','Не могу ехать']],
  hire:[['hire','Не взяли на работу'],['discr','Дискриминация'],['mobb','Травля, оскорбления, приставания']],
- spec:[['teen','Мне нет 18 лет'],['nanny','Няня, домработница, сиделка'],['season','Сезонная работа'],['agency','Работаю через агентство']],
+ spec:[['teen','Мне нет 18 лет'],['nanny','Няня, домработница, сиделка'],['season','Сезонная работа'],['agency','Работаю через агентство'],['foreign','Я иностранец']],
  final:[['final','Не дали расчёт или документы'],['finsum','Посчитать все выплаты']],
  book:[['book','Не вносят договор или в нём ошибка'],['bookold','Прошлый работодатель не внёс увольнение'],['bookgone','Прошлый работодатель закрылся']],
  env:[['env','Требовать от работодателя'],['envtax','Написать в налоговую']],
  sick:[['sick','Не оплачивают больничный'],['sicklong','Болею больше двух месяцев']],
  won:[['won','Решение суда не исполняют'],['wonslow','Исполнитель ничего не делает'],['woninsp','Не исполняют предписание инспектора']],
- debt:[['debt','Попросить отсрочку'],['debtno','Банк отказал или не отвечает'],['debtpen','Насчитали большую пеню'],['debtmany','Кредитов несколько'],['debthome','Могут забрать жильё'],['bankr','Списать долги через банкротство']],
+ debt:[['debt','Попросить отсрочку'],['debtno','Банк отказал или не отвечает'],['debtpen','Насчитали большую пеню'],['debtmany','Кредитов несколько'],['debthome','Могут забрать жильё'],['bankr','Списать долги через банкротство'],['insur','Навязали страховку или комиссию']],
  coll:[['coll','Угрожают и звонят без конца'],['colldoc','Долг передали или продали'],['collwrong','Долг не мой'],['collold','Долг старый или выплачен']],
  took:[['took','Банк сам списал деньги'],['arrest','Счёт арестовал исполнитель'],['block','Заблокировали карту или перевод'],['stolen','С карты украли деньги'],['exitban','Закрыли выезд за границу']],
  fraud:[['fraud','Узнал о чужом кредите'],['fraudpay','Требуют платить чужой кредит'],['credhist','Ошибка в кредитной истории']],
- notar:[['notar','Пришла надпись нотариуса'],['notarno','Срок прошёл или нотариус отказал'],['courtdebt','Подали в суд']]};
+ notar:[['notar','Пришла надпись нотариуса'],['notarno','Срок прошёл или нотариус отказал'],['courtdebt','Подали в суд'],['iou','Мне не возвращают долг']],
+ ali:[['ali','Взыскать алименты'],['alidebt','Решение есть, а денег нет'],['alisum','Изменить сумму алиментов'],['alipay','Плачу я, накопился долг'],['aliwife','Содержание матери ребёнка'],['alipar','Содержание родителей']],
+ div:[['div','Оба согласны, детей нет'],['divcourt','Через суд']],
+ split:[['split','Разделить имущество'],['splitsell','Продали или заложили без согласия'],['splitdebt','Делят кредиты и долги'],['marcon','Брачный договор']],
+ kid:[['kid','С кем будет жить ребёнок'],['kidsee','Не дают видеться с ребёнком'],['kidfath','Установить отцовство'],['kidstrip','Лишить родительских прав']],
+ viol:[['viol','Бьют или угрожают'],['violbrk','Нарушает предписание или полиция молчит']],
+ rent:[['rent','Не возвращают залог'],['rentout','Выгоняют'],['rentup','Поднимают плату'],['rentfix','Не чинят жильё'],['rentgo','Хочу съехать раньше срока']],
+ lord:[['lord','Жилец не платит или не съезжает'],['lorddmg','Испортил жильё или вещи'],['lordreg','Снять с регистрации (прописки)']],
+ neig:[['flood','Затопили соседи'],['noise','Соседи шумят'],['osi','ОСИ или управляющий не чинит'],['osifee','Спор о взносах и собрании']],
+ util:[['util','Неверный счёт'],['utilcut','Отключили или грозят отключить'],['utilcold','Холодно, нет воды, плохая услуга']],
+ newh:[['newh','Дом не сдают в срок'],['newdef','Брак в новостройке'],['depo','Не возвращают задаток'],['oldhome','Купил жильё, а в нём дефекты']],
+ kidb:[['kidb','Родился ребёнок'],['kidcare','Уход до полутора лет'],['kidmany','Четверо и больше детей, подвески']],
+ poor:[['poor','Адресная социальная помощь'],['hsub','Помощь на коммунальные']],
+ inv:[['inv','Пособие по инвалидности'],['invno','Не дали группу'],['invkid','Ребёнок с инвалидностью'],['invcare','Ухаживаю за взрослым']],
+ bread:[['bread','Умер кормилец'],['bury','Деньги на погребение'],['pens','Пенсия']],
+ bno:[['bno','Отказали или молчат'],['bstop','Остановили выплату'],['bback','Требуют вернуть']]};
 const KPAR={};Object.keys(SUBS).forEach(t=>SUBS[t].forEach(x=>KPAR[x[0]]=t));
-// разделы темы «Кредиты и долги», остальные относятся к работе
-const DEBT=['debt','coll','took','fraud','notar'],isDebt=k=>DEBT.includes(KPAR[k]||k);
+// тема раздела или случая. notWork: спор не с работодателем, свои шаги, даты и адресат
+const tabOf=k=>TABP[KPAR[k]||k]||'work',notWork=k=>tabOf(k)!=='work';
 let TSUB={}; // выбранный случай в каждом разделе
 const subOf=t=>{const s=SUBS[t];return !s?t:s.some(x=>x[0]===TSUB[t])?TSUB[t]:s[0][0]},trKind=()=>subOf(val('trouble')||'pay');
 // увольнение: основной документ — заявление в комиссию, срок 1 месяц
@@ -2607,7 +2630,7 @@ function trCalcUpd(){trSave();trCalcRender();if(isHours(tcK()))shiftsOut();trBig
   if($(p+'D').value===''||$(p+'M').value===''||$(p+'Y').value===''){$(h).value='';trCalcUpd();return}
   const y=+$(p+'Y').value,m=+$(p+'M').value;dayFit($(p+'D'),y,m);
   // в долгах все даты уже прошли: срок от дня, который ещё не наступил, был бы неверным
-  const t=new Date(y,m,+$(p+'D').value),late=isDebt(trKind())&&!TR[trKind()].fut&&t>NOW;$('trPM').textContent=late?L('Эта дата ещё не наступила.'):'';
+  const t=new Date(y,m,+$(p+'D').value),late=notWork(trKind())&&!TR[trKind()].fut&&t>NOW;$('trPM').textContent=late?L('Эта дата ещё не наступила.'):'';
   $(h).value=late?'':iso(t);trCalcUpd()})));
 ['trOmM','trOmY'].forEach(id=>$(id).addEventListener('change',()=>{trOmSync();$('trNorm').value='';trCalcUpd()}));
 document.querySelectorAll('input[name="trVm"]').forEach(e=>e.addEventListener('change',()=>{$('trP2').value='';pSync();trCalcUpd()}));
@@ -2921,15 +2944,19 @@ function trDocText(){const k=tcK(),o=trF();
 function trNeed(){const m=optMiss(),b=!m&&perBad(),e=$('trNeed');$('trDocCard').classList.toggle('nochoice',!!m);e.classList.toggle('hide',!m&&!b);
   if(m||b)e.innerHTML='<p>'+(m?L`Сначала ответьте в расчёте: «${L(m)}». От ответа зависит, что будет в документе.`:L('Вторая дата раньше первой, поэтому дат в документе нет.'))+`</p><button type="button" data-f="${m?optId():'p2D'}">${L(m?'Выбрать ответ':'Исправить даты')}</button>`}
 function trDocShow(){trNeed();const k=tcK(),solo=!!TR[k].solo;if(solo&&!moreDoc()||TR[k].noKom&&trTab==='kom')trTab='main';
-  docShow('trDoc',trDocText());blankShow('trDocB',$('trDoc').textContent);$('trHowEo').classList.toggle('hide',trTab!=='insp'||isDebt(k));
+  docShow('trDoc',trDocText());blankShow('trDocB',$('trDoc').textContent);$('trHowEo').classList.toggle('hide',trTab!=='insp'||notWork(k));
   $('trDocT').textContent=L(trDocTitle());
   $('trDocHint').textContent=moreDoc()?L(moreDoc()[1]):fireNone()?L('Отдайте руководителю (2 экземпляра, на втором — отметка о приёме) или отправьте заказным письмом с уведомлением. Сохраните свой экземпляр — это доказательство.'):trTab==='insp'?L('Подайте онлайн на eotinish.kz — инструкция в шаге 2. Регион — где находится работодатель.'):trTab==='kom'?(TC().komNone?L('Отдайте руководителю (2 экземпляра, на втором — отметка о приёме) или отправьте заказным письмом с уведомлением. Сохраните свой экземпляр — это доказательство.'):L('Отдайте в согласительную комиссию работодателя (2 экземпляра, на втором — отметка о приёме) или отправьте заказным письмом с уведомлением.')):trTab==='court'?L('Проверьте и допишите пустые места. Подать можно онлайн через «Судебный кабинет» office.sud.kz. По трудовым искам госпошлина не нужна. Иск лучше показать юристу.'):L(TRDOC[k][1]);
-  document.querySelectorAll('#trTabs .tab').forEach(b=>{b.classList.toggle('on',b.dataset.k===trTab);b.setAttribute('aria-pressed',b.dataset.k===trTab)});
+  // у случая бывают свои документы (ключи в more): у каждого должна быть кнопка
+  const own=Object.keys(TR[k].more||{}),box=$('trTabs');box.querySelectorAll('[data-own]').forEach(b=>own.includes(b.dataset.k)||b.remove());
+  own.forEach(t=>{if(box.querySelector(`[data-k="${t}"]`))return;const b=document.createElement('button');b.type='button';b.className='tab';b.dataset.k=t;b.dataset.own=1;b.onclick=tabTap;box.insertBefore(b,box.querySelector('.oth'))});
+  document.querySelectorAll('#trTabs .tab').forEach(b=>{b.classList.toggle('on',b.dataset.k===trTab);b.setAttribute('aria-pressed',b.dataset.k===trTab);if(b.dataset.own)b.textContent=L(TR[k].more[b.dataset.k][0])});
   $('trTabs').querySelectorAll('.tab').forEach(b=>b.classList.toggle('hide',b.dataset.k!=='main'&&solo&&!(TR[k].more||{})[b.dataset.k]||b.dataset.k==='kom'&&(isFire(k)||!!TR[k].noKom)));
   [['court','Иск в суд'],['insp','Жалоба в инспекцию'],['kom','В комиссию']].forEach(([t,x])=>$('trTabs').querySelector(`[data-k="${t}"]`).textContent=L((TR[k].more||{})[t]?TR[k].more[t][0]:x));
   $('trTabs').querySelector('[data-k="main"]').textContent=L(isFire(k)&&TC().komNone?'Требование создать комиссию':TRDOC[k][0]);
   $('trShareBox').classList.add('hide');$('trShareBox').textContent=''}
-document.querySelectorAll('#trTabs .tab').forEach(b=>b.onclick=()=>go(()=>{trTab=b.dataset.k;trDocShow();dockRender()}));
+function tabTap(){const t=this.dataset.k;go(()=>{trTab=t;trDocShow();dockRender()})}
+document.querySelectorAll('#trTabs .tab').forEach(b=>b.onclick=tabTap);
 // моё дело
 // заявление о восстановлении рассматривает комиссия — 15 рабочих дней (ТК ст. 159); на обращение к работодателю даём 5
 const tDue=c=>c.docDate?addWork(pd(c.docDate),isFire(tcK())?15:TR[tcK()].wait||5):null;
@@ -2948,7 +2975,7 @@ function soloCase(k,c,st){let now=true;TR[k].path.forEach(([id,t,,ask,btn,end,,s
   else st('lock','',L(t),L('Откроется после предыдущего шага.'))})}
 function trCaseRender(){const c=TC(),S=[],due=tDue(c),st=stepsTo(S,'trNextAct',trNextStep());
   $('trUndo').classList.toggle('hide',!(c.u||[]).length);
-  if(c.done){$('trNextAct').innerHTML='';$('trSteps').innerHTML=`<div class="tip">${isDebt(tcK())?L`<b>Вопрос решён${c.doneDate?' '+esc(dstr(pd(c.doneDate))):''}.</b> Храните документы и ответы не меньше 5 лет.`:L`<b>Вопрос решён${c.doneDate?' '+esc(dstr(pd(c.doneDate))):''}.</b> Если что-то не доплатили — требуйте отдельно.`}</div>`;$('trDone').classList.add('hide');return}
+  if(c.done){$('trNextAct').innerHTML='';$('trSteps').innerHTML=`<div class="tip">${notWork(tcK())?L`<b>Вопрос решён${c.doneDate?' '+esc(dstr(pd(c.doneDate))):''}.</b> Храните документы и ответы не меньше 5 лет.`:L`<b>Вопрос решён${c.doneDate?' '+esc(dstr(pd(c.doneDate))):''}.</b> Если что-то не доплатили — требуйте отдельно.`}</div>`;$('trDone').classList.add('hide');return}
   $('trDone').classList.remove('hide');if(TR[tcK()].solo){soloCase(tcK(),c,st);$('trSteps').innerHTML=S.join('');return}
   const fr=isFire(tcK());
   if(fr&&c.komEx)st('done','',L('Согласительная комиссия'),L`Не нужна: ${esc(L((KOMEX[c.komEx]||[''])[0]))}.`+'<div class="row"><button type="button" class="sec" data-ta="komUndo">'+L('Изменить')+'</button></div>');
@@ -3000,9 +3027,11 @@ $('trUndo').onclick=()=>go(()=>{undoU(TC());setTC({})});
 // следующий шаг
 function trNextStep(){const k=tcK(),c=TC(),ev=c.ev||{},n=tevL(k).filter(e=>ev[e[0]]).length,due=tDue(c);
   const toDoc=t=>[L('Открыть документ'),'doc:'+t],evB=[L('Доказательства'),'ev'];
-  if(c.done)return {t:L('Вопрос решён'),x:L(isDebt(k)?'Знакомым с той же бедой можно дать ссылку на Защитник.':'Коллегам с той же бедой можно дать ссылку на Защитник.'),b:[[L('Сводка для юриста'),'sum']]};
-  if(TR[k].solo){const s=TR[k].path.find(x=>!(c.p||{})[x[0]]);if(!s)return {t:L('Все шаги пройдены'),x:L(TR[k].doneX||(isDebt(k)?'Всё получилось? Отметьте «Вопрос решён».':'Получили деньги? Отметьте «Вопрос решён».')),b:[]};
-    return {t:TR[k].nextT&&TR[k].nextT(s[0])||L(s[1]),x:s[2](),b:s[6]?s[6](toDoc):[],k:'p:'+s[0]}}
+  if(c.done)return {t:L('Вопрос решён'),x:L(notWork(k)?'Знакомым с той же бедой можно дать ссылку на Защитник.':'Коллегам с той же бедой можно дать ссылку на Защитник.'),b:[[L('Сводка для юриста'),'sum']]};
+  if(TR[k].solo){const s=TR[k].path.find(x=>!(c.p||{})[x[0]]);if(!s)return {t:L('Все шаги пройдены'),x:L(TR[k].doneX||(notWork(k)?'Всё получилось? Отметьте «Вопрос решён».':'Получили деньги? Отметьте «Вопрос решён».')),b:[]};
+    // кнопки ведут только на документы, которые есть у выбранного ответа. Документов несколько? На кнопках их названия, иначе подписи одинаковые
+    const m=TR[k].more||{},nm=x=>x[1]==='doc:main'?TRDOC[k][0]:x[1].startsWith('doc:')?(m[x[1].slice(4)]||[''])[0]:0,b=(s[6]?s[6](toDoc):[]).filter(x=>nm(x)!==''),ds=b.filter(nm);if(ds.length>1)ds.forEach(x=>x[0]=esc(L(nm(x))));
+    return {t:TR[k].nextT&&TR[k].nextT(s[0])||L(s[1]),x:s[2](),b,k:'p:'+s[0]}}
   if(TR[k].paid&&!c.docDate&&TR[k].paid(trCalcVals()))return {t:L('По этим суммам долга нет'),x:L('Проверьте, всё ли учли: ответьте на вопросы в шаге 1. Нашли то, что не заплатили? Документ готов в шаге 2.'),b:[[L('К расчёту'),'calc']]};
   const fr=isFire(k),dec=back2(k)&&!c.komEx&&c.decDate?' '+L`Иск о восстановлении — до ${dstr(addMon(pd(c.decDate),2))}.`:'';
   if(!c.docDate&&!noKom(c)){const demo=$('trDemoBtn').classList.contains('hide')?[]:[[L('Посмотреть на примере'),'demo']];
@@ -3122,7 +3151,7 @@ function demoLeave(){payDemoLeave();trDemoLeave()}
 const PERK=['trOpt','trOpt2','trA','trB','trC','trEarn','trWd','trNorm','trP1','trP2','trD','trStory','trMissH'];
 let trCur=trKind();
 // у работы работодатель один на все разделы, а у каждого случая из долгов свой адресат: банк, агентство, исполнитель или нотариус
-const OWNF=['trEmp','trBin','trBoss','trPos','trEmpAddr','trCity','trSal'],OWNK='zashchitnik_own',ownK=k=>isDebt(k)?k:'_w';let OWN={},ownCur=ownK(trCur);
+const OWNF=['trEmp','trBin','trBoss','trPos','trEmpAddr','trCity','trSal'],OWNK='zashchitnik_own',ownK=k=>notWork(k)?k:'_w';let OWN={},ownCur=ownK(trCur);
 try{OWN=JSON.parse(localStorage.getItem(OWNK)||'{}')||{}}catch(e){}
 function ownSwap(k){const n=ownK(k);if(n===ownCur)return;const was={};OWNF.forEach(i=>{if($(i).value)was[i]=$(i).value});OWN[ownCur]=was;
   OWNF.forEach(i=>$(i).value=(OWN[n]||{})[i]||'');ownCur=n;try{localStorage.setItem(OWNK,JSON.stringify(OWN))}catch(e){}}
@@ -3133,8 +3162,8 @@ function trSwap(){const k=trKind();ownSwap(k);if(k===trCur)return;const f={};PER
   try{localStorage.setItem(TCKEY,JSON.stringify(TCALL))}catch(e){}}
 function trDemo(){const k=trKind(),set=(id,v)=>{$(id).value=v},before=trSnap(),tc=copyOf(TCALL[k]);
   ['trSal','trA','trB','trC','trEarn','trWd','trNorm','trP1','trP2','trD','trBrk','trMissH','trStory','trReg','trPer','trMomT','trOpt','trOpt2'].forEach(id=>$(id).value='');trSelFix();
-  const w=KPAR[k]==='mom';set('trMe',w?'Иванова Анна Сергеевна':'Иванов Иван Иванович');set('trPos','кассир');set('trEmp',DEMO_EMP);set('trBin','');set('trBoss','Петрову П. П.');
-  set('trCity','Алматы');set('trTel','+7 700 000 00 00');set('trAddr','г. Алматы, ул. Примерная, 1');set('trEmpAddr','г. Алматы, ул. Образцовая, 5');setRad('trSex',w?'f':'m');if(isDebt(k))['trPos','trBoss','trCity'].forEach(i=>set(i,''));
+  const w=KPAR[k]==='mom'||TR[k].fem;set('trMe',w?'Иванова Анна Сергеевна':'Иванов Иван Иванович');set('trPos','кассир');set('trEmp',DEMO_EMP);set('trBin','');set('trBoss','Петрову П. П.');
+  set('trCity','Алматы');set('trTel','+7 700 000 00 00');set('trAddr','г. Алматы, ул. Примерная, 1');set('trEmpAddr','г. Алматы, ул. Образцовая, 5');setRad('trSex',w?'f':'m');if(notWork(k))['trPos','trBoss','trCity'].forEach(i=>set(i,''));
   const pm=ymOf(new Date(T0().getFullYear(),T0().getMonth()-1,1));
   const D={fire:()=>{set('trD',iso(dAgo(10)));set('trSal','300 000')},press:()=>set('trD',iso(dAgo(7))),final:()=>set('trD',iso(dAgo(20))),nocon:()=>set('trD',iso(dAgo(95))),book:()=>set('trD',iso(dAgo(60))),injury:()=>set('trD',iso(dAgo(5))),
    over:()=>{set('trSal','336 000');set('trA','10');set('trB','6');$('trOm').value=pm.y+'-'+String(pm.m+1).padStart(2,'0')},
@@ -3144,12 +3173,12 @@ function trDemo(){const k=trKind(),set=(id,v)=>{$(id).value=v},before=trSnap(),t
    fine:()=>{set('trSal','250 000');set('trA','30 000');const d=new Date(T0().getFullYear(),T0().getMonth()-1,10);set('trD',iso(d))},
    mom:()=>{set('trA','1 944 000');set('trB','4 200 000');set('trP1',iso(dAgo(-90)))},
    change:()=>{set('trA','300 000');set('trB','250 000');set('trD',iso(dAgo(95)))},env:()=>{set('trA','350 000');set('trB','150 000')}};
-  ['dl','g'].forEach(i=>delete TC()[i]);(TR[k].demo||D[k]||(()=>{}))(set,dAgo);if(optMiss()&&optId()==='trOptS')set('trOpt',optV());if(optMiss())set('trOpt2',optV('2'));
+  ['dl','g','al'].forEach(i=>delete TC()[i]);(TR[k].demo||D[k]||(()=>{}))(set,dAgo);if(optMiss()&&optId()==='trOptS')set('trOpt',optV());if(optMiss())set('trOpt2',optV('2'));
   trSyncD();trOmLoad();pSync();DEMO.tr={k,before,after:trSnap(),tc};demoSave();trSave();trRender();setPane('calc')}
 function trDemoRender(){const isDemo=isDemoE($('trEmp').value),empty=!$('trMe').value.trim()&&!$('trEmp').value.trim();
   $('trDemoBar').classList.toggle('hide',!isDemo);$('trDemoBtn').classList.toggle('hide',!empty||isDemo)}
 sureBtn($('trReset'),()=>sureAsk(tcK()),()=>{demoLeave();const k=trKind();if(window.evDrop)evDrop(k);
-  ['trSal','trBrk',...(isDebt(k)?OWNF:[]),...PERK,'tdD','tdM','tdY','p1D','p1M','p1Y','p2D','p2M','p2Y'].forEach(i=>$(i).value='');TCALL[k]={};try{localStorage.setItem(TCKEY,JSON.stringify(TCALL))}catch(e){}
+  ['trSal','trBrk',...(notWork(k)?OWNF:[]),...PERK,'tdD','tdM','tdY','p1D','p1M','p1Y','p2D','p2M','p2Y'].forEach(i=>$(i).value='');TCALL[k]={};try{localStorage.setItem(TCKEY,JSON.stringify(TCALL))}catch(e){}
   caseDrop(val('trouble'));DLD={};trTab='main';$('trExtra').textContent='';trSave();trSyncD();trRender();setPane('calc');scrollTo(0,0)});
 $('trDemoBtn').onclick=()=>go(trDemo);$('trDemoClear').onclick=e=>{e.preventDefault();go(()=>{trDemoLeave();trRender()})};
 // пример для «Не платят зарплату»
@@ -3323,7 +3352,7 @@ const TFAQ={
  sick:[['Почему пособие меньше зарплаты?','Пособие считается по среднему заработку за рабочие дни болезни и ограничено 25 МРП в месяц. Работодатель может доплачивать сверх.'],['Больничный во время отпуска?','Попросите письменно перенести эти дни, пока отпуск ещё идёт: потом работодатель может отказать (ТК ст. 94). Пособие по больничному за дни оплачиваемого отпуска не платят (ТК ст. 133).']],
  fine:[['В договоре написаны штрафы — это законно?','Нет. Трудовой кодекс не предусматривает штрафов, такое условие не применяется (ТК ст. 64).'],['А если я сам(а) разрешил(а) удержание?','Добровольное письменное согласие — одно из оснований удержания, но не больше 50% зарплаты за месяц. «Штрафом» это всё равно быть не может.']],
  injury:[['Работодатель просит сказать, что травма бытовая — соглашаться?','Нет. От этого зависят 100% больничного и страховая выплата. Говорите врачу правду и сообщите работодателю письменно.'],['Сколько заплатит страховая?','Зависит от степени утраты трудоспособности (её устанавливает медико-социальная экспертиза) — точный расчёт сделает страховщик; лучше с юристом.']],
- mom:[['Могут ли уволить в декрете?','Во время отпуска по инициативе работодателя увольняют только в редких случаях, например при ликвидации. А беременную со справкой, мать ребёнка до 3 лет, одинокого родителя ребёнка до 14 лет (с инвалидностью до 18) и того, кто растит такого ребёнка вместо родителей, нельзя сократить или уволить из-за падения объёма работы (ТК ст. 54).'],['Декретные платит работодатель?','Основную выплату — фонд соцстрахования (ГФСС). Работодатель доплачивает, только если это есть в договоре.']],
+ mom:[['Могут ли уволить в декрете?','Во время отпуска по инициативе работодателя увольняют только в редких случаях, например при ликвидации. А беременную со справкой, мать ребёнка до 3 лет, одинокого родителя ребёнка до 14 лет (с инвалидностью до 18) и того, кто растит такого ребёнка вместо родителей, нельзя сократить или уволить из-за падения объёма работы (ТК ст. 54).'],['Декретные платит работодатель?','Основную выплату — фонд соцстрахования (ГФСС). Работодатель доплачивает, только если это есть в договоре.'],['Платит ли что-то государство, кроме фонда?','Да, но с 1 января 2027 года только нуждающимся семьям. Смотрите вкладку «Пособия», случай «Родился ребёнок».']],
  book:[['Где посмотреть, есть ли мой договор?','eGov → «Сведения о трудовой деятельности» или личный кабинет enbek.kz.'],['Нужна ли бумажная трудовая книжка?','Нет, стаж подтверждают договор и выписка ЕСУТД. Но если книжка у вас была — её обязаны вернуть.']],
  change:[['Что будет, если я откажусь?','Зависит от того, что меняют. Другую должность или другую работу без вашего согласия поручить нельзя, за отказ от неё не увольняют. Исключение: временный перевод до 3 месяцев в году из-за производственной необходимости, с оплатой не ниже вашей средней зарплаты (ТК ст. 38, 41).\nЕсли работа та же, но меняют зарплату или график, спросите причину. Из-за изменений в производстве работодатель может сделать это, предупредив письменно минимум за 15 календарных дней. Если вы письменно откажетесь продолжать работу, договор прекратят (ТК ст. 46, 58). Поэтому пишите, что не согласны с изменением, но от работы не отказываетесь.\nНет причины или предупреждения? Тогда изменение можно оспорить.'],['Урезали премию — это то же самое?','Если премия гарантирована договором — да. Если она «по решению руководства» — спорнее, нужен юрист.']],
  night:[['Вахта — ночные тоже доплачивают?','Да, оплата ночи не зависит от режима и графика сменности (разъяснение Минтруда).'],['В графике «сутки через трое» — как считать переработку?','Смена в 24 часа сама по себе не переработка. Сложите часы за учётный период, вычтите праздники и норму часов: остаток — сверхурочные (ТК ст. 75 п. 10). Дневник в шаге 1 сделает это сам: выберите «По графику» и впишите первую смену.']],
@@ -3334,7 +3363,7 @@ const KOMFAQ=[['Можно ли сразу в суд, без комиссии?',
 const ALLFAQ=[['Мне нет 18. Права те же?','Да, и защита сильнее. До 16 лет можно работать не больше 24 часов в неделю, с 16 до 18 лет не больше 36 часов (ТК ст. 69). Ночные смены запрещены (ТК ст. 76), сверхурочные тоже (ТК ст. 77). Заработком вы распоряжаетесь сами.\nВ суд и к юристу идите с родителем или другим законным представителем.'],
  ['Я не гражданин Казахстана. Мне это подходит?','Да. Трудовой кодекс действует для работников на территории Казахстана (ТК ст. 8), поэтому зарплату и отпуск вы вправе требовать.\nГражданам России, Беларуси, Армении и Кыргызстана разрешение на работу не нужно (Договор о ЕАЭС, ст. 97). Остальным обычно нужно. Если разрешения нет или оно закончилось, сначала поговорите с юристом.']];
 const faqP=(a,x)=>(typeof a==='function'?a():L(a)).split('\n').map(t=>`<p${x||''}>${esc(t)}</p>`).join('');
-function trFaqRender(){const k=tcK(),F=(TFAQ[k]||[]).concat(isFire(k)||TR[k].solo||TR[k].noKom?[]:KOMFAQ,isDebt(k)?[]:ALLFAQ);$('trFaqCard').classList.toggle('hide',!F.length);
+function trFaqRender(){const k=tcK(),F=(TFAQ[k]||[]).concat(isFire(k)||TR[k].solo||TR[k].noKom?[]:KOMFAQ,notWork(k)?[]:ALLFAQ);$('trFaqCard').classList.toggle('hide',!F.length);
   $('trFaq').innerHTML=F.map(([q,a])=>`<details><summary>${esc(L(q))}</summary>${faqP(a,' class="hint" style="margin:6px 0 10px"')}</details>`).join('')}
 // быстрая проверка в новых случаях: chk — [ключ, вопрос, ответ в пользу работника, что это значит, фраза для документов, для каких вариантов не спрашивать, когда засчитывать ответ, когда показывать вопрос]
 const chkList=k=>(TR[k].chk||[]).filter(x=>!(x[5]&&x[5].includes(optV()))&&(!x[7]||x[7]()));
@@ -3454,19 +3483,19 @@ function trSummary(){const k=tcK(),o=trF(),c=TC(),ev=c.ev||{},v=trCalcVals();
   const sumL=optMiss()?'':trSumLine(k,v).trim();
   const B=['СВОДКА ПО ДЕЛУ','Спор: '+TRU[k]+' (Казахстан)','',
     '1. СТОРОНЫ',
-    '– '+(TR[k].me||'Работник')+': '+(o.trMe||'—')+(o.trPos&&!isDebt(k)?', '+o.trPos:'')+(o.trIin?', ИИН '+o.trIin:'')+(o.trTel?', тел. '+o.trTel:'')+(o.trMail?', '+o.trMail:''),
-    ...(isDebt(k)&&TR[k].posL?['– '+TR[k].posL+': '+(o.trPos||'—')]:[]),'– '+(isDebt(k)?TR[k].empL:'Работодатель')+': '+(o.trEmp||'—')+(o.trBin?', БИН '+o.trBin:'')+(o.trEmpAddr?', '+o.trEmpAddr:'')+(o.trBoss?'; документы адресовать: '+o.trBoss:''),
+    '– '+(TR[k].me||'Работник')+': '+(o.trMe||'—')+(o.trPos&&!notWork(k)?', '+o.trPos:'')+(o.trIin?', ИИН '+o.trIin:'')+(o.trTel?', тел. '+o.trTel:'')+(o.trMail?', '+o.trMail:''),
+    ...(notWork(k)&&TR[k].posL?['– '+TR[k].posL+': '+(o.trPos||'—')]:[]),'– '+(notWork(k)?TR[k].empL:'Работодатель')+': '+(o.trEmp||'—')+(o.trBin?', БИН '+o.trBin:'')+(o.trEmpAddr?', '+o.trEmpAddr:'')+(o.trBoss?'; документы адресовать: '+o.trBoss:''),
     '','2. ЧТО СЛУЧИЛОСЬ',optMiss()?'— (не выбрано: «'+optMiss()+'»)':(TR[k].say||(x=>x))(trFacts(k)||'')||'— (не заполнено)',
     '','3. РАСЧЁТ',sumL||'— (суммы не рассчитаны)',
     '','4. КЛЮЧЕВЫЕ ДАТЫ И СРОКИ',...trDeadlines(k).map(x=>'– '+x),
     '','5. ЧТО УЖЕ СДЕЛАНО',...steps,
     '','6. ДОКАЗАТЕЛЬСТВА','Есть: '+(have.length?have.join('; '):'пока не отмечены')+'.','Нет: '+(miss.length?miss.join('; '):'всё собрано')+'.',
-    '','7. СЛАБЫЕ МЕСТА',...(trRisks(k).map(x=>'– '+x)),...(trRisks(k).length?[]:[isDebt(k)?'– по ответам в анкете не видно, проверьте документы':'– явных нет']),
+    '','7. СЛАБЫЕ МЕСТА',...(trRisks(k).map(x=>'– '+x)),...(trRisks(k).length?[]:[notWork(k)?'– по ответам в анкете не видно, проверьте документы':'– явных нет']),
     '','8. ВОПРОСЫ ЮРИСТУ',...(TQ[k]||[]).map((x,i)=>(i+1)+'. '+x),((TQ[k]||[]).length+1)+'. '+'_'.repeat(40),
     '','Нормы: '+trLaws(k)+'.',
     '','Составлено в приложении «Защитник» '+dstr(T0())+'. Расчёты — ориентир, проверьте по документам.'];
   return gfix(B.join('\n'),k).replace(/г\.\./g,'г.')}
-function trPrefillX(){[['trIin','iin'],['trTel','tel'],['trAddr','addr'],['trEmpAddr','empAddr']].slice(0,isDebt(trKind())?3:4).forEach(([a,b])=>{if($(a)&&!$(a).value&&$(b)&&$(b).value)$(a).value=$(b).value});
+function trPrefillX(){[['trIin','iin'],['trTel','tel'],['trAddr','addr'],['trEmpAddr','empAddr']].slice(0,notWork(trKind())?3:4).forEach(([a,b])=>{if($(a)&&!$(a).value&&$(b)&&$(b).value)$(a).value=$(b).value});
   if(!val('trSex')&&val('sex')&&$('me').value.trim()){const e=document.querySelector(`input[name=trSex][value=${val('sex')}]`);if(e)e.checked=true}}
 TRX.forEach(id=>$(id).addEventListener('input',e=>{if(id==='trIin')e.target.value=e.target.value.replace(/\D/g,'').slice(0,12);if(id==='trBirth')trAgeShow();trSave();trDocShow()}));
 // моложе 18 — особые правила; дата рождения уже вписана, поэтому говорим о них сразу
@@ -3493,7 +3522,7 @@ function addTemy(o){Object.keys(o).forEach(k=>{const t=o[k];
   if(Array.isArray(t.rights)){const a=t.rights;t.rights=()=>a.map(([x,l,s])=>[typeof x==='function'?x():L(x),l,s])}if(Array.isArray(t.steps)){const a=t.steps;t.steps=()=>a.map(x=>L(x))}
   t.dl=t.dl||(()=>'');TR[k]=t;if(typeof t.doc==='function')Object.defineProperty(TRDOC,k,{get:()=>t.doc(),enumerable:true,configurable:true});else TRDOC[k]=t.doc;TEV[k]=t.ev;TCL[k]=t.claim;if(typeof t.viol==='function')Object.defineProperty(TRU,k,{get:()=>t.viol(trCalcVals()),enumerable:true,configurable:true});else TRU[k]=t.viol;KOMASK[k]=t.kom;TFAQ[k]=t.faq;TQ[k]=t.ask})}
 function temyWait(){const w=$('trWait'),t0=()=>{if(!TR[trKind()])return;trRender();trDemoRender()};$('trFlow').classList.add('hide');w.classList.remove('hide');w.textContent=L('Открываем раздел…');
-  pack(isDebt(trKind())?'dolgi':'temy').then(t0,()=>{w.innerHTML=L('Раздел не загрузился. Проверьте интернет.')+' <a href="#">'+L('Попробовать ещё раз')+'</a>';w.querySelector('a').onclick=e=>{e.preventDefault();temyWait()}})}
+  packT(TABF[tabOf(trKind())]).then(t0,()=>{w.innerHTML=L('Раздел не загрузился. Проверьте интернет.')+' <a href="#">'+L('Попробовать ещё раз')+'</a>';w.querySelector('a').onclick=e=>{e.preventDefault();temyWait()}})}
 // выбор случая внутри раздела
 let subShown='';
 function subRender(t,k){const s=SUBS[t];$('trSubBox').classList.toggle('hide',!s);if(!s){subShown='';return}
@@ -3504,12 +3533,13 @@ $('trSub').addEventListener('change',e=>{TSUB[val('trouble')]=e.target.value;trP
 
 // у долгов нет должности и руководителя, адресат — банк, агентство, исполнитель или нотариус
 const PHOLD=['trPos','trEmp','trStory'].map(i=>[i,$(i).placeholder]);
-function fldRender(k,c){const d=isDebt(k),hid=(i,x)=>$(i).classList.toggle('hide',x);
-  hid('trPosW',d&&!c.posL);hid('trBinW',!!c.noBin);hid('trCityW',d);hid('trBirthW',d);hid('trBossB',!!c.fiz||d);hid('trAge',d||$('trAge').classList.contains('hide'));
+function fldRender(k,c){const d=notWork(k),hid=(i,x)=>$(i).classList.toggle('hide',x);
+  hid('trPosW',d&&!c.posL);hid('trBinW',!!c.noBin);hid('trCityW',d);hid('trBirthW',d&&!c.brth);hid('trBossB',!!c.fiz||d);hid('trAge',d||$('trAge').classList.contains('hide'));
   $('trEmpAddrL').textContent=L(d?'Адрес, куда отдаёте документ':'Адрес работодателя');$('trMoreT').textContent=L(d?'Ваши данные и подробности':'Данные для жалобы и иска');
   $('trStoryL').textContent=L(d?c.storyL||'Ваши обстоятельства своими словами':'Кратко, что произошло');
   PHOLD.forEach(([i,x])=>$(i).placeholder=L(!d?x:i==='trPos'?c.posP||'':i==='trEmp'?c.empP||(k==='arrest'?'Ахметов Данияр':c.noBin?'Ахметова Динара':'АО «Пример Банк»'):c.storyP||'Когда, кто, что сказал или сделал. Этот текст встанет в документ.'));}
-function trRender(){const t=val('trouble')||'pay',k=trKind();
+function trRender(){const t=val('trouble')||'pay',k=trKind(),X=TABX[tabOf(t)];
+  if(X){$('outNote').textContent=L(X.note);$('outSrc').textContent=L(X.src)}
   $('trFlow').classList.toggle('hide',t==='pay');$('payFlow').classList.toggle('hide',t!=='pay');
   $('trWait').classList.add('hide');if(t==='pay')return dockRender();
   if(!TR[k])return temyWait();
@@ -3538,7 +3568,7 @@ function trLoad(){try{const o=JSON.parse(localStorage.getItem(TRKEY)||'null');if
   trSelFix();trCur=trKind();ownCur=ownK(trCur)}
 // у списков всегда есть выбранное значение
 function trSelFix(){[['trReg','std'],['trPer','1'],['trMomT','126']].forEach(([id,v])=>{if(!$(id).value)$(id).value=v})}
-function trPrefill(){if(typeof trPrefillX==='function')trPrefillX();[['trMe','me'],['trPos','pos'],['trEmp','emp'],['trBin','bin'],['trBoss','boss']].slice(0,isDebt(trKind())?1:5).forEach(([a,b])=>{if(!$(a).value&&$(b).value)$(a).value=$(b).value})}
+function trPrefill(){if(typeof trPrefillX==='function')trPrefillX();[['trMe','me'],['trPos','pos'],['trEmp','emp'],['trBin','bin'],['trBoss','boss']].slice(0,notWork(trKind())?1:5).forEach(([a,b])=>{if(!$(a).value&&$(b).value)$(a).value=$(b).value})}
 function payPrefill(){[['me','trMe'],['pos','trPos'],['emp','trEmp'],['bin','trBin'],['boss','trBoss'],['iin','trIin'],['tel','trTel'],['addr','trAddr'],['empAddr','trEmpAddr']].forEach(([a,b])=>{if(!$(a).value&&$(b).value)$(a).value=$(b).value});
   if(!val('sex')&&val('trSex'))setRad('sex',val('trSex'));save();if(CTX)result(true)}
 function trSyncD(){$('tdD').dataset.w='';if(!$('trD').value)return;const d=pd($('trD').value);$('tdD').value=d.getDate();$('tdM').value=d.getMonth();$('tdY').value=d.getFullYear()}
@@ -3552,13 +3582,15 @@ function trToPay(){const k=trKind();trDemoLeave();
 FS.td=[0,1,2,3].map(i=>NOW.getFullYear()-i);fillSel('td',FS.td);
 // годы в списках дат: в долгах бывают старые (кредит 2015 года), а будущих нет. yrs: сколько лет назад показывать, fut: дата может быть впереди (поездка)
 const FS0={td:FS.td,p1:FS.p1,p2:FS.p2};let yrsK='';
-function yrsFill(k){const c=TR[k],n=isDebt(k)?c.yrs||4:0,u=!!n&&!!c.fut,y=NOW.getFullYear();if(yrsK===n+'|'+u)return;yrsK=n+'|'+u;
-  const a=u?[y+1,y]:Array.from({length:n+1},(_,i)=>y-i);Object.assign(FS,n?{td:a,p1:a,p2:a}:FS0);fillSel('td',FS.td);pFill();trSyncD();pSync()}
+function yrsFill(k){const c=TR[k],n=notWork(k)?c.yrs||4:0,u=!!n&&!!c.fut,y=NOW.getFullYear();if(yrsK===n+'|'+u)return;yrsK=n+'|'+u;
+  const a=(u?[y+1]:[]).concat(Array.from({length:(u?c.yrs||1:n)+1},(_,i)=>y-i));Object.assign(FS,n?{td:a,p1:a,p2:a}:FS0);fillSel('td',FS.td);pFill();trSyncD();pSync()}
 // у вариантов одного случая бывают разные шаги и разные даты: отметки храним отдельно для каждой группы (поле vg), даты отдельно для каждой подписи
 const VGK=['p','ps','done','doneDate'];
-function trVary(k){const X=TR[k];if(!isDebt(k)||optMiss())return;const c=TC(),l=X.calc&&(X.calc.show().per||[])[0];let ch=0;
+function trVary(k){const X=TR[k];if(!notWork(k)||optMiss())return;const c=TC(),l=X.calc&&(X.calc.show().per||[])[0];let ch=0;
   if(l&&c.dl!==l){if(c.dl){c.ds=c.ds||{};c.ds[c.dl]=[$('trP1').value,$('trP2').value];const n=c.ds[l]||[];$('trP1').value=n[0]||'';$('trP2').value=n[1]||'';['p1D','p1M','p1Y','p2D','p2M','p2Y'].forEach(i=>$(i).value='');pSync();ch=1}c.dl=l}
   if(X.vg){const g=X.vg();if(c.g!==g){if(c.g){c.gs=c.gs||{};c.gs[c.g]={};VGK.forEach(i=>{if(c[i])c.gs[c.g][i]=c[i];delete c[i]});Object.assign(c,c.gs[g]);c.u=[];ch=1}c.g=g}}
+  // va: вместе с ответом меняется и смысл чисел (тенге или квартиры), у каждой подписи своё число
+  if(X.va){const s=X.calc.show();c.al=c.al||{};[['a','trA'],['b','trB']].forEach(([q,id])=>{const t=s[q],was=c.al[q];if(!t)return;if(was&&was!==t){c.as=c.as||{};c.as[was]=$(id).value;$(id).value=c.as[t]||'';ch=1}c.al[q]=t})}
   if(ch){try{localStorage.setItem(TCKEY,JSON.stringify(TCALL))}catch(e){}trSave()}}
 ['tdD','tdM','tdY'].forEach(id=>$(id).addEventListener('change',()=>{
   $('trM').textContent='';
@@ -3579,13 +3611,9 @@ $('trWord').onclick=async()=>{const e=$('trE');e.textContent='';
 $('trShare').onclick=()=>doShare({box:$('trShareBox'),msg:$('trE'),text:()=>$('trDoc').textContent,name:trName(),subj:trDocTitle()});
 
 /* ---------- главный экран: тема → раздел ---------- */
-const START=1,TABS=['menu','menu','work','debt'],TABT={work:'Работа',debt:'Кредиты и долги'}; // первый экран нового посетителя: 1 — темы, 2 — работа, 3 — кредиты и долги
-const homeStep=()=>TABS.lastIndexOf($('hProb').dataset.v),tabStep=p=>isDebt(p)?3:2;
+const START=1; // первый экран нового посетителя: 1 — темы, дальше номера из TABS
+const homeStep=()=>TABS.lastIndexOf($('hProb').dataset.v),tabStep=p=>TABS.indexOf(tabOf(p));
 const PKEY='zashchitnik_path',LASTK='zashchitnik_last';
-const PTITLE={pay:'Не платят зарплату',fire:'Уволили или заставляют уволиться',final:'При увольнении не дали расчёт или документы',nocon:'Работаю без трудового договора'};
-Object.assign(PTITLE,{over:TR.over.title,vac:TR.vac.title,sick:TR.sick.title,fine:TR.fine.title,injury:TR.injury.title,mom:TR.mom.title,book:TR.book.title,change:TR.change.title,night:TR.night.title,env:TR.env.title,
-  loss:'Повесили недостачу или ущерб',idle:'Отправили домой без денег',prob:'Уволили на испытательном сроке',term:'Закончился срочный договор',jobless:'Выплата от государства при потере работы',danger:'Опасно работать: нет защиты, холод, жара',harm:'Вредные условия без доплаты',won:'После суда всё равно не платят',insno:'Инспекция труда отказала или молчит',trip:'Не оплатили командировку',hire:'Не взяли на работу, дискриминация, травля',spec:'Подросток, няня, сезонный работник, агентство',
-  debt:'Нечем платить кредит',coll:'Коллекторы',took:'Списали деньги или заблокировали карту',fraud:'Кредит оформили мошенники',notar:'Нотариус или суд взыскивает долг'});
 
 /* ---------- «Мои дела»: разделы, где человек что-то вписал, и на чём он остановился ---------- */
 const CASESK='zashchitnik_cases';let CASES={},contOpen=false;
@@ -3626,8 +3654,8 @@ function renderCrumbs(){const c=$('crumbs');c.textContent='';
   const a=(t,step)=>{const e=document.createElement('a');e.href='#';e.textContent=t;e.onclick=ev=>{ev.preventDefault();leave(step)};return e};
   const sep=()=>document.createTextNode('›');
   const p=val('trouble')||'pay';$('appT').textContent=nb(L(PTITLE[p]));
-  // «После суда» стоит под всеми группами: цвет первой, а открытая группа остаётся прежней. У долгов группа одна, её цвет второй
-  const r=rowOf(p),g=r?r.closest('.grp').id:'g1',t=tabStep(p);document.documentElement.dataset.grp=g==='gW'?'g1':g==='gD'?'g2':g;if(/^g\d$/.test(g))gtSet(g);
+  // цвет берём у группы. «После суда» стоит под всеми группами, поэтому открытая группа остаётся прежней
+  const r=rowOf(p).closest('.grp'),t=tabStep(p);document.documentElement.dataset.grp=r.className.match(/g\d/)[0];if(/^g\d$/.test(r.id))gtSet(r.id);
   document.documentElement.dataset.tab=TABS[t];
   // нашли раздел через поиск — кнопка «назад» ведёт к найденному
   const q=$('find').value.trim()&&+homeFrom[0],b=a('',q||t),x=document.createElement('span');x.textContent=L(q?'Поиск':TABT[TABS[t]]);b.append(x);b.title=x.textContent;c.append(b)}
@@ -3645,45 +3673,8 @@ document.querySelectorAll('input[name="trouble"]').forEach(e=>e.addEventListener
 (function(){let p=null;try{p=localStorage.getItem(PKEY)}catch(e){}
   if(p==='kz/work'){document.documentElement.classList.add('inapp');renderCrumbs();startPane()}else goHome(START)})();
 /* ---------- поиск проблемы своими словами ---------- */
-const FINDW={pay:'зп кинули не платят зарплата задержка долг деньги аванс оклад выплачивают выплатили айлық еңбекақы жалақы төленбейді кешіктіру қарыз ақша',
-  over:'переработка сверхурочные выходной праздник часы график субота воскресенье артық жұмыс үстеме демалыс мереке заставляют просят остаться после смены отказ отказаться выйти в выходной мәжбүрлейді бас тарту за двоих совмещение совмещаю замещаю чужая работа заменяю коллегу доплата за совмещение екі адамның жұмысы қоса атқару',
-  night:'ночь ночная смена вахта сутки охранник түнгі ауысым вахта',vac:'отпуск отпускные отдых не отпускают компенсация отозвали вызывают учебный сессия экзамен диплом свадьба женюсь похороны умер родился ребенок демалыс еңбек демалысы сессия той жерлеу',
-  fine:'штраф оштрафовали удержали высчитали вычли ревизия недостача вычет выговор замечание взыскание депремировали обучение учебу курсы сөгіс ескерту оқу айыппұл ұстап қалу кемшін',env:'конверт налоговая пожаловаться черная серая неофициально салық отчислений взносы зейнетақы на руки карта конвертпен бейресми',
-  fire:'уволили увольнение выгоняют сократили сокращение выгнали заставляют по собственному желанию статья прогул жұмыстан шығарды қысқарту босату',
-  final:'расчет расчетные после увольнения документы справка есеп айырысу список выплат посчитать все выплаты компенсация отпуск барлық төлем',nocon:'без договора неофициально договор услуг гпх подряд самозанятый ип курьер такси таксист водитель доставка приложение яндекс глово wolt индрайвер заблокировали өзін-өзі жұмыспен қамтыған қызмет көрсету қосымша не оформили оформляют ресми емес испытательный стажировка шартсыз келісімшарт',
-  book:'трудовая книжка есутд договор стаж отчислений пенсионные зейнетақы енпф еңбек кітапшасы стаж прошлый старый бывший работодатель закрылся ликвидирован не закрыли договор увольнение архив справка бұрынғы жұмыс беруші жабылды мұрағат',change:'перевели другая должность снизили урезали понизили зарплату ауыстырды төмендетті',
-  sick:'больничный болезнь заболел болею долго два месяца больница лист ауырдым еңбекке жарамсыздық аурухана',injury:'травма отравился отравление құлап қалдым авария несчастный случай упал сломал производство жарақат апат',
-  loss:'недостача ущерб касса инвентаризация материальная ответственность повесили долг вычли удержали разбил товар кем шығын касса түгендеу залал',
-  idle:'простой отправили домой нет работы заказов сырья за свой счет без содержания бос тұру үйге жіберді жұмыс жоқ',
-  prob:'испытательный срок не прошел испытание новичок сынақ мерзімі',
-  term:'срочный договор срок закончился истек не продлили продление шарт мерзімі бітті ұзарту',
-  jobless:'безработный пособие потеря работы биржа гфсс выплата отчисления центр занятости жұмыссыз жәрдемақы төлем',
-  danger:'опасно безопасность защита каска спецодежда холод жара техника безопасности қауіпті каска арнайы киім суық ыстық',
-  harm:'вредность вредные условия шум пыль химия молоко доплата 36 часов зиянды жағдай шаң шу сүт',
-  insno:'инспекция труда инспектор отказал отказала не ответила молчит отписка ответ жалоба на инспекцию eotinish обжаловать инспекция бас тартты жауап бермеді шағым',
-  trip:'командировка командировочные суточные проезд билеты гостиница чеки не вернули деньги за поездку отказаться от командировки іссапар тәулікақы жол ақысы',
-  hire:'не взяли на работу не берут на работу не приняли отказали в приеме собеседование вакансия дискриминация возраст пол национальность беременная травля буллинг моббинг мобинг начальник оскорбляют унижают кричат орет орут грубит хамит издеваются издевается домогательства пристают выживают равная оплата жұмысқа алмады кемсіту қорлау қорлайды алалау тиісу',
-  spec:'подросток несовершеннолетний 14 15 16 17 лет школьник студент каникулы няня домработница сиделка садовник репетитор сторож семья сезонная работа сезон урожай стройка агентство аутсорсинг аутстаффинг персонал объект жасөспірім бала күтуші үй қызметкері маусымдық агенттік',
-  won:'суд выиграл решение суда не исполняют не выполняют исполнительный лист судебный исполнитель чси пристав взыскать сот шешімі орындамайды сот орындаушы атқару парағы',
-  mom:'беременная беременность декрет роды ребенок уход пособие декретные жүкті бала босану жәрдемақы',
-  debt:'кредит два три четыре пять кредитов займ заем микрокредит микрозайм мфо банк ипотека рассрочка нечем платить не могу платить просрочка отсрочка реструктуризация кредитные каникулы пеня неустойка проценты долг банкротство банкрот списать долги несколько кредитов общий график забрать забирают заберут отнимают отбирают отберут квартиру дом дома жилье залог продает продают рефинансирование рефинансировать омбудсман несие қарыз төлей алмаймын мерзімін ұзарту кейінге қалдыру өсімпұл айыппұл мөлшерлеме бірнеше банкроттық баспана кепіл үйімді үйді пәтерімді пәтерді алып қояды алады қарыздан құтылу кешіру',
-  coll:'коллектор коллекторы коллекторское агентство звонят угрожают угроза родственникам на работу ночью продали долг уступка передали долг взыскание чужой долг кредит умер отец мать муж жена остался наследство поручитель созаемщик гарант старый долг давность прошло пять 5 лет выплатил погасил закрыл қоңырау шалады қорқытады коллекторлар қарызды сатты өндіріп алу бөтен туысымның туыс мұра кепілгер ескі төлеп қойдым',
-  took:'списали списание сняли деньги с карты счет счёт арест арестовали заблокировали блокировка карта перевод исполнитель чси пристав инкассо пособие пенсия украли кража мошенники код каспи kaspi халык halyk шот тыйым салды бұғаттады картадан ақша шешіп алды ұрлады сот орындаушы выезд выехать выехал могу за границу запрет граница не выпустят не выпускают не пустили невыездной аэропорт улететь вылет самолет шетел шекара шығармайды әуежай ұшу',
-  fraud:'мошенники мошенник мошенничество чужой кредит не брал не оформлял оформили на меня взяли на мое имя онлайн кредит паспорт удостоверение потерпевший стоп кредит алаяқтар алаяқ менің атыма несие рәсімдеді алмаған несие жәбірленуші кредитная история ошибка в отчете бюро кредиттік тарих несие тарихы',
-  notar:'нотариус нотариальная исполнительная надпись судебный приказ возражение отменить отмена без суда взыскали нотариат атқарушылық жазба қарсылық бұйрық күшін жою пришла пришел суд иск повестка подали в суд из-за кредита решение суда отзыв рассрочка сот талап арыз сотқа берді банк шақырту шақырды'};
-// слова, по которым внутри раздела сразу открываем нужный случай
-const FINDC={absent:'прогул',cut:'сократили сократить сокращают сокращение қысқарту',press:'заставляют собственному желанию',agree:'соглашение сторон',watch:'вахта вахту вахтовый',chtemp:'временно',chpart:'уведомление',injfam:'погиб погибли умер қаза',injocc:'профзаболевание',
-  momcare:'уход',momlight:'легкий труд',mompart:'неполный',momfeed:'кормление',momadopt:'усыновили',idleown:'за свой счет без содержания',joblessno:'отказали отказ',dangppe:'каска спецодежда арнайы киім',dangtemp:'холод жара мороз суық ыстық',
-  finerep:'выговор замечание взыскание сөгіс ескерту',finedu:'обучение учебу курсы оқу',vacback:'отозвали вызывают отзывают',vacstudy:'учебный сессия экзамен диплом',vacfam:'свадьба женюсь похороны умер родился той жерлеу',
-  overno:'заставляют просят отказ отказаться мәжбүрлейді бас тарту',overtwo:'за двоих совмещение совмещаю замещаю чужая чужую заменяю коллегу екі адамның қоса атқару',nocgph:'услуг гпх подряд самозанятый ип өзін-өзі қызмет көрсету',nocapp:'курьер курьером такси таксист водитель доставка приложение яндекс глово wolt индрайвер заблокировали қосымша',
-  tripno:'отказаться не могу бас тарту',discr:'дискриминация равная меньше кемсіту алалау',mobb:'травля буллинг моббинг мобинг оскорбляют оскорбляет унижают унижает кричат кричит орет орут грубит грубят хамит издеваются издевается домогательства пристают пристает выживают қорлау қорлайды тиісу айқайлайды',
-  teen:'подросток несовершеннолетний 14 15 16 17 лет школьник студент каникулы жасөспірім',nanny:'няня няней домработница сиделка садовник репетитор семья бала күтуші үй қызметкері',season:'сезонная сезон урожай маусымдық',agency:'агентство аутсорсинг аутстаффинг персонал объект агенттік',
-  finsum:'посчитать все выплаты барлық',bookold:'прошлый старый бывший не закрыли увольнение бұрынғы',bookgone:'закрылся ликвидирован архив жабылды мұрағат',envtax:'налоговая салық',sicklong:'долго два месяца',wonslow:'исполнитель чси пристав сот орындаушы',woninsp:'предписание',
-  debt:'нечем платить могу кредит отсрочка рассрочка каникулы реструктуризация кейінге қалдыру ұзарту',debtno:'отказал отказали молчит омбудсман обжаловать бас тартты',debtpen:'пеня пени неустойка проценты штраф өсімпұл',debtmany:'два две три четыре пять несколько кредитов много кредитов общий график коллективное урегулирование финкелисим finkelisim бірнеше несие ортақ кесте',debthome:'ипотека ипотеку жилье квартиру квартира дом залог забрать заберут забирают отнимают отбирают отберут дома продает продают выселят торги баспана пәтер пәтерімді пәтерді үй үйімді үйді алып қояды алады кепіл',bankr:'банкротство банкрот банкротом списать долги банкроттық қарыздан құтылу кешіру',coll:'звонят звонки кредит угрожают угражают угрозы коллектор колектор колекторы калектор калекторы коллектр пришли пришел приходят домой домогаются родственникам қоңырау қорқытады',colldoc:'продали продал уступка передали кому платить сатты',collwrong:'чужой долг кредит родственника брата сестры мужа жены сына отца отец мать умер умершего остался наследство наследник поручитель созаемщик гарант ошиблись номером бөтен туысымның туыс қарызы мұра қайтыс кепілгер',collold:'старый кредит долг давность прошло пять 5 лет выплатил закрыл погасил звонят ескі төлеп қойдым ескіру',
-  took:'банк списал списали сняли снял взяли забрали забрал всю зарплату карта карты карту карточки зарплатная шешіп алды алып қойды жәрдемақы жалақы',arrest:'арест арестовали исполнитель чси пристав пенсия пособие зарплата тыйым сот орындаушы',block:'заблокировали блокировка заморозили перевод бұғаттады',stolen:'украли украл кража мошенники мошенник код звонят звонили звонок банка обманули перевел перевела ұрлады алаяқ алдап',exitban:'выезд выехать могу за границу граница запрет не выпустят не выпускают не пустили невыездной аэропорт улететь вылет самолет шетел шекара шығармайды әуежай ұшу',
-  fraudpay:'требуют платить коллектор потерпевший жәбірленуші',credhist:'кредитная история испорчена ошибка отчет бюро пкб кредиттік тарих несие тарихы қате',notarno:'отказал опоздал пропустил срок мерзімі өтті',courtdebt:'пришла пришел суд иск повестка подали кредит судебный приказ решение суда отзыв рассрочка банк сотқа берді шақырту шақырды сот талап арыз бұйрық шешім'};
 const findN=t=>t.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-яәғқңөұүһі0-9 ]/g,' ');
-const FINDX=/^(на|не|а|но|или|уже|все|я|и|в|с|у|по|за|из|от|до|меня|мне|мой|моя|мои|дали|дают|дает|дал|нет|что|как|это|он|они|работе|работа|работы|работу|мен|мені|маған|жұмыс|жұмыста|және)$/;
+const FINDX=/^(на|не|а|но|или|хочу|хотим|келеді|уже|все|я|и|в|с|у|по|за|из|от|до|меня|мне|мой|моя|мои|дали|дают|дает|дал|нет|что|как|это|он|они|работе|работа|работы|работу|мен|мені|маған|жұмыс|жұмыста|және)$/;
 // слово сравниваем без окончания: «отпуска», «отпуском» и «отпуск» находят одно и то же
 const findS=w=>w.length>7?w.slice(0,6):w.length>4?w.slice(0,w.length-(w.length>5?2:1)):w;
 // «берут» не должно находить казахское «беруші»: у слов без казахских букв и начало, и конец русские
@@ -3692,12 +3683,13 @@ function findClear(){if($('find').value){$('find').value='';findRun()}}
 const findF=t=>findN(t).replace(/(^| )не мо(й|я|е|и)(?= |$)/g,' чужой').replace(/менікі емес/g,'бөтен');
 function findRun(){const w=findF($('find').value).split(' ').filter(x=>x&&!FINDX.test(x)).map(x=>[x,findS(x)]),T=[...document.querySelectorAll('#hProb [data-p]')];
   T.forEach(e=>{let n=0,k='';(w.length?SUBS[e.dataset.p]||[]:[]).forEach(([c,t],i)=>{const m=findHit(w,L(t)+' '+t+' '+(FINDC[c]||''));if(m>n){n=m;k=i?c:SUBS[e.dataset.p][0][0]}});e.dataset.k=k;e.dataset.n=n});
-  const sc=T.map(e=>Math.max(findHit(w,e.textContent+' '+FINDW[e.dataset.p]),+e.dataset.n)),top=Math.max(0,...sc),n=w.length?T.filter((e,i)=>top&&sc[i]===top):T;
+  const sc=T.map(e=>Math.max(findHit(w,e.textContent+' '+(FINDW[e.dataset.p]||'')),+e.dataset.n)),top=Math.max(0,...sc),n=w.length?T.filter((e,i)=>top&&sc[i]===top):T;
   T.forEach(e=>e.classList.toggle('hide',!n.includes(e)));
   document.querySelectorAll('#hProb .grp,#hProb .sect').forEach(g=>g.classList.toggle('hide',!g.querySelector('.tile:not(.hide)')));
   // ничего не нашли — честно говорим об этом и оставляем весь список
   const no=!!w.length&&!n.length;if(no)document.querySelectorAll('#hProb [data-p],#hProb .grp,#hProb .sect').forEach(e=>e.classList.remove('hide'));
   $('none').classList.toggle('hide',!no);$('hProb').classList.toggle('q',!!w.length&&!no);return w.length?n:[]}
+$('find').addEventListener('focus',()=>pack('slova').catch(()=>{}));
 $('find').addEventListener('input',e=>{e.stopPropagation();findRun()});
 $('find').addEventListener('keydown',e=>{if(e.key==='Enter'){const n=findRun();if(n.length){$('find').blur();n[0].click()}}else if(e.key==='Escape'){$('find').value='';findRun()}});
 /* ---------- «Мои дела»: запись и нажатия ---------- */
@@ -3757,18 +3749,21 @@ const LAW_PT='(?:\\s*(?:п\\.|ч\\.|подп\\.)\\s*\\d+)*';
 const LAW_RU=new RegExp('(?:(?:под)?пункт[а-я]*\\s+\\d+\\s+(?:пункта\\s+\\d+\\s+)?)?(?:ст\\.|стат(?:ь[а-яё]+|ей))\\s*('+LAW_NUM+LAW_PT+'(?:(?:,\\s*|\\s+и\\s+)'+LAW_NUM+LAW_PT+')*)','gi');
 const LAW_KK=new RegExp('('+LAW_NUM+'(?:(?:,\\s*|\\s+және\\s+)'+LAW_NUM+')*)-ба[пб][а-яәғқңөұүһі]*(?:\\s\\d+-(?:т\\.|тарма[а-яәғқңөұүһі]*|бөлі[а-яәғқңөұүһі]*))*','g');
 const lawLetter=c=>!!c&&/[0-9A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі]/.test(c);
-// находит упоминания в строке: [начало, конец, [ключи]]
-function lawScan(t){
+// находит упоминания в строке: [начало, конец, [ключи]]; main — какой кодекс иметь в виду, если он не назван
+function lawScan(t,main=LAWS_OF.main){
   const codes=[],lists=[],out=[];let m;
   LAWS_OF.codes.forEach(([id,re])=>{re.lastIndex=0;while(m=re.exec(t)){const e=m.index+m[0].length;
     if(!lawLetter(t[m.index-1])&&!lawLetter(t[e]))codes.push({id,s:m.index,e})}});
   codes.sort((a,b)=>a.s-b.s);
   [LAW_RU,LAW_KK].forEach(re=>{re.lastIndex=0;while(m=re.exec(t))if(lawLetter(t[m.index-1]))re.lastIndex=m.index+1;else lists.push({s:m.index,e:m.index+m[0].length,n:m[1],ns:m.index+m[0].indexOf(m[1],/^[а-яё]/i.test(m[0])?m[0].search(/(?:ст\.|стат[ье])/i):0)})});
   lists.sort((a,b)=>a.s-b.s);
-  lists.forEach(l=>{
-    const aft=codes.find(c=>c.s>=l.e&&/^\s*$/.test(t.slice(l.e,c.s))),bef=codes.filter(c=>c.e<=l.s&&LAWDB[c.id]&&LAWDB[c.id].a).pop();
-    const near=bef&&/^(?:[^.;\n]|ст\.|п\.|ч\.|подп\.|г\.|ж\.)*$/.test(t.slice(bef.e,l.s))?bef:null;
-    let code=(aft||near||{}).id||LAWS_OF.main;
+  lists.forEach((l,i)=>{
+    // «пункт 3 статьи 38 и пункт 2 статьи 44 Кодекса»: закон назван после последней статьи перечня
+    let q=l;while(lists[++i]&&/^\s*(?:,|и|және)\s*$/.test(t.slice(q.e,lists[i].s)))q=lists[i];
+    const bef=codes.filter(c=>c.e<=l.s&&LAWDB[c.id]&&LAWDB[c.id].a).pop(),next=x=>codes.find(c=>c.s>=x.e&&/^\s*$/.test(t.slice(x.e,c.s)));
+    const near=bef&&/^(?:[^.;\n]|ст\.|п\.|ч\.|подп\.|г\.|ж\.)*$/.test(t.slice(bef.e,l.s))?bef:null,own=near&&/^,?\s*$/.test(t.slice(near.e,l.s));
+    const aft=next(l)||!own&&next(q);
+    const code=(aft||near||{}).id||main;if(!code||!LAWDB[code].a)return;
     const nums=[],arts=l.n.replace(/(?:п\.|ч\.|подп\.)\s*\d+/g,x=>' '.repeat(x.length)); // номера пунктов — не статьи
     const re=new RegExp(LAW_NUM,'g');while(m=re.exec(arts)){const p=m[0].split(/\s?[–-]\s?/).map(Number),ids=[],one=LAWDB[code].a[m[0]]; // «92-6» — номер статьи, если такая есть, иначе статьи с 92 по 6
       if(one)ids.push(code+m[0]);else for(let i=p[0];i<=(p[1]||p[0])&&ids.length<12;i++)if(LAWDB[code].a[i])ids.push(code+i);
@@ -3776,8 +3771,8 @@ function lawScan(t){
     if(!nums.length)return;
     nums[0].s=l.s;nums[nums.length-1].e=l.e;
     if(nums.length===1&&nums[0].ids.length){
-      if(aft){nums[0].e=aft.e;aft.used=1}
-      else if(near&&/^,?\s*$/.test(t.slice(near.e,l.s))){nums[0].s=near.s;near.used=1}}
+      if(aft&&aft===next(l)){nums[0].e=aft.e;aft.used=1}
+      else if(own){nums[0].s=near.s;near.used=1}}
     nums.forEach(x=>{if(x.ids.length)out.push([x.s,x.e,x.ids])})});
   codes.forEach(c=>{if(!c.used)out.push([c.s,c.e,[c.id]])});
   return out.sort((a,b)=>a[0]-b[0]);
@@ -3792,7 +3787,8 @@ function lawLink(root){
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L0=[];let n;
   while(n=w.nextNode())if(n.nodeValue.length>3&&!n.parentElement.closest(LAW_SKIP))L0.push(n);
   L0.forEach(lawNode)}
-function lawNode(n){const t=n.nodeValue,R=lawScan(t);if(!R.length)return;
+// в делах не о работе статья без названия закона ссылкой не становится: Трудовой кодекс там ни при чём
+function lawNode(n){const t=n.nodeValue,R=lawScan(t,notWork(trKind())&&n.parentElement&&n.parentElement.closest('#trFlow')?'':LAWS_OF.main);if(!R.length)return;
   const box=document.createElement('span');box.className='lw';let p=0;
   R.forEach(([s,e,ids])=>{if(s<p)return;box.append(t.slice(p,s));
     const a=document.createElement('a');a.className='lawa';a.dataset.law=ids.join(' ');a.tabIndex=0;a.setAttribute('role','button');a.setAttribute('aria-haspopup','dialog');a.textContent=t.slice(s,e);box.append(a);p=e});
@@ -3802,11 +3798,11 @@ function lawUnlink(){document.querySelectorAll('.lw').forEach(b=>b.replaceWith(b
 /* ---------- условия использования и текст о данных: в том же окошке, что и законы ---------- */
 const INFO={
  terms:()=>[L('Условия использования'),[
-  [L('Что это'),L('«Защитник» бесплатно рассказывает о ваших правах на работе и в спорах о кредитах и долгах по законам Республики Казахстан, считает примерные суммы и помогает составить заявления. Это справочный сервис. Он не адвокат и не юридический консультант и не представляет вас в суде или госорганах.')],
+  [L('Что это'),L('«Защитник» бесплатно рассказывает о ваших правах по законам Республики Казахстан: работа, кредиты и долги, семья, жильё, пособия. Он считает примерные суммы и помогает составить заявления. Это справочный сервис. Он не адвокат и не юридический консультант и не представляет вас в суде или госорганах.')],
   OWNER.name&&[L('Кто сделал'),OWNER.name+'. '+(OWNER.mail?L`Связь: ${OWNER.mail}.`:'')],
   [L('Искусственный интеллект'),L`Код, тексты и дизайн созданы с помощью ИИ под управлением владельца. Во время работы сервис ИИ не использует: ответы написаны заранее и одинаковы для всех. Нормы сверены с adilet.zan.kz ${dayT(DATES.laws)}. Юрист тексты не проверял.`],
-  [L('Что проверить самому'),L('Законы меняются. Перед подачей документа откройте указанную статью на adilet.zan.kz. Если спор об увольнении, травме, залоге или большой сумме, покажите документы юристу.')],
-  [L('Суммы'),L('Расчёты примерные. Точную сумму определяет работодатель, фонд, банк, инспекция или суд по документам.')],
+  [L('Что проверить самому'),L('Законы меняются. Перед подачей документа откройте указанную статью на adilet.zan.kz. Если спор об увольнении, травме, детях, жилье или большой сумме, покажите документы юристу.')],
+  [L('Суммы'),L('Расчёты примерные. Точную сумму определяет работодатель, фонд, банк, госорган или суд по документам.')],
   [L('Ваши данные и чужие'),L('За правдивость того, что вы пишете в документах, отвечаете вы. Данные коллег и родственников вписывайте с их согласия.')],
   [L('Ответственность'),L('Владелец не отвечает за решения работодателя, банка, нотариуса, госорганов и суда и за ошибки в данных, которые вы вписали. Это не отменяет ответственность, которую по закону нельзя исключить.')],
   [L('Ваши документы'),L('Документы, которые вы составили, ваши. Используйте их свободно. Код и дизайн сервиса копировать без разрешения нельзя.')],
@@ -3820,8 +3816,48 @@ const INFO={
   [L('Как удалить'),L('Нажмите внизу страницы «Удалить мои данные». Сделайте это на чужом или общем телефоне. Восстановить удалённое нельзя.')],
   OWNER.mail&&[L('Вопросы'),OWNER.mail]].filter(Boolean)],
  src:()=>[L('Источники и методика'),[
-  [L('Законы и правила'),['Трудовой кодекс РК от 23.11.2015 № 414-V (редакция на 07.09.2026).','Нормативные постановления Конституционного Суда № 81-НП от 08.06.2026 и № 88-НП от 12.06.2026.','КоАП РК (ст. 73-3, 86, 87, 90, 91, 92, 93, 94, 98, 211-1, 230, 279, 462, 669), ГПК РК (ст. 45, 123, 126, 141, 142, 148, 156, 166, 238, 239, 241, 242, 243, 246, 252, 267-1–267-4, 279, 364, 366, 367, 403, 429), АППК РК (ст. 63, 65, 73, 76, 80, 91, 92, 93, 99, 100, 136), Налоговый кодекс РК 2025 г. (ст. 361, 366, 440, 665, 668).','Гражданский кодекс РК (ст. 178–181, 183, 187, 272, 297, 317, 319, 321, 329, 330, 339, 353, 935, 937, 938, 940, 941, 946, 951, 952, 1072-1, 1072-2, 1081), Закон РК «Об обязательном страховании работника от несчастных случаев» (ст. 19, 20): вред здоровью и гибель на работе, моральный вред, договор с сервисом заказов, срок давности, залог, наследство.','Социальный кодекс РК (ст. 78, 82, 85, 99, 102, 102-1, 109, 113, 115, 116, 118, 243, 245, 246, 248, 256, 262): выплата при потере работы, декрет, взносы, работа через приложения.','Закон РК «О государственных и социально ответственных услугах» (ст. 25), Правила № 237 от 22.06.2023 (п. 33, 35, 58) и № 214 от 09.06.2023 (п. 53): выплата при потере работы, жалобы.','Нормативное постановление Верховного Суда РК № 1 от 28 ноября 2024 года: трудовые споры.','Закон РК «Об исполнительном производстве и статусе судебных исполнителей» от 02.04.2010 № 261-IV, приказ № 652 от 29.12.2015, Уголовный кодекс РК (ст. 430): исполнение решений суда и предписаний.','Приказ № 1033 от 28.12.2015 (редакция на 06.11.2026): болезни, при которых место работы сохраняют дольше двух месяцев.','Уголовный кодекс РК (ст. 115-1, 123, 131, 188, 190, 232-1), Уголовно-процессуальный кодекс РК (ст. 32, 71, 408): преследование, оскорбление, принуждение к близости, кража, мошенничество, передача своей карты.','Закон РК «О банках и банковской деятельности в Республике Казахстан» (ст. 58, 60, 61, 63, 64, 66, 69, 132, 135) и Закон РК «О микрофинансовой деятельности» (ст. 3-2, 4, 6, 7, 9-1, 9-2, 10, 17, 21): отсрочка, пеня, продажа долга, чужие кредиты.','Закон РК «О коллекторской деятельности» (ст. 5, 6, 6-1, 15, 16), Закон РК «О платежах и платежных системах» (ст. 25-1, 32, 40, 57), Закон РК «О нотариате» (ст. 92-1, 92-2, 92-6, 92-8).','Закон РК «О восстановлении платежеспособности и банкротстве граждан Республики Казахстан», Закон РК «Об ипотеке недвижимого имущества» (ст. 20-1, 21, 24, 37), Закон РК «О кредитных бюро и формировании кредитных историй в Республике Казахстан» (ст. 14, 17, 19, 21, 22, 31).','Закон РК «О персональных данных и их защите» (ст. 24), Кодекс РК «О браке (супружестве) и семье» (ст. 44), Правила № 165 от 17.11.2026: чужие данные, долг супруга, общий график на несколько кредитов.','Закон РК «О государственном регулировании, контроле и надзоре финансового рынка и финансовых организаций» (ст. 15-33): финансовый омбудсман. Закон РК «О жилищных отношениях» (ст. 68): кто относится к социально уязвимым.','Требования к банкам № 91 и к МФО № 92 от 15.05.2026: пределы процентов и пени, проверка лица, личный визит за первым кредитом, пауза 24 часа, звонки.','Правила № 165 от 17.11.2026: заявление об отсрочке и новых условиях. Правила антифрод-центра № 54 от 25.08.2025: мошеннические переводы и блокировка счёта.','Приказ № 944 от 08.12.2015: работы, на которые нельзя брать до 18 лет, и нормы тяжестей. Постановление Правительства № 256 от 11.05.2018: командировки из бюджета.','Приказ № 1053 от 28.12.2015: список вредных производств. Приказ № ҚР ДСМ-15 от 16.02.2022: нормы температуры на рабочем месте.','Единые правила исчисления средней заработной платы (приказ МЗСР РК № 908 от 30.11.2015) — отпускные, больничный, прогул.','Закон РК «О Национальном архивном фонде и архивах» (ст. 8): справки о работе в закрывшейся компании.','Правила ЕСУТД (приказ № 353 от 03.09.2020), Закон «О реабилитации и банкротстве», Закон «Об адвокатской деятельности и квалифицированной юридической помощи», Договор о ЕАЭС.'].map(x=>L(x))],
-  [L('Суммы и ставки'),['МРП: 2026 год — 4 325 ₸, 2027 год — 4 693 ₸. Минимальная зарплата: 2026 год — 85 000 ₸, 2027 год — 110 000 ₸ (законы о республиканском бюджете).','Пособия семьям с детьми в 2027 году считают по прежнему МРП, 4 325 ₸ (ст. 11 Закона о республиканском бюджете на 2027–2029 годы).','Прожиточный минимум: 2026 год — 50 851 ₸, 2027 год — 55 173 ₸. Меньше при взыскании долга оставлять нельзя, кроме алиментов и вреда здоровью.','Базовая ставка Национального Банка — 15,75% (решение от 04.12.2026).','Выплаты ГФСС (декрет, уход за ребёнком) — по формулам с gov.kz; точную сумму назначает фонд.'].map(x=>L(x))],
+  [L('Суд, жалобы, штрафы: для всех тем'),['Гражданский процессуальный кодекс РК (ст. 27, 30, 45, 78, 104, 112, 123, 126, 133, 135, 139, 141, 142, 148, 155, 156, 166, 238–243, 246, 251, 252, 267-1–267-4, 279, 364, 366, 367, 403, 429): иски, судебные приказы, сроки в суде.',
+    'Административный процедурно-процессуальный кодекс РК (ст. 63, 65, 73, 76, 80, 91, 92, 93, 99, 100, 136): жалобы на госорганы.',
+    'Гражданский кодекс РК (ст. 152, 153, 178–181, 183, 187, 264, 272, 297, 317, 319, 321, 329, 330, 337, 338, 338-5, 338-6, 339, 348, 353, 401, 428, 430, 436, 546, 548, 552, 553, 556–558, 561, 613, 665, 715, 716, 722, 725-1, 842, 917, 935, 937, 938, 940, 941, 946, 951–953, 960, 1072-1, 1072-2, 1081): договоры, аренда, залог, займы, вред, наследство, срок давности.',
+    'Налоговый кодекс РК 2025 г. (ст. 135, 361, 363, 366, 382, 440, 665, 668): пошлина в суд и налоги.',
+    'КоАП РК (ст. 62, 73, 73-3, 86, 87, 90–94, 98, 211-1, 230, 279, 437, 462, 492–494, 519, 669): штрафы.',
+    'Уголовный кодекс РК (ст. 107, 108-1, 109-1, 110, 115, 115-1, 123, 126, 128, 131, 139, 188, 190, 232-1, 430), Уголовно-процессуальный кодекс РК (ст. 32, 71, 185, 408): побои, угрозы, преследование, мошенничество, неуплата алиментов, неисполнение решения суда.',
+    'Закон РК «Об исполнительном производстве и статусе судебных исполнителей» от 02.04.2010 № 261-IV, приказ № 652 от 29.12.2015: исполнение решений суда.'].map(x=>L(x))],
+  [L('Работа'),['Трудовой кодекс РК от 23.11.2015 № 414-V (редакция на 07.09.2026).',
+    'Нормативные постановления Конституционного Суда № 81-НП от 08.06.2026 и № 88-НП от 12.06.2026.',
+    'Нормативное постановление Верховного Суда РК № 1 от 28 ноября 2024 года: трудовые споры.',
+    'Социальный кодекс РК (ст. 78, 82, 85, 99, 102, 102-1, 109, 113, 115, 116, 118, 243, 245, 246, 248, 256, 262): выплата при потере работы, декрет, взносы, работа через приложения.',
+    'Закон РК «О государственных и социально ответственных услугах» (ст. 25), Правила № 237 от 22.06.2023 (п. 33, 35, 58) и № 214 от 09.06.2023 (п. 53): выплата при потере работы, жалобы.',
+    'Закон РК «Об обязательном страховании работника от несчастных случаев» (ст. 19, 20): травма и гибель на работе.',
+    'Приказ № 1033 от 28.12.2015 (редакция на 06.11.2026): болезни, при которых место работы сохраняют дольше двух месяцев.',
+    'Приказ № 944 от 08.12.2015: работы, на которые нельзя брать до 18 лет, и нормы тяжестей. Постановление Правительства № 256 от 11.05.2018: командировки из бюджета.',
+    'Приказ № 1053 от 28.12.2015: список вредных производств. Приказ № ҚР ДСМ-15 от 16.02.2022: нормы температуры на рабочем месте.',
+    'Единые правила исчисления средней заработной платы (приказ МЗСР РК № 908 от 30.11.2015) — отпускные, больничный, прогул.',
+    'Закон РК «О Национальном архивном фонде и архивах» (ст. 8): справки о работе в закрывшейся компании.',
+    'Закон РК «О миграции населения» (ст. 5) и Договор о ЕАЭС (ст. 97): работа иностранцев.',
+    'Правила ЕСУТД (приказ № 353 от 03.09.2020), Закон «О реабилитации и банкротстве», Закон «Об адвокатской деятельности и квалифицированной юридической помощи».'].map(x=>L(x))],
+  [L('Кредиты и долги'),['Закон РК «О банках и банковской деятельности в Республике Казахстан» (ст. 53, 57, 58, 60, 61, 63, 64, 66, 69, 132, 135) и Закон РК «О микрофинансовой деятельности» (ст. 3-2, 4, 6, 7, 9-1, 9-2, 10, 17, 21): отсрочка, пеня, комиссии, страховка, продажа долга, чужие кредиты.',
+    'Закон РК «О коллекторской деятельности» (ст. 5, 6, 6-1, 15, 16), Закон РК «О платежах и платежных системах» (ст. 25-1, 32, 40, 57), Закон РК «О нотариате» (ст. 92-1, 92-2, 92-6, 92-8).',
+    'Закон РК «О восстановлении платежеспособности и банкротстве граждан Республики Казахстан», Закон РК «Об ипотеке недвижимого имущества» (ст. 20-1, 21, 24, 37), Закон РК «О кредитных бюро и формировании кредитных историй в Республике Казахстан» (ст. 14, 17, 19, 21, 22, 31).',
+    'Закон РК «О персональных данных и их защите» (ст. 24): чужие данные. Закон РК «О защите прав потребителей» (ст. 8-1): навязанные услуги.',
+    'Закон РК «О государственном регулировании, контроле и надзоре финансового рынка и финансовых организаций» (ст. 15-33): финансовый омбудсман.',
+    'Требования к банкам № 91 и к МФО № 92 от 15.05.2026: пределы процентов и пени, проверка лица, личный визит за первым кредитом, пауза 24 часа, звонки.',
+    'Правила № 165 от 17.11.2026: заявление об отсрочке и новых условиях, общий график на несколько кредитов. Правила антифрод-центра № 54 от 25.08.2025: мошеннические переводы и блокировка счёта.'].map(x=>L(x))],
+  [L('Семья'),['Кодекс РК «О браке (супружестве) и семье» от 26.12.2011 № 518-IV: брак и развод, имущество и долги супругов, дети, отцовство, алименты.',
+    'Закон РК «О профилактике правонарушений» от 30.12.2025 № 245-VIII (ст. 60, 72): защита от насилия дома.'].map(x=>L(x))],
+  [L('Жильё'),['Закон РК «О жилищных отношениях» от 16.04.1997 № 94-I (ст. 8, 10-9, 22, 24, 25, 34-1, 39, 42, 46, 51-1, 68, 97): аренда, выселение, ущерб соседям, управление домом, взносы.',
+    'Закон РК «О долевом участии в жилищном строительстве» от 07.04.2016 № 486-V (ст. 11, 14, 16, 17, 19, 37), типовой договор (приказ № 345 от 28.07.2016), Строительный кодекс РК от 09.01.2026 (ст. 122): новостройки.',
+    'Типовые правила коммунальных услуг (приказ № 249 от 29.04.2020), правила пользования электричеством (№ 143 от 25.02.2015), теплом (№ 211 от 18.12.2014), водой (№ 340 от 29.08.2025) и газом (№ 96 от 03.11.2014).',
+    'Правила регистрации населения (приказ № 267 от 30.03.2020). Закон РК «О защите прав потребителей» (ст. 42-4): жалобы на поставщиков и продавцов.'].map(x=>L(x))],
+  [L('Пособия'),['Социальный кодекс РК от 20.04.2023 № 224-VII с изменениями с 1 января 2027 года (ст. 74, 76–82, 84, 85, 93, 94, 126, 128, 155, 172–175, 177, 180, 181, 183, 184, 187, 188, 199, 201–204, 206–208, 210, 232–234, 236, 239, 240, 242): пособия, выплаты фонда, пенсии.',
+    'Постановление Правительства № 870 от 05.10.2026: кому и на каких условиях платят пособия с 2027 года. Постановление Правительства № 931 от 19.10.2026: адресная социальная помощь.',
+    'Правила назначения детских пособий (приказ № 169 от 24.05.2023), пособий по инвалидности и потере кормильца (№ 257 от 27.06.2023), пенсий (№ 232 от 22.06.2023), жилищной помощи (№ 117 от 08.12.2023) и правила медико-социальной экспертизы (№ 260 от 29.06.2023).'].map(x=>L(x))],
+  [L('Суммы и ставки'),['МРП: 2026 год — 4 325 ₸, 2027 год — 4 693 ₸. Минимальная зарплата: 2026 год — 85 000 ₸, 2027 год — 110 000 ₸ (законы о республиканском бюджете).',
+    'Прожиточный минимум: 2026 год — 50 851 ₸, 2027 год — 55 173 ₸. Меньше при взыскании долга оставлять нельзя, кроме алиментов и вреда здоровью.',
+    'Пособия семьям с детьми и деньги на погребение в 2027 году считают по прежнему МРП, 4 325 ₸. Пособия по инвалидности, по уходу и при потере кормильца считают по прежнему прожиточному минимуму, 50 851 ₸ (ст. 11 Закона о республиканском бюджете на 2027–2029 годы).',
+    'Пенсия в 2027 году: базовая от 38 622 ₸, минимальная по возрасту 74 919 ₸.',
+    'Базовая ставка Национального Банка — 15,75% (решение от 04.12.2026).',
+    'Выплаты ГФСС (декрет, уход за ребёнком) — по формулам с gov.kz; точную сумму назначает фонд.'].map(x=>L(x))],
   [L('Как считаем'),L('Расчёты примерные: точные суммы зависят от ваших документов. Если норму не удалось подтвердить, номер статьи не указан.')]]]};
 // частые вопросы о сайте: ответы свёрнуты, под ними полные тексты
 INFO.faq=()=>[L('Частые вопросы о сайте'),[
@@ -3829,7 +3865,7 @@ INFO.faq=()=>[L('Частые вопросы о сайте'),[
   [L('Кто увидит мои данные?'),L('Никто, кроме вас. Всё, что вы вписываете, и файлы хранятся только в браузере на вашем устройстве. Данные уйдут, только если вы сами отправите документ или файл.')],
   [L('Сохранится ли моё дело?'),L('Да, на этом же устройстве и в этом же браузере. На другом телефоне его не будет. Браузер может стереть данные, если мало места, а Safari стирает, если не открывать сайт 7 дней. Скачивайте документы и храните оригиналы.')],
   [L('Как удалить мои данные?'),L('В самом низу страницы нажмите «Удалить мои данные». Сделайте это, если телефон чужой или общий. Восстановить удалённое нельзя.')],
-  [L('Сайт заменяет юриста?'),L('Нет. Он помогает разобраться, посчитать и составить документ. Если спор об увольнении, травме или большой сумме, покажите документы юристу.')],
+  [L('Сайт заменяет юриста?'),L('Нет. Он помогает разобраться, посчитать и составить документ. Если спор об увольнении, травме, детях, жилье или большой сумме, покажите документы юристу.')],
   [L('Можно ли верить суммам и статьям?'),L`Статьи сверены с adilet.zan.kz ${dayT(DATES.laws)}, но законы меняются: перед подачей откройте статью на сайте закона. Суммы примерные. Юрист тексты не проверял.`],
   [L('Кто сделал сайт?'),L('Код, тексты и дизайн созданы с помощью ИИ под управлением владельца. Во время работы сайт ИИ не использует: ответы написаны заранее и одинаковы для всех.')],
   [L('Работает ли он без интернета?'),L('Да, если вы уже открывали его на этом устройстве. Ссылки на другие сайты без интернета не откроются.')],
@@ -3885,7 +3921,7 @@ if(shownFlag()&&payReady()){try{result()}catch(e){}}
 {const p=QS.get('p'),t=TABS.lastIndexOf(QS.get('t'));if(t>1)goHome(t);if(Object.keys(KPAR).includes(p))openProblem(KPAR[p],p);else if(Object.keys(PTITLE).includes(p))openProblem(p)}
 if(location.search)try{history.replaceState(history.state,'',location.pathname)}catch(e){}
 navInit();
-(window.requestIdleCallback||setTimeout)(()=>{lawsOn();packAll().then(()=>{if(!$('home').classList.contains('hide'))contRender()}).catch(()=>{})});
+(window.requestIdleCallback||setTimeout)(()=>{pack('slova').catch(()=>{});lawsOn();packAll().then(()=>{if(!$('home').classList.contains('hide'))contRender()}).catch(()=>{})});
 /* ---------- оглавление раздела и мелкие анимации ---------- */
 (function(){
   const toc=$('toc'),R=document.documentElement;let sig='',raf=0;
@@ -3922,6 +3958,8 @@ navInit();
   // новый «следующий шаг» заметен
   ['nextT','trNextT'].forEach(id=>{let was=$(id).textContent;new MutationObserver(()=>{const n=$(id).textContent;if(n===was)return;was=n;pop($(id),10)}).observe($(id),{childList:true,characterData:true,subtree:true})});
   if(LANG==='ru')document.querySelectorAll('#hProb :is(.grp,.topic) b,#hProb h3,#hProb h2').forEach(e=>{e.firstChild.nodeValue=nb(e.firstChild.nodeValue)});
+  // самое длинное слово меню при крупном шрифте переносится по слогам, а не вылезает за край
+  else document.querySelectorAll('.topic b').forEach(e=>{e.textContent=e.textContent.replace('Жәрдемақылар','Жәрдем\u00ADақылар')});
   // тема: как на устройстве, светлая, тёплая или тёмная
   const own=R.dataset.theme||'',KEYT='zashchitnik_theme',THEMES={auto:['Как на устройстве','Светлая или тёмная, по настройкам телефона'],light:['Светлая','Для дня и яркого света'],warm:['Тёплая','Мягкий фон, глаза устают меньше'],dark:['Тёмная','Для вечера и темноты']},BAR={light:'#e5eae8',warm:'#e9dfcb',dark:'#181b1c'};
   const SAMS=/SamsungBrowser/i.test(navigator.userAgent); // его тёмный режим меняет цвета любой страницы и не слушает color-scheme
