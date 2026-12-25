@@ -1830,7 +1830,7 @@ function para(text,{align='both',ind=0,bold=false,before=0,after=0}={}){
     (text?`<w:r><w:rPr>${bold?'<w:b/>':''}</w:rPr><w:t xml:space="preserve">${xe(text)}</w:t></w:r>`:'')+`</w:p>`;
 }
 // название документа: над ним адресат справа, под ним суть по центру
-const DOCT=/^(ПРЕТЕНЗИЯ|ЖАЛОБА|ЗАЯВЛЕНИЕ|ИСКОВОЕ ЗАЯВЛЕНИЕ|КОЛЛЕКТИВНАЯ ЖАЛОБА|ТРЕБОВАНИЕ(?: КРЕДИТОРА)?|ЗАПРОС|ОТВЕТ|ОТЗЫВ|ХОДАТАЙСТВО|УВЕДОМЛЕНИЕ|ОБРАЩЕНИЕ|ВОЗРАЖЕНИЕ|ИЗВЕЩЕНИЕ|СВОДКА ПО ДЕЛУ|АКТ|СОГЛАШЕНИЕ|БРАЧНЫЙ ДОГОВОР|ДОГОВОР НАЙМА|ПРЕДЛОЖЕНИЕ|ПРОТОКОЛ|РАСПИСКА|ОПИСЬ ДОК(?:АЗАТЕЛЬСТВ|УМЕНТОВ))$/;
+const DOCT=/^(ПРЕТЕНЗИЯ|ЖАЛОБА|ЗАЯВЛЕНИЕ|ИСКОВОЕ ЗАЯВЛЕНИЕ|КОЛЛЕКТИВНАЯ ЖАЛОБА|ТРЕБОВАНИЕ(?: КРЕДИТОРА)?|ПРЕДУПРЕЖДЕНИЕ|ЗАПРОС|ОТВЕТ|ОТЗЫВ|ХОДАТАЙСТВО|УВЕДОМЛЕНИЕ|ОБРАЩЕНИЕ|ВОЗРАЖЕНИЕ|ИЗВЕЩЕНИЕ|СВОДКА ПО ДЕЛУ|АКТ|СОГЛАШЕНИЕ|БРАЧНЫЙ ДОГОВОР|ДОГОВОР НАЙМА|ПРЕДЛОЖЕНИЕ|ПРОТОКОЛ|РАСПИСКА|ОПИСЬ ДОК(?:АЗАТЕЛЬСТВ|УМЕНТОВ))$/;
 function docBody(text){
   const L=text.split('\n'), ti=L.findIndex(l=>DOCT.test(l.trim()));
   let out='';
@@ -3167,7 +3167,7 @@ function trDemo(){const k=trKind(),set=(id,v)=>{$(id).value=v},before=trSnap(),t
    fine:()=>{set('trSal','250 000');set('trA','30 000');const d=new Date(T0().getFullYear(),T0().getMonth()-1,10);set('trD',iso(d))},
    mom:()=>{set('trA','1 944 000');set('trB','4 200 000');set('trP1',iso(dAgo(-90)))},
    change:()=>{set('trA','300 000');set('trB','250 000');set('trD',iso(dAgo(95)))},env:()=>{set('trA','350 000');set('trB','150 000')}};
-  ['dl','g'].forEach(i=>delete TC()[i]);(TR[k].demo||D[k]||(()=>{}))(set,dAgo);if(optMiss()&&optId()==='trOptS')set('trOpt',optV());if(optMiss())set('trOpt2',optV('2'));
+  ['dl','g','al'].forEach(i=>delete TC()[i]);(TR[k].demo||D[k]||(()=>{}))(set,dAgo);if(optMiss()&&optId()==='trOptS')set('trOpt',optV());if(optMiss())set('trOpt2',optV('2'));
   trSyncD();trOmLoad();pSync();DEMO.tr={k,before,after:trSnap(),tc};demoSave();trSave();trRender();setPane('calc')}
 function trDemoRender(){const isDemo=isDemoE($('trEmp').value),empty=!$('trMe').value.trim()&&!$('trEmp').value.trim();
   $('trDemoBar').classList.toggle('hide',!isDemo);$('trDemoBtn').classList.toggle('hide',!empty||isDemo)}
@@ -3583,6 +3583,8 @@ const VGK=['p','ps','done','doneDate'];
 function trVary(k){const X=TR[k];if(!notWork(k)||optMiss())return;const c=TC(),l=X.calc&&(X.calc.show().per||[])[0];let ch=0;
   if(l&&c.dl!==l){if(c.dl){c.ds=c.ds||{};c.ds[c.dl]=[$('trP1').value,$('trP2').value];const n=c.ds[l]||[];$('trP1').value=n[0]||'';$('trP2').value=n[1]||'';['p1D','p1M','p1Y','p2D','p2M','p2Y'].forEach(i=>$(i).value='');pSync();ch=1}c.dl=l}
   if(X.vg){const g=X.vg();if(c.g!==g){if(c.g){c.gs=c.gs||{};c.gs[c.g]={};VGK.forEach(i=>{if(c[i])c.gs[c.g][i]=c[i];delete c[i]});Object.assign(c,c.gs[g]);c.u=[];ch=1}c.g=g}}
+  // va: вместе с ответом меняется и смысл чисел (тенге или квартиры), у каждой подписи своё число
+  if(X.va){const s=X.calc.show();c.al=c.al||{};[['a','trA'],['b','trB']].forEach(([q,id])=>{const t=s[q],was=c.al[q];if(!t)return;if(was&&was!==t){c.as=c.as||{};c.as[was]=$(id).value;$(id).value=c.as[t]||'';ch=1}c.al[q]=t})}
   if(ch){try{localStorage.setItem(TCKEY,JSON.stringify(TCALL))}catch(e){}trSave()}}
 ['tdD','tdM','tdY'].forEach(id=>$(id).addEventListener('change',()=>{
   $('trM').textContent='';
