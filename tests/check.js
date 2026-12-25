@@ -392,17 +392,20 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
       v=S('exitban','ban/chsi',{trA:'187 000',trP1:'2027-01-11'},{x2:'n'});o.push(pick('выезд: долг меньше 40 МРП 2027 года',v.limB===187720&&v.low&&/меньше сорока/.test(doc())));
       v=S('exitban','ban/chsi',{trA:'187 000',trP1:'2026-12-20'},{x2:'n'});o.push(pick('выезд закрыли в 2026 году: порог того года',v.limB===173000&&!v.low&&!/меньше сорока/.test(doc())));
       v=S('exitban','ban/chsi',{trA:'187 000'},{x2:'n'});o.push(pick('день запрета неизвестен: называем оба порога',v.mid&&/173 000/.test(res())&&/187 720/.test(res())&&!/меньше сорока/.test(doc())));
-      v=S('exitban','paid/chsi',{trP1:'2027-01-18'},{x6:'n'});o.push(pick('исполнителю не доплатили: срока снятия нет',v.fee&&!v.due&&/реквизиты/.test(doc())));
+      v=S('exitban','paid/chsi',{trP1:'2027-01-18'},{x6:'n'});o.push(pick('исполнителю не доплатили: срока снятия нет',v.fee&&!v.due&&/реквизиты/.test(doc())&&!TR.exitban.more));
       S('exitban','ban/chsi',{trA:'900 000'},{});o.push(pick('письмо взыскателю',/снятии ограничения на выезд/.test(doc('kom'))));
       v=S('exitban','ban/chsi',{trA:'100 000'},{x2:'y',x3:'y'});o.push(pick('алименты: порог 40 МРП не действует',!v.low&&!/меньше сорока/.test(doc())));
-      v=S('exitban','paid/gsi',{trP1:'2027-01-18'});o.push(pick('долг оплачен: когда проверить выезд',iso(v.due)==='2027-01-21'&&/21\.01\.2027/.test(res())&&/В департамент юстиции/.test(doc('insp'))));
+      v=S('exitban','paid/gsi',{trP1:'2027-01-18'});o.push(pick('оплату исполнителю не подтвердили: даты нет',!v.due&&!/01\.2027/.test(res())));v=S('exitban','paid/gsi',{trP1:'2027-01-18'},{x7:'y'});o.push(pick('долг оплачен: когда проверить выезд',iso(v.due)==='2027-01-21'&&/21\.01\.2027/.test(res())&&/В департамент юстиции/.test(doc('insp'))));
       for(const w of ['closed','late','alien','oth']){S('credhist',w,{});o.push(pick('кредитная история: '+w,/ЗАЯВЛЕНИЕ/.test(doc())&&/В кредитное бюро/.test(doc('kom'))&&/ЖАЛОБА/.test(doc('insp'))))}
       v=S('courtdebt','isk/bank',{trP1:'2027-01-11'},{c4:'y'});o.push(pick('иск: 10 и 15 рабочих дней, давность в отзыве',iso(v.end)==='2027-01-25'&&iso(v.end2)==='2027-02-01'&&/статья 179/.test(doc())&&/Отказать в иске полностью/.test(doc())));
       v=S('courtdebt','resh/bank',{trP1:'2027-01-15'},{c8:'n'});o.push(pick('решение без вас: 5 рабочих дней',iso(v.end)==='2027-01-22'&&/об отмене решения/.test(doc())&&!/Восстановить срок/.test(doc())));
       v=S('courtdebt','resh/bank',{trP1:'2027-01-15'},{c8:'y'});o.push(pick('о деле знали: просим полное решение, а не отмену',!v.end&&/мотивировочной частью/.test(doc())&&!/Отменить решение/.test(doc())));
       v=S('courtdebt','prik/mfo',{trP1:'2026-12-20'},{c1:'n'});o.push(pick('приказ: срок вышел, просим восстановить',v.over&&/Восстановить срок/.test(doc())&&/копии документов для взыскателя/.test(doc())));
       S('courtdebt','isk/bank',{trP1:'2027-01-11'},{c5:'n'});o.push(pick('не предупредили о просрочке: без рассмотрения',/подпункт 1 статьи 279/.test(doc())&&/Оставить иск без рассмотрения/.test(doc())));
-      S('courtdebt','isk/bank',{trP1:'2027-01-11'},{c1:'y'});o.push(pick('с долгом согласны: просим график',/мировое соглашение/.test(doc())&&!/Отказать в иске/.test(doc())));
+      S('courtdebt','isk/bank',{trP1:'2027-01-11'},{c1:'y',c2:'n',c3:'n',c4:'n',c5:'y',c6:'n',c7:'n'});o.push(pick('с долгом согласны: просим график',/мировое соглашение/.test(doc())&&/не оспариваю/.test(doc())&&!/Отказать в иске/.test(doc())&&!TR.courtdebt.chkW()));
+      S('courtdebt','isk/bank',{trP1:'2027-01-11'},{c1:'y'});o.push(pick('согласие с суммой не выдаём за признание долга',!/не оспариваю|мировое соглашение/.test(doc())&&!!TR.courtdebt.chkW()));
+      v=S('courtdebt','resh/bank',{trP1:'2026-12-01'},{c1:'n'});o.push(pick('месяц на восстановление срока прошёл',v.over&&v.late&&!/01\.01\.2027/.test(res())));
+      v=S('courtdebt','resh/bank',{trP1:'2026-12-28'},{c1:'n'});o.push(pick('месяц на восстановление срока идёт',v.over&&!v.late&&/28\.01\.2027/.test(res())));
       S('courtdebt','sogl/bank',{trA:'1 000 000',trB:'300 000'},{c9:'y'});o.push(pick('дело у исполнителя: статья 246',/статьи 246/.test(doc())));
       v=S('courtdebt','sogl/bank',{trA:'1 000 000',trB:'300 000'});o.push(pick('рассрочка: число месяцев с запасом',v.n===4&&/на 4 мес/.test(doc())));
       return o.concat([[ 'расчёт: '+res().slice(0,80),1]]).filter(x=>!x[1]).map(x=>x[0])});is('расчёты: '+R.join('; '),!R.length);
