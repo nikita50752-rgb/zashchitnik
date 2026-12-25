@@ -375,6 +375,7 @@ details[open]::details-content{block-size:auto;opacity:1}
 .lnk{display:inline;flex:none;width:auto;padding:0;border:0;border-radius:0;background:none;color:var(--acc);font:inherit;text-align:inherit}.lnk:hover{background:none;text-decoration:underline;text-underline-offset:3px}
 a.lawa{color:var(--acc);cursor:pointer}
 a.lawa:hover{background:var(--acc-soft)}
+.lawa b{font-weight:inherit;white-space:nowrap}
 pre a.lawa{color:var(--sheet-a)}pre a.lawa:hover{background:var(--acc-soft)}
 #lawDlg{width:min(560px,calc(100vw - 32px));max-width:none;max-height:min(88vh,720px);overflow:auto;overscroll-behavior:contain;border:0;border-radius:var(--R);padding:26px 24px 20px;background:var(--surface);color:var(--ink);box-shadow:0 8px 40px rgba(15,20,22,.3);opacity:0;transform:translateY(24px);transition:opacity .28s,transform .38s var(--ease),display .38s allow-discrete,overlay .38s allow-discrete}
 #lawDlg[open]{opacity:1;transform:none}

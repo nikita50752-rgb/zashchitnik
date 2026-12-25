@@ -38,7 +38,7 @@ function point(doc,l,n,pr){const t=text(doc,l),H=[...t.matchAll(l==='ru'?/^\s*Г
     out.push(...lines(m[0]))}
   return out}
 // приложение к правилам: его название и одна нужная строка (срок услуги в таблице или пункт). Ключ в kz/laws.js: a3, номер строки здесь
-const PRIL={'o169 a3':5,'o169 a7':5,'o169 a10':5,'o92 a5':3};
+const PRIL={'o248 a5':3,'o169 a3':5,'o169 a7':5,'o169 a10':5,'o92 a5':3};
 function annex(doc,l,n,k){const t=text(doc,l),h=new RegExp(l==='ru'?`^\\s*Приложение ${n}\\s*$`:`^\\s*(?:талаптарға\\s+)?${n}-қосымша\\s*\\|?\\s*$`,'m').exec(t);if(!h)return null;
   const A=lines(t.slice(h.index,h.index+40000)),b=A.slice(A.findIndex(x=>x.includes('|'))+1),at=(q,f)=>b.findIndex((x,i)=>i>=f&&new RegExp(`^${q}(?:\\.\\s|\\.?$)`).test(x)),i=at(k,0);if(i<0)return null;
   return ['~'+(l==='ru'?'Приложение '+n:n+'-қосымша')+'. '+b.slice(0,at(1,0)).join(' '),...b.slice(i,at(k+1,i)).map(x=>x.replace(/^\|\s*/,'')).filter(x=>x&&!/^\d+\.?$/.test(x))]}

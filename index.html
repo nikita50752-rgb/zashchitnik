@@ -469,6 +469,7 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.BIP
   /* законы: нажимаемые упоминания и окошко с описанием (на телефоне выезжает снизу) */
   a.lawa{color:var(--acc);cursor:pointer}
   a.lawa:hover{background:var(--acc-soft)}
+  .lawa b{font-weight:inherit;white-space:nowrap}
   pre a.lawa{color:var(--sheet-a)}pre a.lawa:hover{background:var(--acc-soft)}
   #lawDlg{width:min(560px,calc(100vw - 32px));max-width:none;max-height:min(88vh,720px);overflow:auto;overscroll-behavior:contain;border:0;border-radius:var(--R);padding:26px 24px 20px;background:var(--surface);color:var(--ink);box-shadow:0 8px 40px rgba(15,20,22,.3);opacity:0;transform:translateY(24px);transition:opacity .28s,transform .38s var(--ease),display .38s allow-discrete,overlay .38s allow-discrete}
   #lawDlg[open]{opacity:1;transform:none}
@@ -3832,7 +3833,9 @@ function lawLink(root){
 function lawNode(n){const t=n.nodeValue,R=lawScan(t,notWork(trKind())&&n.parentElement&&n.parentElement.closest('#trFlow')?'':LAWS_OF.main);if(!R.length)return;
   const box=document.createElement('span');box.className='lw';let p=0;
   R.forEach(([s,e,ids])=>{if(s<p)return;box.append(t.slice(p,s));
-    const a=document.createElement('a');a.className='lawa';a.dataset.law=ids.join(' ');a.tabIndex=0;a.setAttribute('role','button');a.setAttribute('aria-haspopup','dialog');a.textContent=t.slice(s,e);box.append(a);p=e});
+    const a=document.createElement('a');a.className='lawa';a.dataset.law=ids.join(' ');a.tabIndex=0;a.setAttribute('role','button');a.setAttribute('aria-haspopup','dialog');
+    // «№ 257», «ст. 92», «24-1-тармақ» на две строки не рвём
+    a.append(...t.slice(s,e).split(/((?:№|ст\.|п\.) [\d-]+|\d+-[^\s,;]+)/).map((x,i)=>i%2?Object.assign(document.createElement('b'),{textContent:x}):x));box.append(a);p=e});
   box.append(t.slice(p));box._src=n;n.replaceWith(box)}
 // перед сменой языка возвращаем исходные узлы: stApply меняет текст именно в них
 function lawUnlink(){document.querySelectorAll('.lw').forEach(b=>b.replaceWith(b._src||b.textContent))}
@@ -3892,7 +3895,7 @@ const INFO={
     'Правила регистрации населения (приказ № 267 от 30.03.2020). Закон РК «О защите прав потребителей»: жалобы на поставщиков и продавцов.'].map(x=>L(x))],
   [L('Пособия'),['Социальный кодекс РК от 20.04.2023 № 224-VII с изменениями с 1 января 2027 года: пособия, выплаты фонда, пенсии.',
     'Постановление Правительства № 870 от 05.10.2026: кому и на каких условиях платят пособия с 2027 года. Постановление Правительства № 931 от 19.10.2026: адресная социальная помощь.',
-    'Правила назначения детских пособий (приказ № 169 от 24.05.2023), пособий по уходу (№ 215 от 09.06.2023), по инвалидности и потере кормильца (№ 257 от 27.06.2023), выплаты на погребение (№ 256 от 27.06.2023), выплат фонда (№ 248 от 27.06.2023), пенсий (№ 232 от 22.06.2023), адресной (№ 227 от 21.06.2023) и жилищной помощи (№ 117 от 08.12.2023), медико-социальной экспертизы (№ 260 от 29.06.2023).'].map(x=>L(x))],
+    'Правила назначения детских пособий (приказ № 169 от 24.05.2023), пособий по уходу (№ 215 от 09.06.2023), по инвалидности и потере кормильца (№ 257 от 27.06.2023), специального государственного (№ 192 от 31.05.2023) и специального профессионального пособия (№ 521 от 25.12.2023), выплаты на погребение (№ 256 от 27.06.2023), выплат фонда (№ 248 от 27.06.2023), пенсий (№ 232 от 22.06.2023), адресной (№ 227 от 21.06.2023) и жилищной помощи (№ 117 от 08.12.2023), медико-социальной экспертизы (№ 260 от 29.06.2023).'].map(x=>L(x))],
   [L('Суммы и ставки'),['МРП: 2026 год — 4 325 ₸, 2027 год — 4 693 ₸. Минимальная зарплата: 2026 год — 85 000 ₸, 2027 год — 110 000 ₸ (законы о республиканском бюджете).',
     'Прожиточный минимум: 2026 год — 50 851 ₸, 2027 год — 55 173 ₸. Меньше при взыскании долга оставлять нельзя, кроме алиментов и вреда здоровью.',
     'Пособия семьям с детьми и деньги на погребение в 2027 году считают по прежнему МРП, 4 325 ₸. Пособия по инвалидности, по уходу и при потере кормильца считают по прежнему прожиточному минимуму, 50 851 ₸ (ст. 11 Закона о республиканском бюджете на 2027–2029 годы).',
