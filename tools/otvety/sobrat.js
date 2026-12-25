@@ -65,7 +65,7 @@ function inApp({i,DIR,HASH,W,LAW_PLUS}){
     const w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(!n.parentElement.closest('a')&&/(^|[^а-яё])ст\. ?\d|\d-ба[пб]|№ ?\d+-Н|№ ?\d+ от |қарашадағы № ?\d/i.test(n.nodeValue))bad.push(p.k+': закон не стал ссылкой: '+n.nodeValue.trim().slice(0,90));
     D[p.k]={html:box.innerHTML,law:Object.fromEntries([...used].sort().map(x=>{const a=lawItem(x);return [x,[a.t,a.d,a.u]]}))}});
   // общее: окошки, подвал
-  const dlg=$('lawDlg'),info={};['terms','data','src','faq'].forEach(k=>{infoOpen(k);info[k]=$('lawBody').innerHTML;dlg.close()});
+  const dlg=$('lawDlg'),info={};['terms','data','src','faq'].forEach(k=>{infoOpen(k);info[k]=$('lawBody').innerHTML.replace(/<button[^>]*data-info="laws".*?<\/button>/,'').replace('<div class="fql"></div>','');dlg.close()});
   ['data','faq'].forEach(k=>{const was=[...document.createRange().createContextualFragment(info[k]).querySelectorAll('p')].map(x=>x.textContent).find(x=>x.includes(L('Удалить мои данные')));
     if(!was)bad.push('нет строки про «Удалить мои данные»: '+k);else info[k]=info[k].replace(esc(was),()=>esc(W.wipe[i])).replace(was,()=>esc(W.wipe[i]))});
   info.faq=info.faq.replace(/(<div class="fql">)<a .*?<\/a>/,'$1'); // мы уже на странице ответов
