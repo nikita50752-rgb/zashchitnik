@@ -3,7 +3,7 @@ const http=require('http'),fs=require('fs'),path=require('path'),zlib=require('z
 const {chromium}=require('playwright');
 const ROOT=path.resolve(__dirname,'..'),MAX_KB=170; // столько сжатых килобайт можно загрузить до первого нажатия (сама страница)
 const TYPE={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.webmanifest':'application/manifest+json','.png':'image/png','.woff2':'font/woff2'};
-const P=['pay','fire','final','nocon','over','vac','sick','fine','injury','mom','book','change','night','env','loss','idle','prob','term','jobless','danger','harm','trip','hire','spec','won','insno'];
+const P=['pay','fire','final','nocon','over','vac','sick','fine','injury','mom','book','change','night','env','loss','idle','prob','term','jobless','danger','harm','trip','hire','spec','won','insno'],PD=['debt','coll','took','fraud','notar'];
 let silent=false,bad=0;
 const srv=http.createServer((q,r)=>{if(silent)return; // сеть есть, но не отвечает
   const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));
@@ -20,25 +20,25 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
 
   const kb=Math.round(zlib.gzipSync(fs.readFileSync(ROOT+'/index.html')).length/1024);
   ok(`index.html сжатый — ${kb} КБ, предел ${MAX_KB}`,kb<=MAX_KB,'вынесите большие тексты в отдельный файл');
-  ok('нет ничего, что работает только через Claude',!['index.html','papka.js','kz/kk.js','kz/laws.js','kz/dokaz.js','kz/temy.js','kz/adresa.js','sw.js'].some(f=>/claude/i.test(fs.readFileSync(path.join(ROOT,f),'utf8'))),'решение владельца 22.12.2026: такие части из приложения убраны');
+  ok('нет ничего, что работает только через Claude',!['index.html','papka.js','kz/kk.js','kz/laws.js','kz/dokaz.js','kz/temy.js','kz/dolgi.js','kz/adresa.js','sw.js'].some(f=>/claude/i.test(fs.readFileSync(path.join(ROOT,f),'utf8'))),'решение владельца 22.12.2026: такие части из приложения убраны');
 
   // все разделы и случаи внутри них на двух языках: без ошибок, без прокрутки вбок, всё переведено
   await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open();const fail=[];let cases=0;
-    for(const p of P){await g.goto(`${U}?p=${p}&lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
-      const R=await g.evaluate(async p=>{await pack('temy');const out=[];
+    for(const p of [...P,...PD]){await g.goto(`${U}?p=${p}&lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
+      const R=await g.evaluate(async p=>{await packAll();const out=[];
         for(const [k] of SUBS[p]||[[p]]){if(SUBS[p])openProblem(p,k);if(p==='pay')payDemo();else trDemo();let doc='',short=0;
           [...document.querySelectorAll(p==='pay'?'.tab:not(#trTabs .tab)':'#trTabs .tab:not(.hide)')].forEach(t=>{t.click();const d=document.getElementById(p==='pay'?'doc':'trDoc').textContent;doc+=d;if(d.length<200||!d.split('\n').some(l=>DOCT.test(l.trim())))short++});
           out.push({k,view:navView(),wide:document.documentElement.scrollWidth-innerWidth,short,junk:(doc.match(/.{0,30}(undefined|NaN|\[object).{0,20}/)||[''])[0],miss:[...MISS]});MISS.clear()}
         return out},p);
       for(const r of R){cases++;const n=r.k===p?p:p+'/'+r.k;if(!r.view.startsWith('p:'+p))fail.push(n+': открылся другой экран');if(r.wide>0)fail.push(n+': прокрутка вбок '+r.wide);
         if(r.short)fail.push(n+': документ пустой');if(r.junk)fail.push(n+': мусор в документе: '+r.junk);if(r.miss.length)fail.push(n+': нет перевода: '+r.miss.slice(0,3).join(' | '))}}
-    ok(`${P.length} разделов, ${cases} случаев, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].slice(0,8).join('\n   '));await c.close()}));
+    ok(`${P.length+PD.length} разделов, ${cases} случаев, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].slice(0,8).join('\n   '));await c.close()}));
 
   // без интернета после первого захода
   {const [c,g]=await open({serviceWorkers:'allow'});await g.goto(U);await ready(g);await g.evaluate(()=>navigator.serviceWorker.ready);
-    await g.waitForFunction(async()=>(await (await caches.open((await caches.keys())[0])).keys()).length>=12);
+    await g.waitForFunction(async()=>(await (await caches.open((await caches.keys())[0])).keys()).length>=14);
     await c.setOffline(true);await g.goto(U+'?p=over');await ready(g);await g.click('#langBtn');await g.waitForFunction(()=>LANG==='kk');
-    await g.evaluate(()=>trDemo());await g.goto(U+'?p=loss');await g.waitForFunction(()=>TR.loss&&trKind()==='loss');await g.evaluate(()=>trDemo());await g.click('#toc [data-w0=doc]');const [d]=await Promise.all([g.waitForEvent('download'),g.click('#dockB')]);
+    await g.evaluate(()=>trDemo());await g.goto(U+'?p=loss');await g.waitForFunction(()=>TR.loss&&trKind()==='loss');await g.goto(U+'?p=notar');await g.waitForFunction(()=>TR.notar&&trKind()==='notar');await g.goto(U+'?p=loss');await g.waitForFunction(()=>TR.loss&&trKind()==='loss');await g.evaluate(()=>trDemo());await g.click('#toc [data-w0=doc]');const [d]=await Promise.all([g.waitForEvent('download'),g.click('#dockB')]);
     const z=fs.readFileSync(await d.path());ok('без интернета: разделы, законы, казахский и Word',z.readUInt32LE(0)===0x04034b50&&z.includes('word/document.xml')&&!g.bad.length,g.bad.join(' | '));
     await c.setOffline(false);silent=true;const t=Date.now(),g2=await c.newPage();await g2.goto(U,{waitUntil:'domcontentloaded',timeout:15000}).catch(()=>{});
     ok('сеть молчит: открывается из копии',Date.now()-t<5000,(Date.now()-t)+' мс');silent=false;await c.close()}
@@ -53,7 +53,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
   {const [c,g]=await open(),fail=[],is=(n,v)=>v||fail.push(n);await g.goto(U+'?p=over');await ready(g);
     for(const [x,want] of [['300000,50',300001],['300 000,00',300000],['300.000',300000],['1 250 000',1250000]]){await g.fill('#trSal','');await g.type('#trSal',x);const n=await g.evaluate(()=>n0('trSal'));is('сумма «'+x+'» прочитана как '+n,n===want)}
     // ответ в списке выбирает только человек: до этого документа нет
-    await g.evaluate(()=>pack('temy'));const R=await g.evaluate(()=>{const out=[];for(const k of Object.keys(TR)){openProblem(KPAR[k]||k,k);if(!TR[k].calc||!TR[k].calc.show().opt)continue;setPane('doc');out.push([k,$('trOptS').value===''&&!$('trNeed').classList.contains('hide')&&!$('trDoc').offsetParent])}return out});
+    await g.evaluate(()=>packAll());const R=await g.evaluate(()=>{const out=[];for(const k of Object.keys(TR)){openProblem(KPAR[k]||k,k);if(!TR[k].calc||!TR[k].calc.show().opt)continue;setPane('doc');out.push([k,$('trOptS').value===''&&!$('trNeed').classList.contains('hide')&&!$('trDoc').offsetParent])}return out});
     is('выбрано за человека: '+R.filter(x=>!x[1]).map(x=>x[0]),R.length>20&&R.every(x=>x[1]));
     // конец раньше начала: ни дат, ни мусора в документах
     const B=await g.evaluate(()=>{const out=[];for(const k of Object.keys(TR)){openProblem(KPAR[k]||k,k);trDemo();const p=TR[k].calc&&TR[k].calc.show().per;if(!p||!p[1])continue;$('trP1').value='2026-12-20';$('trP2').value='2026-12-01';trRender();document.querySelectorAll('#trTabs .tab:not(.hide)').forEach(t=>{t.click();if(/undefined|NaN|\(-|с 20\.12\.2026 по 01\.12\.2026/.test($('trDoc').textContent))out.push(k+' '+t.dataset.k)})}return out});
@@ -67,7 +67,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
       pk('change');if(!/Недоплата: .+ из .+ рабочих дней\) — /.test(doc('court')))o.push('нет расчёта по месяцам');
       pk('nocgph','offer',{c1:'n',c2:'n',c3:'n'});$('trD').value='2026-01-12';trRender();if(/отпуска/.test($('trRes').textContent))o.push('отпуск при законном договоре услуг');return o});is('сверка с законом: '+Z,!Z.length);
     // поиск открывает найденный случай
-    await g.evaluate(()=>leave(2));await g.waitForSelector('#find',{state:'visible'});for(const [q,k] of [['няня','nanny'],['начальник орёт','mobb'],['не берут на работу','hire'],['курьер','nocapp'],['работаю за двоих','overtwo'],['дистанция','']]){await g.fill('#find',q);const x=await g.evaluate(()=>[...document.querySelectorAll('#hProb.q .tile:not(.hide)')].map(e=>e.dataset.k||e.dataset.p));is('поиск «'+q+'»: '+x,k?x.length===1&&x[0]===k:!x.length)}
+    await g.evaluate(()=>leave(2));await g.waitForSelector('#find',{state:'visible'});for(const [q,k] of [['няня','nanny'],['начальник орёт','mobb'],['не берут на работу','hire'],['курьер','nocapp'],['работаю за двоих','overtwo'],['коллекторы звонят','coll'],['арестовали счет','arrest'],['мошенники взяли кредит','fraud'],['исполнительная надпись','notar'],['дистанция','']]){await g.fill('#find',q);const x=await g.evaluate(()=>[...document.querySelectorAll('#hProb.q .tile:not(.hide)')].map(e=>e.dataset.k||e.dataset.p));is('поиск «'+q+'»: '+x,k?x.length===1&&x[0]===k:!x.length)}
     ok('суммы, даты, списки и поиск после проверки людьми',!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}
 
   // адреса инспекций труда: все регионы, на двух языках, регион берётся из того, что вписано о работодателе
@@ -111,6 +111,12 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
 
   // главная на телефоне: список одной группы виден без прокрутки, все проблемы открываются кнопками групп, поиск ищет во всех
   await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:390,height:844}}),fail=[],seen=new Set;await g.goto(`${U}?lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
+    // сначала меню вкладок, потом разделы; поиск общий; «Все темы» и кнопка «Назад» телефона возвращают в меню
+    const vis=()=>g.evaluate(()=>[...document.querySelectorAll('#hProb [data-p]')].filter(e=>e.offsetParent).map(e=>e.dataset.p)),at=v=>g.waitForFunction(v=>navView()===v&&!MV,v);
+    if((await vis()).length||await g.locator('#menu .topic').count()!==2)fail.push('первый экран не меню');
+    await g.fill('#find',lang==='kk'?'ақша':'деньги');const both=await vis();if(!both.some(p=>P.includes(p))||!both.some(p=>PD.includes(p)))fail.push('поиск в меню не общий: '+both);await g.fill('#find','');
+    await g.click('#menu [data-tab=debt]');await at('h3');const D=await vis();if(D.join()!==PD.join())fail.push('вкладка «Кредиты и долги»: '+D);if(await g.evaluate(()=>[...document.querySelectorAll('#gD .tile')].some(e=>e.getBoundingClientRect().bottom>844)))fail.push('долги: список не помещается на экран');
+    await g.click('#gD [data-p=coll]');await g.waitForFunction(()=>navView().startsWith('p:coll'));await g.goBack();await at('h3');await g.click('#toMenu');await at('h1');await g.click('#menu [data-tab=work]');await at('h2');
     for(const k of ['g1','g2','g3']){await g.click(`#gTabs [data-g=${k}]`);await g.waitForFunction(k=>document.getElementById(k).offsetParent&&!MV,k);const r=await g.evaluate(()=>[...document.querySelectorAll('#hProb [data-p]')].filter(e=>e.offsetParent).map(e=>[e.dataset.p,e.getBoundingClientRect().bottom]));
       r.forEach(([p])=>seen.add(p));if(r.some(([p,y])=>y>844&&!['won','insno'].includes(p)))fail.push(k+': список не помещается на экран')}
     if(P.some(p=>!seen.has(p)))fail.push('не найти: '+P.filter(p=>!seen.has(p)));
@@ -145,7 +151,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
       await g.click(act+' .dq [data-ago="1"]');is(p+': «Вчера» не отметило день',await mark());is(p+': отмену не видно рядом с шагом',await g.evaluate(u=>!!document.querySelector(u).closest('.next'),undo));is(p+': дела нет в «Моих делах»',await g.evaluate(p=>!!CASES[p],p));
       await g.click(undo);is(p+': отметка не отменилась',!await mark());
       await g.click(act+' .dq [data-ago=""]');is(p+': «Другой день» не открыл списки',await g.isVisible(act+' .dsel'));await g.click(act+' .dq [data-ago="0"]');is(p+': «Сегодня» не отметило день',await mark());
-      await g.click('#crumbs a');await g.waitForFunction(()=>navView()==='h2');is(p+': на главной нет дела',await g.isVisible(`#contL [data-p0=${p}]`));await g.click(`#contL [data-p0=${p}]`);await g.waitForFunction(()=>PANE==='case');
+      await g.click('#crumbs a');await g.waitForFunction(()=>navView()==='h2');await g.click('#toMenu');await g.waitForFunction(()=>navView()==='h1');is(p+': на главной нет дела',await g.isVisible(`#contL [data-p0=${p}]`));await g.click(`#contL [data-p0=${p}]`);await g.waitForFunction(()=>PANE==='case');
       await g.click(again);is(p+': дело стёрлось с первого нажатия',await mark());await g.waitForTimeout(800);await g.click(again);is(p+': дело не стёрлось',!await mark()&&!await g.evaluate(p=>CASES[p],p));is(p+': пропало имя',await g.evaluate(()=>document.getElementById('me').value||document.getElementById('trMe').value))}
     const miss=await g.evaluate(()=>[...MISS]);is('нет перевода: '+miss.slice(0,3).join(' | '),!miss.length);
     ok(`путь дела и «Мои дела», ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
@@ -249,12 +255,12 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
   await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:360,height:740},isMobile:true,hasTouch:true}),fail=[];await g.goto(`${U}?lang=${lang}`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
     const B=await g.evaluate(()=>[...document.querySelectorAll('.flinks>*')].filter(e=>e.offsetParent).map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.right),r.height,e.scrollWidth>e.clientWidth]}));
     if(new Set(B.map(x=>x[0])).size>2||new Set(B.map(x=>x[1])).size>2)fail.push('ссылки стоят неровно');if(B.some(x=>x[2]<44))fail.push('ссылка ниже 44 точек');if(B.some(x=>x[3]))fail.push('текст ссылки не помещается');
-    await g.fill('#find','кактус');if(!await g.isVisible('#none')||!await g.isVisible('#hProb [data-p=pay]'))fail.push('поиск без ответа: пустой экран');
+    await g.fill('#find','кактус');if(!await g.isVisible('#none')||!await g.isVisible('#menu [data-tab=work]'))fail.push('поиск без ответа: пустой экран');
     for(const [q,p] of [['не выплачивают','pay'],['оштрафовали','fine'],['айлық','pay'],['құлап қалдым','injury']]){await g.fill('#find',q);if(!await g.isVisible(`#hProb [data-p=${p}]`)||await g.isVisible('#none'))fail.push('поиск не понял «'+q+'»')}
     ok(`подвал и поиск, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
 
   // плавные переходы: быстрые нажатия и «Назад» не теряются, после движения ничего не остаётся; кто выключил движение, видит экран сразу
-  {const [c,g]=await open({viewport:{width:390,height:760}}),fail=[],is=(n,v)=>v||fail.push(n);await g.goto(U+'?lang=ru');await ready(g);
+  {const [c,g]=await open({viewport:{width:390,height:760}}),fail=[],is=(n,v)=>v||fail.push(n);await g.goto(U+'?lang=ru&t=work');await ready(g);
     const tap=async q=>{await g.waitForFunction(q=>document.querySelector(q),q);const r=await g.evaluate(q=>{const r=document.querySelector(q).getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]},q);await g.mouse.click(...r);await g.waitForTimeout(90)};
     const still=()=>g.waitForFunction(()=>!MV&&!document.documentElement.dataset.mv&&!document.querySelector('[style*=view-transition]'),null,{timeout:4000}).then(()=>1,()=>0);
     await tap('#hProb [data-p=vac]');await g.waitForFunction(()=>PANE==='calc'&&navView()==='p:vac');for(const w of ['doc','case','more'])await tap(`#toc [data-w0=${w}]`);
@@ -271,7 +277,7 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     for(const [v,good] of [['light',n=>n>180],['warm',n=>n>170&&n<232],['dark',n=>n<80],['auto',n=>n<80],['light',n=>n>180]]){await theme(g,v);const n=await light();if(!good(n))fail.push(`${v}: яркость ${Math.round(n)}`);
       const mix=await vars();if(/light|warm/.test(v)){await g.emulateMedia({colorScheme:'light'});const day=await vars();await g.emulateMedia({colorScheme:'dark'});if(mix!==day)fail.push(`${v}: в неё попали цвета тёмной`)}}
     await g.reload();await ready(g);if(await light()<180)fail.push('светлая не сохранилась');await theme(g,'dark');
-    for(const p of ['pay','fire','injury']){await g.goto(`${U}?lang=ru&p=${p}`);await ready(g);await g.evaluate(p=>p==='pay'?payDemo():trDemo(),p);
+    for(const p of ['pay','fire','injury','coll']){await g.goto(`${U}?lang=ru&p=${p}`);await ready(g);await g.evaluate(p=>p==='pay'?payDemo():trDemo(),p);
       for(const w of ['calc','doc','case','more']){await g.evaluate(w=>setPane(w),w);await g.waitForTimeout(60);fail.push(...await g.evaluate(at=>{
         const lum=s=>{const v=s.match(/[\d.]+/g).map(Number);if(v.length>3&&v[3]<.5)return null;const k=/^color/.test(s)?1:255,[a,b,d]=v.map(x=>x/k).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*a+.7152*b+.0722*d};
         const out=[];document.querySelectorAll('body *').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||!e.checkVisibility())return;const s=getComputedStyle(e),l=lum(s.backgroundColor);if(l>.25&&r.width*r.height>1500)out.push(at+': яркое пятно '+(e.id||e.className||e.tagName))});return [...new Set(out)]},p+' '+w))}}
@@ -316,6 +322,107 @@ const ok=(name,pass,info='')=>{if(!pass)bad++;console.log((pass?'✓ ':'✗ ')+n
     {const [c,g]=await open({javaScriptEnabled:false});await g.goto(U+ru);const n=await g.locator('.card').count();let v=0;for(let i=0;i<n;i++)v+=await g.locator('.card').nth(i).isVisible();ok('страница для поиска без скриптов',n>3&&v===n,`видно ${v} из ${n}`);await c.close()}
     {const [c,g]=await open({serviceWorkers:'allow'});await g.goto(U);await ready(g);await g.evaluate(()=>navigator.serviceWorker.ready);await g.waitForFunction(()=>navigator.serviceWorker.controller);await g.goto(U+ru);await g.waitForFunction(async u=>!!await caches.match(u),U+ru);
       await c.setOffline(true);await g.goto(U+ru);const seen=await g.isVisible('#appT');await g.goto(U+kk);ok('страницы для поиска без интернета',seen&&g.url()===U&&await g.evaluate(()=>typeof LANG==='string'));await c.close()}}
+
+  // вкладка «Кредиты и долги»: расчёты и сроки на дату после Нового года, шаги отмечаются и отменяются, адресат у каждого случая свой
+  await Promise.all(['ru','kk'].map(async lang=>{const [c,g]=await open({viewport:{width:390,height:844},reducedMotion:'reduce'}),fail=[],is=(n,v)=>v||fail.push(n);await c.clock.setFixedTime(new Date('2027-01-20T12:00:00+05:00'));await g.goto(`${U}?lang=${lang}&t=debt`);await ready(g);await g.waitForFunction(l=>LANG===l,lang);
+    const R=await g.evaluate(async()=>{await packAll();const n=t=>t.replace(/\s/g,' '),S=(k,o,v,fq)=>{openProblem(KPAR[k],k);TRF.forEach(f=>{if($(f)&&$(f).tagName!=='SELECT')$(f).value=''});o.split('/').forEach((y,i)=>{const e=$(i?'trOpt2S':'trOptS');if(y){e.value=y;e.dispatchEvent(new Event('change',{bubbles:true}))}});for(const x in v)$(x).value=v[x];TC().fq=fq||{};trRender();return trCalcVals()},res=()=>n($('trRes').textContent),doc=(t='main')=>{setPane('doc');trTab=t;trDocShow();const x=n($('trDoc').textContent);trTab='main';return x};
+      const pick=(a,b)=>[a,b],o=[];
+      let v=S('debtpen','bank',{trA:'100 000',trB:'70 000',trP1:'2026-11-01',trP2:'2026-12-31'});o.push(pick('пеня: 61 день по 0,5%',v.max===30500&&v.sum===39500));
+      v=S('debtpen','mfo',{trA:'100 000',trB:'70 000',trP1:'2026-08-01',trP2:'2026-12-31'});o.push(pick('пеня после 90 дней не растёт',v.max===45000&&v.stop&&/29/.test(res())));
+      v=S('took','sal',{trD:'2027-01-11',trA:'150 000',trB:'100 000'});o.push(pick('списание: остаются 2 прожиточных минимума',v.max===150000-2*55173&&v.sum===100000-v.max));
+      v=S('took','sal',{trD:'2027-01-11',trA:'400 000',trB:'300 000'});o.push(pick('списание: не больше половины',v.max===200000));
+      v=S('took','sal',{trD:'2026-12-30',trA:'150 000',trB:'100 000'});o.push(pick('списание в 2026 году: минимум 2026 года',v.max===150000-2*50851));
+      v=S('arrest','sal',{trD:'2027-01-11',trA:'90 000',trB:'45 000'});o.push(pick('исполнитель: остаётся прожиточный минимум',v.max===90000-55173));
+      v=S('notar','',{trP1:'2027-01-05'});o.push(pick('возражение: 10 рабочих дней, 7 января выходной',iso(v.end)==='2027-01-20'));
+      v=S('debt','bank',{trD:'2027-01-11',trA:'100 000',trB:'160 000'},{v0:'y'});o.push(pick('обязательная отсрочка',v.must&&iso(v.end)==='2027-02-10'));
+      v=S('debt','bank',{trD:'2027-01-11',trA:'120 000',trB:'160 000'},{v0:'y'});o.push(pick('доход упал меньше чем на 30%: отсрочка не обязательна',!v.must));
+      // замечания тестировщиков и юридической проверки 24.12.2026
+      v=S('debt','bank',{trD:'2027-01-11',trA:'0',trB:'160 000'},{v0:'y'});o.push(pick('дохода нет: отсрочка обязательна',v.must&&$('trA').value==='0'));
+      // срок к омбудсману считают по дню отказа, а не по сегодняшнему дню
+      for(const w of ['bank','mfo']){v=S('debtno','no/'+w,{trP1:'2026-12-20'});o.push(pick(w+': отказ до 2027 года, 15 дней вышли, но обратиться советуем',iso(v.end)==='2027-01-04'&&v.try3&&!v.over&&TR.debtno.path[0][0]==='omb'));v=S('debtno','no/'+w,{trP1:'2027-01-11'});o.push(pick(w+': отказ в 2027 году, 3 месяца',iso(v.end)==='2027-04-11'&&!v.try3))}
+      v=S('debtno','deal/bank',{trP1:'2026-12-10'});o.push(pick('переговоры кончились в 2027 году: 3 месяца',iso(v.end)==='2027-04-09'));
+      v=S('debtno','no/koll',{trP1:'2026-12-20'});o.push(pick('агентство: 15 дней вышли, остаётся жалоба',v.over&&TR.debtno.path[0][0]==='arr'));
+      v=S('debtpen','bank',{trA:'500 000',trB:'225 000',trP1:'2026-10-23',trP2:'2027-01-20'});o.push(pick('предел 10% назван в расчёте и в заявлении',!v.sum&&/10%/.test(res())&&/десяти процентов от суммы займа за каждый год/.test(doc())));
+      for(const [q,x] of [['n',1],['y',0],['',0]]){S('block','got',{trP1:'2027-01-11'},q?{b4:q}:{});o.push(pick('чужие деньги, трогали: '+(q||'нет ответа'),/не распоряжался/.test(doc())===!!x))}
+      v=S('debtno','late/koll',{trP1:'2027-01-11'});o.push(pick('агентство отвечает 15 дней',iso(v.due)==='2027-01-26'));
+      v=S('debtpen','pdl',{trA:'40 000',trB:'12 000',trC:'100 000',trP1:'2026-12-01',trP2:'2026-12-31'});o.push(pick('короткий заём: 0,3% в день',v.max===Math.floor(40000*.003*31)));
+      S('took','sal',{trD:'2027-01-11',trA:'400 000',trB:'300 000'},{k1:'n'});o.push(pick('нет согласия: вернуть всё',/всю списанную сумму, 300 000 тенге/.test(doc())));
+      v=S('took','sal',{trD:'2027-01-11',trA:'150 000',trB:'70 000',trC:'200 000'});o.push(pick('другие счета в том же банке',v.max===75000&&!v.sum));
+      v=S('took','sal',{trD:'2027-01-11',trA:'100 000',trB:'50 000'});o.push(pick('списывать было нечего',v.max===0&&v.sum===50000&&/списывать деньги было нельзя/.test(doc())));
+      v=S('arrest','sal/gsi',{trD:'2027-01-11',trA:'200 000',trB:'90 000'},{e4:'y'});o.push(pick('пособие: не больше 25%',v.max===50000&&/В департамент юстиции/.test(doc('insp'))));
+      S('arrest','sal/chsi',{trD:'2027-01-11',trA:'200 000',trB:'50 000'});o.push(pick('частный исполнитель: палата, лишнего нет',/региональную палату/.test(doc('insp'))&&!/излишне/.test(doc())));
+      v=S('block','arr',{trP1:'2027-01-11'});o.push(pick('арест: у банка нет срока и жалобы на него',!v.due&&!TR.block.more.insp&&TR.block.path.length===3));
+      v=S('fraud','bank',{trA:'5 000 000',trP1:'2027-01-11'},{g5:'y',g8:'n'});o.push(pick('деньги пришли на счёт и ушли: сказано честно',v.first&&v.big&&/поступили на мой счёт и были переведены неизвестным/.test(doc())));
+      for(const [k,q] of [['fraud',{g5:'y',g8:'y'}],['fraudpay',{h6:'y',h8:'y'}]]){S(k,k==='fraud'?'bank':'post/bank',{trA:'5 000 000',trP1:'2027-01-11'},q);const t=doc();o.push(pick(k+': деньги ещё на счёте',/остаются на нём/.test(t)&&/Принять обратно деньги/.test(t)&&!/переведены неизвестным/.test(t)))}
+      S('fraud','bank',{trA:'5 000 000',trP1:'2027-01-11'},{g5:'y'});o.push(pick('не сказали, где деньги: не выдумываем',!/остаются на нём|переведены неизвестным/.test(doc())));
+      for(const [k,q] of [['fraud',{g6:'y',g7:'n'}],['fraudpay',{h5:'y',h7:'n'}]]){S(k,k==='fraud'?'bank':'post/bank',{trA:'5 000 000',trP1:'2027-01-11'},q);const t=doc();o.push(pick(k+': товар из магазина не получал(а)',/Товар я не получал/.test(t)&&/документ о получении товара/.test(t)))}
+      S('fraud','bank',{trA:'5 000 000',trP1:'2027-01-11'},{g7:'n'});o.push(pick('не покупка: о товаре не пишем',!/Товар я не получал/.test(doc())&&chkList('fraud').every(x=>x[0]!=='g7')));
+      v=S('fraudpay','post/bank',{trA:'50 000',trP1:'2027-01-04',trP2:'2027-01-11'},{h2:'y',h4:'y'});o.push(pick('маленький кредит: правила о пороге не действуют',!v.hard&&!/двадцать четыре часа|личного присутствия/.test(doc())&&iso(v.due)==='2027-01-14'));
+      v=S('fraudpay','post/bank',{trA:'800 000',trP1:'2027-01-11'},{h2:'y',h4:'y'});o.push(pick('визит обязателен, пауза нет',v.hard&&/личного присутствия/.test(doc())&&!/двадцать четыре часа/.test(doc())&&TR.fraudpay.chkW()===L('Пауза 24 часа для такой суммы не обязательна, на этот довод не ссылайтесь.')));
+      const asks=L('Эта просьба уже есть в документе в шаге 2.');for(const [w,q] of [['none/bank',{}],['sud/bank',{}],['post/bank',{}],['post/bank',{h3:'y'}]]){S('fraudpay',w,{trA:'5 000 000',trP1:'2027-01-11'},{h5:'y',h7:'n',...q});o.push(pick('просьба о товаре: подсказка и документ '+w,TR.fraudpay.chkW().includes(asks)===/документ о получении товара/.test(doc())))}
+      v=S('fraudpay','post/mfo',{trA:'50 000',trP1:'2027-01-04',trP2:'2027-01-11'},{h3:'y'});o.push(pick('чужое лицо: списание при любой сумме',v.hard));
+      S('notar','bank',{trP1:'2027-01-11'},{n4:'y'});o.push(pick('пеня в надписи по кредиту банка',/не взыскивают по исполнительной надписи/.test(doc())));
+      S('notarno','late',{trP1:'2027-01-15'},{z4:'y'});o.push(pick('срок не пропущен: восстанавливать нечего',!/Восстановить срок/.test(doc())));
+      v=S('notarno','late',{trP1:'2026-12-30'});o.push(pick('срок пропущен: просим восстановить',v.over&&!v.late&&/Восстановить срок/.test(doc())&&iso(v.back)==='2027-01-30'));
+      // общий график, банкротство, жильё в залоге, чужой и старый долг, выезд, кредитная история, суд
+      const next=()=>{setPane('case');return n($('trNext').innerText)};
+      for(const [a,re] of [['600 000','703 950'],['3 000 000',''],['9 000 000','7 508 800']]){S('debtmany','',{trA:a},{});o.push(pick('общий график, долг '+a,re?res().includes(re):!/703 950|7 508 800/.test(res())))}
+      v=S('bankr','none',{trA:'3 000 000',trP1:'2026-10-01'},{b2:'n',b1:'n'});o.push(pick('банкротство: 12 месяцев без платежей',v.way==='out'&&/01\.10\.2027/.test(res())&&/ЗАПРОС/.test(doc())));
+      v=S('bankr','none',{trA:'3 000 000',trP1:'2020-10-01'},{b2:'y'});o.push(pick('долг старше 5 лет: ждать не нужно',v.way==='out'&&!/2027/.test(res())&&!TR.bankr.chkW()));
+      v=S('bankr','none',{trA:'3 000 000',trP1:'2026-10-01'},{b2:'y'});o.push(pick('ответ про 5 лет спорит с датой платежа',/01\.10\.2027/.test(res())&&TR.bankr.chkW()===L('Вы вписали платёж за последние 5 лет, а ответили, что не платите больше 5 лет. Проверьте дату или ответ.')));
+      v=S('bankr','none',{trA:'3 000 000',trP1:'2025-10-01'},{b7:'y'});o.push(pick('ИП открыто: сначала закрыть',v.no&&next().includes(L('Закройте ИП'))));
+      v=S('bankr','none',{trA:'9 000 000',trP1:'2025-10-01'},{b2:'n'});o.push(pick('долг больше 1600 МРП: через суд',v.way!=='out'&&/судебного банкротства/.test(doc())));
+      v=S('bankr','inc',{trA:'3 000 000',trP1:'2026-12-01'},{b7:'n'});o.push(pick('есть доход: план выплат',/восстановления платежеспособности/.test(doc())));
+      v=S('debthome','note/bank',{trD:'2026-10-01',trA:'900 000',trB:'18 000 000',trP1:'2027-01-11'});o.push(pick('письмо о продаже жилья: 30 дней',iso(v.end)==='2027-02-10'&&v.small&&/ХОДАТАЙСТВО/.test(doc())));
+      v=S('debthome','court/bank',{trD:'2026-10-01',trA:'2 700 000',trB:'18 000 000',trP1:'2027-01-11'});o.push(pick('ровно 15% цены жилья: нарушение уже значительное',!v.small&&iso(v.end)==='2027-01-25'&&!/статьи 317/.test(doc())));
+      v=S('debthome','court/bank',{trD:'2026-07-20',trA:'900 000',trB:'18 000 000',trP1:'2027-01-11'});o.push(pick('6 месяцев просрочки: нарушение уже значительное',!v.small));
+      S('debthome','court/bank',{trD:'2026-10-01',trA:'900 000',trB:'18 000 000',trP1:'2027-01-11'});TC().p={app:'2027-01-12'};o.push(pick('дата отзыва не выдаётся за дату просьбы',!/12\.01\.2027/.test(doc('insp'))));TC().p={};
+      S('collwrong','rel/koll',{},{w0:'y'});o.push(pick('подписал договор: просим документы, а не прекратить звонки',/ЗАПРОС/.test(doc())&&!TR.collwrong.more.insp));
+      S('collwrong','rel/koll',{},{w0:'n'});o.push(pick('нарушение не названо, если его не отметили',!/Нарушена статья|211-1/.test(doc('insp'))));
+      S('collwrong','rel/koll',{},{w0:'n',w1:'y'});o.push(pick('звонят после отказа: нарушение названо',/Нарушена статья 5/.test(doc('insp'))&&/211-1/.test(doc('insp'))));
+      v=S('collwrong','dead/bank',{trA:'500 000',trB:'900 000'},{w7:'y'});o.push(pick('долг наследодателя: не больше наследства',/500 000/.test(res())&&/500 000 тенге/.test(doc())));
+      for(const [w,q,re] of [['taken/bank',{h6:'n'},/ЗАПРОС/],['taken/bank',{h6:'y',h5:'n'},/аренду/]]){S('debthome',w,{trP1:'2027-01-11'},q);o.push(pick('жильё у банка: '+(q.h6==='n'?'спрашиваем про остаток долга':'просим аренду'),re.test(doc())))}
+      v=S('debthome','note/bank',{trD:'2026-10-01',trA:'2 000 000',trB:'18 000 000',trP1:'2027-01-11'},{h0:'y'});o.push(pick('кредит на бизнес: порог 10%',!v.small&&/10%/.test(res())));
+      v=S('collwrong','dead/bank',{trA:'500 000',trB:'900 000'},{w7:'n'});o.push(pick('наследство не принято: по долгам не платят',v.no&&/не отвечаю/.test(doc())&&!/500 000/.test(doc())));
+      v=S('collold','old/koll',{trP1:'2020-06-01',trP2:'2021-03-01'},{o1:'n',o2:'n'});o.push(pick('давность: 5 лет от последнего платежа',iso(v.end)==='2026-03-01'&&v.over&&/истёк 01\.03\.2026/.test(doc())&&!!TR.collold.more.insp));
+      v=S('collold','old/bank',{trP1:'2023-06-01',trP2:'2026-06-01'},{o1:'n',o2:'n'});o.push(pick('срок не вышел: заявления в суд нет, лишнего не пишем',!v.over&&!TR.collold.more.insp&&!/не платил\(а\)|исковой давности/.test(doc())));
+      v=S('collold','old/bank',{trP1:'2020-03-01',trP2:'2026-10-01'},{o1:'n',o2:'y'});o.push(pick('платёж после пяти лет срок не вернул',v.over&&v.aft&&/срок он не прерывает/.test(doc('insp'))));
+      v=S('collold','old/bank',{trP1:'2015-03-01'},{o1:'n',o2:'y'});o.push(pick('платили недавно, а день не назван: срок не считаем',v.ask&&!v.end&&!/исковой давности/.test(doc())));
+      v=S('collold','old/bank',{trP1:'2020-06-01'},{o1:'y'});o.push(pick('есть решение суда: о давности не пишем',!TR.collold.more.insp&&!/исковой давности/.test(doc())));
+      v=S('exitban','ban/chsi',{trA:'187 000',trP1:'2027-01-11'},{x2:'n'});o.push(pick('выезд: долг меньше 40 МРП 2027 года',v.limB===187720&&v.low&&/меньше сорока/.test(doc())));
+      v=S('exitban','ban/chsi',{trA:'187 000',trP1:'2026-12-20'},{x2:'n'});o.push(pick('выезд закрыли в 2026 году: порог того года',v.limB===173000&&!v.low&&!/меньше сорока/.test(doc())));
+      v=S('exitban','ban/chsi',{trA:'187 000'},{x2:'n'});o.push(pick('день запрета неизвестен: называем оба порога',v.mid&&/173 000/.test(res())&&/187 720/.test(res())&&!/меньше сорока/.test(doc())));
+      v=S('exitban','paid/chsi',{trP1:'2027-01-18'},{x6:'n'});o.push(pick('исполнителю не доплатили: срока снятия нет',v.fee&&!v.due&&/реквизиты/.test(doc())&&!TR.exitban.more));
+      S('exitban','ban/chsi',{trA:'900 000'},{});o.push(pick('письмо взыскателю',/снятии ограничения на выезд/.test(doc('kom'))));
+      v=S('exitban','ban/chsi',{trA:'100 000'},{x2:'y',x3:'y'});o.push(pick('алименты: порог 40 МРП не действует',!v.low&&!/меньше сорока/.test(doc())));
+      v=S('exitban','paid/gsi',{trP1:'2027-01-18'});o.push(pick('оплату исполнителю не подтвердили: даты и жалобы нет',!v.due&&!TR.exitban.more&&!/01\.2027/.test(res())));v=S('exitban','paid/gsi',{trP1:'2027-01-18'},{x7:'y'});o.push(pick('долг оплачен: когда проверить выезд',iso(v.due)==='2027-01-21'&&/21\.01\.2027/.test(res())&&/В департамент юстиции/.test(doc('insp'))));
+      for(const w of ['closed','late','alien','oth']){S('credhist',w,{});o.push(pick('кредитная история: '+w,/ЗАЯВЛЕНИЕ/.test(doc())&&/В кредитное бюро/.test(doc('kom'))&&/ЖАЛОБА/.test(doc('insp'))))}
+      v=S('courtdebt','isk/bank',{trP1:'2027-01-11'},{c4:'y'});o.push(pick('иск: 10 и 15 рабочих дней, давность в отзыве',iso(v.end)==='2027-01-25'&&iso(v.end2)==='2027-02-01'&&/статья 179/.test(doc())&&/Отказать в иске полностью/.test(doc())));
+      v=S('courtdebt','resh/bank',{trP1:'2027-01-15'},{c8:'n'});o.push(pick('решение без вас: 5 рабочих дней',iso(v.end)==='2027-01-22'&&/об отмене решения/.test(doc())&&!/Восстановить срок/.test(doc())));
+      v=S('courtdebt','resh/bank',{trP1:'2027-01-15'},{c8:'y'});o.push(pick('о деле знали: просим полное решение, а не отмену',!v.end&&/мотивировочной частью/.test(doc())&&!/Отменить решение/.test(doc())));
+      v=S('courtdebt','prik/mfo',{trP1:'2026-12-20'},{c1:'n'});o.push(pick('приказ: срок вышел, просим восстановить',v.over&&/Восстановить срок/.test(doc())&&/копии документов для взыскателя/.test(doc())));
+      S('courtdebt','isk/bank',{trP1:'2027-01-11'},{c5:'n'});o.push(pick('не предупредили о просрочке: без рассмотрения',/подпункт 1 статьи 279/.test(doc())&&/Оставить иск без рассмотрения/.test(doc())));
+      S('courtdebt','isk/bank',{trP1:'2027-01-11'},{c1:'y',c2:'n',c3:'n',c4:'n',c5:'y',c6:'n',c7:'n'});o.push(pick('с долгом согласны: просим график',/мировое соглашение/.test(doc())&&/не оспариваю/.test(doc())&&!/Отказать в иске/.test(doc())&&!TR.courtdebt.chkW()));
+      S('courtdebt','isk/bank',{trP1:'2027-01-11'},{c1:'y'});o.push(pick('согласие с суммой не выдаём за признание долга',!/не оспариваю|мировое соглашение/.test(doc())&&!!TR.courtdebt.chkW()));
+      v=S('courtdebt','resh/bank',{trP1:'2026-12-01'},{c1:'n'});o.push(pick('месяц на восстановление срока прошёл',v.over&&v.late&&!/01\.01\.2027/.test(res())));
+      v=S('courtdebt','resh/bank',{trP1:'2026-12-28'},{c1:'n'});o.push(pick('месяц на восстановление срока идёт',v.over&&!v.late&&/28\.01\.2027/.test(res())));
+      S('courtdebt','sogl/bank',{trA:'1 000 000',trB:'300 000'},{c9:'y'});o.push(pick('дело у исполнителя: статья 246',/статьи 246/.test(doc())));
+      v=S('courtdebt','sogl/bank',{trA:'1 000 000',trB:'300 000'});o.push(pick('рассрочка: число месяцев с запасом',v.n===4&&/на 4 мес/.test(doc())));
+      return o.concat([[ 'расчёт: '+res().slice(0,80),1]]).filter(x=>!x[1]).map(x=>x[0])});is('расчёты: '+R.join('; '),!R.length);
+    for(const p of PD)for(const k of await g.evaluate(p=>SUBS[p].map(x=>x[0]),p)){await g.evaluate(([p,k])=>{openProblem(p,k);['opt','opt2'].forEach((x,i)=>{const e=$(i?'trOpt2S':'trOptS');if(TR[k].calc&&TR[k].calc.show()[x]){e.selectedIndex=1;e.dispatchEvent(new Event('change',{bubbles:true}))}});setPane('case')},[p,k]);
+      const head=()=>g.evaluate(()=>$('trNext').innerText),first=await head();let was=first,n=0;
+      while(n<8&&await g.locator('#trNextAct .dq').count()){await g.click('#trNextAct .dq [data-ago="0"]');const now=await head();is(k+': шаг '+(n+1)+' не сменился',now!==was);was=now;n++}
+      is(k+': шагов '+n,n>1&&n<8);for(let i=0;i<n;i++)await g.click('#trUndo');is(k+': отметки не отменились',await head()===first&&!await g.isVisible('#trUndo'))}
+    // у каждого положения дел свои отметки, шаг можно пропустить, старые и будущие годы есть там, где они нужны
+    const own=await g.evaluate(()=>{const E=[],o=(k,...v)=>{openProblem(KPAR[k],k);v.forEach((y,i)=>{const e=$(i?'trOpt2S':'trOptS');e.value=y;e.dispatchEvent(new Event('change',{bubbles:true}))})},Y=()=>[...$('p1Y').options].map(x=>+x.value),P=()=>(TC().p||{}).app;
+      o('debthome','note','bank');TC().p={app:'2027-01-15'};trRender();o('debthome','court','bank');if(P())E.push('отметка перешла в другой вариант');o('debthome','note','bank');if(P()!=='2027-01-15')E.push('отметка не вернулась');
+      setPane('case');const s=document.querySelector('#trNextAct [data-s]');if(s)s.click();if(!s||!TC().ps.ok||TR.debthome.path[2][0]!=='omb'||!trSummary().includes('не понадобилось'))E.push('отказ банка не ведёт к омбудсману');TC().p={};TC().ps={};
+      o('bankr','none');if(!Y().includes(2013))E.push('нет старых лет');o('exitban','med','chsi');if(!Y().includes(2028))E.push('нет будущего года');o('debt');if(Y().includes(2013)||Y().includes(2028))E.push('лишние годы');return E.join('; ')});is(own,!own);
+    is('дата из будущего осталась',await g.evaluate(()=>{openProblem('notar','notar');[['p1Y',2027],['p1M',2],['p1D',1]].forEach(([i,x])=>{$(i).value=x;$(i).dispatchEvent(new Event('change',{bubbles:true}))});return !$('trP1').value&&!!$('trPM').textContent}));
+    // банк из одного случая не попадает в другой и не становится работодателем
+    is('адресат смешался',await g.evaluate(()=>{const put=(k,x)=>{openProblem(KPAR[k],k);$('trEmp').value=x;$('trEmp').dispatchEvent(new Event('input',{bubbles:true}))};put('debt','Банк А');put('coll','Агентство Б');openProblem('vac','vac');const w=$('trEmp').value;openProblem('debt','debt');return !/Банк|Агентство/.test(w)&&$('trEmp').value==='Банк А'}));
+    const miss=await g.evaluate(()=>[...MISS]);is('нет перевода: '+miss.slice(0,3).join(' | '),!miss.length);
+    ok(`«Кредиты и долги»: расчёты, шаги, адресат, ${lang==='kk'?'казахский':'русский'}`,!fail.length&&!g.bad.length,[...fail,...g.bad].join('\n   '));await c.close()}));
 
   // после Нового года: суммы, календарь и пособия нового года, выбор месяца открыт на прошлом году
   for(const lang of ['ru','kk']){const [c,g]=await open();await c.clock.setFixedTime(new Date('2027-01-05T12:00:00+05:00'));await g.goto(`${U}?lang=${lang}`);await ready(g);
