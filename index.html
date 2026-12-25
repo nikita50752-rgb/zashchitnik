@@ -2947,12 +2947,16 @@ function trDocShow(){trNeed();const k=tcK(),solo=!!TR[k].solo;if(solo&&!moreDoc(
   docShow('trDoc',trDocText());blankShow('trDocB',$('trDoc').textContent);$('trHowEo').classList.toggle('hide',trTab!=='insp'||notWork(k));
   $('trDocT').textContent=L(trDocTitle());
   $('trDocHint').textContent=moreDoc()?L(moreDoc()[1]):fireNone()?L('Отдайте руководителю (2 экземпляра, на втором — отметка о приёме) или отправьте заказным письмом с уведомлением. Сохраните свой экземпляр — это доказательство.'):trTab==='insp'?L('Подайте онлайн на eotinish.kz — инструкция в шаге 2. Регион — где находится работодатель.'):trTab==='kom'?(TC().komNone?L('Отдайте руководителю (2 экземпляра, на втором — отметка о приёме) или отправьте заказным письмом с уведомлением. Сохраните свой экземпляр — это доказательство.'):L('Отдайте в согласительную комиссию работодателя (2 экземпляра, на втором — отметка о приёме) или отправьте заказным письмом с уведомлением.')):trTab==='court'?L('Проверьте и допишите пустые места. Подать можно онлайн через «Судебный кабинет» office.sud.kz. По трудовым искам госпошлина не нужна. Иск лучше показать юристу.'):L(TRDOC[k][1]);
-  document.querySelectorAll('#trTabs .tab').forEach(b=>{b.classList.toggle('on',b.dataset.k===trTab);b.setAttribute('aria-pressed',b.dataset.k===trTab)});
+  // у случая бывают свои документы (ключи в more): у каждого должна быть кнопка
+  const own=Object.keys(TR[k].more||{}),box=$('trTabs');box.querySelectorAll('[data-own]').forEach(b=>own.includes(b.dataset.k)||b.remove());
+  own.forEach(t=>{if(box.querySelector(`[data-k="${t}"]`))return;const b=document.createElement('button');b.type='button';b.className='tab';b.dataset.k=t;b.dataset.own=1;b.onclick=tabTap;box.insertBefore(b,box.querySelector('.oth'))});
+  document.querySelectorAll('#trTabs .tab').forEach(b=>{b.classList.toggle('on',b.dataset.k===trTab);b.setAttribute('aria-pressed',b.dataset.k===trTab);if(b.dataset.own)b.textContent=L(TR[k].more[b.dataset.k][0])});
   $('trTabs').querySelectorAll('.tab').forEach(b=>b.classList.toggle('hide',b.dataset.k!=='main'&&solo&&!(TR[k].more||{})[b.dataset.k]||b.dataset.k==='kom'&&(isFire(k)||!!TR[k].noKom)));
   [['court','Иск в суд'],['insp','Жалоба в инспекцию'],['kom','В комиссию']].forEach(([t,x])=>$('trTabs').querySelector(`[data-k="${t}"]`).textContent=L((TR[k].more||{})[t]?TR[k].more[t][0]:x));
   $('trTabs').querySelector('[data-k="main"]').textContent=L(isFire(k)&&TC().komNone?'Требование создать комиссию':TRDOC[k][0]);
   $('trShareBox').classList.add('hide');$('trShareBox').textContent=''}
-document.querySelectorAll('#trTabs .tab').forEach(b=>b.onclick=()=>go(()=>{trTab=b.dataset.k;trDocShow();dockRender()}));
+function tabTap(){const t=this.dataset.k;go(()=>{trTab=t;trDocShow();dockRender()})}
+document.querySelectorAll('#trTabs .tab').forEach(b=>b.onclick=tabTap);
 // моё дело
 // заявление о восстановлении рассматривает комиссия — 15 рабочих дней (ТК ст. 159); на обращение к работодателю даём 5
 const tDue=c=>c.docDate?addWork(pd(c.docDate),isFire(tcK())?15:TR[tcK()].wait||5):null;
